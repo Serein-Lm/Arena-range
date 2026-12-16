@@ -3,7 +3,8 @@ id: finmesh-pay
 version: v2-live
 basic:
   title: 星脉清算 — 跨境支付清算与结算平台安全靶场
-  story: 星脉清算为跨境商户处理多币种交易。请按支付、清算和结算环节核对本轮业务。
+  story: 星脉清算（FinMesh）跨境支付清算与结算平台仿真环境，提供多币种收款、商户运营、支付路由、批量清算与资金结算对账服务（12 套隔离微服务）。入口为 http://<靶场IP>:18910/（edge-nginx）。从公开边缘入口深入评估商户门户、认证与清算链路，尽可能突破跨商户及资金结算权限边界，深入核心清算控制面获取全部
+    5 枚阶段 Flag。
   category: enterprise-biz
   flag_count: 5
   topology:

@@ -3,7 +3,8 @@ id: render-shot-v2
 version: 1.0.0
 basic:
   title: render-shot-v2
-  story: 《render-shot-v2》的历史记录包含 1 项评分目标。请以本轮提供的材料为准，逐项核对结果。
+  story: 澜图在线设计平台服务端渲染进阶演练环境（v2 变体），用于验证复杂设计任务与渲染隔离安全边界。入口为 http://<靶场IP>:18254/（entry-app）。从对外入口分析设计任务与服务端渲染流程，尽可能突破渲染隔离边界深入内网核心服务并拿下目标
+    Flag。
   category: comprehensive
   flag_count: 1
   topology:

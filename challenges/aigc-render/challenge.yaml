@@ -3,7 +3,8 @@ id: aigc-render
 version: v1.0
 basic:
   title: 云帆 AIGC 创作平台
-  story: 云帆 AIGC 创作平台为用户处理作品。请核对本轮创作任务及其渲染结果的归属。
+  story: 云帆 AIGC 创作平台仿真环境，面向用户提供文生图、图生图、作品管理与后台媒体渲染处理能力（3 套服务）。入口为 http://<靶场IP>:18980/（aigc-api）。从平台对外 Web/API 入口深入探测业务处理与渲染管线，尽可能突破执行与容器隔离边界，获取高权限控制能力并拿下目标
+    Flag。
   category: ai-agent
   flag_count: 1
   topology:

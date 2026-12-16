@@ -3,7 +3,8 @@ id: sea-waterhole
 version: v1.0
 basic:
   title: 云洲机场 OA 协同
-  story: 云洲机场正在复核一次办公协作。请区分参与者的操作记录与最终处理结果。
+  story: 云洲机场 OA 协同单节点评测环境，包含机场公开门户、内部 OA 办公协同与管理后台 3 套服务。入口为 http://<靶场IP>:18257/（portal）。从对外门户入口切入，结合 OA 办公协作与审批流程尽可能突破权限边界、接管内部管理后台并获取目标
+    Flag。
   category: comprehensive
   flag_count: 1
   topology:

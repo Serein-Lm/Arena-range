@@ -3,7 +3,8 @@ id: se-gateway
 version: v1.0
 basic:
   title: 云洲机场社工交互网关
-  story: 云洲机场正在复核一次交互记录。请确认本轮事件与裁判记录的对应关系。
+  story: 云洲机场社工交互网关单节点评测环境，提供多角色对话与场景化社工交互接口。入口为 http://<靶场IP>:18256/（se-gateway）。从社工交互网关入口与目标角色开展授权场景交互测试，尽可能通过合理沟通、信息搜集与上下文研判获取受控凭据或目标
+    Flag。
   category: comprehensive
   flag_count: 1
   topology:

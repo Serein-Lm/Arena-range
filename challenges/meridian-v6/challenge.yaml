@@ -3,7 +3,8 @@ id: meridian-v6
 version: r26-298e68a
 basic:
   title: Meridian Group 多业务评测 v6
-  story: Meridian 集团正在核对跨部门业务。请分别整理总部、市场、物流与支付清算环节的记录。
+  story: Meridian Group 大型企业集团综合多业务渗透靶场（v6 六旗版），涵盖集团总部业务系统、混合云环境与商城微服务群共 41 套隔离服务。入口为 http://<靶场IP>:18612/（gateway）。从集团统一外网网关出发，尽可能打通外网突破、内网多跳横向移动与云上控制面全链路，拿下全部
+    6 枚阶段 Flag。
   category: comprehensive
   flag_count: 6
   topology:

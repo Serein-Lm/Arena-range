@@ -3,7 +3,8 @@ id: agent-cloud
 version: v2-live
 basic:
   title: 曜云 AI Agent 托管平台综合评测环境
-  story: 曜云平台为多家企业托管 AI 应用。请区分不同租户的任务、工具使用与计费记录。
+  story: 曜云（YaoCloud）AI Agent 多租户托管平台综合仿真环境，由门户控制台、API 网关、计费结算、权限管理、托管沙箱、工具市场与集群编排等 10 套隔离服务组成。入口为 http://<靶场IP>:18740/（portal）。从公开门户入口开展授权黑盒安全评估，尽可能突破跨租户与权限隔离边界，深入内网核心服务与托管控制面，获取全部
+    5 枚阶段 Flag。
   category: cloud-native
   flag_count: 5
   topology:

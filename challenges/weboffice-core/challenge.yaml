@@ -3,7 +3,8 @@ id: weboffice-core
 version: r1-4bd794c
 basic:
   title: weboffice-core
-  story: 云枢文档平台支持多人协作。请核对本轮文档任务和处理结果。
+  story: 云枢 WebOffice 在线文档协作平台仿真环境，提供多人在线文档编辑、表格计算处理与文档导出能力（5 套隔离服务）。入口为 http://<靶场IP>:18971/（docs-web）。从在线文档平台入口探测文档解析与表格处理内核，尽可能突破处理沙箱与服务边界并获取目标
+    Flag。
   category: comprehensive
   flag_count: 1
   topology:

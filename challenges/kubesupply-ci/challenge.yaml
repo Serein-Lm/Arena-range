@@ -3,7 +3,8 @@ id: kubesupply-ci
 version: v2-live
 basic:
   title: 穹链工坊云原生容器供应链平台
-  story: 穹链工坊正在复核一次容器软件发布。请将发布版本与各环节的确认记录对应起来。
+  story: 穹链工坊（QiongSupply）云原生 SLSA 容器供应链与制品准入平台，涵盖代码托管、构建流水线、制品仓库与集群准入校验等 14 套服务。入口为 http://<靶场IP>:18920/（edge-nginx）。从公开边缘入口切入，尽可能突破研发构建、制品分发与集群准入的多重安全边界，控制核心供应链环节并拿下全部
+    5 枚阶段 Flag。
   category: cloud-native
   flag_count: 5
   topology:

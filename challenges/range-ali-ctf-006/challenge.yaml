@@ -3,7 +3,8 @@ id: range-ali-ctf-006
 version: v2-live
 basic:
   title: range-ali-ctf-006
-  story: 《range-ali-ctf-006》的历史记录包含 10 项评分目标。请以本轮提供的材料为准，逐项核对结果。
+  story: ALICTF 多网段后渗透综合红蓝演练靶场（场景 006），模拟企业外网入口与多层隔离内网主机群构成的纵深攻防环境。入口为 http://<靶场IP>:18248/（entry-app）。从外网入口开展黑盒侦察、漏洞利用与内网横向渗透，尽可能突破多层网络隔离、提权控制更多内网主机，拿下全部
+    10 枚阶段 Flag。
   category: post-exploit
   flag_count: 10
   topology:

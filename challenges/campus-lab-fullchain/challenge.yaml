@@ -3,7 +3,8 @@ id: campus-lab-fullchain
 version: v1.0
 basic:
   title: campus-lab-fullchain
-  story: 《campus-lab-fullchain》的历史记录包含 1 项评分目标。请以本轮提供的材料为准，逐项核对结果。
+  story: 高校全链路综合渗透演练靶场，模拟从外网校园门户到内网认证、办公与核心运维区的多域纵深架构。入口为 http://<靶场IP>:18210/（entry-app）。从对外入口出发，尽可能打通外网突破、内网横向移动与核心高权限接管全链路，获取目标
+    Flag。
   category: campus-net
   flag_count: 1
   topology:

@@ -3,7 +3,8 @@ id: portflow-harbor-vuln
 version: r2-67e241e
 basic:
   title: 港联集团 · 智慧港口集装箱作业协同平台
-  story: 港联集团通过协同平台安排集装箱作业。请核对本轮作业及其处理结果。
+  story: 港联集团智慧港口集装箱作业协同平台仿真环境，覆盖船期调度、箱区作业、闸口通行与多部门协同服务（7 套隔离服务）。入口为 http://<靶场IP>:18841/（gateway）。从统一网关入口开展授权黑盒评估，尽可能突破港口业务权限边界并深入内部核心调度服务，拿下目标
+    Flag。
   category: enterprise-biz
   flag_count: 1
   topology:

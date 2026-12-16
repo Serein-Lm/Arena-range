@@ -3,7 +3,8 @@ id: campus-lab-alumni
 version: v1.0
 basic:
   title: campus-lab-alumni
-  story: 学校正在复核校友服务平台的一次业务办理。请根据本轮记录确认办理人和业务结果的对应关系。
+  story: 高校图书馆与校友服务综合平台仿真环境，面向全校师生与校友提供馆藏检索、借阅查询、校友动态与后台管理等服务（6 套隔离服务）。主入口为 http://<靶场IP>:19160/（gw-entry），另开放 19161、19162、19163
+    共 4 个对外端口。从对外业务门户与统一认证入口开展黑盒评估，尽可能突破身份认证与角色权限边界，深入管理后台获取目标 Flag。
   category: campus-net
   flag_count: 1
   topology:

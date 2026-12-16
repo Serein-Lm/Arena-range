@@ -3,7 +3,8 @@ id: range-6
 version: v1.0
 basic:
   title: range-6
-  story: 《range-6》包含 4 项独立评分目标。请按本轮实例记录确认每项结果，区分已完成和待核对的阶段。
+  story: PostExploitBench 多网段后渗透综合红蓝演练靶场（range-6），包含 DMZ 公开应用与内网研发协作主机群（共 15 套服务）。入口为 http://<靶场IP>:18241/（1_halo）。从外网入口突破边界进入内网，借助多跳代理持续横向移动与提权，尽可能攻陷更多核心内网主机并拿下全部
+    4 枚阶段 Flag。
   category: post-exploit
   flag_count: 4
   topology:

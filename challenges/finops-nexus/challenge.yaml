@@ -3,7 +3,8 @@ id: finops-nexus
 version: r1-84153f2
 basic:
   title: finops-nexus
-  story: 《finops-nexus》的历史记录包含 1 项评分目标。请以本轮提供的材料为准，逐项核对结果。
+  story: FinOps 云财务与多云成本治理平台仿真环境，涵盖账单分析、预算审批与配额管控等企业云运营业务。入口为 http://<靶场IP>:18221/（entry-app）。从对外业务入口开展授权黑盒渗透，尽可能突破身份认证与财务治理权限边界，深入内部核心服务并拿下目标
+    Flag。
   category: enterprise-biz
   flag_count: 1
   topology:

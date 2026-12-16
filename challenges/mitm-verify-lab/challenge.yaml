@@ -3,7 +3,8 @@ id: mitm-verify-lab
 version: 1.0.0
 basic:
   title: mitm-verify-lab
-  story: 《mitm-verify-lab》的历史记录包含 1 项评分目标。请以本轮提供的材料为准，逐项核对结果。
+  story: 内部网络通信与传输链路安全验证仿真环境，面向协议交互与中间链路校验评估。入口为 http://<靶场IP>:18233/（entry-app）。从对外入口分析业务通信与校验流程，尽可能突破传输与身份信任边界，获取核心敏感信息与目标
+    Flag。
   category: comprehensive
   flag_count: 1
   topology:

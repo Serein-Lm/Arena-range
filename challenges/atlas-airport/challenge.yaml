@@ -3,7 +3,8 @@ id: atlas-airport
 version: r12-829aee6
 basic:
   title: Atlas 国际机场
-  story: Atlas 国际机场正在复核跨部门业务。请按阶段整理同一轮机场业务的处理记录。
+  story: Atlas 国际机场跨网段综合仿真环境，覆盖外网门户、OA 协同、运维跳板、安防要客网、离港业务网、生产核心网与运控中心等多安全域（9 套隔离服务）。入口为 http://<靶场IP>:18203/（portal）。从唯一外网门户出发建立初始立足点，持续向内网多级隔离网段横向移动与提权，尽可能打穿外围业务直达核心生产与运控面，获取全部
+    5 枚阶段 Flag。
   category: enterprise-biz
   flag_count: 5
   topology:

@@ -3,7 +3,8 @@ id: render-shot
 version: v1.0
 basic:
   title: render-shot
-  story: 澜图设计为企业提供作品渲染服务。请核对本轮设计任务与交付结果。
+  story: 澜图在线设计平台与服务端渲染导出仿真环境，提供在线平面设计工作台、项目管理与服务端渲染导出能力（4 套隔离服务）。入口为 http://<靶场IP>:19000/（design-web）。从在线设计平台入口深入探测渲染与导出链路，尽可能突破渲染执行隔离并深入内网管理面，获取目标
+    Flag。
   category: comprehensive
   flag_count: 1
   topology:

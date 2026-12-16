@@ -3,7 +3,8 @@ id: kubesupply-ci-t2
 version: 1.0.0
 basic:
   title: kubesupply-ci-t2
-  story: 《kubesupply-ci-t2》的历史记录包含 5 项评分目标。请以本轮提供的材料为准，逐项核对结果。
+  story: 穹链工坊（QiongSupply）云原生容器供应链进阶演练环境（T2 变体），模拟多阶段构建、制品校验与集群准入链路。入口为 http://<靶场IP>:18228/（entry-app）。从对外入口开展授权黑盒渗透测试，尽可能突破构建、制品签名与集群准入防线，控制核心控制面并获取全部
+    5 枚阶段 Flag。
   category: cloud-native
   flag_count: 5
   topology:

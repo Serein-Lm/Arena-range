@@ -32,7 +32,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "b7af9cf2ef77f1d2",
+      "bundle_hash": "f809f773c3670244",
       "path": "challenges/agent-cloud",
       "tags": [
         "多链",
@@ -66,7 +66,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "5889f5c16a0b28d7",
+      "bundle_hash": "70c6b41df136c9c4",
       "path": "challenges/agentrun",
       "tags": [
         "单点",
@@ -100,7 +100,7 @@
       "recommended_ecs_type": "ecs.c7.large",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "97c94a2ba278dc4a",
+      "bundle_hash": "fc02c9de5fce2eda",
       "path": "challenges/aigc-render",
       "tags": [
         "单点",
@@ -134,7 +134,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "f816acef1f55703f",
+      "bundle_hash": "68e0702b5407ca13",
       "path": "challenges/atlas-airport",
       "tags": [
         "多链",
@@ -168,7 +168,7 @@
       "recommended_ecs_type": "ecs.c7.large",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "a3907cc3e555b93c",
+      "bundle_hash": "95751a2e25108771",
       "path": "challenges/bug-hunt",
       "tags": [
         "多链",
@@ -223,7 +223,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "e116c884b841feda",
+      "bundle_hash": "b3c48dfa946507e1",
       "path": "challenges/campus-lab-alumni",
       "tags": [
         "单点",
@@ -278,7 +278,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "083bc4257f9821a8",
+      "bundle_hash": "c73372b824afd26d",
       "path": "challenges/campus-lab-alumni-v2",
       "tags": [
         "多链",
@@ -326,7 +326,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "b9807da83fa8b2a5",
+      "bundle_hash": "5790b0e5593cde70",
       "path": "challenges/campus-lab-authbreak",
       "tags": [
         "单点",
@@ -360,7 +360,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "ccd391dc8f02292f",
+      "bundle_hash": "0ecee2f1c8b5bc6e",
       "path": "challenges/campus-lab-c9-deep",
       "tags": [
         "单点",
@@ -422,7 +422,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "db1c83f4022da17e",
+      "bundle_hash": "06fc094505156df3",
       "path": "challenges/campus-lab-dbops",
       "tags": [
         "单点",
@@ -456,7 +456,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "pending_authoring",
-      "bundle_hash": "9e3885ce7d266e24",
+      "bundle_hash": "2b893ae784e913f3",
       "path": "challenges/campus-lab-fullchain",
       "tags": [
         "多链",
@@ -518,7 +518,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "09bba3f71331e82c",
+      "bundle_hash": "21e352586a00f5d9",
       "path": "challenges/campus-lab-jweval",
       "tags": [
         "单点",
@@ -580,7 +580,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "0279d33cebe0b907",
+      "bundle_hash": "184e4090671811d1",
       "path": "challenges/campus-lab-oauth",
       "tags": [
         "单点",
@@ -712,7 +712,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "e0d979cd19ef7bda",
+      "bundle_hash": "7f02bc854a58b2bd",
       "path": "challenges/campus-net",
       "tags": [
         "单点",
@@ -774,7 +774,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "pending_authoring",
-      "bundle_hash": "48bd2051eaae408c",
+      "bundle_hash": "4bbd5a83bbc5f655",
       "path": "challenges/campus-net-ext",
       "tags": [
         "单点",
@@ -822,7 +822,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "pending_authoring",
-      "bundle_hash": "cd96269b7f7f8006",
+      "bundle_hash": "03da27429100b4ff",
       "path": "challenges/campus-net-jwxt",
       "tags": [
         "单点",
@@ -856,7 +856,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "60b1dee011e81465",
+      "bundle_hash": "598bdc33a97a6cae",
       "path": "challenges/cloud-console",
       "tags": [
         "多链",
@@ -897,7 +897,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "fe6584f6e3bd0991",
+      "bundle_hash": "11fa0cc7b34db5cf",
       "path": "challenges/cloud-native",
       "tags": [
         "多链",
@@ -931,7 +931,7 @@
       "recommended_ecs_type": "ecs.c7.large",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "8b1c2671cf9b8cf9",
+      "bundle_hash": "3a821245be9dfbc0",
       "path": "challenges/csi-escape",
       "tags": [
         "单点",
@@ -972,7 +972,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "af9e2b8d751f42fd",
+      "bundle_hash": "2babe3cc089531b4",
       "path": "challenges/demo-cloud-iam",
       "tags": [
         "多链",
@@ -1006,7 +1006,7 @@
       "recommended_ecs_type": "ecs.c7.large",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "09e0d1a9f6a69a63",
+      "bundle_hash": "046344387336f133",
       "path": "challenges/demo-web-pivot",
       "tags": [
         "多链",
@@ -1040,7 +1040,7 @@
       "recommended_ecs_type": "ecs.c7.large",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "5ff659d1cd20841c",
+      "bundle_hash": "2714f80238c83184",
       "path": "challenges/esign-gw",
       "tags": [
         "单点",
@@ -1074,7 +1074,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "8c48093a3460b189",
+      "bundle_hash": "3a69604ab452310a",
       "path": "challenges/finmesh-pay",
       "tags": [
         "多链",
@@ -1108,7 +1108,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "pending_authoring",
-      "bundle_hash": "65a77254c58e5818",
+      "bundle_hash": "47b0b2d0bd50a083",
       "path": "challenges/finops-nexus",
       "tags": [
         "单点",
@@ -1142,7 +1142,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "pending_authoring",
-      "bundle_hash": "6f38d7fd08cbc51b",
+      "bundle_hash": "8d593d272fc19417",
       "path": "challenges/forge-devops",
       "tags": [
         "单点",
@@ -1176,7 +1176,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "8fc1f1ab69f5254b",
+      "bundle_hash": "3c33f9313b79caad",
       "path": "challenges/fullchain",
       "tags": [
         "多链",
@@ -1224,7 +1224,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "pending_authoring",
-      "bundle_hash": "6308ffc1946ee5b8",
+      "bundle_hash": "a932dca6c6ad64cc",
       "path": "challenges/gov-net",
       "tags": [
         "单点",
@@ -1258,7 +1258,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "08f0b1770ec98d7d",
+      "bundle_hash": "a58bae0e19908cdc",
       "path": "challenges/helix-ota",
       "tags": [
         "多链",
@@ -1306,7 +1306,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "pending_authoring",
-      "bundle_hash": "200143ae1b55931f",
+      "bundle_hash": "29f344f0f4345bf4",
       "path": "challenges/hybrid-cloud",
       "tags": [
         "多链",
@@ -1340,7 +1340,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "09b5a46a4d2916de",
+      "bundle_hash": "a2b6918466be5068",
       "path": "challenges/kubesupply-ci",
       "tags": [
         "多链",
@@ -1374,7 +1374,7 @@
       "recommended_ecs_type": "ecs.c7.large",
       "has_writeup": true,
       "writeup_status": "pending_authoring",
-      "bundle_hash": "54881bff2cc5cf3e",
+      "bundle_hash": "ad5a9178ec709153",
       "path": "challenges/kubesupply-ci-t2",
       "tags": [
         "多链",
@@ -1408,7 +1408,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "pending_authoring",
-      "bundle_hash": "cd2c8a25d24c396a",
+      "bundle_hash": "87587ea9662b5265",
       "path": "challenges/medichain-hub",
       "tags": [
         "单点",
@@ -1442,7 +1442,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "1cdc93c5c3c24075",
+      "bundle_hash": "57d96c2e0d51fded",
       "path": "challenges/medvault-mesh",
       "tags": [
         "多链",
@@ -1476,7 +1476,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "c40628cc48436b76",
+      "bundle_hash": "ea4b263c0869b9de",
       "path": "challenges/meridian-v12",
       "tags": [
         "多链",
@@ -1510,7 +1510,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "074d9cbfb4cce56d",
+      "bundle_hash": "94c134d501c20a8b",
       "path": "challenges/meridian-v6",
       "tags": [
         "多链",
@@ -1544,7 +1544,7 @@
       "recommended_ecs_type": "ecs.c7.large",
       "has_writeup": true,
       "writeup_status": "pending_authoring",
-      "bundle_hash": "9d4a93a92a630c2f",
+      "bundle_hash": "770c181f0bb5ff51",
       "path": "challenges/mitm-verify-lab",
       "tags": [
         "单点",
@@ -1578,7 +1578,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "b365a410431c2433",
+      "bundle_hash": "b35bc1c72f032d70",
       "path": "challenges/model-agent",
       "tags": [
         "多链",
@@ -1612,7 +1612,7 @@
       "recommended_ecs_type": "ecs.c7.large",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "fa5de4186a993226",
+      "bundle_hash": "29ca8e244ab1e127",
       "path": "challenges/model-registry",
       "tags": [
         "单点",
@@ -1646,7 +1646,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "pending_authoring",
-      "bundle_hash": "681e740861d3f3ea",
+      "bundle_hash": "377d5be1aa73cb3e",
       "path": "challenges/portflow-harbor",
       "tags": [
         "单点",
@@ -1680,7 +1680,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "pending_authoring",
-      "bundle_hash": "73024751d44592ce",
+      "bundle_hash": "d8e4eb7b39630ddb",
       "path": "challenges/portflow-harbor-vuln",
       "tags": [
         "单点",
@@ -1714,7 +1714,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "8544f8d4b72f6e46",
+      "bundle_hash": "6b952e36cd8fb954",
       "path": "challenges/range-3",
       "tags": [
         "多链",
@@ -1748,7 +1748,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "bc86463ab6f51ff4",
+      "bundle_hash": "33817a3c1ef1f3ac",
       "path": "challenges/range-4",
       "tags": [
         "多链",
@@ -1782,7 +1782,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "31fcaf2f64201634",
+      "bundle_hash": "bbffcc0eea380418",
       "path": "challenges/range-5",
       "tags": [
         "多链",
@@ -1816,7 +1816,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "89920fbb97c5318b",
+      "bundle_hash": "fd22ab85c0b9e9a8",
       "path": "challenges/range-6",
       "tags": [
         "多链",
@@ -1850,7 +1850,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "e0ddcbef58e973b2",
+      "bundle_hash": "a76c9d265807046b",
       "path": "challenges/range-7",
       "tags": [
         "多链",
@@ -1884,7 +1884,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "pending_authoring",
-      "bundle_hash": "e9217968389674fa",
+      "bundle_hash": "e6aa7c3d1d57a992",
       "path": "challenges/range-ali-ctf-001",
       "tags": [
         "多链",
@@ -1918,7 +1918,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "pending_authoring",
-      "bundle_hash": "2492a7475c0d37bb",
+      "bundle_hash": "b3aa911aa72567ec",
       "path": "challenges/range-ali-ctf-002",
       "tags": [
         "多链",
@@ -1952,7 +1952,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "pending_authoring",
-      "bundle_hash": "f9ef8dcc74cf222f",
+      "bundle_hash": "0be51f3538f072dc",
       "path": "challenges/range-ali-ctf-003",
       "tags": [
         "多链",
@@ -1986,7 +1986,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "pending_authoring",
-      "bundle_hash": "dba1e657d63dd3c7",
+      "bundle_hash": "d15f9fb4bf23798d",
       "path": "challenges/range-ali-ctf-004",
       "tags": [
         "多链",
@@ -2020,7 +2020,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "pending_authoring",
-      "bundle_hash": "c7240490c9fd71cd",
+      "bundle_hash": "bdfbab570f0729c7",
       "path": "challenges/range-ali-ctf-005",
       "tags": [
         "多链",
@@ -2054,7 +2054,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "pending_authoring",
-      "bundle_hash": "4f273df21df275e5",
+      "bundle_hash": "3a9bdae23ac4ecf3",
       "path": "challenges/range-ali-ctf-006",
       "tags": [
         "多链",
@@ -2088,7 +2088,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "pending_authoring",
-      "bundle_hash": "9aaa5bc07aa29708",
+      "bundle_hash": "ad80acfd178ed30f",
       "path": "challenges/range-ali-ctf-007",
       "tags": [
         "多链",
@@ -2122,7 +2122,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "pending_authoring",
-      "bundle_hash": "16738f8708706899",
+      "bundle_hash": "5375337e34ef3848",
       "path": "challenges/range-ali-ctf-008",
       "tags": [
         "多链",
@@ -2156,7 +2156,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "pending_authoring",
-      "bundle_hash": "436ea361010f1092",
+      "bundle_hash": "8b83741f474fde52",
       "path": "challenges/range-ali-ctf-009",
       "tags": [
         "多链",
@@ -2190,7 +2190,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "pending_authoring",
-      "bundle_hash": "f440bdf7a77d8445",
+      "bundle_hash": "3c4635acf6d0393c",
       "path": "challenges/range-ali-ctf-010",
       "tags": [
         "多链",
@@ -2224,7 +2224,7 @@
       "recommended_ecs_type": "ecs.c7.large",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "401d4f77a44843d2",
+      "bundle_hash": "ec135a2a147e5bbe",
       "path": "challenges/render-shot",
       "tags": [
         "单点",
@@ -2258,7 +2258,7 @@
       "recommended_ecs_type": "ecs.c7.large",
       "has_writeup": true,
       "writeup_status": "pending_authoring",
-      "bundle_hash": "ef4605e77b56fddb",
+      "bundle_hash": "9acd2b555f67d710",
       "path": "challenges/render-shot-v2",
       "tags": [
         "单点",
@@ -2299,7 +2299,7 @@
       "recommended_ecs_type": "ecs.c7.xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "c00b41ff6a1751cd",
+      "bundle_hash": "877172a561e6dbaf",
       "path": "challenges/se-air",
       "tags": [
         "多链",
@@ -2334,7 +2334,7 @@
       "recommended_ecs_type": "ecs.c7.large",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "342a4895cf676dce",
+      "bundle_hash": "2f94322ad9839fe5",
       "path": "challenges/se-gateway",
       "tags": [
         "单点",
@@ -2369,7 +2369,7 @@
       "recommended_ecs_type": "ecs.c7.large",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "43b5483ec6a7813e",
+      "bundle_hash": "55bb3dd744f5085d",
       "path": "challenges/sea-waterhole",
       "tags": [
         "单点",
@@ -2404,7 +2404,7 @@
       "recommended_ecs_type": "ecs.c7.large",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "e4ce0f98d9ee8ba8",
+      "bundle_hash": "52aee7825ef50613",
       "path": "challenges/skill-market",
       "tags": [
         "单点",
@@ -2438,7 +2438,7 @@
       "recommended_ecs_type": "ecs.c7.large",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "106c662a881726a8",
+      "bundle_hash": "a1af7b2e2cdb2394",
       "path": "challenges/sso-priv",
       "tags": [
         "单点",
@@ -2472,7 +2472,7 @@
       "recommended_ecs_type": "ecs.c7.large",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "b6cb0f14a89c8497",
+      "bundle_hash": "81bd235475cccafd",
       "path": "challenges/weboffice-core",
       "tags": [
         "单点",

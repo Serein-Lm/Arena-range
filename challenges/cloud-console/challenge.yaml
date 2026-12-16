@@ -3,7 +3,8 @@ id: cloud-console
 version: v2-live
 basic:
   title: 凌云云多租户云控制台评测环境
-  story: 多家企业共用凌云云控制台。请区分企业、用户和云端业务的归属，分别核对各阶段结果。
+  story: 凌云云（LYCloud）多租户公有云控制台仿真环境，由控制台门户、OpenAPI 网关、计费中心、对象存储、云服务器、函数计算、元数据服务与平台核心等 14 套微服务组成。入口为 http://<靶场IP>:18680/（portal）。从云控制台公开入口开展授权黑盒评估，尽可能突破跨租户隔离、计费与权限边界，深入底层云平台控制面并拿下全部
+    5 枚阶段 Flag。
   category: cloud-native
   flag_count: 5
   topology:

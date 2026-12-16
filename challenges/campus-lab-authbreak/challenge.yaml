@@ -3,7 +3,8 @@ id: campus-lab-authbreak
 version: v1.0
 basic:
   title: campus-lab-authbreak
-  story: 校园服务平台把多项校内业务集中到一个入口。请核对一次业务办理过程中用户身份与办理结果的对应关系。
+  story: 高校校园卡自助服务平台仿真环境，覆盖消费账单、门禁挂失、自助终端查询与统一身份认证等校园业务（8 套隔离服务）。主入口为 http://<靶场IP>:19210/（gw-entry），另开放 19211、19212 共 3 个对外端口。从对外入口深入分析身份认证与防护机制，尽可能突破认证限制与横向权限隔离，接管一卡通管理后台并拿下目标
+    Flag。
   category: campus-net
   flag_count: 1
   topology:

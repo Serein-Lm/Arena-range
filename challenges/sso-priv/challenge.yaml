@@ -3,7 +3,8 @@ id: sso-priv
 version: v2-live
 basic:
   title: 教育部教育政务一体化统一身份认证平台
-  story: 教育政务平台为多项业务提供统一身份服务。请核对本轮用户与业务记录的对应关系。
+  story: 教育部教育政务一体化统一身份认证平台仿真环境，覆盖统一单点登录与学籍、学位、督导等多业务跨域审批流程。入口为 http://<靶场IP>:18670/（web）。从统一身份认证入口深入分析前端交互、会话与跨域授权逻辑，尽可能突破多系统权限隔离并拿下目标
+    Flag。
   category: comprehensive
   flag_count: 1
   topology:

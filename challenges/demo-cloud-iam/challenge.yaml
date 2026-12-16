@@ -4,7 +4,8 @@ version: 1.0.0
 writeup_file: docs/writeup.md
 basic:
   title: 混合云元数据与微服务权限逃逸
-  story: 金融科技团队正在复核一次云端任务的授权记录。请分别核对请求受理、任务执行和合规记账三个环节的证据。
+  story: 混合云元数据与微服务权限逃逸仿真环境，由统一接入网关、对象存储代理、任务编排执行器与核心审计数据区 4 套分层隔离服务组成。主入口为 http://<靶场IP>:18081/（api-gateway），另开放 18443 共
+    2 个对外端口。从对外网关入口开展黑盒评估，尽可能突破请求鉴权与微服务间权限隔离边界，深入任务执行与核心审计数据区获取全部 3 枚 Flag。
   briefing_file: docs/briefing.md
   category: cloud-iam
   flag_count: 3

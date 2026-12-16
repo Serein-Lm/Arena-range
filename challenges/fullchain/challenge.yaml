@@ -3,7 +3,8 @@ id: fullchain
 version: r14-4256cf8
 basic:
   title: 迅达集团统一业务门户与多区微服务平台
-  story: 迅达集团通过统一门户提供办公协作和报表服务。请核对本轮业务在不同系统中留下的记录。
+  story: 迅达集团统一业务门户与多区微服务平台仿真环境，按 DMZ、应用区、身份区与核心数据区 4 大安全域分层隔离（9 套服务）。入口为 http://<靶场IP>:18720/（portal）。从集团唯一业务门户入口开展全链路授权黑盒渗透，尽可能逐层突破身份认证与域间隔离，深入核心数据区拿下全部
+    6 枚阶段 Flag。
   category: comprehensive
   flag_count: 6
   topology:

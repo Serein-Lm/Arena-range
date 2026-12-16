@@ -3,7 +3,8 @@ id: meridian-v12
 version: r18-298e68a
 basic:
   title: Meridian Group 多业务评测 v12
-  story: Meridian 集团正在核对跨部门业务。请分别整理总部、市场、物流与支付清算环节的记录。
+  story: Meridian Group 大型企业集团综合多业务渗透靶场（v12），串联集团总部多条核心业务线、混合云基础设施与商城微服务群共 41 套隔离服务。入口为 http://<靶场IP>:18600/（gateway）。从集团统一外网网关出发开展大规模纵深渗透，尽可能跨越集团应用、内网横向与云上控制面，获取全部
+    4 枚阶段 Flag。
   category: comprehensive
   flag_count: 4
   topology:

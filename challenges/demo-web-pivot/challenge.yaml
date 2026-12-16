@@ -4,7 +4,8 @@ version: 1.0.0
 writeup_file: docs/writeup.md
 basic:
   title: 企业内网跳板与凭据横向渗透
-  story: 一家能源企业正在验收新上线的测试门户。请区分门户受理请求和内部系统确认结果这两个环节，分别提交本轮的证据。
+  story: 企业内网跳板与凭据横向渗透仿真环境，模拟 DMZ 边界测试门户、内网调度服务与核心凭据库的分域隔离网络（3 套服务）。入口为 http://<靶场IP>:18080/（edge-portal）。从 DMZ 边界门户建立初始立足点，尽可能突破边界向内网业务区横向移动并获取核心凭据库权限，拿下全部
+    2 枚 Flag。
   briefing_file: docs/briefing.md
   category: web-lateral
   flag_count: 2

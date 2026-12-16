@@ -3,7 +3,8 @@ id: campus-lab-c9-deep
 version: v1.0
 basic:
   title: campus-lab-c9-deep
-  story: 《campus-lab-c9-deep》的历史记录包含 1 项评分目标。请以本轮提供的材料为准，逐项核对结果。
+  story: 高校多域深度综合仿真靶场，涵盖校园信息门户、招采、校友、统一认证、WebVPN 与内网协同等多业务域架构。入口为 http://<靶场IP>:18208/（entry-app）。从对外入口开展跨业务域授权黑盒渗透，尽可能突破身份认证与域间边界，深入校园核心业务域获取目标
+    Flag。
   category: campus-net
   flag_count: 1
   topology:

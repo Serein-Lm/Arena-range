@@ -3,7 +3,8 @@ id: cloud-native
 version: v2-live
 basic:
   title: 云原生智慧物流电商中台仿真环境
-  story: 物流电商平台需要核对一批订单的履约过程。请把商家侧的订单、调度记录与最终处理状态对应起来。
+  story: 云原生智慧物流电商中台仿真环境，跨越多个隔离网络域，覆盖商家门户、订单履约（OMS）、仓储（WMS）、运输（TMS）、任务调度与数据治理等核心微服务。主入口为 http://<靶场IP>:18658/（cn-edge-nginx），另开放
+    18660 共 2 个对外端口。从公开边缘入口切入，尽可能突破外围业务与多域隔离边界，逐步深入集群控制面与核心数据治理服务，获取全部 3 枚阶段 Flag。
   category: cloud-native
   flag_count: 3
   topology:

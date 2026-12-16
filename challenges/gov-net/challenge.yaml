@@ -3,7 +3,8 @@ id: gov-net
 version: v1.0
 basic:
   title: gov-net
-  story: 市级政务平台承接多个部门的业务。请按办理环节核对申请与处理结果。
+  story: 临江市市级委办局政务网仿真靶场（23 套隔离服务），还原互联网统一出口、DMZ 公开服务、安全交换区网闸、政务外网办公区、业务服务器区与政务云 VPC 架构。主入口为 http://<靶场IP>:19110/（gw-entry），另开放
+    19111、19112 共 3 个对外端口。从三个 DMZ 公开政务入口开展侦察与黑盒渗透，尽可能突破外围服务与安全域边界，深入政务内网核心业务与数据区获取目标 Flag。
   category: enterprise-biz
   flag_count: 1
   topology:

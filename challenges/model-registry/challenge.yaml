@@ -3,7 +3,8 @@ id: model-registry
 version: v1.0
 basic:
   title: 星枢模型仓库平台
-  story: 星枢模型仓库负责管理模型版本。请核对本轮模型记录与对应版本的关系。
+  story: 星枢（Model Registry）企业级 MLOps 模型仓库与治理平台，包含多租户管理、数据集、评测任务、发布审批流水线与推理节点（4 套隔离服务）。入口为 http://<靶场IP>:18992/（hub-api）。从平台对外入口开展黑盒安全评估，尽可能突破模型托管、审批治理与推理执行隔离边界，拿下目标
+    Flag。
   category: ai-agent
   flag_count: 1
   topology:

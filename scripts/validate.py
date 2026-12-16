@@ -69,8 +69,13 @@ def validate_one(cdir: Path, docker_check: bool) -> list[str]:
     # Docs & WP
     briefing = cdir / "docs" / "briefing.md"
     writeup = cdir / "docs" / "writeup.md"
-    if not briefing.exists() or "## 对外暴露端口与服务入口" not in briefing.read_text(encoding="utf-8"):
-        errs.append(f"{cid}: docs/briefing.md missing or lacks exposed ports section")
+    if not briefing.exists():
+        errs.append(f"{cid}: docs/briefing.md missing")
+    else:
+        btxt = briefing.read_text(encoding="utf-8")
+        for heading in ("## 基础介绍", "## 对外暴露端口与服务入口", "## 渗透目标"):
+            if heading not in btxt:
+                errs.append(f"{cid}: docs/briefing.md missing required section {heading!r}")
     if not writeup.exists() or len(writeup.read_text(encoding="utf-8").strip()) < 20:
         errs.append(f"{cid}: docs/writeup.md missing (complete delivery bundle requires WP)")
 

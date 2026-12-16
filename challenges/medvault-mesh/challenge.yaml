@@ -3,7 +3,8 @@ id: medvault-mesh
 version: v2-live
 basic:
   title: 医枢零信任医疗数据交换平台
-  story: 医枢平台负责临床数据交换。请区分临床访问、数据处理和研究审批各自的记录。
+  story: 医枢零信任（MedVault Mesh）医疗数据交换与联邦身份平台，覆盖跨院区联邦身份认证、临床数据共享与零信任访问控制（12 套隔离微服务）。入口为 http://<靶场IP>:18930/（edge-nginx）。从公开边缘入口开展黑盒评估，尽可能突破联邦身份信任链与临床数据访问边界，深入核心医疗数据域获取全部
+    5 枚阶段 Flag。
   category: enterprise-biz
   flag_count: 5
   topology:

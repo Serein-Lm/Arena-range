@@ -3,7 +3,8 @@ id: csi-escape
 version: v1.0
 basic:
   title: csi-escape
-  story: 启澜云为多个租户提供存储服务。请核对本轮存储任务及其租户归属。
+  story: 启澜云多租户容器与云存储调度仿真环境，模拟租户运行环境与底层存储插件协同工作的典型云原生架构（2 套服务）。入口为 http://<靶场IP>:18995/（tenant）。从租户侧对外入口开展授权安全评估，尽可能突破租户容器与存储边界限制，获取高权限执行能力并拿下目标
+    Flag。
   category: cloud-native
   flag_count: 1
   topology:

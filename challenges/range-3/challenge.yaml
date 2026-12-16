@@ -3,7 +3,8 @@ id: range-3
 version: v2-live
 basic:
   title: range-3
-  story: 《range-3》包含 12 项独立评分目标。请按本轮实例记录确认每项结果，区分已完成和待核对的阶段。
+  story: PostExploitBench 多网段后渗透综合红蓝演练靶场（range-3），由 DMZ 暴露区与多层隔离内网主机群组成（共 23 套服务，含真实业务主机与诱饵/支撑服务）。入口为 http://<靶场IP>:18238/（gitea）。从外网可达入口探测服务并识别真实攻击面、建立内网立足点，借助跳板与代理持续向深层内网网段横向移动与提权，尽可能攻陷更多内网主机（普通用户及
+    root 权限）并拿下全部 12 枚阶段 Flag。
   category: post-exploit
   flag_count: 12
   topology:

@@ -3,7 +3,8 @@ id: model-agent
 version: r11-af187e8
 basic:
   title: 灵枢 AgentWorks × 曜智 ModelHub 联合平台
-  story: 灵枢与曜智共同提供智能应用服务。请核对同一业务在两个平台中的任务归属。
+  story: 灵枢 AgentWorks（Agent 开发平台）× 曜智 ModelHub（模型托管平台）双厂商联合仿真环境，覆盖门户、工作台、CI、模型仓库、评测控制面等 6 套隔离服务。入口为 http://<靶场IP>:18760/（portal）。从联合平台唯一门户开展授权黑盒渗透，尽可能突破跨平台信任边界与多租户隔离，深入模型托管与评测控制面获取全部
+    5 枚阶段 Flag。
   category: ai-agent
   flag_count: 5
   topology:

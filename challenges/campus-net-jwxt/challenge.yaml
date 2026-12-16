@@ -3,7 +3,8 @@ id: campus-net-jwxt
 version: v1.0
 basic:
   title: campus-net-jwxt
-  story: 本轮聚焦校园教务系统。请核对教务记录的归属和处理状态。
+  story: 高校校园内网教务独立靶场切片（12 套隔离服务），覆盖本科现代教务系统、校内统一认证、智云课堂与研究生院等核心教学业务。主入口为 http://<靶场IP>:19150/（gw-entry），另开放 19151、19152 共
+    3 个对外端口。从校内教务业务入口开展授权黑盒渗透，尽可能突破角色权限与数据隔离边界，接管高权限教务管理能力并拿下目标 Flag。
   category: campus-net
   flag_count: 1
   topology:

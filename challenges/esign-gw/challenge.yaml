@@ -3,7 +3,8 @@ id: esign-gw
 version: v2-live
 basic:
   title: 汉墨电子签电子合同签署平台
-  story: 汉墨电子签需要核对一份多方签署的合同。请区分签署人的办理记录与最终归档状态。
+  story: 汉墨电子签（eSign Gateway）企业电子合同签署平台，采用门户网关、统一身份中心与签署引擎三层隔离架构，面向合作机构提供合同发起、在线签署与归档服务（3 套服务）。入口为 http://<靶场IP>:18960/（edge）。从唯一对外网关入口开展黑盒安全测试，尽可能突破身份校验与业务归属边界，获取受保护签署资源并拿下目标
+    Flag。
   category: enterprise-biz
   flag_count: 1
   topology:

@@ -3,7 +3,8 @@ id: campus-lab-jweval
 version: v1.0
 basic:
   title: campus-lab-jweval
-  story: 学校正在整理教学评估结果。请区分评价提交和教务汇总两个环节的记录。
+  story: 高校教学评估与教务数据联动平台仿真环境，包含评教门户、统一身份认证、现代教务系统与数据库巡检主机（10 套隔离服务）。主入口为 http://<靶场IP>:19170/（gw-entry），另开放 19171、19172、19174、19173
+    共 5 个对外端口。从公开 Web 入口开展黑盒评估，尽可能突破应用与数据访问边界，获取运维凭据并登录巡检主机深入控制目标环境，拿下 Flag。
   category: campus-net
   flag_count: 1
   topology:
