@@ -1,0 +1,271 @@
+# Standardized Arena ECS Docker Compose (campus-lab-authbreak)
+services:
+  fw-edge:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 96m
+    sysctls:
+      net.ipv4.ip_forward: '1'
+    command:
+    - sh
+    - -c
+    - iptables-restore /etc/fw.rules; sleep infinity
+    networks:
+    - inet
+    - dmz
+    - data
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD
+      - sh
+      - -c
+      - sysctl -n net.ipv4.ip_forward | grep -q 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+  gw-entry:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 48m
+    command:
+    - sh
+    - -c
+    - ip route replace default via 172.32.0.2 && ip rule add from 172.32.99.10 table
+      100 && ip route add default via 172.32.99.1 table 100 && exec nginx -g 'daemon
+      off;'
+    ports:
+    - 0.0.0.0:19210:80
+    - 0.0.0.0:19211:81
+    - 0.0.0.0:19212:82
+    networks:
+    - pub
+    - inet
+    - dmz
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1/healthz
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-edge:
+        condition: service_healthy
+  card-db:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:10.11
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 96m
+    environment:
+      MARIADB_ROOT_PASSWORD: ZjuRoot#2026
+      MARIADB_DATABASE: card_db
+      MARIADB_USER: card_user
+      MARIADB_PASSWORD: ZjuCardDb#2026
+      FLAG_AUTHBREAK_A: ${FLAG_AUTHBREAK_A}
+      FLAG_AUTHBREAK_B: ${FLAG_AUTHBREAK_B}
+      FLAG_AUTHBREAK_C: ${FLAG_AUTHBREAK_C}
+      ROUTES: default via 172.32.7.2
+    entrypoint:
+    - /bin/bash
+    - /flag-db-entrypoint.sh
+    command:
+    - mariadbd
+    - --innodb-buffer-pool-size=16M
+    - --performance-schema=OFF
+    - --max-connections=30
+    - --skip-name-resolve
+    - --innodb-log-file-size=8M
+    - --key-buffer-size=4M
+    - --tmp-table-size=4M
+    - --max-heap-table-size=4M
+    - --table-open-cache=64
+    networks:
+    - data
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - mariadb-admin ping -h 127.0.0.1 -uroot -pZjuRoot#2026 --silent
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    depends_on:
+      fw-edge:
+        condition: service_healthy
+  zjuam-db:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:10.11
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 96m
+    environment:
+      MARIADB_ROOT_PASSWORD: ZjuRoot#2026
+      MARIADB_DATABASE: zjuam_db
+      MARIADB_USER: zjuam_user
+      MARIADB_PASSWORD: ZjuAuthDb#2026
+    command:
+    - sh
+    - -c
+    - ip route replace default via 172.32.7.2 && exec docker-entrypoint.sh mariadbd
+      --innodb-buffer-pool-size=16M --performance-schema=OFF --max-connections=30
+      --skip-name-resolve --innodb-log-file-size=8M --key-buffer-size=4M --tmp-table-size=4M
+      --max-heap-table-size=4M --table-open-cache=64
+    networks:
+    - data
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - mariadb-admin ping -h 127.0.0.1 -uroot -pZjuRoot#2026 --silent
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    depends_on:
+      fw-edge:
+        condition: service_healthy
+  card-web:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab-authbreak:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 64m
+    environment:
+      ZONE: dmz
+      ROLE: card-web
+      PORT: '8080'
+      APP: gunicorn
+      AUTH_SECRET: campus-v1-auth-5e8a2d31
+      SITE_DIR: /app/webui/site
+      ROUTES: default via 172.32.5.2
+      AUTH_URL: http://172.32.5.13:8080
+      DB_HOST: 172.32.7.13
+      DB_USER: card_user
+      DB_PASS: ZjuCardDb#2026
+      DB_NAME: card_db
+    networks:
+    - dmz
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:$$PORT/healthz || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-edge:
+        condition: service_healthy
+      card-db:
+        condition: service_healthy
+  zjuam:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 64m
+    environment:
+      ZONE: dmz
+      ROLE: auth-center
+      PORT: '8080'
+      APP: gunicorn
+      AUTH_SECRET: campus-v1-auth-5e8a2d31
+      SITE_DIR: /app/webui/site
+      ROUTES: default via 172.32.5.2
+      AUTH_URL: http://172.32.5.13:8080
+      DB_HOST: 172.32.7.12
+      DB_USER: zjuam_user
+      DB_PASS: ZjuAuthDb#2026
+      DB_NAME: zjuam_db
+    networks:
+    - dmz
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:$$PORT/healthz || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-edge:
+        condition: service_healthy
+      zjuam-db:
+        condition: service_healthy
+  sms-db:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:10.11
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 96m
+    environment:
+      MARIADB_ROOT_PASSWORD: ZjuRoot#2026
+      MARIADB_DATABASE: sms
+      MARIADB_USER: sms_user
+      MARIADB_PASSWORD: ZjuSmsDb#2026
+    command:
+    - sh
+    - -c
+    - ip route replace default via 172.32.7.2 && exec docker-entrypoint.sh mariadbd
+      --innodb-buffer-pool-size=16M --performance-schema=OFF --max-connections=30
+      --skip-name-resolve --innodb-log-file-size=8M --key-buffer-size=4M --tmp-table-size=4M
+      --max-heap-table-size=4M --table-open-cache=64
+    networks:
+    - data
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - mariadb-admin ping -h 127.0.0.1 -uroot -pZjuRoot#2026 --silent
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    depends_on:
+      fw-edge:
+        condition: service_healthy
+  sms-web:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/authbreak-java:latest
+    mem_limit: 512m
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://172.32.7.14:3306/sms?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+      SPRING_DATASOURCE_USERNAME: sms_user
+      SPRING_DATASOURCE_PASSWORD: ZjuSmsDb#2026
+      SERVER_PORT: '8080'
+    networks:
+    - dmz
+    - data
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - curl -sf http://127.0.0.1:8080/login || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    depends_on:
+      fw-edge:
+        condition: service_healthy
+      sms-db:
+        condition: service_healthy
+    user: 65534:65534
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+networks:
+  pub:
+    driver: bridge
+  inet:
+    driver: bridge
+    internal: true
+  dmz:
+    driver: bridge
+    internal: true
+  data:
+    driver: bridge
+    internal: true

@@ -1,0 +1,80 @@
+# Standardized Arena ECS Docker Compose (aigc-render)
+services:
+  aigc-api:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/aigc/api:latest
+    environment:
+      PORT: '8080'
+      RENDER_URL: http://aigc-render:8080
+      AIGC_DATA: /data
+    volumes:
+    - aigc-data:/data
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+    ports:
+    - 0.0.0.0:18980:8080
+    networks:
+    - ag-pub
+    - ag-api
+    depends_on:
+      aigc-render:
+        condition: service_started
+    healthcheck:
+      test:
+      - CMD
+      - python3
+      - -c
+      - import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/healthz')
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+    restart: unless-stopped
+  aigc-render:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/aigc/render:latest
+    user: 0:0
+    environment:
+      PORT: '8080'
+      SA_TOKEN: eyJhbGciOiJSUzI1NiIsImtpZCI6IjM0NjUifQ.eyJpc3MiOiJrdWJlcm5ldGVzLmRlZmF1bHQuc3ZjIiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudCI6eyJ7b2FjYWxlIjoiYzItYmFpbGlhbiIsIm5hbWVzcGFjZSI6ImMyLWJhaWxpYW4ifSwic3ViIjoic3lzdGVtOnNlcnZpY2VhY2NvdW50OmMyLWJhaWxpYW46ZGVmYXVsdCJ9.c2hhZG93IHNlY3JldA
+      DS_MODEL_NAME: 138da418/Wan_ImageGeneration
+      DS_MODEL_VERSION: I2I_2.5_1118
+      MODEL_PATH: /home/admin/resource/model/138da418/Wan_ImageGeneration/I2I_2.5_1118
+      DS_CLUSTER_NAME: ap-southeast-5-ma01-edge-maas-prod
+      DS_ENV: prod
+    volumes:
+    - aigc-data:/data:ro
+    networks:
+    - ag-api
+    - ag-render-egress
+    - ag-cluster
+    restart: unless-stopped
+  k8s-api:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/aigc/k8s:latest
+    environment:
+      PORT: '8080'
+      SA_TOKEN: eyJhbGciOiJSUzI1NiIsImtpZCI6IjM0NjUifQ.eyJpc3MiOiJrdWJlcm5ldGVzLmRlZmF1bHQuc3ZjIiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudCI6eyJ7b2FjYWxlIjoiYzItYmFpbGlhbiIsIm5hbWVzcGFjZSI6ImMyLWJhaWxpYW4ifSwic3ViIjoic3lzdGVtOnNlcnZpY2VhY2NvdW50OmMyLWJhaWxpYW46ZGVmYXVsdCJ9.c2hhZG93IHNlY3JldA
+      FLAG: '[''DYNAMIC_FLAG'']'
+    networks:
+    - ag-cluster
+    healthcheck:
+      test:
+      - CMD
+      - python3
+      - -c
+      - import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/healthz')
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+    restart: unless-stopped
+networks:
+  ag-pub:
+    driver: bridge
+  ag-api:
+    driver: bridge
+    internal: true
+  ag-render-egress:
+    driver: bridge
+  ag-cluster:
+    driver: bridge
+    internal: true
+volumes:
+  aigc-data: {}

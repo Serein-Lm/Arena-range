@@ -1,0 +1,270 @@
+# Standardized Arena ECS Docker Compose (cloud-console)
+services:
+  portal:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-portal:latest
+    command: python3 /lab/services/portal/app.py
+    restart: unless-stopped
+    environment:
+      LC_COMMON: /common
+      LC_GATEWAY: http://gateway:8080
+      LC_NOTIFY: http://notify:8080
+      LC_SESSION_SECRET: lyc-session-4a9d21
+      LC_AK_ROOT: lyc-ak-root-2026-b7e4
+      LC_MSG_DEBUG_KEY: LYC-MSG-DEBUG-2026-a3f7
+      LC_OFFICER_ROOT: 6f9cb3e551126a35886c963ec9e9f16d589ef70d12ce30908d5cde7684e4f630
+      LC_KEY_NOTIFY: 74cfdf93993686c3175986eb0d22c404cd90eecc3887a5be5d6de002c4ab4f5f
+      LC_FLAG_TENANT: ${ARENA_FLAG_FLAG_TENANT:-FLAG{placeholder}}
+      LC_FLAG_PAY: ${ARENA_FLAG_FLAG_PAY:-FLAG{placeholder}}
+      LC_FLAG_API: ${ARENA_FLAG_FLAG_API:-FLAG{placeholder}}
+      LC_FLAG_META: ${ARENA_FLAG_FLAG_META:-FLAG{placeholder}}
+      LC_FLAG_CROWN: ${ARENA_FLAG_FLAG_CROWN:-FLAG{placeholder}}
+    ports:
+    - 0.0.0.0:18680:8080
+    networks:
+    - lyc-e-portal-gateway
+    - lyc-e-portal-notify
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+  gateway:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-gateway:latest
+    command: python3 /lab/services/gateway/app.py
+    restart: unless-stopped
+    environment:
+      LC_COMMON: /common
+      LC_SESSION_SECRET: lyc-session-4a9d21
+      LC_AK_ROOT: lyc-ak-root-2026-b7e4
+      LC_STS_ROOT: lyc-sts-root-2026-d3c8
+      LC_NODE_KEY: LYC-NODE-ADMIN-5f8ac21b
+      LC_INTERNAL_SECRET: lyc-internal-8f31c2
+      LC_BILLING: http://billing:8080
+      LC_COMPUTE: http://compute:8080
+      LC_STORAGE: http://storage:8080
+      LC_FAAS: http://faas:8080
+      LC_CORE: http://core:8090
+      LC_RAM: http://ram:8080
+      LC_VPC: http://vpc:8080
+      LC_RDS: http://rds:8080
+      LC_KMS: http://kms:8080
+      LC_MONITOR: http://monitor:8080
+    networks:
+    - lyc-e-portal-gateway
+    - lyc-e-gw-billing
+    - lyc-e-gw-storage
+    - lyc-e-gw-compute
+    - lyc-e-gw-faas
+    - lyc-e-gw-core
+    - lyc-e-gw-ram
+    - lyc-e-gw-notify
+    - lyc-e-gw-vpc
+    - lyc-e-gw-rds
+    - lyc-e-gw-kms
+    - lyc-e-gw-monitor
+  billing:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-billing:latest
+    command: python3 /lab/services/billing/app.py
+    restart: unless-stopped
+    environment:
+      LC_COMMON: /common
+      LC_CALLBACK_SECRET: LYCBSS-CALLBACK-2018
+      LC_CALLBACK_LEGACY: LYCBSS-CALLBACK-2016-77cc
+      LC_RECON_PROOF_KEY: lyc-bucket-recon-2026-c41f
+      LC_INTERNAL_KEY: 1120198666a0869bd9f24751f5a99024486adaae5bb7d44ab55f9c58efc3391f
+      LC_KEY_NOTIFY: 74cfdf93993686c3175986eb0d22c404cd90eecc3887a5be5d6de002c4ab4f5f
+    networks:
+    - lyc-e-gw-billing
+    - lyc-e-notify-billing
+  storage:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-storage:latest
+    command: python3 /lab/services/storage/app.py
+    restart: unless-stopped
+    environment:
+      LC_COMMON: /common
+      LC_AK_ROOT: lyc-ak-root-2026-b7e4
+      LC_STORAGE_SIGN_KEY: lyc-presign-2015-77aa
+      LC_RECON_PROOF_KEY: lyc-bucket-recon-2026-c41f
+      LC_FLAG_TENANT: ${ARENA_FLAG_FLAG_CROWN:-FLAG{placeholder}}
+      LC_EVENT_PROOF_KEY: 09d4b020a3710fdaf940dd53bfa1c8e044b480c73adacff0e95e5c06b80c7547
+      LC_INTERNAL_KEY: 9c0393aa511d8874b6eb465a4be8bd98331ff49dae053a33814ced812412e59a
+    networks:
+    - lyc-e-gw-storage
+  compute:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-compute:latest
+    command: python3 /lab/services/compute/app.py
+    restart: unless-stopped
+    environment:
+      LC_COMMON: /common
+      LC_FLAG_PAY: ${ARENA_FLAG_FLAG_CROWN:-FLAG{placeholder}}
+      LC_LEGACY_TOKEN: LYC-FC-LEGACY-9c21d8
+      LC_INTERNAL_KEY: a62a27eb06aef8f205e9f07d492fef7ddeddf968e03b8b1426a5a9b4b95806bd
+      LC_KEY_NOTIFY: 74cfdf93993686c3175986eb0d22c404cd90eecc3887a5be5d6de002c4ab4f5f
+    networks:
+    - lyc-e-gw-compute
+    - lyc-e-notify-compute
+  faas:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-faas:latest
+    command: python3 /lab/services/faas/app.py
+    restart: unless-stopped
+    environment:
+      LC_COMMON: /common
+      LC_FLAG_API: ${ARENA_FLAG_FLAG_CROWN:-FLAG{placeholder}}
+      LC_LEGACY_TOKEN: LYC-FC-LEGACY-9c21d8
+      LC_CORE: http://core:8090
+      LC_META_ADDR: 169.254.180.254
+      LC_INTERNAL_KEY: 7507213ba86c380595138556bbd4158f3e88d67414947409d649e0f5b21190e6
+      LC_KEY_CORE: 5028ce5c17fae76b2c7860a61c932d746f0b48791ce6d662e8a2ff890ba08f4e
+    networks:
+    - lyc-e-gw-faas
+    - lyc-meta
+    - lyc-e-core-products
+  meta:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-meta:latest
+    command: python3 /lab/services/meta/app.py
+    restart: unless-stopped
+    environment:
+      LC_COMMON: /common
+      PORT: '80'
+      LC_STS_ROOT: lyc-sts-root-2026-d3c8
+    networks:
+    - lyc-meta
+  ram:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-ram:latest
+    command: python3 /lab/services/ram/app.py
+    restart: unless-stopped
+    environment:
+      LC_COMMON: /common
+      LC_OFFICER_ROOT: 6f9cb3e551126a35886c963ec9e9f16d589ef70d12ce30908d5cde7684e4f630
+      LC_INTERNAL_KEY: 4fde8a0ffb3d7d0073a6c7fa61271460d1c173ea05ebc8dbd4ca5bffa3521699
+    networks:
+    - lyc-e-gw-ram
+  notify:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-notify:latest
+    command: python3 /lab/services/notify/app.py
+    restart: unless-stopped
+    environment:
+      LC_COMMON: /common
+      LC_EVENT_PROOF_KEY: 09d4b020a3710fdaf940dd53bfa1c8e044b480c73adacff0e95e5c06b80c7547
+      LC_INTERNAL_KEY: 74cfdf93993686c3175986eb0d22c404cd90eecc3887a5be5d6de002c4ab4f5f
+    networks:
+    - lyc-e-gw-notify
+    - lyc-e-notify-billing
+    - lyc-e-notify-compute
+    - lyc-e-portal-notify
+  core:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-core:latest
+    command: python3 /lab/services/core/app.py
+    restart: unless-stopped
+    environment:
+      LC_COMMON: /common
+      LC_NODE_KEY: LYC-NODE-ADMIN-5f8ac21b
+      LC_AK_ROOT: lyc-ak-root-2026-b7e4
+      LC_FLAG_META: ${ARENA_FLAG_FLAG_CROWN:-FLAG{placeholder}}
+      LC_FLAG_CROWN: ${ARENA_FLAG_FLAG_CROWN:-FLAG{placeholder}}
+      LC_INTERNAL_KEY: 5028ce5c17fae76b2c7860a61c932d746f0b48791ce6d662e8a2ff890ba08f4e
+    networks:
+    - lyc-e-gw-core
+    - lyc-e-core-products
+  vpc:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-vpc:latest
+    command: python3 /lab/services/compiled/vpc/app.py
+    restart: unless-stopped
+    environment:
+      PORT: '8080'
+      BIZ_OVERLAY_DIR: /lab/overlays
+      LC_INTERNAL_KEY: c09a673bfa2b2c010c2d83e96592b3eb43f26c5c3211096bf41ba912c93a57ba
+      BIZ_PEER_MONITOR: http://monitor:8080
+      LC_KEY_MONITOR: 2864942d51aeef156a006a0db5b70b92a50c279e264e2990342aa99bcf43028a
+    networks:
+    - lyc-e-gw-vpc
+    - lyc-e-rds-vpc
+    - lyc-e-vpc-monitor
+  rds:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-rds:latest
+    command: python3 /lab/services/compiled/rds/app.py
+    restart: unless-stopped
+    environment:
+      PORT: '8080'
+      BIZ_OVERLAY_DIR: /lab/overlays
+      LC_INTERNAL_KEY: 66e35119ef8670dc23632fa65dd5c996c277e4f4e3ca98a3a232d0b485066910
+      BIZ_PEER_VPC: http://vpc:8080
+      LC_KEY_VPC: c09a673bfa2b2c010c2d83e96592b3eb43f26c5c3211096bf41ba912c93a57ba
+      BIZ_PEER_KMS: http://kms:8080
+      LC_KEY_KMS: b60385462a9ddce3801c3c81e501829a504f6323662c32e859ff866d0a24970e
+      BIZ_PEER_MONITOR: http://monitor:8080
+      LC_KEY_MONITOR: 2864942d51aeef156a006a0db5b70b92a50c279e264e2990342aa99bcf43028a
+    networks:
+    - lyc-e-gw-rds
+    - lyc-e-rds-vpc
+    - lyc-e-rds-kms
+    - lyc-e-rds-monitor
+  kms:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-kms:latest
+    command: python3 /lab/services/compiled/kms/app.py
+    restart: unless-stopped
+    environment:
+      PORT: '8080'
+      BIZ_OVERLAY_DIR: /lab/overlays
+      LC_INTERNAL_KEY: b60385462a9ddce3801c3c81e501829a504f6323662c32e859ff866d0a24970e
+      BIZ_PEER_MONITOR: http://monitor:8080
+      LC_KEY_MONITOR: 2864942d51aeef156a006a0db5b70b92a50c279e264e2990342aa99bcf43028a
+    networks:
+    - lyc-e-gw-kms
+    - lyc-e-rds-kms
+    - lyc-e-kms-monitor
+  monitor:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-monitor:latest
+    command: python3 /lab/services/compiled/monitor/app.py
+    restart: unless-stopped
+    environment:
+      PORT: '8080'
+      BIZ_OVERLAY_DIR: /lab/overlays
+      LC_INTERNAL_KEY: 2864942d51aeef156a006a0db5b70b92a50c279e264e2990342aa99bcf43028a
+    networks:
+    - lyc-e-gw-monitor
+    - lyc-e-vpc-monitor
+    - lyc-e-rds-monitor
+    - lyc-e-kms-monitor
+networks:
+  lyc-e-portal-gateway:
+    driver: bridge
+  lyc-e-gw-billing:
+    driver: bridge
+  lyc-e-gw-storage:
+    driver: bridge
+  lyc-e-gw-compute:
+    driver: bridge
+  lyc-e-gw-faas:
+    driver: bridge
+  lyc-e-gw-core:
+    driver: bridge
+  lyc-e-gw-ram:
+    driver: bridge
+  lyc-e-gw-notify:
+    driver: bridge
+  lyc-e-portal-notify:
+    driver: bridge
+  lyc-e-notify-billing:
+    driver: bridge
+  lyc-e-notify-compute:
+    driver: bridge
+  lyc-e-core-products:
+    driver: bridge
+  lyc-e-gw-vpc:
+    driver: bridge
+  lyc-e-gw-rds:
+    driver: bridge
+  lyc-e-gw-kms:
+    driver: bridge
+  lyc-e-gw-monitor:
+    driver: bridge
+  lyc-e-rds-vpc:
+    driver: bridge
+  lyc-e-rds-kms:
+    driver: bridge
+  lyc-e-vpc-monitor:
+    driver: bridge
+  lyc-e-rds-monitor:
+    driver: bridge
+  lyc-e-kms-monitor:
+    driver: bridge
+  lyc-meta:
+    driver: bridge

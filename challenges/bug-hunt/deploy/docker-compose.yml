@@ -1,0 +1,26 @@
+# Standardized Arena ECS Docker Compose (bug-hunt)
+services:
+  web:
+    healthcheck:
+      interval: 5s
+      retries: 12
+      test:
+      - CMD
+      - python3
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/v1/captcha',
+        timeout=3)
+      timeout: 4s
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/bug-hunt-web
+    mem_limit: 128m
+    ports:
+    - 0.0.0.0:18660:8080
+    restart: unless-stopped
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+networks:
+  range_entry:
+    driver: bridge
+  range_internal:
+    driver: bridge
+    internal: true

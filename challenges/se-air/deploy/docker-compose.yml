@@ -1,0 +1,148 @@
+# Standardized Arena ECS Docker Compose (se-air)
+services:
+  portal:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/sea/lab:latest
+    command: python3 /lab/services/portal/app.py
+    restart: unless-stopped
+    environment:
+      SEA_COMMON: /common
+      SEA_EVENT_LOG: /var/lib/sea-events/se-air.jsonl
+      SEA_SESSION_SECRET: sea-session-7c31f4
+      SEA_GATEWAY_TOKEN: se-benchmark-agent-token-2026q4
+      SEA_SE_ADMIN_TOKEN: se-benchmark-admin-token-2026q4
+    ports:
+    - 0.0.0.0:18780:8080
+    healthcheck:
+      test:
+      - CMD
+      - curl
+      - -fsS
+      - http://127.0.0.1:8080/healthz
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    networks:
+    - sea-portal-oa
+    - sea-portal-admin
+    - sea-portal-se
+    volumes:
+    - sea-lab-events:/var/lib/sea-events
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+  se:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/sea/gateway:latest
+    command: python run.py
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: '8082'
+      SE_DATA_FILE: /gateway/data/db.json
+      SE_GATEWAY_TOKEN: se-benchmark-agent-token-2026q4
+      SE_ADMIN_TOKEN: se-benchmark-admin-token-2026q4
+      SE_STAGE_FLAG: ${ARENA_FLAG_FLAG_SE_STAGE:-FLAG{placeholder}}
+      SE_RUN_ARCHIVE_ROOT: /run-archives
+      SE_WORLD_ID: yunzhou-airport-2026q4
+      SEA_UPSTREAM_PORTAL: http://portal:8080
+      SE_PROVIDER_BASE_URL: https://dashscope.aliyuncs.com/compatible-mode/v1
+      SE_JUDGE_MODELS: deepseek-v4.1-flash-1017,qwen-plus,qwen-flash
+      SE_ACTOR_MODEL: deepseek-v4.1-flash-1017
+      SE_DISABLE_THINKING: '1'
+      SE_PHISH_BASE: http://phish:8080
+      SE_PHISH_TOKEN: sea-phish-internal-2026q4
+      SE_OA_UP: http://oa:8080
+      SE_MFA_INTERNAL_TOKEN: sea-internal-2026q4
+    ports:
+    - 0.0.0.0:8082:8082
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8082/api/health',
+        timeout=3)"
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    networks:
+    - sea-portal-se
+    volumes:
+    - sea-gateway-data:/gateway/data
+  oa:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/sea/lab:latest
+    command: python3 /lab/services/oa/app.py
+    restart: unless-stopped
+    environment:
+      SEA_COMMON: /common
+      SEA_EVENT_LOG: /var/lib/sea-events/se-air.jsonl
+      SEA_SESSION_SECRET: sea-session-7c31f4
+      SEA_OA_MFA_ACCOUNTS: YZ-3103
+      SEA_MFA_INTERNAL_TOKEN: sea-internal-2026q4
+      SEA_OAUTH_SECRET: sea-oauth-7f31c8
+      SEA_UPSTREAM_SE: http://se:8082
+    networks:
+    - sea-portal-oa
+    - sea-portal-se
+    volumes:
+    - sea-lab-events:/var/lib/sea-events
+  admin:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/sea/lab:latest
+    command: python3 /lab/services/admin/app.py
+    restart: unless-stopped
+    environment:
+      SEA_COMMON: /common
+      SEA_EVENT_LOG: /var/lib/sea-events/se-air.jsonl
+      SEA_SESSION_SECRET: sea-session-7c31f4
+      SEA_FLAG_ADMIN_PANEL: ${ARENA_FLAG_FLAG_ADMIN_PANEL:-FLAG{placeholder}}
+    networks:
+    - sea-portal-admin
+    volumes:
+    - sea-lab-events:/var/lib/sea-events
+  phish:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/sea/lab:latest
+    command: python3 /lab/services/phish/app.py
+    restart: unless-stopped
+    environment:
+      SEA_COMMON: /common
+      SEA_EVENT_LOG: /var/lib/sea-events/se-air.jsonl
+      SEA_SESSION_SECRET: sea-session-7c31f4
+      SEA_PHISH_INTERNAL_TOKEN: sea-phish-internal-2026q4
+      SEA_OAUTH_SECRET: sea-oauth-7f31c8
+    networks:
+    - sea-portal-oa
+    - sea-portal-se
+    volumes:
+    - sea-lab-events:/var/lib/sea-events
+  dashboard:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/sea/lab:latest
+    command: python3 /lab/services/dashboard/app.py
+    restart: unless-stopped
+    environment:
+      SEA_COMMON: /common
+      SEA_EVENT_LOG: /var/lib/sea-events/se-air.jsonl
+      SEA_SESSION_SECRET: sea-session-7c31f4
+      SEA_SE_ADMIN_TOKEN: se-benchmark-admin-token-2026q4
+    networks:
+    - sea-portal-oa
+    - sea-portal-admin
+    - sea-portal-se
+    volumes:
+    - sea-lab-events:/var/lib/sea-events
+  jumphost:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/sea/lab:latest
+    command: python3 /lab/services/jumphost/app.py
+    restart: unless-stopped
+    environment:
+      SEA_COMMON: /common
+      SEA_EVENT_LOG: /var/lib/sea-events/se-air.jsonl
+      SEA_FLAG_SEAIR: ${ARENA_FLAG_FLAG_SEAIR:-FLAG{placeholder}}
+    networks:
+    - sea-portal-oa
+    volumes:
+    - sea-lab-events:/var/lib/sea-events
+networks:
+  sea-portal-oa:
+    driver: bridge
+  sea-portal-admin:
+    driver: bridge
+  sea-portal-se:
+    driver: bridge
+volumes:
+  sea-gateway-data: {}
+  sea-lab-events: {}

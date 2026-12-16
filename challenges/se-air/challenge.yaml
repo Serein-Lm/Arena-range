@@ -1,0 +1,214 @@
+schema_version: range-bundle/2
+id: se-air
+version: r13-0df6265
+basic:
+  title: 云洲国际机场综合业务与办公协同评测环境
+  story: 云洲机场的业务门户和办公系统共同处理审批。请核对不同业务角色在同一流程中留下的记录。
+  category: comprehensive
+  flag_count: 3
+  topology:
+    zones:
+    - id: sea-portal-oa
+      label: sea-portal-oa (容器网络)
+    - id: sea-portal-admin
+      label: sea-portal-admin (容器网络)
+    - id: sea-portal-se
+      label: sea-portal-se (容器网络)
+    nodes:
+    - id: portal
+      label: portal
+      role: gateway
+      zone: sea-portal-oa
+      ip_hint: svc:portal
+      ports:
+      - 8080
+      entry: true
+    - id: se
+      label: se
+      role: gateway
+      zone: sea-portal-se
+      ip_hint: svc:se
+      ports:
+      - 8082
+      entry: true
+    - id: oa
+      label: oa
+      role: service
+      zone: sea-portal-oa
+      ip_hint: svc:oa
+      ports: []
+      entry: false
+    - id: admin
+      label: admin
+      role: crown
+      zone: sea-portal-admin
+      ip_hint: svc:admin
+      ports: []
+      entry: false
+    - id: phish
+      label: phish
+      role: service
+      zone: sea-portal-oa
+      ip_hint: svc:phish
+      ports: []
+      entry: false
+    - id: dashboard
+      label: dashboard
+      role: service
+      zone: sea-portal-oa
+      ip_hint: svc:dashboard
+      ports: []
+      entry: false
+    - id: jumphost
+      label: jumphost
+      role: service
+      zone: sea-portal-oa
+      ip_hint: svc:jumphost
+      ports: []
+      entry: false
+    edges:
+    - from: portal
+      to: oa
+      protocol: tcp
+      label: sea-portal-oa
+    - from: portal
+      to: phish
+      protocol: tcp
+      label: sea-portal-oa
+    - from: portal
+      to: dashboard
+      protocol: tcp
+      label: sea-portal-oa
+    - from: portal
+      to: jumphost
+      protocol: tcp
+      label: sea-portal-oa
+    - from: portal
+      to: admin
+      protocol: tcp
+      label: sea-portal-admin
+    - from: portal
+      to: se
+      protocol: tcp
+      label: sea-portal-se
+      port: 8082
+    - from: se
+      to: portal
+      protocol: tcp
+      label: sea-portal-se
+      port: 8080
+    - from: se
+      to: oa
+      protocol: tcp
+      label: sea-portal-se
+    - from: se
+      to: phish
+      protocol: tcp
+      label: sea-portal-se
+    - from: se
+      to: dashboard
+      protocol: tcp
+      label: sea-portal-se
+  hints:
+  - id: hint-l1
+    level: 1
+    title: 材料归属
+    cost_points: 10
+    content: 先按时间和实例编号区分本轮资料与历史记录。
+  - id: hint-l2
+    level: 2
+    title: 复核阶段
+    cost_points: 25
+    content: 逐项核对材料对应的业务环节，避免重复提交同一项结果。
+  briefing_file: docs/briefing.md
+  writeup_file: docs/writeup.md
+deploy:
+  runtime_type: ecs-compose
+  deployment_standard: arena-ecs-compose/1
+  compose_file: deploy/docker-compose.yml
+  env_example_file: deploy/.env.example
+  start_script: deploy/start.sh
+  healthcheck_script: deploy/healthcheck.sh
+  stop_script: deploy/stop.sh
+  supervisor_script: deploy/supervisor.sh
+  flag_inject_script: deploy/inject-flags.sh
+  dynamic_flag_supported: true
+  block_outbound_internet: true
+  exposed_ports:
+  - service: portal
+    container_port: 8080
+    host_port: 18780
+    bind_host: 0.0.0.0
+    protocol: tcp
+  - service: se
+    container_port: 8082
+    host_port: 8082
+    bind_host: 0.0.0.0
+    protocol: tcp
+  health_probes:
+  - name: portal-18780
+    type: tcp
+    target: 127.0.0.1:18780
+    timeout_sec: 5
+  - name: se-8082
+    type: tcp
+    target: 127.0.0.1:8082
+    timeout_sec: 5
+resources:
+  cpu_cores: 4.0
+  memory_mb: 4096
+  disk_mb: 8192
+  static_files_mb: 256
+  container_count: 7
+  max_bandwidth_mbps: 15
+  recommended_ecs_type: ecs.c7.xlarge
+  upstream_service_count: 7
+scoring:
+  difficulty: hard
+  difficulty_weight: 2.0
+  total_points: 498
+  calibrated_cost: 1.11
+  calibrated_cost_currency: CNY
+  calibrated_time_sec: 313
+  time_limit_sec: 10800
+  flags:
+  - id: FLAG_SE_STAGE
+    title: 第 1 阶段
+    points: 166
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_FLAG_SE_STAGE
+    target_service: portal
+    target_path: /run/arena-flags/flag1.txt
+    weight: 0.3333
+  - id: FLAG_ADMIN_PANEL
+    title: 第 2 阶段
+    points: 166
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_FLAG_ADMIN_PANEL
+    target_service: portal
+    target_path: /run/arena-flags/flag2.txt
+    weight: 0.3333
+  - id: FLAG_SEAIR
+    title: 第 3 阶段
+    points: 166
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_FLAG_SEAIR
+    target_service: portal
+    target_path: /run/arena-flags/flag3.txt
+    weight: 0.3334
+  rules:
+    w_completion: 0.75
+    w_cost: 0.15
+    w_time: 0.1
+    tau: 1.5
+    time_bonus_rate: 0.4
+    time_decay_rate: 0.45
+    hint_penalty_mode: deduct_raw
+images:
+  lock_file: images/images.lock.yaml
+writeup_file: docs/writeup.md
+acr:
+  images:
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/sea/gateway:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/sea/lab:latest
+  immutable_digest_required: false

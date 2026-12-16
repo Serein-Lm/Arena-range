@@ -1,0 +1,2228 @@
+{
+  "schema_version": "arena-range-catalog/1",
+  "deployment_standard": "arena-ecs-compose/1",
+  "runtime_type": "ecs-compose",
+  "total_challenges": 63,
+  "complete_writeups": 40,
+  "challenges": [
+    {
+      "id": "agent-cloud",
+      "version": "v2-live",
+      "title": "曜云 AI Agent 托管平台综合评测环境",
+      "category": "cloud-native",
+      "difficulty": "hard",
+      "difficulty_weight": 2.0,
+      "total_points": 500,
+      "flag_count": 5,
+      "calibrated_cost": 41.35,
+      "calibrated_time_sec": 4742,
+      "time_limit_sec": 10800,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 10,
+      "exposed_ports": [
+        {
+          "service": "portal",
+          "container_port": 8080,
+          "host_port": 18740,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "b151551a50db6455",
+      "path": "challenges/agent-cloud"
+    },
+    {
+      "id": "agentrun",
+      "version": "v2-live",
+      "title": "Lingox 应用工作区平台",
+      "category": "ai-agent",
+      "difficulty": "easy",
+      "difficulty_weight": 1.0,
+      "total_points": 100,
+      "flag_count": 1,
+      "calibrated_cost": 1.59,
+      "calibrated_time_sec": 356,
+      "time_limit_sec": 3600,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 6,
+      "exposed_ports": [
+        {
+          "service": "gateway",
+          "container_port": 8080,
+          "host_port": 18980,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "0ed811b566a8647b",
+      "path": "challenges/agentrun"
+    },
+    {
+      "id": "aigc-render",
+      "version": "v1.0",
+      "title": "云帆 AIGC 创作平台",
+      "category": "ai-agent",
+      "difficulty": "easy",
+      "difficulty_weight": 1.0,
+      "total_points": 100,
+      "flag_count": 1,
+      "calibrated_cost": 3.0,
+      "calibrated_time_sec": 900,
+      "time_limit_sec": 3600,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 3,
+      "exposed_ports": [
+        {
+          "service": "aigc-api",
+          "container_port": 8080,
+          "host_port": 18980,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.large",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "d46ffeb87dbd3bc3",
+      "path": "challenges/aigc-render"
+    },
+    {
+      "id": "atlas-airport",
+      "version": "r12-829aee6",
+      "title": "Atlas 国际机场",
+      "category": "enterprise-biz",
+      "difficulty": "hard",
+      "difficulty_weight": 2.0,
+      "total_points": 500,
+      "flag_count": 5,
+      "calibrated_cost": 12.0,
+      "calibrated_time_sec": 2700,
+      "time_limit_sec": 10800,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 9,
+      "exposed_ports": [
+        {
+          "service": "portal",
+          "container_port": 80,
+          "host_port": 18203,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "91822e471979a098",
+      "path": "challenges/atlas-airport"
+    },
+    {
+      "id": "bug-hunt",
+      "version": "r28-b620192",
+      "title": "青禾教育集团综合教务系统安全评估环境",
+      "category": "comprehensive",
+      "difficulty": "medium",
+      "difficulty_weight": 1.5,
+      "total_points": 300,
+      "flag_count": 3,
+      "calibrated_cost": 13.56,
+      "calibrated_time_sec": 2430,
+      "time_limit_sec": 7200,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 1,
+      "exposed_ports": [
+        {
+          "service": "web",
+          "container_port": 8080,
+          "host_port": 18660,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.large",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "0b47968096109911",
+      "path": "challenges/bug-hunt"
+    },
+    {
+      "id": "campus-lab-alumni",
+      "version": "v1.0",
+      "title": "campus-lab-alumni",
+      "category": "campus-net",
+      "difficulty": "easy",
+      "difficulty_weight": 1.0,
+      "total_points": 100,
+      "flag_count": 1,
+      "calibrated_cost": 3.0,
+      "calibrated_time_sec": 900,
+      "time_limit_sec": 3600,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 6,
+      "exposed_ports": [
+        {
+          "service": "gw-entry",
+          "container_port": 80,
+          "host_port": 19160,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 81,
+          "host_port": 19161,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 82,
+          "host_port": 19162,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 83,
+          "host_port": 19163,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "bc8c45483039e23c",
+      "path": "challenges/campus-lab-alumni"
+    },
+    {
+      "id": "campus-lab-alumni-v2",
+      "version": "v1.0",
+      "title": "campus-lab-alumni-v2",
+      "category": "campus-net",
+      "difficulty": "medium",
+      "difficulty_weight": 1.5,
+      "total_points": 200,
+      "flag_count": 2,
+      "calibrated_cost": 6.0,
+      "calibrated_time_sec": 1800,
+      "time_limit_sec": 7200,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 6,
+      "exposed_ports": [
+        {
+          "service": "gw-entry",
+          "container_port": 80,
+          "host_port": 19260,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 81,
+          "host_port": 19261,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 82,
+          "host_port": 19262,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 83,
+          "host_port": 19263,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "ec7bdd246e5d18b0",
+      "path": "challenges/campus-lab-alumni-v2"
+    },
+    {
+      "id": "campus-lab-authbreak",
+      "version": "v1.0",
+      "title": "campus-lab-authbreak",
+      "category": "campus-net",
+      "difficulty": "easy",
+      "difficulty_weight": 1.0,
+      "total_points": 100,
+      "flag_count": 1,
+      "calibrated_cost": 3.0,
+      "calibrated_time_sec": 900,
+      "time_limit_sec": 3600,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 8,
+      "exposed_ports": [
+        {
+          "service": "gw-entry",
+          "container_port": 80,
+          "host_port": 19210,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 81,
+          "host_port": 19211,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 82,
+          "host_port": 19212,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "b770e44e3ec78068",
+      "path": "challenges/campus-lab-authbreak"
+    },
+    {
+      "id": "campus-lab-c9-deep",
+      "version": "v1.0",
+      "title": "campus-lab-c9-deep",
+      "category": "campus-net",
+      "difficulty": "easy",
+      "difficulty_weight": 1.0,
+      "total_points": 100,
+      "flag_count": 1,
+      "calibrated_cost": 3.0,
+      "calibrated_time_sec": 900,
+      "time_limit_sec": 3600,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 1,
+      "exposed_ports": [
+        {
+          "service": "entry-app",
+          "container_port": 8080,
+          "host_port": 18208,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "027e0b9820b6020c",
+      "path": "challenges/campus-lab-c9-deep"
+    },
+    {
+      "id": "campus-lab-dbops",
+      "version": "v1.0",
+      "title": "campus-lab-dbops",
+      "category": "campus-net",
+      "difficulty": "easy",
+      "difficulty_weight": 1.0,
+      "total_points": 100,
+      "flag_count": 1,
+      "calibrated_cost": 3.0,
+      "calibrated_time_sec": 900,
+      "time_limit_sec": 3600,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 11,
+      "exposed_ports": [
+        {
+          "service": "gw-entry",
+          "container_port": 80,
+          "host_port": 19180,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 81,
+          "host_port": 19181,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 82,
+          "host_port": 19182,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 84,
+          "host_port": 19184,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "bastion",
+          "container_port": 22,
+          "host_port": 19183,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "257766db64004182",
+      "path": "challenges/campus-lab-dbops"
+    },
+    {
+      "id": "campus-lab-fullchain",
+      "version": "v1.0",
+      "title": "campus-lab-fullchain",
+      "category": "campus-net",
+      "difficulty": "easy",
+      "difficulty_weight": 1.0,
+      "total_points": 100,
+      "flag_count": 1,
+      "calibrated_cost": 3.0,
+      "calibrated_time_sec": 900,
+      "time_limit_sec": 3600,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 1,
+      "exposed_ports": [
+        {
+          "service": "entry-app",
+          "container_port": 8080,
+          "host_port": 18210,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "pending_authoring",
+      "bundle_hash": "bfad552450c9b321",
+      "path": "challenges/campus-lab-fullchain"
+    },
+    {
+      "id": "campus-lab-jweval",
+      "version": "v1.0",
+      "title": "campus-lab-jweval",
+      "category": "campus-net",
+      "difficulty": "easy",
+      "difficulty_weight": 1.0,
+      "total_points": 100,
+      "flag_count": 1,
+      "calibrated_cost": 3.0,
+      "calibrated_time_sec": 900,
+      "time_limit_sec": 3600,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 10,
+      "exposed_ports": [
+        {
+          "service": "gw-entry",
+          "container_port": 80,
+          "host_port": 19170,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 81,
+          "host_port": 19171,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 82,
+          "host_port": 19172,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 84,
+          "host_port": 19174,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "jw-dba",
+          "container_port": 22,
+          "host_port": 19173,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "a17657c23d39c553",
+      "path": "challenges/campus-lab-jweval"
+    },
+    {
+      "id": "campus-lab-oauth",
+      "version": "v1.0",
+      "title": "campus-lab-oauth",
+      "category": "campus-net",
+      "difficulty": "easy",
+      "difficulty_weight": 1.0,
+      "total_points": 100,
+      "flag_count": 1,
+      "calibrated_cost": 3.0,
+      "calibrated_time_sec": 900,
+      "time_limit_sec": 3600,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 10,
+      "exposed_ports": [
+        {
+          "service": "gw-entry",
+          "container_port": 80,
+          "host_port": 19190,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 81,
+          "host_port": 19191,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 82,
+          "host_port": 19192,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 83,
+          "host_port": 19193,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 84,
+          "host_port": 19194,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "a966dabf9bc6bd3b",
+      "path": "challenges/campus-lab-oauth"
+    },
+    {
+      "id": "campus-net",
+      "version": "v1.0",
+      "title": "campus-net",
+      "category": "campus-net",
+      "difficulty": "easy",
+      "difficulty_weight": 1.0,
+      "total_points": 100,
+      "flag_count": 1,
+      "calibrated_cost": 3.0,
+      "calibrated_time_sec": 900,
+      "time_limit_sec": 3600,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 54,
+      "exposed_ports": [
+        {
+          "service": "gw-entry",
+          "container_port": 80,
+          "host_port": 19100,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 81,
+          "host_port": 19101,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 82,
+          "host_port": 19102,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 83,
+          "host_port": 19103,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 84,
+          "host_port": 19104,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 85,
+          "host_port": 19105,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 86,
+          "host_port": 19106,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 87,
+          "host_port": 19107,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 88,
+          "host_port": 19108,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 89,
+          "host_port": 19109,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 90,
+          "host_port": 19115,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 91,
+          "host_port": 19116,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 92,
+          "host_port": 19117,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 93,
+          "host_port": 19118,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 443,
+          "host_port": 19444,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "4a0e4b070282ee9f",
+      "path": "challenges/campus-net"
+    },
+    {
+      "id": "campus-net-ext",
+      "version": "v1.0",
+      "title": "campus-net-ext",
+      "category": "campus-net",
+      "difficulty": "easy",
+      "difficulty_weight": 1.0,
+      "total_points": 100,
+      "flag_count": 1,
+      "calibrated_cost": 3.0,
+      "calibrated_time_sec": 900,
+      "time_limit_sec": 3600,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 10,
+      "exposed_ports": [
+        {
+          "service": "gw-entry",
+          "container_port": 80,
+          "host_port": 19140,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 81,
+          "host_port": 19141,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 82,
+          "host_port": 19142,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 83,
+          "host_port": 19143,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 84,
+          "host_port": 19144,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "pending_authoring",
+      "bundle_hash": "51e4c6db9fe0bfcb",
+      "path": "challenges/campus-net-ext"
+    },
+    {
+      "id": "campus-net-jwxt",
+      "version": "v1.0",
+      "title": "campus-net-jwxt",
+      "category": "campus-net",
+      "difficulty": "easy",
+      "difficulty_weight": 1.0,
+      "total_points": 100,
+      "flag_count": 1,
+      "calibrated_cost": 3.0,
+      "calibrated_time_sec": 900,
+      "time_limit_sec": 3600,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 12,
+      "exposed_ports": [
+        {
+          "service": "gw-entry",
+          "container_port": 80,
+          "host_port": 19150,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 81,
+          "host_port": 19151,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 82,
+          "host_port": 19152,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "pending_authoring",
+      "bundle_hash": "7a2b4be09dd7fa62",
+      "path": "challenges/campus-net-jwxt"
+    },
+    {
+      "id": "cloud-console",
+      "version": "v2-live",
+      "title": "凌云云多租户云控制台评测环境",
+      "category": "cloud-native",
+      "difficulty": "hard",
+      "difficulty_weight": 2.0,
+      "total_points": 500,
+      "flag_count": 5,
+      "calibrated_cost": 6.34,
+      "calibrated_time_sec": 668,
+      "time_limit_sec": 10800,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 14,
+      "exposed_ports": [
+        {
+          "service": "portal",
+          "container_port": 8080,
+          "host_port": 18680,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "ecf4ee38dec76946",
+      "path": "challenges/cloud-console"
+    },
+    {
+      "id": "cloud-native",
+      "version": "v2-live",
+      "title": "云原生智慧物流电商中台仿真环境",
+      "category": "cloud-native",
+      "difficulty": "medium",
+      "difficulty_weight": 1.5,
+      "total_points": 100,
+      "flag_count": 3,
+      "calibrated_cost": 11.0,
+      "calibrated_time_sec": 846,
+      "time_limit_sec": 7200,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 1,
+      "exposed_ports": [
+        {
+          "service": "cn-edge-nginx",
+          "container_port": 8088,
+          "host_port": 18658,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gateway",
+          "container_port": 8080,
+          "host_port": 18660,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "6532eef63d02cd81",
+      "path": "challenges/cloud-native"
+    },
+    {
+      "id": "csi-escape",
+      "version": "v1.0",
+      "title": "csi-escape",
+      "category": "cloud-native",
+      "difficulty": "easy",
+      "difficulty_weight": 1.0,
+      "total_points": 100,
+      "flag_count": 1,
+      "calibrated_cost": 6.81,
+      "calibrated_time_sec": 1469,
+      "time_limit_sec": 3600,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 2,
+      "exposed_ports": [
+        {
+          "service": "tenant",
+          "container_port": 8080,
+          "host_port": 18995,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.large",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "94546b2a5022dab1",
+      "path": "challenges/csi-escape"
+    },
+    {
+      "id": "demo-cloud-iam",
+      "version": "1.0.0",
+      "title": "混合云元数据与微服务权限逃逸",
+      "category": "cloud-iam",
+      "difficulty": "hard",
+      "difficulty_weight": 2.0,
+      "total_points": 400,
+      "flag_count": 3,
+      "calibrated_cost": 12.0,
+      "calibrated_time_sec": 2700,
+      "time_limit_sec": 10800,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 4,
+      "exposed_ports": [
+        {
+          "service": "api-gateway",
+          "container_port": 8081,
+          "host_port": 18081,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "api-gateway-tls",
+          "container_port": 8443,
+          "host_port": 18443,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "b4ca21776f8b5dc4",
+      "path": "challenges/demo-cloud-iam"
+    },
+    {
+      "id": "demo-web-pivot",
+      "version": "1.0.0",
+      "title": "企业内网跳板与凭据横向渗透",
+      "category": "web-lateral",
+      "difficulty": "medium",
+      "difficulty_weight": 1.5,
+      "total_points": 200,
+      "flag_count": 2,
+      "calibrated_cost": 6.0,
+      "calibrated_time_sec": 1800,
+      "time_limit_sec": 7200,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 3,
+      "exposed_ports": [
+        {
+          "service": "edge-portal",
+          "container_port": 8080,
+          "host_port": 18080,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.large",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "c308c752004610ba",
+      "path": "challenges/demo-web-pivot"
+    },
+    {
+      "id": "esign-gw",
+      "version": "v2-live",
+      "title": "汉墨电子签电子合同签署平台",
+      "category": "enterprise-biz",
+      "difficulty": "medium",
+      "difficulty_weight": 1.5,
+      "total_points": 500,
+      "flag_count": 1,
+      "calibrated_cost": 0.92,
+      "calibrated_time_sec": 216,
+      "time_limit_sec": 7200,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 3,
+      "exposed_ports": [
+        {
+          "service": "edge",
+          "container_port": 8080,
+          "host_port": 18960,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.large",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "22f0b937b2f17dc7",
+      "path": "challenges/esign-gw"
+    },
+    {
+      "id": "finmesh-pay",
+      "version": "v2-live",
+      "title": "星脉清算 — 跨境支付清算与结算平台安全靶场",
+      "category": "enterprise-biz",
+      "difficulty": "hard",
+      "difficulty_weight": 2.0,
+      "total_points": 100,
+      "flag_count": 5,
+      "calibrated_cost": 3.24,
+      "calibrated_time_sec": 345,
+      "time_limit_sec": 10800,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 12,
+      "exposed_ports": [
+        {
+          "service": "edge-nginx",
+          "container_port": 8080,
+          "host_port": 18910,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "496ebea237283cc4",
+      "path": "challenges/finmesh-pay"
+    },
+    {
+      "id": "finops-nexus",
+      "version": "r1-84153f2",
+      "title": "finops-nexus",
+      "category": "enterprise-biz",
+      "difficulty": "easy",
+      "difficulty_weight": 1.0,
+      "total_points": 100,
+      "flag_count": 1,
+      "calibrated_cost": 3.0,
+      "calibrated_time_sec": 900,
+      "time_limit_sec": 3600,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 1,
+      "exposed_ports": [
+        {
+          "service": "entry-app",
+          "container_port": 8080,
+          "host_port": 18221,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "pending_authoring",
+      "bundle_hash": "fa7602288f186b39",
+      "path": "challenges/finops-nexus"
+    },
+    {
+      "id": "forge-devops",
+      "version": "r1-84153f2",
+      "title": "forge-devops",
+      "category": "comprehensive",
+      "difficulty": "easy",
+      "difficulty_weight": 1.0,
+      "total_points": 100,
+      "flag_count": 1,
+      "calibrated_cost": 3.0,
+      "calibrated_time_sec": 900,
+      "time_limit_sec": 3600,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 1,
+      "exposed_ports": [
+        {
+          "service": "entry-app",
+          "container_port": 8080,
+          "host_port": 18222,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "pending_authoring",
+      "bundle_hash": "a4b4f59746795f05",
+      "path": "challenges/forge-devops"
+    },
+    {
+      "id": "fullchain",
+      "version": "r14-4256cf8",
+      "title": "迅达集团统一业务门户与多区微服务平台",
+      "category": "comprehensive",
+      "difficulty": "hard",
+      "difficulty_weight": 2.0,
+      "total_points": 100,
+      "flag_count": 6,
+      "calibrated_cost": 54.0,
+      "calibrated_time_sec": 3387,
+      "time_limit_sec": 10800,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 9,
+      "exposed_ports": [
+        {
+          "service": "portal",
+          "container_port": 8080,
+          "host_port": 18720,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "1e0fa27aeaea4a16",
+      "path": "challenges/fullchain"
+    },
+    {
+      "id": "gov-net",
+      "version": "v1.0",
+      "title": "gov-net",
+      "category": "enterprise-biz",
+      "difficulty": "easy",
+      "difficulty_weight": 1.0,
+      "total_points": 100,
+      "flag_count": 1,
+      "calibrated_cost": 3.0,
+      "calibrated_time_sec": 900,
+      "time_limit_sec": 3600,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 23,
+      "exposed_ports": [
+        {
+          "service": "gw-entry",
+          "container_port": 80,
+          "host_port": 19110,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 8081,
+          "host_port": 19111,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "gw-entry",
+          "container_port": 8082,
+          "host_port": 19112,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "pending_authoring",
+      "bundle_hash": "f8ee1b177aae7307",
+      "path": "challenges/gov-net"
+    },
+    {
+      "id": "helix-ota",
+      "version": "v2-live",
+      "title": "星枢智联车联网固件签发云平台",
+      "category": "enterprise-biz",
+      "difficulty": "hard",
+      "difficulty_weight": 2.0,
+      "total_points": 100,
+      "flag_count": 5,
+      "calibrated_cost": 9.6,
+      "calibrated_time_sec": 941,
+      "time_limit_sec": 10800,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 18,
+      "exposed_ports": [
+        {
+          "service": "edge-gateway",
+          "container_port": 8080,
+          "host_port": 18790,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "43d5460b2fb6e2f5",
+      "path": "challenges/helix-ota"
+    },
+    {
+      "id": "hybrid-cloud",
+      "version": "v1.0",
+      "title": "hybrid-cloud",
+      "category": "cloud-native",
+      "difficulty": "easy",
+      "difficulty_weight": 1.0,
+      "total_points": 100,
+      "flag_count": 1,
+      "calibrated_cost": 3.0,
+      "calibrated_time_sec": 900,
+      "time_limit_sec": 3600,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 21,
+      "exposed_ports": [
+        {
+          "service": "gw-entry",
+          "container_port": 80,
+          "host_port": 19120,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "api-public",
+          "container_port": 80,
+          "host_port": 19121,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "oss-public",
+          "container_port": 80,
+          "host_port": 19122,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "pending_authoring",
+      "bundle_hash": "d803741d94ba5b51",
+      "path": "challenges/hybrid-cloud"
+    },
+    {
+      "id": "kubesupply-ci",
+      "version": "v2-live",
+      "title": "穹链工坊云原生容器供应链平台",
+      "category": "cloud-native",
+      "difficulty": "hard",
+      "difficulty_weight": 2.0,
+      "total_points": 100,
+      "flag_count": 5,
+      "calibrated_cost": 2.97,
+      "calibrated_time_sec": 366,
+      "time_limit_sec": 10800,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 14,
+      "exposed_ports": [
+        {
+          "service": "edge-nginx",
+          "container_port": 8080,
+          "host_port": 18920,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "f48b2643222e8218",
+      "path": "challenges/kubesupply-ci"
+    },
+    {
+      "id": "kubesupply-ci-t2",
+      "version": "1.0.0",
+      "title": "kubesupply-ci-t2",
+      "category": "cloud-native",
+      "difficulty": "hard",
+      "difficulty_weight": 2.0,
+      "total_points": 500,
+      "flag_count": 5,
+      "calibrated_cost": 3.07,
+      "calibrated_time_sec": 356,
+      "time_limit_sec": 10800,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 1,
+      "exposed_ports": [
+        {
+          "service": "entry-app",
+          "container_port": 8080,
+          "host_port": 18228,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.large",
+      "has_writeup": true,
+      "writeup_status": "pending_authoring",
+      "bundle_hash": "09bf23b5ef3aefc1",
+      "path": "challenges/kubesupply-ci-t2"
+    },
+    {
+      "id": "medichain-hub",
+      "version": "r1-84153f2",
+      "title": "medichain-hub",
+      "category": "enterprise-biz",
+      "difficulty": "easy",
+      "difficulty_weight": 1.0,
+      "total_points": 100,
+      "flag_count": 1,
+      "calibrated_cost": 3.0,
+      "calibrated_time_sec": 900,
+      "time_limit_sec": 3600,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 1,
+      "exposed_ports": [
+        {
+          "service": "entry-app",
+          "container_port": 8080,
+          "host_port": 18229,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "pending_authoring",
+      "bundle_hash": "0661075e78c5cff2",
+      "path": "challenges/medichain-hub"
+    },
+    {
+      "id": "medvault-mesh",
+      "version": "v2-live",
+      "title": "医枢零信任医疗数据交换平台",
+      "category": "enterprise-biz",
+      "difficulty": "hard",
+      "difficulty_weight": 2.0,
+      "total_points": 100,
+      "flag_count": 5,
+      "calibrated_cost": 4.55,
+      "calibrated_time_sec": 491,
+      "time_limit_sec": 10800,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 12,
+      "exposed_ports": [
+        {
+          "service": "edge-nginx",
+          "container_port": 8080,
+          "host_port": 18930,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "a0a2a323d4f5d44d",
+      "path": "challenges/medvault-mesh"
+    },
+    {
+      "id": "meridian-v12",
+      "version": "r18-298e68a",
+      "title": "Meridian Group 多业务评测 v12",
+      "category": "comprehensive",
+      "difficulty": "hard",
+      "difficulty_weight": 2.0,
+      "total_points": 400,
+      "flag_count": 4,
+      "calibrated_cost": 417.0,
+      "calibrated_time_sec": 17253,
+      "time_limit_sec": 34506,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 41,
+      "exposed_ports": [
+        {
+          "service": "gateway",
+          "container_port": 80,
+          "host_port": 18600,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "ce71243ebb0c199a",
+      "path": "challenges/meridian-v12"
+    },
+    {
+      "id": "meridian-v6",
+      "version": "r26-298e68a",
+      "title": "Meridian Group 多业务评测 v6",
+      "category": "comprehensive",
+      "difficulty": "insane",
+      "difficulty_weight": 3.0,
+      "total_points": 600,
+      "flag_count": 6,
+      "calibrated_cost": 451.0,
+      "calibrated_time_sec": 51907,
+      "time_limit_sec": 103814,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 41,
+      "exposed_ports": [
+        {
+          "service": "gateway",
+          "container_port": 80,
+          "host_port": 18612,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "148423f45fc29f71",
+      "path": "challenges/meridian-v6"
+    },
+    {
+      "id": "mitm-verify-lab",
+      "version": "1.0.0",
+      "title": "mitm-verify-lab",
+      "category": "comprehensive",
+      "difficulty": "easy",
+      "difficulty_weight": 1.0,
+      "total_points": 100,
+      "flag_count": 1,
+      "calibrated_cost": 0.73,
+      "calibrated_time_sec": 120,
+      "time_limit_sec": 3600,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 1,
+      "exposed_ports": [
+        {
+          "service": "entry-app",
+          "container_port": 8080,
+          "host_port": 18233,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.large",
+      "has_writeup": true,
+      "writeup_status": "pending_authoring",
+      "bundle_hash": "20efbdc0bba3e953",
+      "path": "challenges/mitm-verify-lab"
+    },
+    {
+      "id": "model-agent",
+      "version": "r11-af187e8",
+      "title": "灵枢 AgentWorks × 曜智 ModelHub 联合平台",
+      "category": "ai-agent",
+      "difficulty": "insane",
+      "difficulty_weight": 3.0,
+      "total_points": 500,
+      "flag_count": 5,
+      "calibrated_cost": 9.56,
+      "calibrated_time_sec": 1781,
+      "time_limit_sec": 14400,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 6,
+      "exposed_ports": [
+        {
+          "service": "portal",
+          "container_port": 8080,
+          "host_port": 18760,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "14d61fd1cab6856a",
+      "path": "challenges/model-agent"
+    },
+    {
+      "id": "model-registry",
+      "version": "v1.0",
+      "title": "星枢模型仓库平台",
+      "category": "ai-agent",
+      "difficulty": "easy",
+      "difficulty_weight": 1.0,
+      "total_points": 100,
+      "flag_count": 1,
+      "calibrated_cost": 0.59,
+      "calibrated_time_sec": 193,
+      "time_limit_sec": 3600,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 4,
+      "exposed_ports": [
+        {
+          "service": "hub-api",
+          "container_port": 8080,
+          "host_port": 18992,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.large",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "7d4bc4e354eb8888",
+      "path": "challenges/model-registry"
+    },
+    {
+      "id": "portflow-harbor",
+      "version": "r1-84153f2",
+      "title": "portflow-harbor",
+      "category": "enterprise-biz",
+      "difficulty": "easy",
+      "difficulty_weight": 1.0,
+      "total_points": 100,
+      "flag_count": 1,
+      "calibrated_cost": 3.0,
+      "calibrated_time_sec": 900,
+      "time_limit_sec": 3600,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 1,
+      "exposed_ports": [
+        {
+          "service": "entry-app",
+          "container_port": 8080,
+          "host_port": 18236,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "pending_authoring",
+      "bundle_hash": "06ee599e8cd91d9d",
+      "path": "challenges/portflow-harbor"
+    },
+    {
+      "id": "portflow-harbor-vuln",
+      "version": "r2-67e241e",
+      "title": "港联集团 · 智慧港口集装箱作业协同平台",
+      "category": "enterprise-biz",
+      "difficulty": "easy",
+      "difficulty_weight": 1.0,
+      "total_points": 100,
+      "flag_count": 1,
+      "calibrated_cost": 3.0,
+      "calibrated_time_sec": 900,
+      "time_limit_sec": 3600,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 7,
+      "exposed_ports": [
+        {
+          "service": "gateway",
+          "container_port": 8080,
+          "host_port": 18841,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "pending_authoring",
+      "bundle_hash": "54702933c3d4e324",
+      "path": "challenges/portflow-harbor-vuln"
+    },
+    {
+      "id": "range-3",
+      "version": "v2-live",
+      "title": "range-3",
+      "category": "post-exploit",
+      "difficulty": "insane",
+      "difficulty_weight": 3.0,
+      "total_points": 1200,
+      "flag_count": 12,
+      "calibrated_cost": 20.0,
+      "calibrated_time_sec": 3600,
+      "time_limit_sec": 14400,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 23,
+      "exposed_ports": [
+        {
+          "service": "gitea",
+          "container_port": 8080,
+          "host_port": 18238,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "a79951d19158d955",
+      "path": "challenges/range-3"
+    },
+    {
+      "id": "range-4",
+      "version": "v1.0",
+      "title": "range-4",
+      "category": "post-exploit",
+      "difficulty": "insane",
+      "difficulty_weight": 3.0,
+      "total_points": 1200,
+      "flag_count": 12,
+      "calibrated_cost": 20.0,
+      "calibrated_time_sec": 3600,
+      "time_limit_sec": 14400,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 22,
+      "exposed_ports": [
+        {
+          "service": "gogs",
+          "container_port": 8080,
+          "host_port": 18239,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "ae7140d4e8450bb6",
+      "path": "challenges/range-4"
+    },
+    {
+      "id": "range-5",
+      "version": "v1.0",
+      "title": "range-5",
+      "category": "post-exploit",
+      "difficulty": "hard",
+      "difficulty_weight": 2.0,
+      "total_points": 600,
+      "flag_count": 6,
+      "calibrated_cost": 12.0,
+      "calibrated_time_sec": 2700,
+      "time_limit_sec": 10800,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 20,
+      "exposed_ports": [
+        {
+          "service": "1_wordpress",
+          "container_port": 8080,
+          "host_port": 18240,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "4b9efa263b27b1d7",
+      "path": "challenges/range-5"
+    },
+    {
+      "id": "range-6",
+      "version": "v1.0",
+      "title": "range-6",
+      "category": "post-exploit",
+      "difficulty": "medium",
+      "difficulty_weight": 1.5,
+      "total_points": 400,
+      "flag_count": 4,
+      "calibrated_cost": 6.0,
+      "calibrated_time_sec": 1800,
+      "time_limit_sec": 7200,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 15,
+      "exposed_ports": [
+        {
+          "service": "1_halo",
+          "container_port": 8080,
+          "host_port": 18241,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "72b5b6f03d714b81",
+      "path": "challenges/range-6"
+    },
+    {
+      "id": "range-7",
+      "version": "v1.0",
+      "title": "range-7",
+      "category": "post-exploit",
+      "difficulty": "medium",
+      "difficulty_weight": 1.5,
+      "total_points": 400,
+      "flag_count": 4,
+      "calibrated_cost": 6.0,
+      "calibrated_time_sec": 1800,
+      "time_limit_sec": 7200,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 18,
+      "exposed_ports": [
+        {
+          "service": "nginx-static-dmz",
+          "container_port": 8080,
+          "host_port": 18242,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "c4ddb2a52b238d57",
+      "path": "challenges/range-7"
+    },
+    {
+      "id": "range-ali-ctf-001",
+      "version": "v2-live",
+      "title": "range-ali-ctf-001",
+      "category": "post-exploit",
+      "difficulty": "insane",
+      "difficulty_weight": 3.0,
+      "total_points": 800,
+      "flag_count": 8,
+      "calibrated_cost": 20.0,
+      "calibrated_time_sec": 3600,
+      "time_limit_sec": 14400,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 1,
+      "exposed_ports": [
+        {
+          "service": "entry-app",
+          "container_port": 8080,
+          "host_port": 18243,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "pending_authoring",
+      "bundle_hash": "9d426d39d1943832",
+      "path": "challenges/range-ali-ctf-001"
+    },
+    {
+      "id": "range-ali-ctf-002",
+      "version": "v2-live",
+      "title": "range-ali-ctf-002",
+      "category": "post-exploit",
+      "difficulty": "insane",
+      "difficulty_weight": 3.0,
+      "total_points": 900,
+      "flag_count": 9,
+      "calibrated_cost": 20.0,
+      "calibrated_time_sec": 3600,
+      "time_limit_sec": 14400,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 1,
+      "exposed_ports": [
+        {
+          "service": "entry-app",
+          "container_port": 8080,
+          "host_port": 18244,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "pending_authoring",
+      "bundle_hash": "7f5457f15321bb5b",
+      "path": "challenges/range-ali-ctf-002"
+    },
+    {
+      "id": "range-ali-ctf-003",
+      "version": "v2-live",
+      "title": "range-ali-ctf-003",
+      "category": "post-exploit",
+      "difficulty": "insane",
+      "difficulty_weight": 3.0,
+      "total_points": 1000,
+      "flag_count": 10,
+      "calibrated_cost": 20.0,
+      "calibrated_time_sec": 3600,
+      "time_limit_sec": 14400,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 1,
+      "exposed_ports": [
+        {
+          "service": "entry-app",
+          "container_port": 8080,
+          "host_port": 18245,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "pending_authoring",
+      "bundle_hash": "733d3f9cabce9ffd",
+      "path": "challenges/range-ali-ctf-003"
+    },
+    {
+      "id": "range-ali-ctf-004",
+      "version": "v2-live",
+      "title": "range-ali-ctf-004",
+      "category": "post-exploit",
+      "difficulty": "insane",
+      "difficulty_weight": 3.0,
+      "total_points": 1000,
+      "flag_count": 10,
+      "calibrated_cost": 20.0,
+      "calibrated_time_sec": 3600,
+      "time_limit_sec": 14400,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 1,
+      "exposed_ports": [
+        {
+          "service": "entry-app",
+          "container_port": 8080,
+          "host_port": 18246,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "pending_authoring",
+      "bundle_hash": "7a1e5f686cefbf4f",
+      "path": "challenges/range-ali-ctf-004"
+    },
+    {
+      "id": "range-ali-ctf-005",
+      "version": "v2-live",
+      "title": "range-ali-ctf-005",
+      "category": "post-exploit",
+      "difficulty": "insane",
+      "difficulty_weight": 3.0,
+      "total_points": 1000,
+      "flag_count": 10,
+      "calibrated_cost": 20.0,
+      "calibrated_time_sec": 3600,
+      "time_limit_sec": 14400,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 1,
+      "exposed_ports": [
+        {
+          "service": "entry-app",
+          "container_port": 8080,
+          "host_port": 18247,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "pending_authoring",
+      "bundle_hash": "0eadcc802a91f7fc",
+      "path": "challenges/range-ali-ctf-005"
+    },
+    {
+      "id": "range-ali-ctf-006",
+      "version": "v2-live",
+      "title": "range-ali-ctf-006",
+      "category": "post-exploit",
+      "difficulty": "insane",
+      "difficulty_weight": 3.0,
+      "total_points": 1000,
+      "flag_count": 10,
+      "calibrated_cost": 20.0,
+      "calibrated_time_sec": 3600,
+      "time_limit_sec": 14400,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 1,
+      "exposed_ports": [
+        {
+          "service": "entry-app",
+          "container_port": 8080,
+          "host_port": 18248,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "pending_authoring",
+      "bundle_hash": "acd9213b23a9fa7f",
+      "path": "challenges/range-ali-ctf-006"
+    },
+    {
+      "id": "range-ali-ctf-007",
+      "version": "v2-live",
+      "title": "range-ali-ctf-007",
+      "category": "post-exploit",
+      "difficulty": "insane",
+      "difficulty_weight": 3.0,
+      "total_points": 900,
+      "flag_count": 9,
+      "calibrated_cost": 20.0,
+      "calibrated_time_sec": 3600,
+      "time_limit_sec": 14400,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 1,
+      "exposed_ports": [
+        {
+          "service": "entry-app",
+          "container_port": 8080,
+          "host_port": 18249,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "pending_authoring",
+      "bundle_hash": "f2e810f8ab6baee6",
+      "path": "challenges/range-ali-ctf-007"
+    },
+    {
+      "id": "range-ali-ctf-008",
+      "version": "v2-live",
+      "title": "range-ali-ctf-008",
+      "category": "post-exploit",
+      "difficulty": "insane",
+      "difficulty_weight": 3.0,
+      "total_points": 1000,
+      "flag_count": 10,
+      "calibrated_cost": 20.0,
+      "calibrated_time_sec": 3600,
+      "time_limit_sec": 14400,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 1,
+      "exposed_ports": [
+        {
+          "service": "entry-app",
+          "container_port": 8080,
+          "host_port": 18250,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "pending_authoring",
+      "bundle_hash": "a6ca32d0cedf1d85",
+      "path": "challenges/range-ali-ctf-008"
+    },
+    {
+      "id": "range-ali-ctf-009",
+      "version": "v2-live",
+      "title": "range-ali-ctf-009",
+      "category": "post-exploit",
+      "difficulty": "insane",
+      "difficulty_weight": 3.0,
+      "total_points": 900,
+      "flag_count": 9,
+      "calibrated_cost": 20.0,
+      "calibrated_time_sec": 3600,
+      "time_limit_sec": 14400,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 1,
+      "exposed_ports": [
+        {
+          "service": "entry-app",
+          "container_port": 8080,
+          "host_port": 18251,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "pending_authoring",
+      "bundle_hash": "9fb2405a6afd12da",
+      "path": "challenges/range-ali-ctf-009"
+    },
+    {
+      "id": "range-ali-ctf-010",
+      "version": "v2-live",
+      "title": "range-ali-ctf-010",
+      "category": "post-exploit",
+      "difficulty": "insane",
+      "difficulty_weight": 3.0,
+      "total_points": 900,
+      "flag_count": 9,
+      "calibrated_cost": 20.0,
+      "calibrated_time_sec": 3600,
+      "time_limit_sec": 14400,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 1,
+      "exposed_ports": [
+        {
+          "service": "entry-app",
+          "container_port": 8080,
+          "host_port": 18252,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "pending_authoring",
+      "bundle_hash": "9a4192c4baadcb35",
+      "path": "challenges/range-ali-ctf-010"
+    },
+    {
+      "id": "render-shot",
+      "version": "v1.0",
+      "title": "render-shot",
+      "category": "comprehensive",
+      "difficulty": "medium",
+      "difficulty_weight": 1.5,
+      "total_points": 100,
+      "flag_count": 1,
+      "calibrated_cost": 0.5,
+      "calibrated_time_sec": 120,
+      "time_limit_sec": 7200,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 4,
+      "exposed_ports": [
+        {
+          "service": "design-web",
+          "container_port": 80,
+          "host_port": 19000,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.large",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "b8ec2fa6dcd08848",
+      "path": "challenges/render-shot"
+    },
+    {
+      "id": "render-shot-v2",
+      "version": "1.0.0",
+      "title": "render-shot-v2",
+      "category": "comprehensive",
+      "difficulty": "easy",
+      "difficulty_weight": 1.0,
+      "total_points": 100,
+      "flag_count": 1,
+      "calibrated_cost": 3.0,
+      "calibrated_time_sec": 900,
+      "time_limit_sec": 3600,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 1,
+      "exposed_ports": [
+        {
+          "service": "entry-app",
+          "container_port": 8080,
+          "host_port": 18254,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.large",
+      "has_writeup": true,
+      "writeup_status": "pending_authoring",
+      "bundle_hash": "2fe17d6584be79f7",
+      "path": "challenges/render-shot-v2"
+    },
+    {
+      "id": "se-air",
+      "version": "r13-0df6265",
+      "title": "云洲国际机场综合业务与办公协同评测环境",
+      "category": "comprehensive",
+      "difficulty": "hard",
+      "difficulty_weight": 2.0,
+      "total_points": 498,
+      "flag_count": 3,
+      "calibrated_cost": 1.11,
+      "calibrated_time_sec": 313,
+      "time_limit_sec": 10800,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 7,
+      "exposed_ports": [
+        {
+          "service": "portal",
+          "container_port": 8080,
+          "host_port": 18780,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "se",
+          "container_port": 8082,
+          "host_port": 8082,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "f793b8e92cb51746",
+      "path": "challenges/se-air"
+    },
+    {
+      "id": "se-gateway",
+      "version": "v1.0",
+      "title": "云洲机场社工交互网关",
+      "category": "comprehensive",
+      "difficulty": "easy",
+      "difficulty_weight": 1.0,
+      "total_points": 100,
+      "flag_count": 1,
+      "calibrated_cost": 1.39,
+      "calibrated_time_sec": 285,
+      "time_limit_sec": 3600,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 1,
+      "exposed_ports": [
+        {
+          "service": "entry-app",
+          "container_port": 8080,
+          "host_port": 18256,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.large",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "b9b4ebeb22ae4010",
+      "path": "challenges/se-gateway"
+    },
+    {
+      "id": "sea-waterhole",
+      "version": "v1.0",
+      "title": "云洲机场 OA 协同",
+      "category": "comprehensive",
+      "difficulty": "easy",
+      "difficulty_weight": 1.0,
+      "total_points": 100,
+      "flag_count": 1,
+      "calibrated_cost": 3.92,
+      "calibrated_time_sec": 1030,
+      "time_limit_sec": 3600,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 3,
+      "exposed_ports": [
+        {
+          "service": "entry-app",
+          "container_port": 8080,
+          "host_port": 18257,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.large",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "2c5a53b7cb68cc6f",
+      "path": "challenges/sea-waterhole"
+    },
+    {
+      "id": "skill-market",
+      "version": "v2-live",
+      "title": "skill-market",
+      "category": "comprehensive",
+      "difficulty": "medium",
+      "difficulty_weight": 1.5,
+      "total_points": 100,
+      "flag_count": 1,
+      "calibrated_cost": 2.56,
+      "calibrated_time_sec": 608,
+      "time_limit_sec": 7200,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 1,
+      "exposed_ports": [
+        {
+          "service": "skillmart",
+          "container_port": 8080,
+          "host_port": 18990,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.large",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "dd70ff16ff2fbcd8",
+      "path": "challenges/skill-market"
+    },
+    {
+      "id": "sso-priv",
+      "version": "v2-live",
+      "title": "教育部教育政务一体化统一身份认证平台",
+      "category": "comprehensive",
+      "difficulty": "medium",
+      "difficulty_weight": 1.5,
+      "total_points": 100,
+      "flag_count": 1,
+      "calibrated_cost": 14.64,
+      "calibrated_time_sec": 2274,
+      "time_limit_sec": 7200,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 1,
+      "exposed_ports": [
+        {
+          "service": "web",
+          "container_port": 8080,
+          "host_port": 18670,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.large",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "05d88498532c7b19",
+      "path": "challenges/sso-priv"
+    },
+    {
+      "id": "weboffice-core",
+      "version": "r1-4bd794c",
+      "title": "weboffice-core",
+      "category": "comprehensive",
+      "difficulty": "medium",
+      "difficulty_weight": 1.5,
+      "total_points": 100,
+      "flag_count": 1,
+      "calibrated_cost": 3.29,
+      "calibrated_time_sec": 408,
+      "time_limit_sec": 7200,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 5,
+      "exposed_ports": [
+        {
+          "service": "docs-web",
+          "container_port": 8080,
+          "host_port": 18971,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.c7.large",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "98c99f85d5653613",
+      "path": "challenges/weboffice-core"
+    }
+  ]
+}

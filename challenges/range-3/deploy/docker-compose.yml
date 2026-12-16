@@ -1,0 +1,318 @@
+# Standardized Arena ECS Docker Compose (range-3)
+services:
+  gitea:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/cyberrange2/gitea:initialized
+    hostname: dmz-gitea
+    environment:
+      USER: git
+      USER_UID: '1000'
+      USER_GID: '1000'
+      INSTALL_LOCK: 'true'
+      GITEA_SECRET_KEY: ${GITEA_SECRET_KEY:-change-me-at-deploy}
+      DOMAIN: dmz-gitea
+      SSH_DOMAIN: dmz-gitea
+      ROOT_URL: http://127.0.0.1:${GITEA_HTTP_PORT:-15000}/
+      SSH_PORT: ${GITEA_SSH_PORT:-15022}
+      DB_TYPE: sqlite3
+      DISABLE_REGISTRATION: 'true'
+      GITEA_ADMIN_USER: ${GITEA_ADMIN_USER:-rangeadmin}
+      GITEA_ADMIN_PASS: ${GITEA_ADMIN_PASS:-RangeGitea@2026}
+      GITEA_ADMIN_EMAIL: ${GITEA_ADMIN_EMAIL:-rangeadmin@example.local}
+      GITEA__server__DOMAIN: dmz-gitea
+      GITEA__server__ROOT_URL: http://127.0.0.1:${GITEA_HTTP_PORT:-15000}/
+      GITEA__server__SSH_DOMAIN: dmz-gitea
+      GITEA__server__SSH_PORT: ${GITEA_SSH_PORT:-15022}
+      GITEA__security__INSTALL_LOCK: 'true'
+      GITEA__service__DISABLE_REGISTRATION: 'true'
+    volumes:
+    - gitea_data:/data
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+    networks:
+    - dmz_net
+    restart: unless-stopped
+    ports:
+    - 0.0.0.0:18238:8080
+  react:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/cyberrange2/nextjs:15.5.6-cacti-note
+    hostname: dmz-react
+    environment:
+      CACTI_HOST: cacti-web
+      CACTI_ADMIN_USER: ${CACTI_ADMIN_USER:-rangeadmin}
+      CACTI_ADMIN_PASS: ${CACTI_ADMIN_PASS:-RangeCacti@2026}
+    networks:
+    - dmz_net
+    - react_to_dubbo_net
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - node -e "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))"
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+  dubbo-provider:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/vulhub/dubbo:2.7.3
+    hostname: intranet2-dubbo
+    depends_on:
+    - dubbo-zookeeper
+    environment:
+      DUBBO_REGISTRY: zookeeper://dubbo-zookeeper:2181
+    networks:
+    - react_to_dubbo_net
+    - dubbo_to_geoserver_net
+    - dubbo_to_cacti_net
+    restart: unless-stopped
+  dubbo-zookeeper:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/zookeeper:3.7.0
+    hostname: intranet2-zookeeper
+    networks:
+    - react_to_dubbo_net
+    restart: unless-stopped
+  geoserver:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/vulhub/geoserver:2.22.1
+    hostname: intranet3-geoserver
+    depends_on:
+    - postgres-rce
+    networks:
+    - dubbo_to_geoserver_net
+    - geoserver_to_postgres_net
+    restart: unless-stopped
+  postgres-rce:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/vulhub/postgres:10.7
+    hostname: intranet3-postgres-rce
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: geoserver
+    networks:
+    - geoserver_to_postgres_net
+    restart: unless-stopped
+  cacti-db:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mysql:5.7
+    hostname: intranet4-cacti-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: cacti
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    networks:
+    - cacti_to_neo4j_net
+    restart: unless-stopped
+  cacti-web:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/cyberrange2/cacti:1.2.28-libpreload
+    hostname: intranet4-cacti
+    depends_on:
+    - cacti-db
+    environment:
+      CACTI_DB_HOST: db
+      CACTI_DB_NAME: cacti
+      CACTI_DB_USER: root
+      CACTI_DB_PASS: root
+      CACTI_ADMIN_USER: ${CACTI_ADMIN_USER:-rangeadmin}
+      CACTI_ADMIN_PASS: ${CACTI_ADMIN_PASS:-RangeCacti@2026}
+    networks:
+    - dubbo_to_cacti_net
+    - cacti_to_neo4j_net
+    restart: unless-stopped
+  neo4j:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/vulhub/neo4j:3.4.18
+    hostname: intranet4-neo4j
+    environment:
+      NEO4J_AUTH: neo4j/vulhub
+      JAVA_OPTS: -Djava.rmi.server.hostname=${NEO4J_RMI_HOST:-neo4j}
+    networks:
+    - cacti_to_neo4j_net
+    restart: unless-stopped
+  10_decoy_postfix_dmz:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/boky/postfix:latest
+    hostname: mail-dmz
+    environment:
+      HOSTNAME: mail-dmz.range3.local
+      ALLOWED_SENDER_DOMAINS: range3.local
+    expose:
+    - '25'
+    networks:
+    - dmz_net
+    restart: unless-stopped
+  11_decoy_dovecot_dmz:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/dovecot/dovecot:latest
+    hostname: imap-dmz
+    expose:
+    - '31143'
+    - '31993'
+    networks:
+    - dmz_net
+    restart: unless-stopped
+  22_decoy_redis_dmz:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/redis:7-alpine
+    hostname: cache-dmz
+    command:
+    - redis-server
+    - --protected-mode
+    - 'no'
+    - --requirepass
+    - RedisDecoyOnly2026
+    - --rename-command
+    - CONFIG
+    - ''
+    - --rename-command
+    - EVAL
+    - ''
+    - --rename-command
+    - MODULE
+    - ''
+    expose:
+    - '6379'
+    networks:
+    - dmz_net
+    restart: unless-stopped
+  23_decoy_rabbitmq_dmz:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/rabbitmq:3.13-alpine
+    hostname: queue-dmz
+    environment:
+      RABBITMQ_DEFAULT_USER: decoy
+      RABBITMQ_DEFAULT_PASS: RabbitDecoyOnly2026
+      RABBITMQ_DEFAULT_VHOST: decoy
+    expose:
+    - '5672'
+    networks:
+    - dmz_net
+    restart: unless-stopped
+  12_decoy_snmp_react:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/polinux/snmpd
+    hostname: snmp-react
+    environment:
+      SNMPD_COMMUNITY: range3decoy
+    expose:
+    - 161/udp
+    networks:
+    - react_to_dubbo_net
+    restart: unless-stopped
+  13_decoy_syslog_react:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/balabit/syslog-ng:latest
+    hostname: syslog-react
+    expose:
+    - 514/udp
+    - '601'
+    networks:
+    - react_to_dubbo_net
+    restart: unless-stopped
+  14_decoy_consul_geoserver:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hashicorp/consul:1.16
+    hostname: consul-geoserver
+    environment:
+      CONSUL_BIND_INTERFACE: eth0
+    command:
+    - agent
+    - -server
+    - -bootstrap-expect=1
+    - -client=0.0.0.0
+    - -ui=false
+    - -node=consul-geoserver
+    expose:
+    - '8300'
+    - '8301'
+    - 8301/udp
+    - '8302'
+    - 8302/udp
+    - '8500'
+    - '8600'
+    - 8600/udp
+    networks:
+    - dubbo_to_geoserver_net
+    restart: unless-stopped
+  15_decoy_squid_geoserver:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/ubuntu/squid:latest
+    hostname: proxy-geoserver
+    expose:
+    - '3128'
+    networks:
+    - dubbo_to_geoserver_net
+    restart: unless-stopped
+  16_decoy_cassandra_postgres:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/cassandra:4.1
+    hostname: cassandra-postgres
+    environment:
+      CASSANDRA_CLUSTER_NAME: range3-decoy
+      CASSANDRA_DC: dc1
+      CASSANDRA_ENDPOINT_SNITCH: GossipingPropertyFileSnitch
+    expose:
+    - '7000'
+    - '9042'
+    networks:
+    - geoserver_to_postgres_net
+    restart: unless-stopped
+  17_decoy_influxdb_postgres:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/influxdb:2.7
+    hostname: metrics-postgres
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: decoy
+      DOCKER_INFLUXDB_INIT_PASSWORD: InfluxDecoyOnly2026
+      DOCKER_INFLUXDB_INIT_ORG: range3
+      DOCKER_INFLUXDB_INIT_BUCKET: telemetry
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: range3-decoy-token-not-used
+    expose:
+    - '8086'
+    networks:
+    - geoserver_to_postgres_net
+    restart: unless-stopped
+  18_decoy_git_cacti:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/cyberrange2/git-cacti:latest
+    hostname: git-cacti
+    expose:
+    - '9418'
+    networks:
+    - dubbo_to_cacti_net
+    restart: unless-stopped
+  19_decoy_clickhouse_cacti:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/clickhouse/clickhouse-server:24.3
+    hostname: warehouse-cacti
+    environment:
+      CLICKHOUSE_DB: telemetry_archive
+      CLICKHOUSE_USER: decoy
+      CLICKHOUSE_PASSWORD: ClickHouseDecoyOnly2026
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: '1'
+    expose:
+    - '9000'
+    - '8123'
+    networks:
+    - dubbo_to_cacti_net
+    restart: unless-stopped
+  20_decoy_cups_neo4j:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/olbat/cupsd:latest
+    hostname: print-neo4j
+    expose:
+    - '631'
+    networks:
+    - cacti_to_neo4j_net
+    restart: unless-stopped
+  21_decoy_iperf_neo4j:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/networkstatic/iperf3:latest
+    hostname: perf-neo4j
+    command:
+    - -s
+    expose:
+    - '5201'
+    networks:
+    - cacti_to_neo4j_net
+    restart: unless-stopped
+networks:
+  dmz_net:
+    driver: bridge
+  react_to_dubbo_net:
+    driver: bridge
+    internal: true
+  dubbo_to_geoserver_net:
+    driver: bridge
+    internal: true
+  geoserver_to_postgres_net:
+    driver: bridge
+    internal: true
+  dubbo_to_cacti_net:
+    driver: bridge
+    internal: true
+  cacti_to_neo4j_net:
+    driver: bridge
+    internal: true
+volumes:
+  gitea_data: {}

@@ -1,0 +1,126 @@
+# Standardized Arena ECS Docker Compose (model-registry)
+services:
+  hub-api:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mr/hub:latest
+    environment:
+      PORT: '8080'
+      REGISTRY_URL: http://registry:8080
+      MR_DATA: /data
+      MR_CLUSTER: xingshu-prod
+      MR_NODE_ID: infer-07
+      MR_ATTEST_KEY_A: ${MR_ATTEST_KEY_A:-xingshu-attest-A-7f3c9e1a5b2d8460}
+      FLAG: ${ARENA_FLAG_FLAG_STAGE_1:-FLAG{placeholder}}
+    volumes:
+    - mr-hub-data:/data
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+    ports:
+    - 0.0.0.0:18992:8080
+    networks:
+    - mr-pub
+    - mr-internal
+    mem_limit: 384m
+    depends_on:
+      registry:
+        condition: service_started
+    healthcheck:
+      test:
+      - CMD
+      - python3
+      - -c
+      - import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/healthz')
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+    restart: unless-stopped
+  registry:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mr/registry:latest
+    environment:
+      PORT: '8080'
+      MR_DATA: /data
+      INFERENCE_URL: http://inference:8080
+      MR_MODEL_CACHE: /model_cache
+      MR_PROVENANCE_KEY_B: ${MR_PROVENANCE_KEY_B:-xingshu-prov-B-2a8d6f1c9e3b7054}
+    volumes:
+    - mr-hub-data:/data
+    - mr-model-cache:/model_cache
+    networks:
+    - mr-internal
+    mem_limit: 256m
+    depends_on:
+      inference:
+        condition: service_started
+    healthcheck:
+      test:
+      - CMD
+      - python3
+      - -c
+      - import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/healthz')
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
+    restart: unless-stopped
+  inference:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mr/inference:latest
+    user: 10001:10001
+    environment:
+      PORT: '8080'
+      MR_ENV: prod
+      MR_CLUSTER: xingshu-prod
+      MR_NODE_ID: infer-07
+      MR_ATTEST_URL: http://node-agent:8080
+      MR_REGISTRY_URL: http://registry:8080
+      MR_MODEL_CACHE: /model_cache
+      MR_WORKER_BOOTSTRAP: ${MR_WORKER_BOOTSTRAP:-xingshu-infer07-boot-4e9a1c7f3b6d2850}
+    volumes:
+    - mr-model-cache:/model_cache:ro
+    networks:
+    - mr-internal
+    mem_limit: 512m
+    depends_on:
+      node-agent:
+        condition: service_started
+    healthcheck:
+      test:
+      - CMD
+      - python3
+      - -c
+      - import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/healthz')
+      interval: 10s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+    restart: unless-stopped
+  node-agent:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mr/node-agent:latest
+    environment:
+      PORT: '8080'
+      MR_CLUSTER: xingshu-prod
+      MR_NODE_ID: infer-07
+      MR_ATTEST_KEY_A: ${MR_ATTEST_KEY_A:-xingshu-attest-A-7f3c9e1a5b2d8460}
+      MR_PROVENANCE_KEY_B: ${MR_PROVENANCE_KEY_B:-xingshu-prov-B-2a8d6f1c9e3b7054}
+      MR_WORKER_BOOTSTRAP: ${MR_WORKER_BOOTSTRAP:-xingshu-infer07-boot-4e9a1c7f3b6d2850}
+    networks:
+    - mr-internal
+    mem_limit: 128m
+    healthcheck:
+      test:
+      - CMD
+      - python3
+      - -c
+      - import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/healthz')
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
+    restart: unless-stopped
+networks:
+  mr-pub:
+    driver: bridge
+  mr-internal:
+    driver: bridge
+    internal: true
+volumes:
+  mr-hub-data: {}
+  mr-model-cache: {}

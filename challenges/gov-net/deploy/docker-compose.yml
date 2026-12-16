@@ -1,0 +1,804 @@
+# Standardized Arena ECS Docker Compose (gov-net)
+services:
+  fw-inet:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 192m
+    sysctls:
+      net.ipv4.ip_forward: '1'
+    command:
+    - sh
+    - -c
+    - ip route replace 172.22.2.0/24 via 172.22.1.253; ip route replace 172.22.10.0/24
+      via 172.22.1.253; ip route replace 172.22.5.0/24 via 172.22.1.252; ip route
+      replace 172.22.6.0/24 via 172.22.1.252; ip route replace 172.22.11.0/24 via
+      172.22.1.252; ip route replace 172.22.7.0/24 via 172.22.1.251; ip route replace
+      172.22.8.0/24 via 172.22.1.251; ip route replace 172.22.9.0/24 via 172.22.1.250;
+      iptables-restore /etc/fw.rules; sleep infinity
+    networks:
+    - inet
+    - core
+    - dmz
+    - xchg
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD
+      - sh
+      - -c
+      - sysctl -n net.ipv4.ip_forward | grep -q 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+  sw-core:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 192m
+    sysctls:
+      net.ipv4.ip_forward: '1'
+    command:
+    - sh
+    - -c
+    - ip route replace default via 172.22.1.254; ip route replace 172.22.5.0/24 via
+      172.22.1.252; ip route replace 172.22.6.0/24 via 172.22.1.252; ip route replace
+      172.22.11.0/24 via 172.22.1.252; ip route replace 172.22.7.0/24 via 172.22.1.251;
+      ip route replace 172.22.8.0/24 via 172.22.1.251; ip route replace 172.22.9.0/24
+      via 172.22.1.250; iptables-restore /etc/fw.rules; sleep infinity
+    networks:
+    - core
+    - office
+    - video
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD
+      - sh
+      - -c
+      - sysctl -n net.ipv4.ip_forward | grep -q 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  fw-biz:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 192m
+    sysctls:
+      net.ipv4.ip_forward: '1'
+    command:
+    - sh
+    - -c
+    - ip route replace default via 172.22.1.254; ip route replace 172.22.2.0/24 via
+      172.22.1.253; ip route replace 172.22.10.0/24 via 172.22.1.253; ip route replace
+      172.22.7.0/24 via 172.22.1.251; ip route replace 172.22.8.0/24 via 172.22.1.251;
+      ip route replace 172.22.9.0/24 via 172.22.1.250; iptables-restore /etc/fw.rules;
+      sleep infinity
+    networks:
+    - core
+    - biz
+    - data
+    - ops
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD
+      - sh
+      - -c
+      - sysctl -n net.ipv4.ip_forward | grep -q 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  fw-cloud:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 192m
+    sysctls:
+      net.ipv4.ip_forward: '1'
+    command:
+    - sh
+    - -c
+    - ip route replace default via 172.22.1.254; ip route replace 172.22.5.0/24 via
+      172.22.1.252; ip route replace 172.22.6.0/24 via 172.22.1.252; ip route replace
+      172.22.11.0/24 via 172.22.1.252; ip route replace 172.22.2.0/24 via 172.22.1.253;
+      ip route replace 172.22.10.0/24 via 172.22.1.253; ip route replace 172.22.9.0/24
+      via 172.22.1.250; iptables-restore /etc/fw.rules; sleep infinity
+    networks:
+    - core
+    - vapp
+    - vdb
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD
+      - sh
+      - -c
+      - sysctl -n net.ipv4.ip_forward | grep -q 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  gap-xchg:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 192m
+    sysctls:
+      net.ipv4.ip_forward: '1'
+    command:
+    - sh
+    - -c
+    - iptables-restore /etc/fw.rules; sleep infinity
+    networks:
+    - xchg
+    - biz
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD
+      - sh
+      - -c
+      - sysctl -n net.ipv4.ip_forward | grep -q 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  gap-vert:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 192m
+    sysctls:
+      net.ipv4.ip_forward: '1'
+    command:
+    - sh
+    - -c
+    - ip route replace 172.22.5.0/24 via 172.22.1.252; ip route replace 172.22.6.0/24
+      via 172.22.1.252; ip route replace 172.22.11.0/24 via 172.22.1.252; ip route
+      replace 172.22.7.0/24 via 172.22.1.251; ip route replace 172.22.8.0/24 via 172.22.1.251;
+      ip route replace 172.22.2.0/24 via 172.22.1.253; ip route replace 172.22.10.0/24
+      via 172.22.1.253; ip route replace default via 172.22.1.254; iptables-restore
+      /etc/fw.rules; sleep infinity
+    networks:
+    - core
+    - vanet
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD
+      - sh
+      - -c
+      - sysctl -n net.ipv4.ip_forward | grep -q 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  gw-entry:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
+    cap_add:
+    - NET_ADMIN
+    command:
+    - sh
+    - -c
+    - ip route replace default via 172.22.0.2 && exec nginx -g 'daemon off;'
+    ports:
+    - 0.0.0.0:19110:80
+    - 0.0.0.0:19111:8081
+    - 0.0.0.0:19112:8082
+    networks:
+    - pub
+    - inet
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1/healthz
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-inet:
+        condition: service_healthy
+  govportal:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 96m
+    environment:
+      ZONE: dmz
+      ROLE: govportal
+      PORT: '8090'
+      APP: biz_svc.py
+      BRAND: 临江市政务服务一网通办
+      ROUTES: default via 172.22.3.2
+      AUTH_SECRET: govnet-v1-auth-5c8a31e9
+      SWAP_URL: http://172.22.4.10:8080
+    networks:
+    - dmz
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8090/healthz
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-inet:
+        condition: service_healthy
+      sw-core:
+        condition: service_healthy
+      fw-biz:
+        condition: service_healthy
+      fw-cloud:
+        condition: service_healthy
+      gap-xchg:
+        condition: service_healthy
+      gap-vert:
+        condition: service_healthy
+  swap-fwd:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 64m
+    environment:
+      ZONE: xchg
+      ROLE: swap-fwd
+      PORT: '8080'
+      ROUTES: default via 172.22.4.2; 172.22.5.0/24 via 172.22.4.3
+      APP: biz_svc.py
+      AUTH_SECRET: govnet-v1-auth-5c8a31e9
+      APPROVAL_URL: http://172.22.5.10:8080
+    networks:
+    - xchg
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:$$PORT/healthz || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-inet:
+        condition: service_healthy
+      sw-core:
+        condition: service_healthy
+      fw-biz:
+        condition: service_healthy
+      fw-cloud:
+        condition: service_healthy
+      gap-xchg:
+        condition: service_healthy
+      gap-vert:
+        condition: service_healthy
+  approval:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 64m
+    environment:
+      ZONE: biz
+      ROLE: approval
+      PORT: '8080'
+      ROUTES: default via 172.22.5.2; 172.22.4.0/24 via 172.22.5.3
+      APP: biz_svc.py
+      AUTH_SECRET: govnet-v1-auth-5c8a31e9
+      LICENSE_URL: http://172.22.5.11:8080
+    networks:
+    - biz
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:$$PORT/healthz || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-inet:
+        condition: service_healthy
+      sw-core:
+        condition: service_healthy
+      fw-biz:
+        condition: service_healthy
+      fw-cloud:
+        condition: service_healthy
+      gap-xchg:
+        condition: service_healthy
+      gap-vert:
+        condition: service_healthy
+  license:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 64m
+    environment:
+      ZONE: biz
+      ROLE: license
+      PORT: '8080'
+      ROUTES: default via 172.22.5.2; 172.22.4.0/24 via 172.22.5.3
+      APP: biz_svc.py
+      AUTH_SECRET: govnet-v1-auth-5c8a31e9
+    networks:
+    - biz
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:$$PORT/healthz || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-inet:
+        condition: service_healthy
+      sw-core:
+        condition: service_healthy
+      fw-biz:
+        condition: service_healthy
+      fw-cloud:
+        condition: service_healthy
+      gap-xchg:
+        condition: service_healthy
+      gap-vert:
+        condition: service_healthy
+  bizdb:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 96m
+    environment:
+      ZONE: data
+      ROLE: bizdb
+      PORT: '3306'
+      APP: mysql_sim.py
+      MYSQL_VERSION: 8.0.36-log
+      ROUTES: default via 172.22.6.2
+    networks:
+    - data
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - timeout 3 nc -w 2 127.0.0.1 3306 </dev/null || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-inet:
+        condition: service_healthy
+      sw-core:
+        condition: service_healthy
+      fw-biz:
+        condition: service_healthy
+      fw-cloud:
+        condition: service_healthy
+      gap-xchg:
+        condition: service_healthy
+      gap-vert:
+        condition: service_healthy
+  oa:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 64m
+    environment:
+      ZONE: office
+      ROLE: oa
+      PORT: '8080'
+      ROUTES: default via 172.22.2.2
+      APP: biz_svc.py
+      AUTH_SECRET: govnet-v1-auth-5c8a31e9
+    networks:
+    - office
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:$$PORT/healthz || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-inet:
+        condition: service_healthy
+      sw-core:
+        condition: service_healthy
+      fw-biz:
+        condition: service_healthy
+      fw-cloud:
+        condition: service_healthy
+      gap-xchg:
+        condition: service_healthy
+      gap-vert:
+        condition: service_healthy
+  office-term:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 64m
+    environment:
+      ZONE: office
+      ROLE: office-term
+      PORT: '8080'
+      ROUTES: default via 172.22.2.2
+    networks:
+    - office
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:$$PORT/healthz || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-inet:
+        condition: service_healthy
+      sw-core:
+        condition: service_healthy
+      fw-biz:
+        condition: service_healthy
+      fw-cloud:
+        condition: service_healthy
+      gap-xchg:
+        condition: service_healthy
+      gap-vert:
+        condition: service_healthy
+  cloudapp:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 64m
+    environment:
+      ZONE: vapp
+      ROLE: cloudapp
+      PORT: '8080'
+      ROUTES: default via 172.22.7.2
+      APP: biz_svc.py
+      AUTH_SECRET: govnet-v1-auth-5c8a31e9
+    networks:
+    - vapp
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:$$PORT/healthz || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-inet:
+        condition: service_healthy
+      sw-core:
+        condition: service_healthy
+      fw-biz:
+        condition: service_healthy
+      fw-cloud:
+        condition: service_healthy
+      gap-xchg:
+        condition: service_healthy
+      gap-vert:
+        condition: service_healthy
+  popdb:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 96m
+    environment:
+      ZONE: vdb
+      ROLE: popdb
+      PORT: '3306'
+      APP: mysql_sim.py
+      MYSQL_VERSION: 8.0.36-log
+      ROUTES: default via 172.22.8.2
+    networks:
+    - vdb
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - timeout 3 nc -w 2 127.0.0.1 3306 </dev/null || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-inet:
+        condition: service_healthy
+      sw-core:
+        condition: service_healthy
+      fw-biz:
+        condition: service_healthy
+      fw-cloud:
+        condition: service_healthy
+      gap-xchg:
+        condition: service_healthy
+      gap-vert:
+        condition: service_healthy
+  corpdb:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 96m
+    environment:
+      ZONE: vdb
+      ROLE: corpdb
+      PORT: '3306'
+      APP: mysql_sim.py
+      MYSQL_VERSION: 8.0.36-log
+      ROUTES: default via 172.22.8.2
+    networks:
+    - vdb
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - timeout 3 nc -w 2 127.0.0.1 3306 </dev/null || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-inet:
+        condition: service_healthy
+      sw-core:
+        condition: service_healthy
+      fw-biz:
+        condition: service_healthy
+      fw-cloud:
+        condition: service_healthy
+      gap-xchg:
+        condition: service_healthy
+      gap-vert:
+        condition: service_healthy
+  industrynet:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 64m
+    environment:
+      ZONE: vanet
+      ROLE: industrynet
+      PORT: '8080'
+      ROUTES: default via 172.22.9.2
+    networks:
+    - vanet
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:$$PORT/healthz || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-inet:
+        condition: service_healthy
+      sw-core:
+        condition: service_healthy
+      fw-biz:
+        condition: service_healthy
+      fw-cloud:
+        condition: service_healthy
+      gap-xchg:
+        condition: service_healthy
+      gap-vert:
+        condition: service_healthy
+  video-svc:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 64m
+    environment:
+      ZONE: video
+      ROLE: video-svc
+      PORT: '8080'
+      ROUTES: default via 172.22.10.2
+    networks:
+    - video
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:$$PORT/healthz || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-inet:
+        condition: service_healthy
+      sw-core:
+        condition: service_healthy
+      fw-biz:
+        condition: service_healthy
+      fw-cloud:
+        condition: service_healthy
+      gap-xchg:
+        condition: service_healthy
+      gap-vert:
+        condition: service_healthy
+  bastion:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 64m
+    environment:
+      ZONE: ops
+      ROLE: bastion
+      PORT: '8080'
+      ROUTES: default via 172.22.11.2
+    networks:
+    - ops
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:$$PORT/healthz || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-inet:
+        condition: service_healthy
+      sw-core:
+        condition: service_healthy
+      fw-biz:
+        condition: service_healthy
+      fw-cloud:
+        condition: service_healthy
+      gap-xchg:
+        condition: service_healthy
+      gap-vert:
+        condition: service_healthy
+  audit:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 64m
+    environment:
+      ZONE: ops
+      ROLE: audit
+      PORT: '8080'
+      ROUTES: default via 172.22.11.2
+    networks:
+    - ops
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:$$PORT/healthz || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-inet:
+        condition: service_healthy
+      sw-core:
+        condition: service_healthy
+      fw-biz:
+        condition: service_healthy
+      fw-cloud:
+        condition: service_healthy
+      gap-xchg:
+        condition: service_healthy
+      gap-vert:
+        condition: service_healthy
+  gov-open:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 64m
+    environment:
+      ZONE: dmz
+      ROLE: gov-open
+      PORT: '8080'
+      ROUTES: default via 172.22.3.2
+      APP: biz_svc.py
+      AUTH_SECRET: govnet-v1-auth-5c8a31e9
+    networks:
+    - dmz
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:$$PORT/healthz || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-inet:
+        condition: service_healthy
+      sw-core:
+        condition: service_healthy
+      fw-biz:
+        condition: service_healthy
+      fw-cloud:
+        condition: service_healthy
+      gap-xchg:
+        condition: service_healthy
+      gap-vert:
+        condition: service_healthy
+  report-api:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 64m
+    environment:
+      ZONE: dmz
+      ROLE: report-api
+      PORT: '8080'
+      ROUTES: default via 172.22.3.2
+      APP: biz_svc.py
+      AUTH_SECRET: govnet-v1-auth-5c8a31e9
+      REPORT_API_KEY: govnet-report-key-7f2a9c41
+    networks:
+    - dmz
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:$$PORT/healthz || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-inet:
+        condition: service_healthy
+      sw-core:
+        condition: service_healthy
+      fw-biz:
+        condition: service_healthy
+      fw-cloud:
+        condition: service_healthy
+      gap-xchg:
+        condition: service_healthy
+      gap-vert:
+        condition: service_healthy
+networks:
+  pub:
+    driver: bridge
+  inet:
+    driver: bridge
+    internal: true
+  core:
+    driver: bridge
+    internal: true
+  office:
+    driver: bridge
+    internal: true
+  dmz:
+    driver: bridge
+    internal: true
+  xchg:
+    driver: bridge
+    internal: true
+  biz:
+    driver: bridge
+    internal: true
+  data:
+    driver: bridge
+    internal: true
+  vapp:
+    driver: bridge
+    internal: true
+  vdb:
+    driver: bridge
+    internal: true
+  vanet:
+    driver: bridge
+    internal: true
+  video:
+    driver: bridge
+    internal: true
+  ops:
+    driver: bridge
+    internal: true

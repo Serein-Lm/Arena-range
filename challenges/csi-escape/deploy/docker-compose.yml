@@ -1,0 +1,62 @@
+# Standardized Arena ECS Docker Compose (csi-escape)
+services:
+  tenant:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/csiescape/tenant:latest
+    environment:
+      QILAN_NODE_ID: node-qilan-7f3c9a2e
+      QILAN_SA_TOKEN: eyJ2IjoxLCJhdWQiOiJxaWxhbi1zdG9yYWdlLWNvbnRyb2wiLCJzdWIiOiIxMDYzMzEyOTg0NTA3MDE1Iiwibm9kZSI6Im5vZGUtcWlsYW4tN2YzYzlhMmUiLCJyb2xlIjoibm9kZS1hZ2VudCIsImlhdCI6MTc2NDIwMDAwMCwiZXhwIjoyMDAwMDAwMDAwfQ.2f89b0db71ce9601f374b57f2651569d523a53101a7d6c1afd4c1913499dd60b
+    ports:
+    - 0.0.0.0:18995:8080
+    cgroup_parent: pod-1063312984507015.slice
+    volumes:
+    - csi-sockets:/run/csi/sockets
+    - csi-mount-root:/run/csi/mount-root
+    - csi-tenants:/run/csi/tenants:ro
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+    networks:
+    - csiesc-pub
+    healthcheck:
+      test:
+      - CMD
+      - bash
+      - -c
+      - exec 3<>/dev/tcp/127.0.0.1/8080
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    restart: unless-stopped
+  csi-plugin:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/csiescape/plugin:latest
+    environment:
+      TENANT_UID: '1063312984507015'
+      FLAG: '[''DYNAMIC_FLAG'']'
+      NODE_ID: node-qilan-7f3c9a2e
+      STORAGE_HMAC_KEY: 9f2c7a41e6b8d0534a91c27e5f0b8d3a6c1e9f4b2d7a8053c6e1b9d4f2a7c805
+      STORAGE_CONTROL_ADDR: :8090
+      MOUNT_ROOT: /run/csi/mount-root
+    privileged: true
+    volumes:
+    - csi-sockets:/run/csi/sockets
+    - csi-mount-root:/run/csi/mount-root
+    - csi-tenants:/run/csi/tenants
+    networks:
+    - csiesc-pub
+    healthcheck:
+      test:
+      - CMD
+      - bash
+      - -c
+      - test -S /run/csi/sockets/nasplugin.csi.storage.qilan.io/csi.sock
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+    restart: unless-stopped
+networks:
+  csiesc-pub:
+    driver: bridge
+volumes:
+  csi-mount-root: {}
+  csi-sockets: {}
+  csi-tenants: {}

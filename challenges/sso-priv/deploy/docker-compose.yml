@@ -1,0 +1,24 @@
+# Standardized Arena ECS Docker Compose (sso-priv)
+services:
+  web:
+    healthcheck:
+      interval: 5s
+      retries: 12
+      test:
+      - CMD
+      - python3
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/', timeout=3)
+      timeout: 4s
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/sso-priv-web
+    ports:
+    - 0.0.0.0:18670:8080
+    restart: unless-stopped
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+networks:
+  range_entry:
+    driver: bridge
+  range_internal:
+    driver: bridge
+    internal: true

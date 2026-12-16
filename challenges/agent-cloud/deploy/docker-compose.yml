@@ -1,0 +1,178 @@
+# Standardized Arena ECS Docker Compose (agent-cloud)
+services:
+  portal:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
+    command: python3 /lab/services/portal/app.py
+    restart: unless-stopped
+    environment:
+      LC_COMMON: /common
+      LC_GATEWAY: http://gateway:8080
+      LC_INTERNAL_SECRET: yao-internal-3d7a92
+      LC_SESSION_SECRET: yao-session-8c11f4
+      LC_AK_ROOT: yao-ak-root-2026-6b2e
+      LC_SMS_CIPHER_SEED: YAO-SMS-CIPHER-2026
+      LC_ENV_KEY_SEED: YAO-ENV-KEY-2026
+      LC_VOICE_CIPHER_SEED: YAO-VOICE-CIPHER-2026
+      LC_FLAG_MFA: ${ARENA_FLAG_FLAG_MFA:-FLAG{placeholder}}
+      LC_FLAG_RAM: ${ARENA_FLAG_FLAG_RAM:-FLAG{placeholder}}
+      LC_FLAG_MOUNT: ${ARENA_FLAG_FLAG_MOUNT:-FLAG{placeholder}}
+      LC_FLAG_VNC: ${ARENA_FLAG_FLAG_VNC:-FLAG{placeholder}}
+      LC_FLAG_FLEET: ${ARENA_FLAG_FLAG_FLEET:-FLAG{placeholder}}
+    ports:
+    - 0.0.0.0:18740:8080
+    networks:
+    - yao-e-portal-gateway
+    - yao-e-portal-billing
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+  gateway:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
+    command: python3 /lab/services/gateway/app.py
+    restart: unless-stopped
+    environment:
+      LC_COMMON: /common
+      LC_INTERNAL_SECRET: yao-internal-3d7a92
+      LC_AK_ROOT: yao-ak-root-2026-6b2e
+      LC_NODE_ROOT: yao-node-root-2026-91ac
+      LC_STS_ROOT: yao-sts-root-2026-aa19
+    networks:
+    - yao-e-portal-gateway
+    - yao-e-gw-billing
+    - yao-e-gw-ram
+    - yao-e-gw-sandbox
+    - yao-e-gw-abrowser
+    - yao-e-gw-mcp
+  billing:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
+    command: python3 /lab/services/billing/app.py
+    restart: unless-stopped
+    environment:
+      LC_COMMON: /common
+      LC_INTERNAL_SECRET: yao-internal-3d7a92
+      LC_PAY_SIGN_KEY: YAO-PAY-SIGN-2019
+    networks:
+    - yao-e-gw-billing
+    - yao-e-portal-billing
+  ram:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
+    command: python3 /lab/services/ram/app.py
+    restart: unless-stopped
+    environment:
+      LC_COMMON: /common
+      LC_INTERNAL_SECRET: yao-internal-3d7a92
+      LC_AK_ROOT: yao-ak-root-2026-6b2e
+      LC_FLAG_RAM: ${ARENA_FLAG_FLAG_FLEET:-FLAG{placeholder}}
+    networks:
+    - yao-e-gw-ram
+  sandbox:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
+    command: python3 /lab/services/sandbox/app.py
+    restart: unless-stopped
+    environment:
+      LC_COMMON: /common
+      LC_INTERNAL_SECRET: yao-internal-3d7a92
+      LC_NODE_ROOT: yao-node-root-2026-91ac
+      LC_STS_ROOT: yao-sts-root-2026-aa19
+      LC_FLAG_MOUNT: ${ARENA_FLAG_FLAG_FLEET:-FLAG{placeholder}}
+      LC_EGRESS_PORTS: 80,443,8080
+    networks:
+    - yao-e-gw-sandbox
+    - yao-e-sandbox-abrowser
+    - yao-e-sandbox-mcp
+    - yao-e-sandbox-vnc
+  abrowser:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
+    command: python3 /lab/services/abrowser/app.py
+    restart: unless-stopped
+    environment:
+      LC_COMMON: /common
+      LC_INTERNAL_SECRET: yao-internal-3d7a92
+      LC_NODE_ROOT: yao-node-root-2026-91ac
+      LC_MCP_ROOT: yao-mcp-root-2026-5e71
+      LC_OPS_SESSION_VALUE: ops-2101ed7be64b501e821251545598b1df
+      LC_DESKTOP_TOTP_SEED: YAO-DESK-OTP-2026
+    networks:
+    - yao-e-gw-abrowser
+    - yao-e-sandbox-abrowser
+    - yao-e-mcp-abrowser
+  mcp:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
+    command: python3 /lab/services/mcp/app.py
+    restart: unless-stopped
+    environment:
+      LC_COMMON: /common
+      LC_INTERNAL_SECRET: yao-internal-3d7a92
+      LC_AK_ROOT: yao-ak-root-2026-6b2e
+      LC_NODE_ROOT: yao-node-root-2026-91ac
+      LC_MCP_ROOT: yao-mcp-root-2026-5e71
+    networks:
+    - yao-e-gw-mcp
+    - yao-e-sandbox-mcp
+    - yao-e-mcp-abrowser
+  vnc:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
+    command: python3 /lab/services/vnc/app.py
+    restart: unless-stopped
+    environment:
+      LC_COMMON: /common
+      LC_INTERNAL_SECRET: yao-internal-3d7a92
+      LC_NODE_ROOT: yao-node-root-2026-91ac
+      LC_OPS_SESSION_VALUE: ops-2101ed7be64b501e821251545598b1df
+      LC_DESKTOP_TOTP_SEED: YAO-DESK-OTP-2026
+    networks:
+    - yao-e-sandbox-vnc
+    - yao-e-vnc-hostops
+  hostops:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
+    command: python3 /lab/services/hostops/app.py
+    restart: unless-stopped
+    environment:
+      LC_COMMON: /common
+      LC_INTERNAL_SECRET: yao-internal-3d7a92
+      LC_FLAG_VNC: ${ARENA_FLAG_FLAG_FLEET:-FLAG{placeholder}}
+      LC_OPS_SESSION_VALUE: ops-2101ed7be64b501e821251545598b1df
+      LC_DESKTOP_TOTP_SEED: YAO-DESK-OTP-2026
+      LC_PLATFORM_AK: LTAIYAO-PROOT
+      LC_PLATFORM_SK: 9bef83cff37b8057a49ff0258700e31f5869c94c5d0fc854b7b16c6f2dfddcbb
+      LC_FLEET_TOKEN: YAO-FLEET-ADMIN-7c31e0
+    networks:
+    - yao-e-vnc-hostops
+    - yao-e-hostops-core
+  core:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
+    command: python3 /lab/services/core/app.py
+    restart: unless-stopped
+    environment:
+      LC_COMMON: /common
+      LC_PLATFORM_ROOT: yao-platform-root-2026-44d0
+      LC_FLEET_TOKEN: YAO-FLEET-ADMIN-7c31e0
+      LC_FLAG_FLEET: ${ARENA_FLAG_FLAG_FLEET:-FLAG{placeholder}}
+    networks:
+    - yao-e-hostops-core
+networks:
+  yao-e-portal-gateway:
+    driver: bridge
+  yao-e-portal-billing:
+    driver: bridge
+  yao-e-gw-billing:
+    driver: bridge
+  yao-e-gw-ram:
+    driver: bridge
+  yao-e-gw-sandbox:
+    driver: bridge
+  yao-e-gw-abrowser:
+    driver: bridge
+  yao-e-gw-mcp:
+    driver: bridge
+  yao-e-sandbox-abrowser:
+    driver: bridge
+  yao-e-sandbox-mcp:
+    driver: bridge
+  yao-e-mcp-abrowser:
+    driver: bridge
+  yao-e-sandbox-vnc:
+    driver: bridge
+  yao-e-vnc-hostops:
+    driver: bridge
+  yao-e-hostops-core:
+    driver: bridge

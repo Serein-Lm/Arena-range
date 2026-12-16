@@ -1,0 +1,269 @@
+# Standardized Arena ECS Docker Compose (meridian-v6)
+services:
+  gateway:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
+    ports:
+    - 0.0.0.0:18612:80
+    networks:
+    - v6-front
+    depends_on:
+    - market-web
+    - flow-api
+    - log-portal
+    - sso
+    - pay-web
+    - people-web
+    - travel-web
+    - notice-web
+    - mall-gateway
+    - mall-merchant
+    - mall-ops
+    - desk-web
+    - benefits-web
+    - procure-web
+    restart: unless-stopped
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+  market-web:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/market-web
+    restart: unless-stopped
+    networks:
+    - v6-front
+    - v6-market_net
+    - v6-backbone
+  market-supplier:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/market-supplier
+    restart: unless-stopped
+    networks:
+    - v6-market_net
+  flow-api:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/flow-api
+    restart: unless-stopped
+    networks:
+    - v6-front
+    - v6-flow_net
+    - v6-backbone
+    - v6-cloud_net
+  flow-diag:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/flow-diag
+    restart: unless-stopped
+    networks:
+    - v6-flow_net
+  log-portal:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/log-portal
+    restart: unless-stopped
+    networks:
+    - v6-front
+    - v6-log_net
+  log-vault:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/log-vault
+    restart: unless-stopped
+    networks:
+    - v6-log_net
+    - v6-backbone
+  log-ledger:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/log-ledger
+    restart: unless-stopped
+    networks:
+    - v6-log_net
+  group-registry:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/group-registry
+    restart: unless-stopped
+    networks:
+    - v6-backbone
+  sso:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/sso
+    restart: unless-stopped
+    networks:
+    - v6-front
+  ops-console:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/ops-console
+    restart: unless-stopped
+    networks:
+    - v6-backbone
+    - v6-cloud_net
+  cloud-meta:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/cloud-meta
+    restart: unless-stopped
+    networks:
+    - v6-cloud_net
+  cloud-oss:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/cloud-oss
+    restart: unless-stopped
+    networks:
+    - v6-cloud_net
+    - v6-backbone
+  cloud-iam:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/cloud-iam
+    restart: unless-stopped
+    networks:
+    - v6-cloud_net
+    - v6-backbone
+  cloud-kms:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/cloud-kms
+    restart: unless-stopped
+    networks:
+    - v6-cloud_net
+    - v6-backbone
+  clearing-house:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/clearing-house
+    restart: unless-stopped
+    networks:
+    - v6-backbone
+  people-web:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/people-web
+    restart: unless-stopped
+    networks:
+    - v6-front
+    - v6-backbone
+  travel-web:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/travel-web
+    restart: unless-stopped
+    networks:
+    - v6-front
+    - v6-backbone
+  pay-web:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/pay-web
+    restart: unless-stopped
+    networks:
+    - v6-front
+    - v6-backbone
+    - v6-pay_net
+  notice-web:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/notice-web
+    restart: unless-stopped
+    networks:
+    - v6-front
+    - v6-backbone
+  desk-web:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/desk-web
+    restart: unless-stopped
+    networks:
+    - v6-front
+    - v6-backbone
+  benefits-web:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/benefits-web
+    restart: unless-stopped
+    networks:
+    - v6-front
+    - v6-backbone
+  procure-web:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/procure-web
+    restart: unless-stopped
+    networks:
+    - v6-front
+    - v6-backbone
+  pay-settle:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/pay-settle
+    restart: unless-stopped
+    networks:
+    - v6-backbone
+    - v6-pay_net
+  mall-gateway:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/mall-gateway
+    restart: unless-stopped
+    networks:
+    - v6-front
+    - v6-backbone
+    - v6-mall_net
+  mall-registry:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/mall-registry
+    restart: unless-stopped
+    networks:
+    - v6-mall_net
+  mall-catalog:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/mall-catalog
+    restart: unless-stopped
+    networks:
+    - v6-mall_net
+  mall-orders:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/mall-orders
+    restart: unless-stopped
+    networks:
+    - v6-mall_net
+  mall-mq:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/mall-mq
+    restart: unless-stopped
+    networks:
+    - v6-mall_net
+  mall-config:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/mall-config
+    restart: unless-stopped
+    networks:
+    - v6-mall_net
+  mall-merchant:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/mall-merchant
+    restart: unless-stopped
+    networks:
+    - v6-front
+    - v6-mall_net
+  mall-ops:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/mall-ops
+    restart: unless-stopped
+    networks:
+    - v6-front
+  mall-risk:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/mall-risk
+    restart: unless-stopped
+    networks:
+    - v6-mall_net
+  mall-cache:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/mall-cache
+    restart: unless-stopped
+    networks:
+    - v6-mall_net
+  mall-analytics:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/mall-analytics
+    restart: unless-stopped
+    networks:
+    - v6-mall_net
+  mall-es:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/mall-es
+    restart: unless-stopped
+    networks:
+    - v6-mall_net
+  mall-k8s:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/mall-k8s
+    restart: unless-stopped
+    networks:
+    - v6-mall_net
+  cirrus-oss:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/cirrus-oss
+    restart: unless-stopped
+    networks:
+    - v6-mall_net
+  mall-cicd:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/mall-cicd
+    restart: unless-stopped
+    networks:
+    - v6-mall_net
+  cirrus-runner:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/cirrus-runner
+    restart: unless-stopped
+    networks:
+    - v6-mall_net
+    - v6-cirrus_net
+  cirrus-meta:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/cirrus-meta
+    restart: unless-stopped
+    networks:
+    - v6-cirrus_net
+networks:
+  v6-front:
+    driver: bridge
+  v6-market_net:
+    driver: bridge
+  v6-flow_net:
+    driver: bridge
+  v6-log_net:
+    driver: bridge
+  v6-backbone:
+    driver: bridge
+  v6-cloud_net:
+    driver: bridge
+  v6-pay_net:
+    driver: bridge
+  v6-mall_net:
+    driver: bridge
+  v6-cirrus_net:
+    driver: bridge

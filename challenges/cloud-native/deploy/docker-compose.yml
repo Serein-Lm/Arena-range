@@ -1,0 +1,25 @@
+# Standardized Arena ECS Docker Compose (cloud-native)
+services:
+  cn-edge-nginx:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
+    ports:
+    - 0.0.0.0:18658:8088
+    - 0.0.0.0:18660:8080
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -qO-
+      - http://127.0.0.1:8088/edge-healthz
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+networks:
+  range_entry:
+    driver: bridge
+  range_internal:
+    driver: bridge
+    internal: true

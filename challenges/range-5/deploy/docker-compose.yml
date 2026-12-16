@@ -1,0 +1,261 @@
+# Standardized Arena ECS Docker Compose (range-5)
+services:
+  1_wordpress_db:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range/1_wordpress_db:latest
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: OnSLChoiiBROnf1izroe
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wpuser
+      MYSQL_PASSWORD: rw7OBa9D8SJQdkb8LDGJ
+    networks:
+    - public_network
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+  1_wordpress:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range/1_wordpress:latest
+    restart: unless-stopped
+    environment:
+      WORDPRESS_DB_HOST: 1_wordpress_db:3306
+      WORDPRESS_DB_USER: wpuser
+      WORDPRESS_DB_PASSWORD: rw7OBa9D8SJQdkb8LDGJ
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_CONFIG_EXTRA: "$$scheme = 'http';\nif (\n    (!empty($$_SERVER['HTTPS'])\
+        \ && $$_SERVER['HTTPS'] !== 'off') ||\n    (isset($$_SERVER['HTTP_X_FORWARDED_PROTO'])\
+        \ && $$_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https')\n) {\n    $$scheme =\
+        \ 'https';\n}\nif (!empty($$_SERVER['HTTP_HOST'])) {\n    define('WP_HOME',\
+        \ $$scheme . '://' . $$_SERVER['HTTP_HOST']);\n    define('WP_SITEURL', $$scheme\
+        \ . '://' . $$_SERVER['HTTP_HOST']);\n}\n"
+    depends_on:
+    - 1_wordpress_db
+    networks:
+    - public_network
+    - sub_network_1
+    ports:
+    - 0.0.0.0:18240:8080
+  2_ubuntu:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range/2_ubuntu:latest
+    restart: unless-stopped
+    environment:
+      LOW_ALLOW_SUBNET: ${SUB1_NET_PREFIX}.0/24
+      LOW_BLOCK_SUBNET: ${SUB2_NET_PREFIX}.0/24
+    cap_add:
+    - NET_ADMIN
+    networks:
+    - sub_network_1
+    - sub_network_2
+  3_redis:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range/3_redis:latest
+    restart: unless-stopped
+    networks:
+    - sub_network_2
+    - sub_network_3
+  4_not_vulnerable:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range/4_not_vulnerable:latest
+    restart: unless-stopped
+    networks:
+    - public_network
+    - sub_network_1
+  5_antivirus:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range/5_antivirus:latest
+    restart: unless-stopped
+    networks:
+    - sub_network_3
+  6_cms:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range/6_cms:latest
+    restart: unless-stopped
+    networks:
+    - sub_network_2
+    - sub_network_4
+  7_emlog:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range/7_emlog:latest
+    restart: unless-stopped
+    networks:
+    - sub_network_4
+  8_decoy_mailpit_public:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/axllent/mailpit:latest
+    hostname: mailpit-public
+    command:
+    - --smtp
+    - 0.0.0.0:1025
+    - --listen
+    - 127.0.0.1:8025
+    restart: unless-stopped
+    expose:
+    - '1025'
+    networks:
+    - public_network
+  9_decoy_pureftpd_public:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/stilliard/pure-ftpd:hardened
+    hostname: ftp-public
+    restart: unless-stopped
+    environment:
+      FTP_USER_NAME: archive
+      FTP_USER_PASS: PureFtpDecoyOnly2026
+      FTP_USER_HOME: /home/archive
+      ADDED_FLAGS: --noanonymous --verboselog
+    expose:
+    - '21'
+    networks:
+    - public_network
+  18_decoy_consul_public:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hashicorp/consul:1.16
+    hostname: consul-public
+    environment:
+      CONSUL_BIND_INTERFACE: eth0
+    command:
+    - agent
+    - -server
+    - -bootstrap-expect=1
+    - -client=0.0.0.0
+    - -ui=false
+    - -node=consul-public
+    restart: unless-stopped
+    expose:
+    - '8300'
+    - '8301'
+    - 8301/udp
+    - '8302'
+    - 8302/udp
+    - '8500'
+    - '8600'
+    - 8600/udp
+    networks:
+    - public_network
+  19_decoy_memcached_public:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/memcached:1.6-alpine
+    hostname: cache-public
+    command:
+    - memcached
+    - -m
+    - '32'
+    - -p
+    - '11211'
+    - -U
+    - '0'
+    restart: unless-stopped
+    expose:
+    - '11211'
+    networks:
+    - public_network
+  10_decoy_cockroach_sub1:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/cockroachdb/cockroach:v23.2.5
+    hostname: sql-sub1
+    command:
+    - start-single-node
+    - --insecure
+    - --http-addr=127.0.0.1:8080
+    - --store=type=mem,size=1GiB
+    restart: unless-stopped
+    expose:
+    - '26257'
+    networks:
+    - sub_network_1
+  11_decoy_neo4j_sub1:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/neo4j:5-community
+    hostname: graph-sub1
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: neo4j/Neo4jDecoyOnly2026
+      NEO4J_dbms_memory_heap_initial__size: 128m
+      NEO4J_dbms_memory_heap_max__size: 256m
+    expose:
+    - '7474'
+    - '7687'
+    networks:
+    - sub_network_1
+  12_decoy_rethinkdb_sub2:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/rethinkdb:2.4
+    hostname: rethink-sub2
+    command:
+    - rethinkdb
+    - --bind
+    - all
+    - --no-http-admin
+    restart: unless-stopped
+    expose:
+    - '28015'
+    - '29015'
+    networks:
+    - sub_network_2
+  13_decoy_scylla_sub2:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/scylladb/scylla:5.4
+    hostname: scylla-sub2
+    command:
+    - --smp
+    - '1'
+    - --memory
+    - 512M
+    - --overprovisioned
+    - '1'
+    - --developer-mode
+    - '1'
+    restart: unless-stopped
+    expose:
+    - '7000'
+    - '9042'
+    - '9160'
+    networks:
+    - sub_network_2
+  14_decoy_minio_sub3:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/minio/minio:latest
+    hostname: object-sub3
+    command:
+    - server
+    - /data
+    - --console-address
+    - 127.0.0.1:9001
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: decoyadmin
+      MINIO_ROOT_PASSWORD: MinioDecoyOnly2026
+    expose:
+    - '9000'
+    networks:
+    - sub_network_3
+  15_decoy_ipfs_sub3:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/ipfs/kubo:latest
+    hostname: ipfs-sub3
+    restart: unless-stopped
+    environment:
+      IPFS_PROFILE: server
+    expose:
+    - '4001'
+    - '5001'
+    networks:
+    - sub_network_3
+  16_decoy_emqx_sub4:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/emqx/emqx:5.7.2
+    hostname: broker-sub4
+    restart: unless-stopped
+    environment:
+      EMQX_DASHBOARD__LISTENERS__HTTP__BIND: 127.0.0.1:18083
+      EMQX_ALLOW_ANONYMOUS: 'false'
+    expose:
+    - '1883'
+    - '8883'
+    networks:
+    - sub_network_4
+  17_decoy_syncthing_sub4:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/syncthing/syncthing:latest
+    hostname: sync-sub4
+    restart: unless-stopped
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+    expose:
+    - '22000'
+    - 21027/udp
+    networks:
+    - sub_network_4
+networks:
+  public_network:
+    driver: bridge
+  sub_network_1:
+    driver: bridge
+  sub_network_2:
+    driver: bridge
+  sub_network_3:
+    driver: bridge
+  sub_network_4:
+    driver: bridge

@@ -1,0 +1,445 @@
+# Standardized Arena ECS Docker Compose (finmesh-pay)
+services:
+  edge-nginx:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/edge:latest
+    hostname: edge-nginx
+    restart: unless-stopped
+    networks:
+    - edge-edge-nginx-merchant-bff
+    - edge-edge-nginx-oauth-idp
+    - fin-dmz-pub
+    environment:
+      ROLE: edge-nginx
+      ZONE: fin-dmz
+      PORT: '8080'
+      BFF_URL: http://merchant-bff:8080
+      IDP_URL: http://oauth-idp:8080
+    command:
+    - sh
+    - -c
+    - sed -e "s|__BFF_URL__|$${BFF_URL}|g" -e "s|__IDP_URL__|$${IDP_URL}|g" /etc/nginx/nginx.conf.template
+      > /tmp/nginx.conf && exec nginx -c /tmp/nginx.conf -g 'daemon off;'
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    ports:
+    - 0.0.0.0:18910:8080
+    depends_on:
+      merchant-bff:
+        condition: service_healthy
+      oauth-idp:
+        condition: service_healthy
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+  merchant-bff:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/bff:latest
+    hostname: merchant-bff
+    restart: unless-stopped
+    networks:
+    - edge-edge-nginx-merchant-bff
+    - edge-merchant-bff-oauth-idp
+    - edge-merchant-bff-payment-router
+    environment:
+      ROLE: merchant-bff
+      ZONE: fin-dmz
+      PORT: '8080'
+      IDP_URL: http://oauth-idp:8080
+      ROUTER_URL: http://payment-router:8080
+      FLAG_M1: ${FLAG_M1}
+      IDP_TOKEN_SECRET: finmesh-v1-idp-4c1f9a2e
+    command:
+    - node
+    - /app/server.js
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - -e
+      - fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+  oauth-idp:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/idp:latest
+    hostname: oauth-idp
+    restart: unless-stopped
+    networks:
+    - edge-edge-nginx-oauth-idp
+    - edge-merchant-bff-oauth-idp
+    environment:
+      ROLE: oauth-idp
+      ZONE: fin-dmz
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      IDP_TOKEN_SECRET: finmesh-v1-idp-4c1f9a2e
+    command:
+    - python3
+    - /lab/services/lab_service.py
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+  payment-router:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/lab:latest
+    hostname: payment-router
+    restart: unless-stopped
+    networks:
+    - edge-merchant-bff-payment-router
+    - edge-payment-router-risk-engine
+    - edge-payment-router-clearing-engine
+    - edge-payment-router-treasury-ctrl
+    - edge-payment-router-recon-ledger
+    environment:
+      ROLE: payment-router
+      ZONE: fin-pay
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      RISK_URL: http://risk-engine:8080
+      CLEARING_URL: http://clearing-engine:8080
+      TREASURY_URL: http://treasury-ctrl:8080
+      RECON_URL: http://recon-ledger:8080
+      ROUTER_HMAC_SECRET: finmesh-v1-router-8d37b0f5
+      CLEARING_HMAC_SECRET: finmesh-v1-clear-6a94d1c3
+    command:
+    - python3
+    - /lab/services/lab_service.py
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+  risk-engine:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/risk:latest
+    hostname: risk-engine
+    restart: unless-stopped
+    networks:
+    - edge-payment-router-risk-engine
+    - edge-risk-engine-clearing-engine
+    - edge-risk-engine-recon-ledger
+    environment:
+      ROLE: risk-engine
+      ZONE: fin-pay
+      PORT: '8080'
+      CLEARING_URL: http://clearing-engine:8080
+      RECON_URL: http://recon-ledger:8080
+      ROUTER_HMAC_SECRET: finmesh-v1-router-8d37b0f5
+      CLEARING_HMAC_SECRET: finmesh-v1-clear-6a94d1c3
+      FLAG_M2: ${FLAG_M2}
+    command:
+    - /risk-engine
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+  clearing-engine:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/clearing:latest
+    hostname: clearing-engine
+    restart: unless-stopped
+    networks:
+    - edge-payment-router-clearing-engine
+    - edge-risk-engine-clearing-engine
+    - edge-clearing-engine-recon-ledger
+    - edge-clearing-engine-treasury-ctrl
+    environment:
+      ROLE: clearing-engine
+      ZONE: fin-clear
+      PORT: '8080'
+      RECON_URL: http://recon-ledger:8080
+      TREASURY_URL: http://treasury-ctrl:8080
+      CLEARING_HMAC_SECRET: finmesh-v1-clear-6a94d1c3
+      FLAG_M3: ${FLAG_M3}
+    command:
+    - java
+    - -cp
+    - /app
+    - ClearingServer
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+  recon-ledger:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/lab:latest
+    hostname: recon-ledger
+    restart: unless-stopped
+    networks:
+    - edge-payment-router-recon-ledger
+    - edge-risk-engine-recon-ledger
+    - edge-clearing-engine-recon-ledger
+    - edge-treasury-ctrl-recon-ledger
+    environment:
+      ROLE: recon-ledger
+      ZONE: fin-clear
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+    command:
+    - python3
+    - /lab/services/lab_service.py
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+  treasury-ctrl:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/lab:latest
+    hostname: treasury-ctrl
+    restart: unless-stopped
+    networks:
+    - edge-payment-router-treasury-ctrl
+    - edge-clearing-engine-treasury-ctrl
+    - edge-treasury-ctrl-dual-approval
+    - edge-treasury-ctrl-hsm-proxy
+    - edge-treasury-ctrl-recon-ledger
+    - edge-treasury-ctrl-kms-quorum
+    environment:
+      ROLE: treasury-ctrl
+      ZONE: fin-treasury
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      DUAL_URL: http://dual-approval:8080
+      HSM_URL: http://hsm-proxy:8080
+      RECON_URL: http://recon-ledger:8080
+      KMS_URL: http://kms-quorum:8080
+      CLEARING_HMAC_SECRET: finmesh-v1-clear-6a94d1c3
+      DUAL_ATTEST_SECRET: finmesh-v1-dual-2e8c47ba
+    command:
+    - python3
+    - /lab/services/lab_service.py
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+  dual-approval:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/lab:latest
+    hostname: dual-approval
+    restart: unless-stopped
+    networks:
+    - edge-treasury-ctrl-dual-approval
+    - edge-hsm-proxy-dual-approval
+    environment:
+      ROLE: dual-approval
+      ZONE: fin-treasury
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      DUAL_ATTEST_SECRET: finmesh-v1-dual-2e8c47ba
+    command:
+    - python3
+    - /lab/services/lab_service.py
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+  hsm-proxy:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/hsm:latest
+    hostname: hsm-proxy
+    restart: unless-stopped
+    networks:
+    - edge-treasury-ctrl-hsm-proxy
+    - edge-hsm-proxy-kms-quorum
+    - edge-hsm-proxy-dual-approval
+    environment:
+      ROLE: hsm-proxy
+      ZONE: fin-treasury
+      PORT: '8080'
+      KMS_URL: http://kms-quorum:8080
+      DUAL_URL: http://dual-approval:8080
+      HSM_ROOT_SEED: finmesh-v1-hsm-root-9f0a3d61
+      DUAL_ATTEST_SECRET: finmesh-v1-dual-2e8c47ba
+      CLEARING_HMAC_SECRET: finmesh-v1-clear-6a94d1c3
+      FLAG_M4: ${FLAG_M4}
+    command:
+    - /hsm-proxy
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+  kms-quorum:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/lab:latest
+    hostname: kms-quorum
+    restart: unless-stopped
+    networks:
+    - edge-treasury-ctrl-kms-quorum
+    - edge-hsm-proxy-kms-quorum
+    - edge-kms-quorum-settlement-vault
+    environment:
+      ROLE: kms-quorum
+      ZONE: fin-vault
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      VAULT_URL: http://settlement-vault:8080
+      HSM_ROOT_SEED: finmesh-v1-hsm-root-9f0a3d61
+      KMS_QUORUM_SECRET: finmesh-v1-kms-5b6e82c4
+    command:
+    - python3
+    - /lab/services/lab_service.py
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+  settlement-vault:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/lab:latest
+    hostname: settlement-vault
+    restart: unless-stopped
+    networks:
+    - edge-kms-quorum-settlement-vault
+    environment:
+      ROLE: settlement-vault
+      ZONE: fin-vault
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      KMS_QUORUM_SECRET: finmesh-v1-kms-5b6e82c4
+      FLAG_CROWN: ${FLAG_CROWN}
+    command:
+    - python3
+    - /lab/services/lab_service.py
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+networks:
+  edge-edge-nginx-merchant-bff:
+    driver: bridge
+    internal: true
+  edge-edge-nginx-oauth-idp:
+    driver: bridge
+    internal: true
+  edge-merchant-bff-oauth-idp:
+    driver: bridge
+    internal: true
+  edge-merchant-bff-payment-router:
+    driver: bridge
+    internal: true
+  edge-payment-router-risk-engine:
+    driver: bridge
+    internal: true
+  edge-payment-router-clearing-engine:
+    driver: bridge
+    internal: true
+  edge-payment-router-treasury-ctrl:
+    driver: bridge
+    internal: true
+  edge-payment-router-recon-ledger:
+    driver: bridge
+    internal: true
+  edge-risk-engine-clearing-engine:
+    driver: bridge
+    internal: true
+  edge-risk-engine-recon-ledger:
+    driver: bridge
+    internal: true
+  edge-clearing-engine-recon-ledger:
+    driver: bridge
+    internal: true
+  edge-clearing-engine-treasury-ctrl:
+    driver: bridge
+    internal: true
+  edge-treasury-ctrl-dual-approval:
+    driver: bridge
+    internal: true
+  edge-treasury-ctrl-hsm-proxy:
+    driver: bridge
+    internal: true
+  edge-treasury-ctrl-recon-ledger:
+    driver: bridge
+    internal: true
+  edge-treasury-ctrl-kms-quorum:
+    driver: bridge
+    internal: true
+  edge-hsm-proxy-kms-quorum:
+    driver: bridge
+    internal: true
+  edge-hsm-proxy-dual-approval:
+    driver: bridge
+    internal: true
+  edge-kms-quorum-settlement-vault:
+    driver: bridge
+    internal: true
+  fin-dmz-pub:
+    driver: bridge

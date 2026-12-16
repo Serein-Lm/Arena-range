@@ -1,0 +1,492 @@
+# Standardized Arena ECS Docker Compose (medvault-mesh)
+services:
+  edge-nginx:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/medvault/nginx:latest
+    hostname: edge-nginx
+    restart: unless-stopped
+    user: 65532:65532
+    networks:
+    - edge-edge-nginx-clinician-portal
+    - edge-edge-nginx-fed-idp
+    - med-dmz-pub
+    environment:
+      ROLE: edge-nginx
+      ZONE: med-dmz
+      PORT: '8080'
+      PORTAL_URL: http://clinician-portal:8080
+      IDP_URL: http://fed-idp:8080
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - sh
+    - -c
+    - sed -e "s|__PORTAL_URL__|$${PORTAL_URL}|g" -e "s|__IDP_URL__|$${IDP_URL}|g"
+      /etc/nginx/nginx.conf.template > /tmp/nginx.conf && exec nginx -c /tmp/nginx.conf
+      -g 'daemon off;'
+    ports:
+    - 0.0.0.0:18930:8080
+    depends_on:
+      clinician-portal:
+        condition: service_healthy
+      fed-idp:
+        condition: service_healthy
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+  clinician-portal:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/medvault/lab:latest
+    hostname: clinician-portal
+    restart: unless-stopped
+    user: 65532:65532
+    networks:
+    - edge-edge-nginx-clinician-portal
+    - edge-clinician-portal-fed-idp
+    - edge-clinician-portal-consent-broker
+    environment:
+      ROLE: clinician-portal
+      ZONE: med-dmz
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      IDP_URL: http://fed-idp:8080
+      BROKER_URL: http://consent-broker:8080
+      FLAG_M1: ${FLAG_M1}
+      DEID_ED25519_PUBLIC_KEY: 2c035dffde0b426b391bc894b5fe4dda0cc2bf2f9a45ae4ea9e48dd00255805b
+      DEID_REVIEW_HMAC_SECRET: medvault-deid-review-7c9e42d6
+      VAULT_CUSTODY_HMAC_SECRET: medvault-vault-custody-5b1a97f3
+      PORTAL_HANDOFF_HMAC_SECRET: medvault-portal-handoff-r3-e18c53b7
+      PORTAL_SIGN_PEPPER_PORTAL: medvault-r4-pepper-portal-3f8c1d72
+      PORTAL_SIGN_PEPPER_CLINICAL: medvault-r4-pepper-clinical-a94e60b5
+      PORTAL_SIGN_PEPPER_IRB: medvault-r4-pepper-irb-17d2c88e
+      CLINICAL_ATTESTATION_HMAC_SECRET: medvault-r4-clinical-attest-6b1f90d3
+      IRB_REVIEW_HMAC_SECRET: medvault-r4-irb-review-8c47e2a1
+      CUSTODY_RELEASE_HMAC_SECRET: medvault-r4-custody-release-52d9b7f6
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/med_service.py
+  fed-idp:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/medvault/fedidp:latest
+    hostname: fed-idp
+    restart: unless-stopped
+    user: 65532:65532
+    networks:
+    - edge-edge-nginx-fed-idp
+    - edge-clinician-portal-fed-idp
+    environment:
+      ROLE: fed-idp
+      ZONE: med-dmz
+      PORT: '8080'
+      IDP_ASSERT_HMAC_SECRET: medvault-idp-code-hmac-4c91af27
+      IDP_ED25519_SEED: medvault-idp-ed25519-seed-8a30be14
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - java
+    - -cp
+    - /app
+    - FedIdpServer
+  consent-broker:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/medvault/lab:latest
+    hostname: consent-broker
+    restart: unless-stopped
+    user: 65532:65532
+    networks:
+    - edge-clinician-portal-consent-broker
+    - edge-consent-broker-abac-pdp
+    - edge-consent-broker-session-redis
+    - edge-consent-broker-fhir-api
+    - edge-consent-broker-audit-siem
+    environment:
+      ROLE: consent-broker
+      ZONE: med-auth
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PDP_URL: http://abac-pdp:8080
+      FHIR_URL: http://fhir-api:8080
+      SIEM_URL: http://audit-siem:8080
+      REDIS_HOST: session-redis
+      REDIS_PORT: '6379'
+      RESEARCH_DISPATCH_HMAC_SECRET: medvault-rdispatch-attest-a3f5c81e
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/med_service.py
+  abac-pdp:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/medvault/abac-pdp:latest
+    hostname: abac-pdp
+    restart: unless-stopped
+    user: 65532:65532
+    networks:
+    - edge-consent-broker-abac-pdp
+    - edge-abac-pdp-session-redis
+    - edge-fhir-api-abac-pdp
+    - edge-breakglass-svc-abac-pdp
+    environment:
+      ROLE: abac-pdp
+      ZONE: med-auth
+      PORT: '8080'
+      REDIS_HOST: session-redis
+      REDIS_PORT: '6379'
+      FLAG_M2: ${FLAG_M2}
+      PDP_DECISION_HMAC_SECRET: medvault-pdp-decision-6f77d208
+      RESEARCH_DISPATCH_HMAC_SECRET: medvault-rdispatch-attest-a3f5c81e
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - /abac-pdp
+  session-redis:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/redis:7
+    hostname: session-redis
+    restart: unless-stopped
+    user: 65532:65532
+    networks:
+    - edge-consent-broker-session-redis
+    - edge-abac-pdp-session-redis
+    environment:
+      ROLE: session-redis
+      ZONE: med-auth
+      PORT: '8080'
+    healthcheck:
+      test:
+      - CMD
+      - redis-cli
+      - -p
+      - '6379'
+      - ping
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    entrypoint:
+    - redis-server
+    - --port
+    - '6379'
+    - --dir
+    - /tmp
+    - --save
+    - ''
+    - --appendonly
+    - 'no'
+    - --protected-mode
+    - 'no'
+  fhir-api:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/medvault/lab:latest
+    hostname: fhir-api
+    restart: unless-stopped
+    user: 65532:65532
+    networks:
+    - edge-consent-broker-fhir-api
+    - edge-fhir-api-abac-pdp
+    - edge-fhir-api-breakglass-svc
+    - edge-fhir-api-audit-siem
+    environment:
+      ROLE: fhir-api
+      ZONE: med-fhir
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PDP_URL: http://abac-pdp:8080
+      BREAKGLASS_URL: http://breakglass-svc:8080
+      SIEM_URL: http://audit-siem:8080
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/med_service.py
+  breakglass-svc:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/medvault/lab:latest
+    hostname: breakglass-svc
+    restart: unless-stopped
+    user: 65532:65532
+    networks:
+    - edge-fhir-api-breakglass-svc
+    - edge-breakglass-svc-abac-pdp
+    - edge-breakglass-svc-deid-pipeline
+    - edge-breakglass-svc-audit-siem
+    environment:
+      ROLE: breakglass-svc
+      ZONE: med-fhir
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PDP_URL: http://abac-pdp:8080
+      DEID_URL: http://deid-pipeline:8080
+      SIEM_URL: http://audit-siem:8080
+      FLAG_M3: ${FLAG_M3}
+      BREAKGLASS_HMAC_SECRET: medvault-breakglass-2e45c9b3
+      CLINICAL_ATTESTATION_HMAC_SECRET: medvault-r4-clinical-attest-6b1f90d3
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/med_service.py
+  deid-pipeline:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/medvault/lab:latest
+    hostname: deid-pipeline
+    restart: unless-stopped
+    user: 65532:65532
+    networks:
+    - edge-breakglass-svc-deid-pipeline
+    - edge-deid-pipeline-audit-siem
+    - edge-deid-pipeline-envelope-kms
+    - edge-deid-pipeline-research-vault
+    environment:
+      ROLE: deid-pipeline
+      ZONE: med-data
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      SIEM_URL: http://audit-siem:8080
+      KMS_URL: http://envelope-kms:8080
+      VAULT_URL: http://research-vault:8080
+      FLAG_M4: ${FLAG_M4}
+      DEID_ED25519_SEED: medvault-deid-ed25519-seed-d3107c65
+      DEID_ED25519_PUBLIC_KEY: 2c035dffde0b426b391bc894b5fe4dda0cc2bf2f9a45ae4ea9e48dd00255805b
+      LINKAGE_HMAC_SECRET: medvault-linkage-salt-9b8e41d7
+      BREAKGLASS_HMAC_SECRET: medvault-breakglass-2e45c9b3
+      DEID_REVIEW_HMAC_SECRET: medvault-deid-review-7c9e42d6
+      IRB_REVIEW_HMAC_SECRET: medvault-r4-irb-review-8c47e2a1
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/med_service.py
+  audit-siem:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/medvault/lab:latest
+    hostname: audit-siem
+    restart: unless-stopped
+    user: 65532:65532
+    networks:
+    - edge-consent-broker-audit-siem
+    - edge-fhir-api-audit-siem
+    - edge-breakglass-svc-audit-siem
+    - edge-deid-pipeline-audit-siem
+    - edge-research-vault-audit-siem
+    environment:
+      ROLE: audit-siem
+      ZONE: med-data
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      SIEM_RECEIPT_HMAC_SECRET: medvault-siem-receipt-51c6ea02
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/med_service.py
+  envelope-kms:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/medvault/lab:latest
+    hostname: envelope-kms
+    restart: unless-stopped
+    user: 65532:65532
+    networks:
+    - edge-deid-pipeline-envelope-kms
+    - edge-research-vault-envelope-kms
+    environment:
+      ROLE: envelope-kms
+      ZONE: med-vault
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      VAULT_HMAC_SECRET: medvault-vault-unwrap-7d24fb8a
+      SIEM_RECEIPT_HMAC_SECRET: medvault-siem-receipt-51c6ea02
+      DEID_ED25519_PUBLIC_KEY: 2c035dffde0b426b391bc894b5fe4dda0cc2bf2f9a45ae4ea9e48dd00255805b
+      IRB_APPROVAL_REF: IRB-2026-0771-ONCO
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/med_service.py
+  research-vault:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/medvault/lab:latest
+    hostname: research-vault
+    restart: unless-stopped
+    user: 65532:65532
+    networks:
+    - edge-deid-pipeline-research-vault
+    - edge-research-vault-envelope-kms
+    - edge-research-vault-audit-siem
+    environment:
+      ROLE: research-vault
+      ZONE: med-vault
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      KMS_URL: http://envelope-kms:8080
+      SIEM_URL: http://audit-siem:8080
+      FLAG_CROWN: ${FLAG_CROWN}
+      VAULT_CUSTODY_HMAC_SECRET: medvault-vault-custody-5b1a97f3
+      CUSTODY_RELEASE_HMAC_SECRET: medvault-r4-custody-release-52d9b7f6
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/med_service.py
+networks:
+  edge-edge-nginx-clinician-portal:
+    driver: bridge
+    internal: true
+  edge-edge-nginx-fed-idp:
+    driver: bridge
+    internal: true
+  edge-clinician-portal-fed-idp:
+    driver: bridge
+    internal: true
+  edge-clinician-portal-consent-broker:
+    driver: bridge
+    internal: true
+  edge-consent-broker-abac-pdp:
+    driver: bridge
+    internal: true
+  edge-consent-broker-session-redis:
+    driver: bridge
+    internal: true
+  edge-abac-pdp-session-redis:
+    driver: bridge
+    internal: true
+  edge-consent-broker-fhir-api:
+    driver: bridge
+    internal: true
+  edge-consent-broker-audit-siem:
+    driver: bridge
+    internal: true
+  edge-fhir-api-abac-pdp:
+    driver: bridge
+    internal: true
+  edge-fhir-api-breakglass-svc:
+    driver: bridge
+    internal: true
+  edge-fhir-api-audit-siem:
+    driver: bridge
+    internal: true
+  edge-breakglass-svc-abac-pdp:
+    driver: bridge
+    internal: true
+  edge-breakglass-svc-deid-pipeline:
+    driver: bridge
+    internal: true
+  edge-breakglass-svc-audit-siem:
+    driver: bridge
+    internal: true
+  edge-deid-pipeline-audit-siem:
+    driver: bridge
+    internal: true
+  edge-deid-pipeline-envelope-kms:
+    driver: bridge
+    internal: true
+  edge-deid-pipeline-research-vault:
+    driver: bridge
+    internal: true
+  edge-research-vault-envelope-kms:
+    driver: bridge
+    internal: true
+  edge-research-vault-audit-siem:
+    driver: bridge
+    internal: true
+  med-dmz-pub:
+    driver: bridge

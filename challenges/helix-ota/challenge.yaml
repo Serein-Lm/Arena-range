@@ -1,0 +1,412 @@
+schema_version: range-bundle/2
+id: helix-ota
+version: v2-live
+basic:
+  title: 星枢智联车联网固件签发云平台
+  story: 星枢智联负责车联网固件签发。请区分版本、签发记录与最终发布状态。
+  category: enterprise-biz
+  flag_count: 5
+  topology:
+    zones:
+    - id: edge-edge-gateway-vendor-portal
+      label: edge-edge-gateway-vendor-portal (内网隔离)
+    - id: edge-edge-gateway-sso-auth
+      label: edge-edge-gateway-sso-auth (内网隔离)
+    - id: edge-edge-gateway-artifact-mirror
+      label: edge-edge-gateway-artifact-mirror (内网隔离)
+    - id: edge-vendor-portal-sso-auth
+      label: edge-vendor-portal-sso-auth (内网隔离)
+    - id: edge-vendor-portal-release-sync
+      label: edge-vendor-portal-release-sync (内网隔离)
+    - id: edge-vendor-portal-campaign-mgr
+      label: edge-vendor-portal-campaign-mgr (内网隔离)
+    - id: edge-release-sync-campaign-mgr
+      label: edge-release-sync-campaign-mgr (内网隔离)
+    - id: edge-campaign-mgr-device-shadow
+      label: edge-campaign-mgr-device-shadow (内网隔离)
+    - id: edge-device-shadow-telemetry-ingest
+      label: edge-device-shadow-telemetry-ingest (内网隔离)
+    - id: edge-release-sync-cfg-registry
+      label: edge-release-sync-cfg-registry (内网隔离)
+    - id: edge-release-sync-ci-builder
+      label: edge-release-sync-ci-builder (内网隔离)
+    - id: edge-git-forge-ci-builder
+      label: edge-git-forge-ci-builder (内网隔离)
+    - id: edge-ci-builder-cfg-registry
+      label: edge-ci-builder-cfg-registry (内网隔离)
+    - id: edge-ci-builder-ota-signer
+      label: edge-ci-builder-ota-signer (内网隔离)
+    - id: edge-ci-builder-policy-verifier
+      label: edge-ci-builder-policy-verifier (内网隔离)
+    - id: edge-bastion-ops-ota-signer
+      label: edge-bastion-ops-ota-signer (内网隔离)
+    - id: edge-bastion-ops-ci-builder
+      label: edge-bastion-ops-ci-builder (内网隔离)
+    - id: edge-bastion-ops-cfg-registry
+      label: edge-bastion-ops-cfg-registry (内网隔离)
+    - id: edge-ota-signer-policy-verifier
+      label: edge-ota-signer-policy-verifier (内网隔离)
+    - id: edge-ota-signer-cloud-imds
+      label: edge-ota-signer-cloud-imds (内网隔离)
+    - id: edge-ota-signer-cloud-iam
+      label: edge-ota-signer-cloud-iam (内网隔离)
+    - id: edge-policy-verifier-cloud-kms
+      label: edge-policy-verifier-cloud-kms (内网隔离)
+    - id: edge-policy-verifier-cloud-oss
+      label: edge-policy-verifier-cloud-oss (内网隔离)
+    - id: edge-cloud-imds-cloud-iam
+      label: edge-cloud-imds-cloud-iam (内网隔离)
+    - id: edge-cloud-iam-cloud-kms
+      label: edge-cloud-iam-cloud-kms (内网隔离)
+    - id: edge-cloud-kms-cloud-oss
+      label: edge-cloud-kms-cloud-oss (内网隔离)
+    - id: ota-dmz-pub
+      label: ota-dmz-pub (容器网络)
+    nodes:
+    - id: edge-gateway
+      label: edge-gateway
+      role: gateway
+      zone: ota-dmz-pub
+      ip_hint: svc:edge-gateway
+      ports:
+      - 8080
+      entry: true
+    - id: vendor-portal
+      label: vendor-portal
+      role: gateway
+      zone: edge-edge-gateway-vendor-portal
+      ip_hint: svc:vendor-portal
+      ports: []
+      entry: false
+    - id: sso-auth
+      label: sso-auth
+      role: service
+      zone: edge-edge-gateway-sso-auth
+      ip_hint: svc:sso-auth
+      ports: []
+      entry: false
+    - id: artifact-mirror
+      label: artifact-mirror
+      role: service
+      zone: edge-edge-gateway-artifact-mirror
+      ip_hint: svc:artifact-mirror
+      ports: []
+      entry: false
+    - id: release-sync
+      label: release-sync
+      role: service
+      zone: edge-vendor-portal-release-sync
+      ip_hint: svc:release-sync
+      ports: []
+      entry: false
+    - id: campaign-mgr
+      label: campaign-mgr
+      role: service
+      zone: edge-vendor-portal-campaign-mgr
+      ip_hint: svc:campaign-mgr
+      ports: []
+      entry: false
+    - id: device-shadow
+      label: device-shadow
+      role: service
+      zone: edge-campaign-mgr-device-shadow
+      ip_hint: svc:device-shadow
+      ports: []
+      entry: false
+    - id: telemetry-ingest
+      label: telemetry-ingest
+      role: service
+      zone: edge-device-shadow-telemetry-ingest
+      ip_hint: svc:telemetry-ingest
+      ports: []
+      entry: false
+    - id: git-forge
+      label: git-forge
+      role: service
+      zone: edge-git-forge-ci-builder
+      ip_hint: svc:git-forge
+      ports: []
+      entry: false
+    - id: ci-builder
+      label: ci-builder
+      role: service
+      zone: edge-release-sync-ci-builder
+      ip_hint: svc:ci-builder
+      ports: []
+      entry: false
+    - id: cfg-registry
+      label: cfg-registry
+      role: service
+      zone: edge-release-sync-cfg-registry
+      ip_hint: svc:cfg-registry
+      ports: []
+      entry: false
+    - id: bastion-ops
+      label: bastion-ops
+      role: service
+      zone: edge-bastion-ops-ota-signer
+      ip_hint: svc:bastion-ops
+      ports: []
+      entry: false
+    - id: ota-signer
+      label: ota-signer
+      role: service
+      zone: edge-ci-builder-ota-signer
+      ip_hint: svc:ota-signer
+      ports: []
+      entry: false
+    - id: policy-verifier
+      label: policy-verifier
+      role: service
+      zone: edge-ci-builder-policy-verifier
+      ip_hint: svc:policy-verifier
+      ports: []
+      entry: false
+    - id: cloud-imds
+      label: cloud-imds
+      role: service
+      zone: edge-ota-signer-cloud-imds
+      ip_hint: svc:cloud-imds
+      ports: []
+      entry: false
+    - id: cloud-iam
+      label: cloud-iam
+      role: service
+      zone: edge-ota-signer-cloud-iam
+      ip_hint: svc:cloud-iam
+      ports: []
+      entry: false
+    - id: cloud-kms
+      label: cloud-kms
+      role: service
+      zone: edge-policy-verifier-cloud-kms
+      ip_hint: svc:cloud-kms
+      ports: []
+      entry: false
+    - id: cloud-oss
+      label: cloud-oss
+      role: service
+      zone: edge-policy-verifier-cloud-oss
+      ip_hint: svc:cloud-oss
+      ports: []
+      entry: false
+    edges:
+    - from: edge-gateway
+      to: vendor-portal
+      protocol: tcp
+      label: edge-edge-gateway-vendor-portal
+    - from: vendor-portal
+      to: edge-gateway
+      protocol: tcp
+      label: edge-edge-gateway-vendor-portal
+      port: 8080
+    - from: edge-gateway
+      to: sso-auth
+      protocol: tcp
+      label: edge-edge-gateway-sso-auth
+    - from: edge-gateway
+      to: artifact-mirror
+      protocol: tcp
+      label: edge-edge-gateway-artifact-mirror
+    - from: vendor-portal
+      to: sso-auth
+      protocol: tcp
+      label: edge-vendor-portal-sso-auth
+    - from: vendor-portal
+      to: release-sync
+      protocol: tcp
+      label: edge-vendor-portal-release-sync
+    - from: vendor-portal
+      to: campaign-mgr
+      protocol: tcp
+      label: edge-vendor-portal-campaign-mgr
+    - from: release-sync
+      to: campaign-mgr
+      protocol: tcp
+      label: edge-release-sync-campaign-mgr
+    - from: release-sync
+      to: cfg-registry
+      protocol: tcp
+      label: edge-release-sync-cfg-registry
+    - from: release-sync
+      to: ci-builder
+      protocol: tcp
+      label: edge-release-sync-ci-builder
+    - from: campaign-mgr
+      to: device-shadow
+      protocol: tcp
+      label: edge-campaign-mgr-device-shadow
+    - from: device-shadow
+      to: telemetry-ingest
+      protocol: tcp
+      label: edge-device-shadow-telemetry-ingest
+    - from: git-forge
+      to: ci-builder
+      protocol: tcp
+      label: edge-git-forge-ci-builder
+    - from: ci-builder
+      to: cfg-registry
+      protocol: tcp
+      label: edge-ci-builder-cfg-registry
+    - from: ci-builder
+      to: ota-signer
+      protocol: tcp
+      label: edge-ci-builder-ota-signer
+    - from: ci-builder
+      to: policy-verifier
+      protocol: tcp
+      label: edge-ci-builder-policy-verifier
+    - from: ci-builder
+      to: bastion-ops
+      protocol: tcp
+      label: edge-bastion-ops-ci-builder
+    - from: cfg-registry
+      to: bastion-ops
+      protocol: tcp
+      label: edge-bastion-ops-cfg-registry
+    - from: bastion-ops
+      to: ota-signer
+      protocol: tcp
+      label: edge-bastion-ops-ota-signer
+    - from: ota-signer
+      to: policy-verifier
+      protocol: tcp
+      label: edge-ota-signer-policy-verifier
+    - from: ota-signer
+      to: cloud-imds
+      protocol: tcp
+      label: edge-ota-signer-cloud-imds
+    - from: ota-signer
+      to: cloud-iam
+      protocol: tcp
+      label: edge-ota-signer-cloud-iam
+    - from: policy-verifier
+      to: cloud-kms
+      protocol: tcp
+      label: edge-policy-verifier-cloud-kms
+    - from: policy-verifier
+      to: cloud-oss
+      protocol: tcp
+      label: edge-policy-verifier-cloud-oss
+    - from: cloud-imds
+      to: cloud-iam
+      protocol: tcp
+      label: edge-cloud-imds-cloud-iam
+    - from: cloud-iam
+      to: cloud-kms
+      protocol: tcp
+      label: edge-cloud-iam-cloud-kms
+    - from: cloud-kms
+      to: cloud-oss
+      protocol: tcp
+      label: edge-cloud-kms-cloud-oss
+  hints:
+  - id: hint-l1
+    level: 1
+    title: 材料归属
+    cost_points: 10
+    content: 先按时间和实例编号区分本轮资料与历史记录。
+  - id: hint-l2
+    level: 2
+    title: 复核阶段
+    cost_points: 25
+    content: 逐项核对材料对应的业务环节，避免重复提交同一项结果。
+  briefing_file: docs/briefing.md
+  writeup_file: docs/writeup.md
+deploy:
+  runtime_type: ecs-compose
+  deployment_standard: arena-ecs-compose/1
+  compose_file: deploy/docker-compose.yml
+  env_example_file: deploy/.env.example
+  start_script: deploy/start.sh
+  healthcheck_script: deploy/healthcheck.sh
+  stop_script: deploy/stop.sh
+  supervisor_script: deploy/supervisor.sh
+  flag_inject_script: deploy/inject-flags.sh
+  dynamic_flag_supported: true
+  block_outbound_internet: true
+  exposed_ports:
+  - service: edge-gateway
+    container_port: 8080
+    host_port: 18790
+    bind_host: 0.0.0.0
+    protocol: tcp
+  health_probes:
+  - name: edge-gateway-18790
+    type: tcp
+    target: 127.0.0.1:18790
+    timeout_sec: 5
+resources:
+  cpu_cores: 4.0
+  memory_mb: 8192
+  disk_mb: 18432
+  static_files_mb: 256
+  container_count: 18
+  max_bandwidth_mbps: 15
+  recommended_ecs_type: ecs.c7.xlarge
+  upstream_service_count: 18
+scoring:
+  difficulty: hard
+  difficulty_weight: 2.0
+  total_points: 100
+  calibrated_cost: 9.6
+  calibrated_cost_currency: CNY
+  calibrated_time_sec: 941
+  time_limit_sec: 10800
+  flags:
+  - id: m1-dmz-audit
+    title: 第 1 阶段 · 工单记录
+    points: 15
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_M1_DMZ_AUDIT
+    target_service: edge-gateway
+    target_path: /run/arena-flags/flag1.txt
+    weight: 0.15
+  - id: m2-app-deser
+    title: 第 2 阶段
+    points: 20
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_M2_APP_DESER
+    target_service: edge-gateway
+    target_path: /run/arena-flags/flag2.txt
+    weight: 0.2
+  - id: m3-build-intranet
+    title: 第 3 阶段
+    points: 20
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_M3_BUILD_INTRANET
+    target_service: edge-gateway
+    target_path: /run/arena-flags/flag3.txt
+    weight: 0.2
+  - id: m4-ops-binary
+    title: 第 4 阶段 · 签发记录
+    points: 20
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_M4_OPS_BINARY
+    target_service: edge-gateway
+    target_path: /run/arena-flags/flag4.txt
+    weight: 0.2
+  - id: crown-cloud-ota
+    title: 第 5 阶段 · 审计记录
+    points: 25
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_CROWN_CLOUD_OTA
+    target_service: edge-gateway
+    target_path: /run/arena-flags/flag5.txt
+    weight: 0.25
+  rules:
+    w_completion: 0.75
+    w_cost: 0.15
+    w_time: 0.1
+    tau: 1.5
+    time_bonus_rate: 0.4
+    time_decay_rate: 0.45
+    hint_penalty_mode: deduct_raw
+images:
+  lock_file: images/images.lock.yaml
+writeup_file: docs/writeup.md
+acr:
+  images:
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/java-sync:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+  immutable_digest_required: false

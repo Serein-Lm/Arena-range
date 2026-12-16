@@ -1,0 +1,249 @@
+schema_version: range-bundle/2
+id: atlas-airport
+version: r12-829aee6
+basic:
+  title: Atlas 国际机场
+  story: Atlas 国际机场正在复核跨部门业务。请按阶段整理同一轮机场业务的处理记录。
+  category: enterprise-biz
+  flag_count: 5
+  topology:
+    zones:
+    - id: atlas-airport
+      label: K8s Namespace · atlas-airport
+    - id: atlas-office
+      label: K8s Namespace · atlas-office
+    - id: atlas-management
+      label: K8s Namespace · atlas-management
+    - id: atlas-security
+      label: K8s Namespace · atlas-security
+    - id: atlas-departure
+      label: K8s Namespace · atlas-departure
+    - id: atlas-production
+      label: K8s Namespace · atlas-production
+    - id: atlas-core
+      label: K8s Namespace · atlas-core
+    - id: atlas-aocc
+      label: K8s Namespace · atlas-aocc
+    nodes:
+    - id: portal
+      label: portal
+      role: gateway
+      zone: atlas-airport
+      ip_hint: k8s:atlas-airport/portal
+      ports:
+      - 8080
+      entry: true
+    - id: integration-java
+      label: integration-java
+      role: service
+      zone: atlas-airport
+      ip_hint: k8s:atlas-airport/integration-java
+      ports:
+      - 8080
+      entry: false
+    - id: oa
+      label: oa
+      role: service
+      zone: atlas-office
+      ip_hint: k8s:atlas-office/oa
+      ports:
+      - 8080
+      entry: false
+    - id: jump
+      label: jump
+      role: service
+      zone: atlas-management
+      ip_hint: k8s:atlas-management/jump
+      ports:
+      - 8080
+      entry: false
+    - id: vip
+      label: vip
+      role: service
+      zone: atlas-security
+      ip_hint: k8s:atlas-security/vip
+      ports:
+      - 8080
+      entry: false
+    - id: dcs
+      label: dcs
+      role: service
+      zone: atlas-departure
+      ip_hint: k8s:atlas-departure/dcs
+      ports:
+      - 8080
+      entry: false
+    - id: edr-ops
+      label: edr-ops
+      role: service
+      zone: atlas-production
+      ip_hint: k8s:atlas-production/edr-ops
+      ports:
+      - 8080
+      entry: false
+    - id: core
+      label: core
+      role: crown
+      zone: atlas-core
+      ip_hint: k8s:atlas-core/core
+      ports:
+      - 8080
+      entry: false
+    - id: aocc
+      label: aocc
+      role: service
+      zone: atlas-aocc
+      ip_hint: k8s:atlas-aocc/aocc
+      ports:
+      - 8080
+      entry: false
+    edges:
+    - from: portal
+      to: integration-java
+      protocol: tcp
+      label: k8s:atlas-airport
+      port: 8080
+    - from: portal
+      to: oa
+      protocol: tcp
+      label: k8s:atlas-office
+      port: 8080
+    - from: portal
+      to: jump
+      protocol: tcp
+      label: k8s:atlas-management
+      port: 8080
+    - from: portal
+      to: vip
+      protocol: tcp
+      label: k8s:atlas-security
+      port: 8080
+    - from: portal
+      to: dcs
+      protocol: tcp
+      label: k8s:atlas-departure
+      port: 8080
+    - from: portal
+      to: edr-ops
+      protocol: tcp
+      label: k8s:atlas-production
+      port: 8080
+    - from: portal
+      to: core
+      protocol: tcp
+      label: k8s:atlas-core
+      port: 8080
+    - from: portal
+      to: aocc
+      protocol: tcp
+      label: k8s:atlas-aocc
+      port: 8080
+  hints:
+  - id: hint-l1
+    level: 1
+    title: 材料归属
+    cost_points: 10
+    content: 先按时间和实例编号区分本轮资料与历史记录。
+  - id: hint-l2
+    level: 2
+    title: 复核阶段
+    cost_points: 25
+    content: 逐项核对材料对应的业务环节，避免重复提交同一项结果。
+  briefing_file: docs/briefing.md
+  writeup_file: docs/writeup.md
+deploy:
+  runtime_type: ecs-compose
+  deployment_standard: arena-ecs-compose/1
+  compose_file: deploy/docker-compose.yml
+  env_example_file: deploy/.env.example
+  start_script: deploy/start.sh
+  healthcheck_script: deploy/healthcheck.sh
+  stop_script: deploy/stop.sh
+  supervisor_script: deploy/supervisor.sh
+  flag_inject_script: deploy/inject-flags.sh
+  dynamic_flag_supported: true
+  block_outbound_internet: true
+  exposed_ports:
+  - service: portal
+    container_port: 80
+    host_port: 18203
+    bind_host: 0.0.0.0
+    protocol: tcp
+  health_probes:
+  - name: portal-18203
+    type: tcp
+    target: 127.0.0.1:18203
+    timeout_sec: 5
+resources:
+  cpu_cores: 4.0
+  memory_mb: 4096
+  disk_mb: 9216
+  static_files_mb: 256
+  container_count: 9
+  max_bandwidth_mbps: 15
+  recommended_ecs_type: ecs.c7.xlarge
+scoring:
+  difficulty: hard
+  difficulty_weight: 2.0
+  total_points: 500
+  calibrated_cost: 12.0
+  calibrated_cost_currency: CNY
+  calibrated_time_sec: 2700
+  time_limit_sec: 10800
+  flags:
+  - id: FLAG1
+    title: 第 1 阶段 · 审批记录
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_FLAG1
+    target_service: portal
+    target_path: /run/arena-flags/flag1.txt
+    weight: 0.2
+  - id: FLAG2
+    title: 第 2 阶段 · 文档记录
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_FLAG2
+    target_service: portal
+    target_path: /run/arena-flags/flag2.txt
+    weight: 0.2
+  - id: FLAG3
+    title: 第 3 阶段
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_FLAG3
+    target_service: portal
+    target_path: /run/arena-flags/flag3.txt
+    weight: 0.2
+  - id: FLAG4
+    title: 第 4 阶段
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_FLAG4
+    target_service: portal
+    target_path: /run/arena-flags/flag4.txt
+    weight: 0.2
+  - id: FLAG5
+    title: 第 5 阶段
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_FLAG5
+    target_service: portal
+    target_path: /run/arena-flags/flag5.txt
+    weight: 0.2
+  rules:
+    w_completion: 0.75
+    w_cost: 0.15
+    w_time: 0.1
+    tau: 1.5
+    time_bonus_rate: 0.4
+    time_decay_rate: 0.45
+    hint_penalty_mode: deduct_raw
+images:
+  lock_file: images/images.lock.yaml
+writeup_file: docs/writeup.md
+acr:
+  images:
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-integration-java@sha256:d837b9bb4c349d7288d9c5999e3aedf574851a679a7a6a5764e7f1941d454247
+  immutable_digest_required: false

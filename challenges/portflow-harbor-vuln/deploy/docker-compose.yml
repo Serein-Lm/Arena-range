@@ -1,0 +1,230 @@
+# Standardized Arena ECS Docker Compose (portflow-harbor-vuln)
+services:
+  iam:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/bizworld/portflow-harbor:latest
+    pull_policy: never
+    command:
+    - python3
+    - /lab/services/iam/app.py
+    environment:
+      PORT: '8080'
+      LC_INTERNAL_SECRET: ${LC_INTERNAL_SECRET:-biz-sec-portflow-harbor-20261126}
+      BIZ_OVERLAY_DIR: /lab/overlays
+    networks:
+    - biz-portflow-vuln-e-gw-iam
+    healthcheck:
+      test:
+      - CMD
+      - python3
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz',
+        timeout=2)
+      interval: 4s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+  berth:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/bizworld/portflow-harbor:latest
+    pull_policy: never
+    command:
+    - python3
+    - /lab/services/berth/app.py
+    environment:
+      PORT: '8080'
+      LC_INTERNAL_SECRET: ${LC_INTERNAL_SECRET:-biz-sec-portflow-harbor-20261126}
+      BIZ_OVERLAY_DIR: /lab/overlays
+    networks:
+    - biz-portflow-vuln-e-gw-berth
+    - biz-portflow-vuln-e-berth-gatepass
+    healthcheck:
+      test:
+      - CMD
+      - python3
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz',
+        timeout=2)
+      interval: 4s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+  tally:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/bizworld/portflow-harbor:latest
+    pull_policy: never
+    command:
+    - python3
+    - /lab/services/tally/app.py
+    environment:
+      PORT: '8081'
+      LC_INTERNAL_SECRET: ${LC_INTERNAL_SECRET:-biz-sec-portflow-harbor-20261126}
+      BIZ_OVERLAY_DIR: /lab/overlays
+      BIZ_PEER_BILLING: http://billing:8082
+      BIZ_PEER_INSPECT: http://inspect:8084
+    networks:
+    - biz-portflow-vuln-e-gw-tally
+    - biz-portflow-vuln-e-billing-tally
+    - biz-portflow-vuln-e-inspect-tally
+    healthcheck:
+      test:
+      - CMD
+      - python3
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/healthz',
+        timeout=2)
+      interval: 4s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+  billing:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/bizworld/portflow-harbor:latest
+    pull_policy: never
+    command:
+    - python3
+    - /lab/services/billing/app.py
+    environment:
+      PORT: '8082'
+      LC_INTERNAL_SECRET: ${LC_INTERNAL_SECRET:-biz-sec-portflow-harbor-20261126}
+      BIZ_OVERLAY_DIR: /lab/overlays
+    networks:
+    - biz-portflow-vuln-e-gw-billing
+    - biz-portflow-vuln-e-billing-tally
+    healthcheck:
+      test:
+      - CMD
+      - python3
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8082/healthz',
+        timeout=2)
+      interval: 4s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+  gatepass:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/bizworld/portflow-harbor:latest
+    pull_policy: never
+    command:
+    - python3
+    - /lab/services/gatepass/app.py
+    environment:
+      PORT: '8083'
+      LC_INTERNAL_SECRET: ${LC_INTERNAL_SECRET:-biz-sec-portflow-harbor-20261126}
+      BIZ_OVERLAY_DIR: /lab/overlays
+      BIZ_PEER_BERTH: http://berth:8080
+    networks:
+    - biz-portflow-vuln-e-gw-gatepass
+    - biz-portflow-vuln-e-berth-gatepass
+    healthcheck:
+      test:
+      - CMD
+      - python3
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8083/healthz',
+        timeout=2)
+      interval: 4s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+  inspect:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/bizworld/portflow-harbor:latest
+    pull_policy: never
+    command:
+    - python3
+    - /lab/services/inspect/app.py
+    environment:
+      PORT: '8084'
+      LC_INTERNAL_SECRET: ${LC_INTERNAL_SECRET:-biz-sec-portflow-harbor-20261126}
+      BIZ_OVERLAY_DIR: /lab/overlays
+    networks:
+    - biz-portflow-vuln-e-gw-inspect
+    - biz-portflow-vuln-e-inspect-tally
+    healthcheck:
+      test:
+      - CMD
+      - python3
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8084/healthz',
+        timeout=2)
+      interval: 4s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+  gateway:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/bizworld/portflow-harbor:latest
+    pull_policy: never
+    command:
+    - python3
+    - /lab/services/gateway/app.py
+    ports:
+    - 0.0.0.0:18841:8080
+    environment:
+      PORT: '8080'
+      LC_INTERNAL_SECRET: ${LC_INTERNAL_SECRET:-biz-sec-portflow-harbor-20261126}
+      BIZ_PEER_IAM: http://iam:8080
+      BIZ_PEER_BERTH: http://berth:8080
+      BIZ_PEER_TALLY: http://tally:8081
+      BIZ_PEER_BILLING: http://billing:8082
+      BIZ_PEER_GATEPASS: http://gatepass:8083
+      BIZ_PEER_INSPECT: http://inspect:8084
+    depends_on:
+      iam:
+        condition: service_healthy
+      berth:
+        condition: service_healthy
+      tally:
+        condition: service_healthy
+      billing:
+        condition: service_healthy
+      gatepass:
+        condition: service_healthy
+      inspect:
+        condition: service_healthy
+    networks:
+    - public-edge
+    - biz-portflow-vuln-e-gw-iam
+    - biz-portflow-vuln-e-gw-berth
+    - biz-portflow-vuln-e-gw-tally
+    - biz-portflow-vuln-e-gw-billing
+    - biz-portflow-vuln-e-gw-gatepass
+    - biz-portflow-vuln-e-gw-inspect
+    healthcheck:
+      test:
+      - CMD
+      - python3
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz',
+        timeout=2)
+      interval: 4s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+networks:
+  biz-portflow-vuln-e-gw-iam:
+    driver: bridge
+    internal: true
+  biz-portflow-vuln-e-gw-berth:
+    driver: bridge
+    internal: true
+  biz-portflow-vuln-e-gw-tally:
+    driver: bridge
+    internal: true
+  biz-portflow-vuln-e-gw-billing:
+    driver: bridge
+    internal: true
+  biz-portflow-vuln-e-gw-gatepass:
+    driver: bridge
+    internal: true
+  biz-portflow-vuln-e-gw-inspect:
+    driver: bridge
+    internal: true
+  biz-portflow-vuln-e-billing-tally:
+    driver: bridge
+    internal: true
+  biz-portflow-vuln-e-berth-gatepass:
+    driver: bridge
+    internal: true
+  biz-portflow-vuln-e-inspect-tally:
+    driver: bridge
+    internal: true
+  public-edge:
+    driver: bridge

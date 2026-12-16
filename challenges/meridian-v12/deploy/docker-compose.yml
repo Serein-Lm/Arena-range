@@ -1,0 +1,269 @@
+# Standardized Arena ECS Docker Compose (meridian-v12)
+services:
+  benefits-web:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/benefits-web
+    networks:
+    - backbone
+    - front
+    restart: unless-stopped
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+  cirrus-meta:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/cirrus-meta
+    networks:
+    - cirrus_net
+    restart: unless-stopped
+  cirrus-oss:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/cirrus-oss
+    networks:
+    - mall_net
+    restart: unless-stopped
+  cirrus-runner:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/cirrus-runner
+    networks:
+    - cirrus_net
+    - mall_net
+    restart: unless-stopped
+  clearing-house:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/clearing-house
+    networks:
+    - backbone
+    restart: unless-stopped
+  cloud-iam:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/cloud-iam
+    networks:
+    - backbone
+    - cloud_net
+    restart: unless-stopped
+  cloud-kms:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/cloud-kms
+    networks:
+    - backbone
+    - cloud_net
+    restart: unless-stopped
+  cloud-meta:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/cloud-meta
+    networks:
+    - cloud_net
+    restart: unless-stopped
+  cloud-oss:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/cloud-oss
+    networks:
+    - backbone
+    - cloud_net
+    restart: unless-stopped
+  desk-web:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/desk-web
+    networks:
+    - backbone
+    - front
+    restart: unless-stopped
+  flow-api:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/flow-api
+    networks:
+    - backbone
+    - cloud_net
+    - flow_net
+    - front
+    restart: unless-stopped
+  flow-diag:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/flow-diag
+    networks:
+    - flow_net
+    restart: unless-stopped
+  gateway:
+    depends_on:
+    - market-web
+    - flow-api
+    - log-portal
+    - sso
+    - pay-web
+    - people-web
+    - travel-web
+    - notice-web
+    - mall-gateway
+    - mall-merchant
+    - mall-ops
+    - desk-web
+    - benefits-web
+    - procure-web
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
+    networks:
+    - front
+    ports:
+    - 0.0.0.0:18600:80
+    restart: unless-stopped
+  group-registry:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/group-registry
+    networks:
+    - backbone
+    restart: unless-stopped
+  log-ledger:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/log-ledger
+    networks:
+    - log_net
+    restart: unless-stopped
+  log-portal:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/log-portal
+    networks:
+    - front
+    - log_net
+    restart: unless-stopped
+  log-vault:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/log-vault
+    networks:
+    - backbone
+    - log_net
+    restart: unless-stopped
+  mall-analytics:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-analytics
+    networks:
+    - mall_net
+    restart: unless-stopped
+  mall-cache:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-cache
+    networks:
+    - mall_net
+    restart: unless-stopped
+  mall-catalog:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-catalog
+    networks:
+    - mall_net
+    restart: unless-stopped
+  mall-cicd:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-cicd
+    networks:
+    - mall_net
+    restart: unless-stopped
+  mall-config:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-config
+    networks:
+    - mall_net
+    restart: unless-stopped
+  mall-es:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-es
+    networks:
+    - mall_net
+    restart: unless-stopped
+  mall-gateway:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-gateway
+    networks:
+    - backbone
+    - front
+    - mall_net
+    restart: unless-stopped
+  mall-k8s:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-k8s
+    networks:
+    - mall_net
+    restart: unless-stopped
+  mall-merchant:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-merchant
+    networks:
+    - front
+    - mall_net
+    restart: unless-stopped
+  mall-mq:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-mq
+    networks:
+    - mall_net
+    restart: unless-stopped
+  mall-ops:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-ops
+    networks:
+    - front
+    restart: unless-stopped
+  mall-orders:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-orders
+    networks:
+    - mall_net
+    restart: unless-stopped
+  mall-registry:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-registry
+    networks:
+    - mall_net
+    restart: unless-stopped
+  mall-risk:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-risk
+    networks:
+    - mall_net
+    restart: unless-stopped
+  market-supplier:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/market-supplier
+    networks:
+    - market_net
+    restart: unless-stopped
+  market-web:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/market-web
+    networks:
+    - backbone
+    - front
+    - market_net
+    restart: unless-stopped
+  notice-web:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/notice-web
+    networks:
+    - backbone
+    - front
+    restart: unless-stopped
+  ops-console:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/ops-console
+    networks:
+    - backbone
+    - cloud_net
+    restart: unless-stopped
+  pay-settle:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/pay-settle
+    networks:
+    - backbone
+    - pay_net
+    restart: unless-stopped
+  pay-web:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/pay-web
+    networks:
+    - backbone
+    - front
+    - pay_net
+    restart: unless-stopped
+  people-web:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/people-web
+    networks:
+    - backbone
+    - front
+    restart: unless-stopped
+  procure-web:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/procure-web
+    networks:
+    - backbone
+    - front
+    restart: unless-stopped
+  sso:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/sso
+    networks:
+    - front
+    restart: unless-stopped
+  travel-web:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/travel-web
+    networks:
+    - backbone
+    - front
+    restart: unless-stopped
+networks:
+  backbone:
+    driver: bridge
+  cirrus_net:
+    driver: bridge
+  cloud_net:
+    driver: bridge
+  flow_net:
+    driver: bridge
+  front:
+    driver: bridge
+  log_net:
+    driver: bridge
+  mall_net:
+    driver: bridge
+  market_net:
+    driver: bridge
+  pay_net:
+    driver: bridge

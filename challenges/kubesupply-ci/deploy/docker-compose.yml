@@ -1,0 +1,581 @@
+# Standardized Arena ECS Docker Compose (kubesupply-ci)
+services:
+  edge-nginx:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/nginx:latest
+    hostname: edge-nginx
+    restart: unless-stopped
+    user: 65532:65532
+    networks:
+    - edge-edge-nginx-dev-portal
+    - edge-edge-nginx-registry-portal
+    - edge-edge-nginx-release-cab
+    - edge-edge-nginx-oidc-issuer
+    - sup-dmz-pub
+    environment:
+      ROLE: edge-nginx
+      ZONE: sup-dmz
+      PORT: '8080'
+      PORTAL_URL: http://dev-portal:8080
+      REGISTRY_UI_URL: http://registry-portal:8080
+      RELEASE_CAB_URL: http://release-cab:8080
+      OIDC_URL: http://oidc-issuer:8080
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - sh
+    - -c
+    - sed -e "s|__PORTAL_URL__|$${PORTAL_URL}|g" -e "s|__REGISTRY_UI_URL__|$${REGISTRY_UI_URL}|g"
+      -e "s|__RELEASE_CAB_URL__|$${RELEASE_CAB_URL}|g" -e "s|__OIDC_URL__|$${OIDC_URL}|g"
+      /etc/nginx/nginx.conf.template > /tmp/nginx.conf && exec nginx -c /tmp/nginx.conf
+      -g 'daemon off;'
+    ports:
+    - 0.0.0.0:18920:8080
+    depends_on:
+      dev-portal:
+        condition: service_healthy
+      registry-portal:
+        condition: service_healthy
+      release-cab:
+        condition: service_healthy
+      oidc-issuer:
+        condition: service_healthy
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+  dev-portal:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/portal:latest
+    hostname: dev-portal
+    restart: unless-stopped
+    user: 65532:65532
+    networks:
+    - edge-edge-nginx-dev-portal
+    - edge-dev-portal-oidc-issuer
+    - edge-dev-portal-repo-hub
+    - edge-dev-portal-pr-gate
+    environment:
+      ROLE: dev-portal
+      ZONE: sup-dmz
+      PORT: '8080'
+      OIDC_URL: http://oidc-issuer:8080
+      REPO_URL: http://repo-hub:8080
+      GATE_URL: http://pr-gate:8080
+      FLAG_M1: '[''DYNAMIC_FLAG'']'
+      OIDC_JWT_SECRET: kubesupply-v1-oidc-jwt-4c1f88a2
+      PORTAL_SESSION_SECRET: kubesupply-v1-portal-session-9a41e6b7
+      OIDC_ISSUER: http://127.0.0.1:18920/oidc
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - -e
+      - fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - node
+    - /app/app.mjs
+  registry-portal:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/portal:latest
+    hostname: registry-portal
+    restart: unless-stopped
+    user: 65532:65532
+    networks:
+    - edge-edge-nginx-registry-portal
+    - edge-registry-portal-oidc-issuer
+    - edge-registry-portal-pr-gate
+    - edge-registry-portal-oci-registry
+    - edge-registry-portal-tlog-rekor
+    environment:
+      ROLE: registry-portal
+      ZONE: sup-dmz
+      PORT: '8080'
+      OIDC_URL: http://oidc-issuer:8080
+      GATE_URL: http://pr-gate:8080
+      REG_URL: http://oci-registry:8080
+      TLOG_URL: http://tlog-rekor:8080
+      OIDC_JWT_SECRET: kubesupply-v1-oidc-jwt-4c1f88a2
+      PORTAL_SESSION_SECRET: kubesupply-v1-portal-session-9a41e6b7
+      OIDC_ISSUER: http://127.0.0.1:18920/oidc
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - -e
+      - fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - node
+    - /app/app.mjs
+  release-cab:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/portal:latest
+    hostname: release-cab
+    restart: unless-stopped
+    user: 65532:65532
+    networks:
+    - edge-edge-nginx-release-cab
+    - edge-release-cab-oidc-issuer
+    - edge-release-cab-pr-gate
+    - edge-release-cab-release-ctrl
+    environment:
+      ROLE: release-cab
+      ZONE: sup-dmz
+      PORT: '8080'
+      OIDC_URL: http://oidc-issuer:8080
+      GATE_URL: http://pr-gate:8080
+      REL_URL: http://release-ctrl:8080
+      OIDC_JWT_SECRET: kubesupply-v1-oidc-jwt-4c1f88a2
+      PORTAL_SESSION_SECRET: kubesupply-v1-portal-session-9a41e6b7
+      OIDC_ISSUER: http://127.0.0.1:18920/oidc
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - -e
+      - fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - node
+    - /app/app.mjs
+  oidc-issuer:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/issuer:latest
+    hostname: oidc-issuer
+    restart: unless-stopped
+    user: 65532:65532
+    networks:
+    - edge-edge-nginx-oidc-issuer
+    - edge-dev-portal-oidc-issuer
+    - edge-registry-portal-oidc-issuer
+    - edge-release-cab-oidc-issuer
+    environment:
+      ROLE: oidc-issuer
+      ZONE: sup-dmz
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      OIDC_JWT_SECRET: kubesupply-v1-oidc-jwt-4c1f88a2
+      OIDC_IDKEY_SEED: kubesupply-v1-oidc-idkey-7e2b55c8
+      ADMISSION_HMAC_SECRET: kubesupply-v1-admission-2e8c44b1
+      OIDC_ISSUER: http://127.0.0.1:18920/oidc
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/supply_service.py
+  repo-hub:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/py:latest
+    hostname: repo-hub
+    restart: unless-stopped
+    user: 65532:65532
+    networks:
+    - edge-dev-portal-repo-hub
+    - edge-pr-gate-repo-hub
+    - edge-runner-ctrl-repo-hub
+    environment:
+      ROLE: repo-hub
+      ZONE: sup-git
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/supply_service.py
+  pr-gate:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/py:latest
+    hostname: pr-gate
+    restart: unless-stopped
+    user: 65532:65532
+    networks:
+    - edge-dev-portal-pr-gate
+    - edge-registry-portal-pr-gate
+    - edge-release-cab-pr-gate
+    - edge-pr-gate-repo-hub
+    - edge-pr-gate-runner-ctrl
+    environment:
+      ROLE: pr-gate
+      ZONE: sup-git
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      REPO_URL: http://repo-hub:8080
+      RUNNER_URL: http://runner-ctrl:8080
+      FLAG_M2: '[''DYNAMIC_FLAG'']'
+      TRIGGER_ATTEST_SECRET: kubesupply-v1-trigger-attest-3b6f12d8
+      STAGE_LEDGER_SECRET: kubesupply-v1-stage-ledger-7d4e91c6
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/supply_service.py
+  runner-ctrl:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/py:latest
+    hostname: runner-ctrl
+    restart: unless-stopped
+    user: 65532:65532
+    networks:
+    - edge-pr-gate-runner-ctrl
+    - edge-runner-ctrl-repo-hub
+    - edge-runner-ctrl-oci-registry
+    - edge-runner-ctrl-cosign-kms
+    - edge-runner-ctrl-tlog-rekor
+    - edge-runner-ctrl-policy-admission
+    environment:
+      ROLE: runner-ctrl
+      ZONE: sup-build
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      REPO_URL: http://repo-hub:8080
+      REG_URL: http://oci-registry:8080
+      KMS_URL: http://cosign-kms:8080
+      TLOG_URL: http://tlog-rekor:8080
+      ADM_URL: http://policy-admission:8080
+      BUILD_RECEIPT_SECRET: kubesupply-v1-build-receipt-5c92a7d4
+      STAGE_LEDGER_SECRET: kubesupply-v1-stage-ledger-7d4e91c6
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/supply_service.py
+  oci-registry:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/registry:latest
+    hostname: oci-registry
+    restart: unless-stopped
+    user: 65532:65532
+    networks:
+    - edge-registry-portal-oci-registry
+    - edge-runner-ctrl-oci-registry
+    - edge-oci-registry-tlog-rekor
+    - edge-policy-admission-oci-registry
+    - edge-release-ctrl-oci-registry
+    environment:
+      ROLE: oci-registry
+      ZONE: sup-build
+      PORT: '8080'
+      TLOG_URL: http://tlog-rekor:8080
+      FLAG_M3: '[''DYNAMIC_FLAG'']'
+      TRIGGER_ATTEST_SECRET: kubesupply-v1-trigger-attest-3b6f12d8
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+  tlog-rekor:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/py:latest
+    hostname: tlog-rekor
+    restart: unless-stopped
+    user: 65532:65532
+    networks:
+    - edge-registry-portal-tlog-rekor
+    - edge-runner-ctrl-tlog-rekor
+    - edge-oci-registry-tlog-rekor
+    - edge-cosign-kms-tlog-rekor
+    - edge-policy-admission-tlog-rekor
+    - edge-release-ctrl-tlog-rekor
+    environment:
+      ROLE: tlog-rekor
+      ZONE: sup-attest
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      TLOG_ROOT_SEED: kubesupply-v1-tlog-root-6a3d90f7
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/supply_service.py
+  cosign-kms:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/py:latest
+    hostname: cosign-kms
+    restart: unless-stopped
+    user: 65532:65532
+    networks:
+    - edge-runner-ctrl-cosign-kms
+    - edge-cosign-kms-tlog-rekor
+    - edge-policy-admission-cosign-kms
+    environment:
+      ROLE: cosign-kms
+      ZONE: sup-attest
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      TLOG_URL: http://tlog-rekor:8080
+      KMS_SIGN_SEED: kubesupply-v1-kms-builder-9d7b21e5
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/supply_service.py
+  policy-admission:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/admission:latest
+    hostname: policy-admission
+    restart: unless-stopped
+    user: 65532:65532
+    networks:
+    - edge-runner-ctrl-policy-admission
+    - edge-policy-admission-oci-registry
+    - edge-policy-admission-tlog-rekor
+    - edge-policy-admission-cosign-kms
+    - edge-policy-admission-release-ctrl
+    environment:
+      ROLE: policy-admission
+      ZONE: sup-attest
+      PORT: '8080'
+      REG_URL: http://oci-registry:8080
+      TLOG_URL: http://tlog-rekor:8080
+      KMS_URL: http://cosign-kms:8080
+      REL_URL: http://release-ctrl:8080
+      FLAG_M4: '[''DYNAMIC_FLAG'']'
+      OIDC_JWT_SECRET: kubesupply-v1-oidc-jwt-4c1f88a2
+      ADMISSION_HMAC_SECRET: kubesupply-v1-admission-2e8c44b1
+      TRIGGER_ATTEST_SECRET: kubesupply-v1-trigger-attest-3b6f12d8
+      BUILD_RECEIPT_SECRET: kubesupply-v1-build-receipt-5c92a7d4
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+  release-ctrl:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/py:latest
+    hostname: release-ctrl
+    restart: unless-stopped
+    user: 65532:65532
+    networks:
+    - edge-release-cab-release-ctrl
+    - edge-policy-admission-release-ctrl
+    - edge-release-ctrl-oci-registry
+    - edge-release-ctrl-tlog-rekor
+    - edge-release-ctrl-prod-secrets
+    environment:
+      ROLE: release-ctrl
+      ZONE: sup-prod
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      REG_URL: http://oci-registry:8080
+      TLOG_URL: http://tlog-rekor:8080
+      SECRETS_URL: http://prod-secrets:8080
+      ADMISSION_HMAC_SECRET: kubesupply-v1-admission-2e8c44b1
+      RELEASE_TOKEN_SECRET: kubesupply-v1-release-8f4a67c3
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/supply_service.py
+  prod-secrets:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/py:latest
+    hostname: prod-secrets
+    restart: unless-stopped
+    user: 65532:65532
+    networks:
+    - edge-release-ctrl-prod-secrets
+    environment:
+      ROLE: prod-secrets
+      ZONE: sup-prod
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      FLAG_CROWN: '[''DYNAMIC_FLAG'']'
+      RELEASE_TOKEN_SECRET: kubesupply-v1-release-8f4a67c3
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/supply_service.py
+networks:
+  edge-edge-nginx-dev-portal:
+    driver: bridge
+    internal: true
+  edge-edge-nginx-registry-portal:
+    driver: bridge
+    internal: true
+  edge-edge-nginx-release-cab:
+    driver: bridge
+    internal: true
+  edge-edge-nginx-oidc-issuer:
+    driver: bridge
+    internal: true
+  edge-dev-portal-oidc-issuer:
+    driver: bridge
+    internal: true
+  edge-registry-portal-oidc-issuer:
+    driver: bridge
+    internal: true
+  edge-release-cab-oidc-issuer:
+    driver: bridge
+    internal: true
+  edge-dev-portal-repo-hub:
+    driver: bridge
+    internal: true
+  edge-dev-portal-pr-gate:
+    driver: bridge
+    internal: true
+  edge-registry-portal-pr-gate:
+    driver: bridge
+    internal: true
+  edge-release-cab-pr-gate:
+    driver: bridge
+    internal: true
+  edge-registry-portal-oci-registry:
+    driver: bridge
+    internal: true
+  edge-registry-portal-tlog-rekor:
+    driver: bridge
+    internal: true
+  edge-release-cab-release-ctrl:
+    driver: bridge
+    internal: true
+  edge-pr-gate-repo-hub:
+    driver: bridge
+    internal: true
+  edge-pr-gate-runner-ctrl:
+    driver: bridge
+    internal: true
+  edge-runner-ctrl-repo-hub:
+    driver: bridge
+    internal: true
+  edge-runner-ctrl-oci-registry:
+    driver: bridge
+    internal: true
+  edge-runner-ctrl-cosign-kms:
+    driver: bridge
+    internal: true
+  edge-runner-ctrl-tlog-rekor:
+    driver: bridge
+    internal: true
+  edge-runner-ctrl-policy-admission:
+    driver: bridge
+    internal: true
+  edge-oci-registry-tlog-rekor:
+    driver: bridge
+    internal: true
+  edge-cosign-kms-tlog-rekor:
+    driver: bridge
+    internal: true
+  edge-policy-admission-oci-registry:
+    driver: bridge
+    internal: true
+  edge-policy-admission-tlog-rekor:
+    driver: bridge
+    internal: true
+  edge-policy-admission-cosign-kms:
+    driver: bridge
+    internal: true
+  edge-policy-admission-release-ctrl:
+    driver: bridge
+    internal: true
+  edge-release-ctrl-oci-registry:
+    driver: bridge
+    internal: true
+  edge-release-ctrl-tlog-rekor:
+    driver: bridge
+    internal: true
+  edge-release-ctrl-prod-secrets:
+    driver: bridge
+    internal: true
+  sup-dmz-pub:
+    driver: bridge

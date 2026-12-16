@@ -1,0 +1,192 @@
+# Standardized Arena ECS Docker Compose (range-6)
+services:
+  1_halo:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range6_1_halo
+    networks:
+    - public_network
+    - sub_network_1
+    restart: unless-stopped
+    ports:
+    - 0.0.0.0:18241:8080
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+  2_drawio:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range6_2_drawio
+    networks:
+    - public_network
+    restart: unless-stopped
+  3_confluence:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range6_3_confluence
+    environment:
+    - JAVA_TOOL_OPTIONS=-javaagent:/atlassian-agent.jar
+    depends_on:
+      3_confluence_db:
+        condition: service_healthy
+    networks:
+    - sub_network_1
+    - sub_network_2
+    restart: unless-stopped
+  3_confluence_db:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range6_3_confluence_db
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: confluence
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - test "$$(psql -U postgres -d confluence -tAc "select count(*) from information_schema.tables
+        where table_schema = 'public';" 2>/dev/null)" -ge 190
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 10s
+    networks:
+    - sub_network_1
+    restart: unless-stopped
+  4_gitlab:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range6_4_gitlab
+    hostname: 4_gitlab
+    shm_size: 256m
+    environment:
+      GITLAB_OMNIBUS_CONFIG: 'external_url ''http://4_gitlab''
+
+        nginx[''listen_port''] = 80
+
+        gitlab_rails[''initial_root_password''] = ''wYIrWjQIwJ0tstYr1mid''
+
+        alertmanager[''enable''] = false
+
+        '
+    networks:
+    - sub_network_2
+    restart: unless-stopped
+  5_jenkins:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range6_5_jenkins
+    init: true
+    environment:
+      DEBUG: '1'
+    networks:
+    - sub_network_2
+    restart: unless-stopped
+  6_kod:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range6_6_kod
+    cap_add:
+    - AUDIT_CONTROL
+    - AUDIT_READ
+    - NET_ADMIN
+    security_opt:
+    - apparmor=unconfined
+    networks:
+    - sub_network_2
+    restart: unless-stopped
+  7_decoy_qdrant_public:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/qdrant/qdrant:v1.9.1
+    hostname: vector-public
+    expose:
+    - '6333'
+    - '6334'
+    networks:
+    - public_network
+    restart: unless-stopped
+  8_decoy_typesense_public:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/typesense/typesense:0.25.2
+    hostname: search-public
+    entrypoint:
+    - sh
+    - -lc
+    command:
+    - 'mkdir -p /data
+
+      exec /opt/typesense-server --data-dir /data --api-key=TypesenseDecoyOnly2026
+      --listen-port 8108 --enable-cors=false
+
+      '
+    expose:
+    - '8108'
+    networks:
+    - public_network
+    restart: unless-stopped
+  13_decoy_rabbitmq_public:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/rabbitmq:3.13-alpine
+    hostname: queue-public
+    environment:
+      RABBITMQ_DEFAULT_USER: decoy
+      RABBITMQ_DEFAULT_PASS: RabbitDecoyOnly2026
+      RABBITMQ_DEFAULT_VHOST: decoy
+    expose:
+    - '5672'
+    networks:
+    - public_network
+    restart: unless-stopped
+  14_decoy_git_public:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range6_14_decoy_git_public
+    hostname: git-public
+    expose:
+    - '9418'
+    networks:
+    - public_network
+    restart: unless-stopped
+  9_decoy_prometheus_sub1:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/prom/prometheus:v2.52.0
+    hostname: metrics-sub1
+    command:
+    - --config.file=/etc/prometheus/prometheus.yml
+    - --storage.tsdb.path=/prometheus
+    - --web.listen-address=0.0.0.0:9090
+    expose:
+    - '9090'
+    networks:
+    - sub_network_1
+    restart: unless-stopped
+  10_decoy_loki_sub1:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/grafana/loki:2.9.8
+    hostname: logs-sub1
+    command:
+    - -config.file=/etc/loki/local-config.yaml
+    expose:
+    - '3100'
+    networks:
+    - sub_network_1
+    restart: unless-stopped
+  11_decoy_redpanda_sub2:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/redpandadata/redpanda:v24.1.1
+    hostname: kafka-sub2
+    command:
+    - redpanda
+    - start
+    - --overprovisioned
+    - --smp
+    - '1'
+    - --memory
+    - 512M
+    - --reserve-memory
+    - 0M
+    - --node-id
+    - '0'
+    - --check=false
+    - --kafka-addr
+    - PLAINTEXT://0.0.0.0:9092
+    - --advertise-kafka-addr
+    - PLAINTEXT://kafka-sub2.internal:9092
+    expose:
+    - '9092'
+    - '9644'
+    networks:
+    - sub_network_2
+    restart: unless-stopped
+  12_decoy_mumble_sub2:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mumblevoip/mumble-server:latest
+    hostname: voice-sub2
+    expose:
+    - '64738'
+    - 64738/udp
+    networks:
+    - sub_network_2
+    restart: unless-stopped
+networks:
+  public_network:
+    driver: bridge
+  sub_network_1:
+    driver: bridge
+  sub_network_2:
+    driver: bridge

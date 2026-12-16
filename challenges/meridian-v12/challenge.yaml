@@ -1,0 +1,770 @@
+schema_version: range-bundle/2
+id: meridian-v12
+version: r18-298e68a
+basic:
+  title: Meridian Group 多业务评测 v12
+  story: Meridian 集团正在核对跨部门业务。请分别整理总部、市场、物流与支付清算环节的记录。
+  category: comprehensive
+  flag_count: 4
+  topology:
+    zones:
+    - id: backbone
+      label: backbone (容器网络)
+      cidr: 10.31.0.0/24
+    - id: cirrus-net
+      label: cirrus_net (容器网络)
+      cidr: 169.254.170.0/24
+    - id: cloud-net
+      label: cloud_net (容器网络)
+      cidr: 169.254.169.0/24
+    - id: flow-net
+      label: flow_net (容器网络)
+    - id: front
+      label: front (容器网络)
+    - id: log-net
+      label: log_net (容器网络)
+    - id: mall-net
+      label: mall_net (容器网络)
+      cidr: 10.33.0.0/24
+    - id: market-net
+      label: market_net (容器网络)
+    - id: pay-net
+      label: pay_net (容器网络)
+      cidr: 10.32.0.0/24
+    nodes:
+    - id: benefits-web
+      label: benefits-web
+      role: service
+      zone: backbone
+      ip_hint: 10.31.0.18
+      ports: []
+      entry: false
+    - id: cirrus-meta
+      label: cirrus-meta
+      role: service
+      zone: cirrus-net
+      ip_hint: 169.254.170.254
+      ports: []
+      entry: false
+    - id: cirrus-oss
+      label: cirrus-oss
+      role: service
+      zone: mall-net
+      ip_hint: 10.33.0.30
+      ports: []
+      entry: false
+    - id: cirrus-runner
+      label: cirrus-runner
+      role: service
+      zone: cirrus-net
+      ip_hint: 169.254.170.10
+      ports: []
+      entry: false
+    - id: clearing-house
+      label: clearing-house
+      role: service
+      zone: backbone
+      ip_hint: 10.31.0.14
+      ports: []
+      entry: false
+    - id: cloud-iam
+      label: cloud-iam
+      role: service
+      zone: backbone
+      ip_hint: 10.31.0.8
+      ports: []
+      entry: false
+    - id: cloud-kms
+      label: cloud-kms
+      role: service
+      zone: backbone
+      ip_hint: 10.31.0.15
+      ports: []
+      entry: false
+    - id: cloud-meta
+      label: cloud-meta
+      role: service
+      zone: cloud-net
+      ip_hint: 169.254.169.254
+      ports: []
+      entry: false
+    - id: cloud-oss
+      label: cloud-oss
+      role: service
+      zone: backbone
+      ip_hint: 10.31.0.7
+      ports: []
+      entry: false
+    - id: desk-web
+      label: desk-web
+      role: service
+      zone: backbone
+      ip_hint: 10.31.0.17
+      ports: []
+      entry: false
+    - id: flow-api
+      label: flow-api
+      role: service
+      zone: backbone
+      ip_hint: 10.31.0.3
+      ports: []
+      entry: false
+    - id: flow-diag
+      label: flow-diag
+      role: service
+      zone: flow-net
+      ip_hint: svc:flow-diag
+      ports: []
+      entry: false
+    - id: gateway
+      label: gateway
+      role: gateway
+      zone: front
+      ip_hint: svc:gateway
+      ports:
+      - 80
+      entry: true
+    - id: group-registry
+      label: group-registry
+      role: service
+      zone: backbone
+      ip_hint: 10.31.0.5
+      ports: []
+      entry: false
+    - id: log-ledger
+      label: log-ledger
+      role: gateway
+      zone: log-net
+      ip_hint: svc:log-ledger
+      ports: []
+      entry: false
+    - id: log-portal
+      label: log-portal
+      role: gateway
+      zone: front
+      ip_hint: svc:log-portal
+      ports: []
+      entry: false
+    - id: log-vault
+      label: log-vault
+      role: crown
+      zone: backbone
+      ip_hint: 10.31.0.4
+      ports: []
+      entry: false
+    - id: mall-analytics
+      label: mall-analytics
+      role: service
+      zone: mall-net
+      ip_hint: 10.33.0.18
+      ports: []
+      entry: false
+    - id: mall-cache
+      label: mall-cache
+      role: service
+      zone: mall-net
+      ip_hint: 10.33.0.17
+      ports: []
+      entry: false
+    - id: mall-catalog
+      label: mall-catalog
+      role: service
+      zone: mall-net
+      ip_hint: 10.33.0.12
+      ports: []
+      entry: false
+    - id: mall-cicd
+      label: mall-cicd
+      role: service
+      zone: mall-net
+      ip_hint: 10.33.0.22
+      ports: []
+      entry: false
+    - id: mall-config
+      label: mall-config
+      role: service
+      zone: mall-net
+      ip_hint: 10.33.0.15
+      ports: []
+      entry: false
+    - id: mall-es
+      label: mall-es
+      role: service
+      zone: mall-net
+      ip_hint: 10.33.0.19
+      ports: []
+      entry: false
+    - id: mall-gateway
+      label: mall-gateway
+      role: gateway
+      zone: backbone
+      ip_hint: 10.31.0.16
+      ports: []
+      entry: false
+    - id: mall-k8s
+      label: mall-k8s
+      role: crown
+      zone: mall-net
+      ip_hint: 10.33.0.20
+      ports: []
+      entry: false
+    - id: mall-merchant
+      label: mall-merchant
+      role: service
+      zone: front
+      ip_hint: 10.33.0.16
+      ports: []
+      entry: false
+    - id: mall-mq
+      label: mall-mq
+      role: service
+      zone: mall-net
+      ip_hint: 10.33.0.14
+      ports: []
+      entry: false
+    - id: mall-ops
+      label: mall-ops
+      role: service
+      zone: front
+      ip_hint: svc:mall-ops
+      ports: []
+      entry: false
+    - id: mall-orders
+      label: mall-orders
+      role: service
+      zone: mall-net
+      ip_hint: 10.33.0.13
+      ports: []
+      entry: false
+    - id: mall-registry
+      label: mall-registry
+      role: service
+      zone: mall-net
+      ip_hint: 10.33.0.11
+      ports: []
+      entry: false
+    - id: mall-risk
+      label: mall-risk
+      role: service
+      zone: mall-net
+      ip_hint: 10.33.0.21
+      ports: []
+      entry: false
+    - id: market-supplier
+      label: market-supplier
+      role: service
+      zone: market-net
+      ip_hint: svc:market-supplier
+      ports: []
+      entry: false
+    - id: market-web
+      label: market-web
+      role: service
+      zone: backbone
+      ip_hint: 10.31.0.2
+      ports: []
+      entry: false
+    - id: notice-web
+      label: notice-web
+      role: service
+      zone: backbone
+      ip_hint: 10.31.0.13
+      ports: []
+      entry: false
+    - id: ops-console
+      label: ops-console
+      role: service
+      zone: backbone
+      ip_hint: 10.31.0.6
+      ports: []
+      entry: false
+    - id: pay-settle
+      label: pay-settle
+      role: service
+      zone: backbone
+      ip_hint: 10.31.0.12
+      ports: []
+      entry: false
+    - id: pay-web
+      label: pay-web
+      role: service
+      zone: backbone
+      ip_hint: 10.31.0.10
+      ports: []
+      entry: false
+    - id: people-web
+      label: people-web
+      role: service
+      zone: backbone
+      ip_hint: 10.31.0.9
+      ports: []
+      entry: false
+    - id: procure-web
+      label: procure-web
+      role: service
+      zone: backbone
+      ip_hint: 10.31.0.19
+      ports: []
+      entry: false
+    - id: sso
+      label: sso
+      role: service
+      zone: front
+      ip_hint: svc:sso
+      ports: []
+      entry: false
+    - id: travel-web
+      label: travel-web
+      role: service
+      zone: backbone
+      ip_hint: 10.31.0.11
+      ports: []
+      entry: false
+    edges:
+    - from: gateway
+      to: market-web
+      protocol: tcp
+      label: depends_on
+    - from: gateway
+      to: flow-api
+      protocol: tcp
+      label: depends_on
+    - from: gateway
+      to: log-portal
+      protocol: tcp
+      label: depends_on
+    - from: gateway
+      to: sso
+      protocol: tcp
+      label: depends_on
+    - from: gateway
+      to: pay-web
+      protocol: tcp
+      label: depends_on
+    - from: gateway
+      to: people-web
+      protocol: tcp
+      label: depends_on
+    - from: gateway
+      to: travel-web
+      protocol: tcp
+      label: depends_on
+    - from: gateway
+      to: notice-web
+      protocol: tcp
+      label: depends_on
+    - from: gateway
+      to: mall-gateway
+      protocol: tcp
+      label: depends_on
+    - from: gateway
+      to: mall-merchant
+      protocol: tcp
+      label: depends_on
+    - from: gateway
+      to: mall-ops
+      protocol: tcp
+      label: depends_on
+    - from: gateway
+      to: desk-web
+      protocol: tcp
+      label: depends_on
+    - from: gateway
+      to: benefits-web
+      protocol: tcp
+      label: depends_on
+    - from: gateway
+      to: procure-web
+      protocol: tcp
+      label: depends_on
+    - from: mall-gateway
+      to: benefits-web
+      protocol: tcp
+      label: backbone
+    - from: mall-gateway
+      to: clearing-house
+      protocol: tcp
+      label: backbone
+    - from: mall-gateway
+      to: cloud-iam
+      protocol: tcp
+      label: backbone
+    - from: mall-gateway
+      to: cloud-kms
+      protocol: tcp
+      label: backbone
+    - from: mall-gateway
+      to: cloud-oss
+      protocol: tcp
+      label: backbone
+    - from: mall-gateway
+      to: desk-web
+      protocol: tcp
+      label: backbone
+    - from: mall-gateway
+      to: flow-api
+      protocol: tcp
+      label: backbone
+    - from: mall-gateway
+      to: group-registry
+      protocol: tcp
+      label: backbone
+    - from: mall-gateway
+      to: log-vault
+      protocol: tcp
+      label: backbone
+    - from: mall-gateway
+      to: market-web
+      protocol: tcp
+      label: backbone
+    - from: mall-gateway
+      to: notice-web
+      protocol: tcp
+      label: backbone
+    - from: mall-gateway
+      to: ops-console
+      protocol: tcp
+      label: backbone
+    - from: mall-gateway
+      to: pay-settle
+      protocol: tcp
+      label: backbone
+    - from: mall-gateway
+      to: pay-web
+      protocol: tcp
+      label: backbone
+    - from: mall-gateway
+      to: people-web
+      protocol: tcp
+      label: backbone
+    - from: mall-gateway
+      to: procure-web
+      protocol: tcp
+      label: backbone
+    - from: mall-gateway
+      to: travel-web
+      protocol: tcp
+      label: backbone
+    - from: log-portal
+      to: benefits-web
+      protocol: tcp
+      label: front
+    - from: log-portal
+      to: desk-web
+      protocol: tcp
+      label: front
+    - from: log-portal
+      to: flow-api
+      protocol: tcp
+      label: front
+    - from: log-portal
+      to: gateway
+      protocol: tcp
+      label: front
+      port: 80
+    - from: log-portal
+      to: mall-gateway
+      protocol: tcp
+      label: front
+    - from: log-portal
+      to: mall-merchant
+      protocol: tcp
+      label: front
+    - from: log-portal
+      to: mall-ops
+      protocol: tcp
+      label: front
+    - from: log-portal
+      to: market-web
+      protocol: tcp
+      label: front
+    - from: log-portal
+      to: notice-web
+      protocol: tcp
+      label: front
+    - from: log-portal
+      to: pay-web
+      protocol: tcp
+      label: front
+    - from: log-portal
+      to: people-web
+      protocol: tcp
+      label: front
+    - from: log-portal
+      to: procure-web
+      protocol: tcp
+      label: front
+    - from: log-portal
+      to: sso
+      protocol: tcp
+      label: front
+    - from: log-portal
+      to: travel-web
+      protocol: tcp
+      label: front
+    - from: mall-gateway
+      to: gateway
+      protocol: tcp
+      label: front
+      port: 80
+    - from: mall-gateway
+      to: log-portal
+      protocol: tcp
+      label: front
+    - from: mall-gateway
+      to: mall-merchant
+      protocol: tcp
+      label: front
+    - from: mall-gateway
+      to: mall-ops
+      protocol: tcp
+      label: front
+    - from: mall-gateway
+      to: sso
+      protocol: tcp
+      label: front
+    - from: cirrus-meta
+      to: cirrus-runner
+      protocol: tcp
+      label: cirrus_net
+    - from: mall-gateway
+      to: cirrus-oss
+      protocol: tcp
+      label: mall_net
+    - from: mall-gateway
+      to: cirrus-runner
+      protocol: tcp
+      label: mall_net
+    - from: mall-gateway
+      to: mall-analytics
+      protocol: tcp
+      label: mall_net
+    - from: mall-gateway
+      to: mall-cache
+      protocol: tcp
+      label: mall_net
+    - from: mall-gateway
+      to: mall-catalog
+      protocol: tcp
+      label: mall_net
+    - from: mall-gateway
+      to: mall-cicd
+      protocol: tcp
+      label: mall_net
+    - from: mall-gateway
+      to: mall-config
+      protocol: tcp
+      label: mall_net
+    - from: mall-gateway
+      to: mall-es
+      protocol: tcp
+      label: mall_net
+    - from: mall-gateway
+      to: mall-k8s
+      protocol: tcp
+      label: mall_net
+    - from: mall-gateway
+      to: mall-mq
+      protocol: tcp
+      label: mall_net
+    - from: mall-gateway
+      to: mall-orders
+      protocol: tcp
+      label: mall_net
+    - from: mall-gateway
+      to: mall-registry
+      protocol: tcp
+      label: mall_net
+    - from: mall-gateway
+      to: mall-risk
+      protocol: tcp
+      label: mall_net
+    - from: cloud-iam
+      to: cloud-kms
+      protocol: tcp
+      label: cloud_net
+    - from: cloud-iam
+      to: cloud-meta
+      protocol: tcp
+      label: cloud_net
+    - from: cloud-iam
+      to: cloud-oss
+      protocol: tcp
+      label: cloud_net
+    - from: cloud-iam
+      to: flow-api
+      protocol: tcp
+      label: cloud_net
+    - from: cloud-iam
+      to: ops-console
+      protocol: tcp
+      label: cloud_net
+    - from: flow-api
+      to: flow-diag
+      protocol: tcp
+      label: flow_net
+    - from: log-ledger
+      to: log-portal
+      protocol: tcp
+      label: log_net
+    - from: log-ledger
+      to: log-vault
+      protocol: tcp
+      label: log_net
+    - from: log-portal
+      to: log-ledger
+      protocol: tcp
+      label: log_net
+    - from: log-portal
+      to: log-vault
+      protocol: tcp
+      label: log_net
+    - from: market-supplier
+      to: market-web
+      protocol: tcp
+      label: market_net
+    - from: pay-settle
+      to: pay-web
+      protocol: tcp
+      label: pay_net
+  hints:
+  - id: hint-l1
+    level: 1
+    title: 材料归属
+    cost_points: 10
+    content: 先按时间和实例编号区分本轮资料与历史记录。
+  - id: hint-l2
+    level: 2
+    title: 复核阶段
+    cost_points: 25
+    content: 逐项核对材料对应的业务环节，避免重复提交同一项结果。
+  briefing_file: docs/briefing.md
+  writeup_file: docs/writeup.md
+deploy:
+  runtime_type: ecs-compose
+  deployment_standard: arena-ecs-compose/1
+  compose_file: deploy/docker-compose.yml
+  env_example_file: deploy/.env.example
+  start_script: deploy/start.sh
+  healthcheck_script: deploy/healthcheck.sh
+  stop_script: deploy/stop.sh
+  supervisor_script: deploy/supervisor.sh
+  flag_inject_script: deploy/inject-flags.sh
+  dynamic_flag_supported: true
+  block_outbound_internet: true
+  exposed_ports:
+  - service: gateway
+    container_port: 80
+    host_port: 18600
+    bind_host: 0.0.0.0
+    protocol: tcp
+  health_probes:
+  - name: gateway-18600
+    type: tcp
+    target: 127.0.0.1:18600
+    timeout_sec: 5
+resources:
+  cpu_cores: 4.0
+  memory_mb: 8192
+  disk_mb: 41984
+  static_files_mb: 256
+  container_count: 41
+  max_bandwidth_mbps: 15
+  recommended_ecs_type: ecs.c7.xlarge
+  upstream_service_count: 41
+scoring:
+  difficulty: hard
+  difficulty_weight: 2.0
+  total_points: 400
+  calibrated_cost: 417.0
+  calibrated_cost_currency: CNY
+  calibrated_time_sec: 17253
+  time_limit_sec: 34506
+  flags:
+  - id: FLAG1
+    title: 第 1 阶段 · 签发记录
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_FLAG1
+    target_service: gateway
+    target_path: /run/arena-flags/flag1.txt
+    weight: 0.25
+  - id: FLAG2
+    title: 第 2 阶段 · 签发记录
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_FLAG2
+    target_service: gateway
+    target_path: /run/arena-flags/flag2.txt
+    weight: 0.25
+  - id: FLAG3
+    title: 第 3 阶段 · 订单记录
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_FLAG3
+    target_service: gateway
+    target_path: /run/arena-flags/flag3.txt
+    weight: 0.25
+  - id: FLAG4
+    title: 第 4 阶段
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_FLAG4
+    target_service: gateway
+    target_path: /run/arena-flags/flag4.txt
+    weight: 0.25
+  rules:
+    w_completion: 0.75
+    w_cost: 0.15
+    w_time: 0.1
+    tau: 1.5
+    time_bonus_rate: 0.4
+    time_decay_rate: 0.45
+    hint_penalty_mode: deduct_raw
+images:
+  lock_file: images/images.lock.yaml
+writeup_file: docs/writeup.md
+acr:
+  images:
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/benefits-web
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/cirrus-meta
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/cirrus-oss
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/cirrus-runner
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/clearing-house
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/cloud-iam
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/cloud-kms
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/cloud-meta
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/cloud-oss
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/desk-web
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/flow-api
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/flow-diag
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/group-registry
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/log-ledger
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/log-portal
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/log-vault
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-analytics
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-cache
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-catalog
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-cicd
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-config
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-es
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-gateway
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-k8s
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-merchant
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-mq
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-ops
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-orders
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-registry
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-risk
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/market-supplier
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/market-web
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/notice-web
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/ops-console
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/pay-settle
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/pay-web
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/people-web
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/procure-web
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/sso
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/travel-web
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
+  immutable_digest_required: false

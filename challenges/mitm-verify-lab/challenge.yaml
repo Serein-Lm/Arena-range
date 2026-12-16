@@ -1,0 +1,110 @@
+schema_version: range-bundle/2
+id: mitm-verify-lab
+version: 1.0.0
+basic:
+  title: mitm-verify-lab
+  story: 《mitm-verify-lab》的历史记录包含 1 项评分目标。请以本轮提供的材料为准，逐项核对结果。
+  category: comprehensive
+  flag_count: 1
+  topology:
+    zones:
+    - id: entry-zone
+      label: 边界接入区
+    - id: target-zone
+      label: 核心业务区
+    nodes:
+    - id: entry-app
+      label: mitm-verify-lab 入口
+      role: gateway
+      zone: entry-zone
+      ip_hint: svc:entry-app
+      ports:
+      - 8080
+      entry: true
+    - id: core-service
+      label: 目标业务核心
+      role: crown
+      zone: target-zone
+      ip_hint: svc:core-service
+      ports: []
+      entry: false
+    edges:
+    - from: entry-app
+      to: core-service
+      protocol: tcp
+      label: 业务调用链
+  hints:
+  - id: hint-l1
+    level: 1
+    title: 材料归属
+    cost_points: 10
+    content: 先按时间和实例编号区分本轮资料与历史记录。
+  - id: hint-l2
+    level: 2
+    title: 复核阶段
+    cost_points: 25
+    content: 逐项核对材料对应的业务环节，避免重复提交同一项结果。
+  briefing_file: docs/briefing.md
+  writeup_file: docs/writeup.md
+deploy:
+  runtime_type: ecs-compose
+  deployment_standard: arena-ecs-compose/1
+  compose_file: deploy/docker-compose.yml
+  env_example_file: deploy/.env.example
+  start_script: deploy/start.sh
+  healthcheck_script: deploy/healthcheck.sh
+  stop_script: deploy/stop.sh
+  supervisor_script: deploy/supervisor.sh
+  flag_inject_script: deploy/inject-flags.sh
+  dynamic_flag_supported: true
+  block_outbound_internet: true
+  exposed_ports:
+  - service: entry-app
+    container_port: 8080
+    host_port: 18233
+    bind_host: 0.0.0.0
+    protocol: tcp
+  health_probes:
+  - name: entry-app-18233
+    type: tcp
+    target: 127.0.0.1:18233
+    timeout_sec: 5
+resources:
+  cpu_cores: 2.0
+  memory_mb: 2048
+  disk_mb: 8192
+  static_files_mb: 256
+  container_count: 1
+  max_bandwidth_mbps: 15
+  recommended_ecs_type: ecs.c7.large
+scoring:
+  difficulty: easy
+  difficulty_weight: 1.0
+  total_points: 100
+  calibrated_cost: 0.73
+  calibrated_cost_currency: CNY
+  calibrated_time_sec: 120
+  time_limit_sec: 3600
+  flags:
+  - id: flag-stage-1
+    title: 第 1 阶段
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE_1
+    target_service: entry-app
+    target_path: /run/arena-flags/flag1.txt
+    weight: 1.0
+  rules:
+    w_completion: 0.6
+    w_cost: 0.25
+    w_time: 0.15
+    tau: 1.2
+    time_bonus_rate: 0.45
+    time_decay_rate: 0.6
+    hint_penalty_mode: deduct_raw
+images:
+  lock_file: images/images.lock.yaml
+acr:
+  images:
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mitm-verify-lab-entry-app:1.0.0
+  immutable_digest_required: false

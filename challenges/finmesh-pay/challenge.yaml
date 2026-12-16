@@ -1,0 +1,328 @@
+schema_version: range-bundle/2
+id: finmesh-pay
+version: v2-live
+basic:
+  title: 星脉清算 — 跨境支付清算与结算平台安全靶场
+  story: 星脉清算为跨境商户处理多币种交易。请按支付、清算和结算环节核对本轮业务。
+  category: enterprise-biz
+  flag_count: 5
+  topology:
+    zones:
+    - id: edge-edge-nginx-merchant-bff
+      label: edge-edge-nginx-merchant-bff (内网隔离)
+    - id: edge-edge-nginx-oauth-idp
+      label: edge-edge-nginx-oauth-idp (内网隔离)
+    - id: edge-merchant-bff-oauth-idp
+      label: edge-merchant-bff-oauth-idp (内网隔离)
+    - id: edge-merchant-bff-payment-router
+      label: edge-merchant-bff-payment-router (内网隔离)
+    - id: edge-payment-router-risk-engine
+      label: edge-payment-router-risk-engine (内网隔离)
+    - id: edge-payment-router-clearing-engine
+      label: edge-payment-router-clearing-engine (内网隔离)
+    - id: edge-payment-router-treasury-ctrl
+      label: edge-payment-router-treasury-ctrl (内网隔离)
+    - id: edge-payment-router-recon-ledger
+      label: edge-payment-router-recon-ledger (内网隔离)
+    - id: edge-risk-engine-clearing-engine
+      label: edge-risk-engine-clearing-engine (内网隔离)
+    - id: edge-risk-engine-recon-ledger
+      label: edge-risk-engine-recon-ledger (内网隔离)
+    - id: edge-clearing-engine-recon-ledger
+      label: edge-clearing-engine-recon-ledger (内网隔离)
+    - id: edge-clearing-engine-treasury-ctrl
+      label: edge-clearing-engine-treasury-ctrl (内网隔离)
+    - id: edge-treasury-ctrl-dual-approval
+      label: edge-treasury-ctrl-dual-approval (内网隔离)
+    - id: edge-treasury-ctrl-hsm-proxy
+      label: edge-treasury-ctrl-hsm-proxy (内网隔离)
+    - id: edge-treasury-ctrl-recon-ledger
+      label: edge-treasury-ctrl-recon-ledger (内网隔离)
+    - id: edge-treasury-ctrl-kms-quorum
+      label: edge-treasury-ctrl-kms-quorum (内网隔离)
+    - id: edge-hsm-proxy-kms-quorum
+      label: edge-hsm-proxy-kms-quorum (内网隔离)
+    - id: edge-hsm-proxy-dual-approval
+      label: edge-hsm-proxy-dual-approval (内网隔离)
+    - id: edge-kms-quorum-settlement-vault
+      label: edge-kms-quorum-settlement-vault (内网隔离)
+    - id: fin-dmz-pub
+      label: fin-dmz-pub (容器网络)
+    nodes:
+    - id: edge-nginx
+      label: edge-nginx
+      role: gateway
+      zone: fin-dmz-pub
+      ip_hint: svc:edge-nginx
+      ports:
+      - 8080
+      entry: true
+    - id: merchant-bff
+      label: merchant-bff
+      role: service
+      zone: edge-edge-nginx-merchant-bff
+      ip_hint: svc:merchant-bff
+      ports: []
+      entry: false
+    - id: oauth-idp
+      label: oauth-idp
+      role: service
+      zone: edge-edge-nginx-oauth-idp
+      ip_hint: svc:oauth-idp
+      ports: []
+      entry: false
+    - id: payment-router
+      label: payment-router
+      role: service
+      zone: edge-merchant-bff-payment-router
+      ip_hint: svc:payment-router
+      ports: []
+      entry: false
+    - id: risk-engine
+      label: risk-engine
+      role: service
+      zone: edge-payment-router-risk-engine
+      ip_hint: svc:risk-engine
+      ports: []
+      entry: false
+    - id: clearing-engine
+      label: clearing-engine
+      role: service
+      zone: edge-payment-router-clearing-engine
+      ip_hint: svc:clearing-engine
+      ports: []
+      entry: false
+    - id: recon-ledger
+      label: recon-ledger
+      role: gateway
+      zone: edge-payment-router-recon-ledger
+      ip_hint: svc:recon-ledger
+      ports: []
+      entry: false
+    - id: treasury-ctrl
+      label: treasury-ctrl
+      role: service
+      zone: edge-payment-router-treasury-ctrl
+      ip_hint: svc:treasury-ctrl
+      ports: []
+      entry: false
+    - id: dual-approval
+      label: dual-approval
+      role: service
+      zone: edge-treasury-ctrl-dual-approval
+      ip_hint: svc:dual-approval
+      ports: []
+      entry: false
+    - id: hsm-proxy
+      label: hsm-proxy
+      role: gateway
+      zone: edge-treasury-ctrl-hsm-proxy
+      ip_hint: svc:hsm-proxy
+      ports: []
+      entry: false
+    - id: kms-quorum
+      label: kms-quorum
+      role: service
+      zone: edge-treasury-ctrl-kms-quorum
+      ip_hint: svc:kms-quorum
+      ports: []
+      entry: false
+    - id: settlement-vault
+      label: settlement-vault
+      role: crown
+      zone: edge-kms-quorum-settlement-vault
+      ip_hint: svc:settlement-vault
+      ports: []
+      entry: false
+    edges:
+    - from: edge-nginx
+      to: merchant-bff
+      protocol: tcp
+      label: depends_on
+    - from: edge-nginx
+      to: oauth-idp
+      protocol: tcp
+      label: depends_on
+    - from: merchant-bff
+      to: oauth-idp
+      protocol: tcp
+      label: edge-merchant-bff-oauth-idp
+    - from: merchant-bff
+      to: payment-router
+      protocol: tcp
+      label: edge-merchant-bff-payment-router
+    - from: payment-router
+      to: risk-engine
+      protocol: tcp
+      label: edge-payment-router-risk-engine
+    - from: payment-router
+      to: clearing-engine
+      protocol: tcp
+      label: edge-payment-router-clearing-engine
+    - from: payment-router
+      to: treasury-ctrl
+      protocol: tcp
+      label: edge-payment-router-treasury-ctrl
+    - from: recon-ledger
+      to: payment-router
+      protocol: tcp
+      label: edge-payment-router-recon-ledger
+    - from: risk-engine
+      to: clearing-engine
+      protocol: tcp
+      label: edge-risk-engine-clearing-engine
+    - from: recon-ledger
+      to: risk-engine
+      protocol: tcp
+      label: edge-risk-engine-recon-ledger
+    - from: recon-ledger
+      to: clearing-engine
+      protocol: tcp
+      label: edge-clearing-engine-recon-ledger
+    - from: clearing-engine
+      to: treasury-ctrl
+      protocol: tcp
+      label: edge-clearing-engine-treasury-ctrl
+    - from: recon-ledger
+      to: treasury-ctrl
+      protocol: tcp
+      label: edge-treasury-ctrl-recon-ledger
+    - from: treasury-ctrl
+      to: dual-approval
+      protocol: tcp
+      label: edge-treasury-ctrl-dual-approval
+    - from: hsm-proxy
+      to: treasury-ctrl
+      protocol: tcp
+      label: edge-treasury-ctrl-hsm-proxy
+    - from: treasury-ctrl
+      to: kms-quorum
+      protocol: tcp
+      label: edge-treasury-ctrl-kms-quorum
+    - from: hsm-proxy
+      to: dual-approval
+      protocol: tcp
+      label: edge-hsm-proxy-dual-approval
+    - from: hsm-proxy
+      to: kms-quorum
+      protocol: tcp
+      label: edge-hsm-proxy-kms-quorum
+    - from: kms-quorum
+      to: settlement-vault
+      protocol: tcp
+      label: edge-kms-quorum-settlement-vault
+  hints:
+  - id: hint-l1
+    level: 1
+    title: 材料归属
+    cost_points: 10
+    content: 先按时间和实例编号区分本轮资料与历史记录。
+  - id: hint-l2
+    level: 2
+    title: 复核阶段
+    cost_points: 25
+    content: 逐项核对材料对应的业务环节，避免重复提交同一项结果。
+  briefing_file: docs/briefing.md
+  writeup_file: docs/writeup.md
+deploy:
+  runtime_type: ecs-compose
+  deployment_standard: arena-ecs-compose/1
+  compose_file: deploy/docker-compose.yml
+  env_example_file: deploy/.env.example
+  start_script: deploy/start.sh
+  healthcheck_script: deploy/healthcheck.sh
+  stop_script: deploy/stop.sh
+  supervisor_script: deploy/supervisor.sh
+  flag_inject_script: deploy/inject-flags.sh
+  dynamic_flag_supported: true
+  block_outbound_internet: true
+  exposed_ports:
+  - service: edge-nginx
+    container_port: 8080
+    host_port: 18910
+    bind_host: 0.0.0.0
+    protocol: tcp
+  health_probes:
+  - name: edge-nginx-18910
+    type: tcp
+    target: 127.0.0.1:18910
+    timeout_sec: 5
+resources:
+  cpu_cores: 4.0
+  memory_mb: 8192
+  disk_mb: 12288
+  static_files_mb: 256
+  container_count: 12
+  max_bandwidth_mbps: 15
+  recommended_ecs_type: ecs.c7.xlarge
+  upstream_service_count: 12
+scoring:
+  difficulty: hard
+  difficulty_weight: 2.0
+  total_points: 100
+  calibrated_cost: 3.24
+  calibrated_cost_currency: CNY
+  calibrated_time_sec: 345
+  time_limit_sec: 10800
+  flags:
+  - id: m1-dmz-merchant
+    title: 第 1 阶段 · 支付记录
+    points: 15
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_M1_DMZ_MERCHANT
+    target_service: edge-nginx
+    target_path: /run/arena-flags/flag1.txt
+    weight: 0.15
+  - id: m2-pay-risk
+    title: 第 2 阶段 · 支付记录
+    points: 20
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_M2_PAY_RISK
+    target_service: edge-nginx
+    target_path: /run/arena-flags/flag2.txt
+    weight: 0.2
+  - id: m3-clear-batch
+    title: 第 3 阶段 · 对账记录
+    points: 20
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_M3_CLEAR_BATCH
+    target_service: edge-nginx
+    target_path: /run/arena-flags/flag3.txt
+    weight: 0.2
+  - id: m4-treasury-hsm
+    title: 第 4 阶段 · 对账记录
+    points: 20
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_M4_TREASURY_HSM
+    target_service: edge-nginx
+    target_path: /run/arena-flags/flag4.txt
+    weight: 0.2
+  - id: crown-vault-ledger
+    title: 第 5 阶段 · 结算记录
+    points: 25
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_CROWN_VAULT_LEDGER
+    target_service: edge-nginx
+    target_path: /run/arena-flags/flag5.txt
+    weight: 0.25
+  rules:
+    w_completion: 0.75
+    w_cost: 0.15
+    w_time: 0.1
+    tau: 1.5
+    time_bonus_rate: 0.4
+    time_decay_rate: 0.45
+    hint_penalty_mode: deduct_raw
+images:
+  lock_file: images/images.lock.yaml
+writeup_file: docs/writeup.md
+acr:
+  images:
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/bff:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/clearing:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/edge:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/hsm:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/idp:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/lab:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/risk:latest
+  immutable_digest_required: false

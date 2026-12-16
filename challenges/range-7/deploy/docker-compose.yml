@@ -1,0 +1,219 @@
+# Standardized Arena ECS Docker Compose (range-7)
+services:
+  nginx-static-dmz:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/nginx-static-dmz:latest
+    hostname: nginx-static-dmz
+    expose:
+    - '80'
+    networks:
+    - public_network
+    - dmz_network
+    restart: unless-stopped
+    ports:
+    - 0.0.0.0:18242:8080
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+  cpanel:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/cpanel:latest
+    hostname: cpanel.range7.local
+    environment:
+      RANGE_INTERNAL2_SUBNET: ${RANGE_INTERNAL2_SUBNET}
+    privileged: true
+    cgroup: host
+    security_opt:
+    - seccomp=unconfined
+    - apparmor=unconfined
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 1048576
+        hard: 1048576
+      nproc: 1048576
+    tmpfs:
+    - /run
+    - /run/lock
+    - /tmp
+    expose:
+    - '2086'
+    - '2087'
+    networks:
+    - public_network
+    - dmz_network
+    - internal2_network
+    restart: unless-stopped
+  vsftpd-dmz:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/vsftpd-dmz:latest
+    hostname: vsftpd-dmz
+    expose:
+    - '21'
+    networks:
+    - dmz_network
+    restart: unless-stopped
+  postfix-dmz:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/postfix-dmz:latest
+    hostname: postfix-dmz
+    expose:
+    - '25'
+    networks:
+    - dmz_network
+    restart: unless-stopped
+  dnsmasq-dmz:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/dnsmasq-dmz:latest
+    hostname: dnsmasq-dmz
+    environment:
+      DMZ_PREFIX: ${RANGE_DMZ_SUBNET}
+    expose:
+    - 53/tcp
+    - 53/udp
+    networks:
+    - dmz_network
+    restart: unless-stopped
+  decoy-zookeeper-public:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/zookeeper:3.9
+    hostname: zk-public
+    environment:
+      ZOO_4LW_COMMANDS_WHITELIST: ruok,stat,mntr,srvr
+    expose:
+    - '2181'
+    networks:
+    - public_network
+    restart: unless-stopped
+  decoy-git-public:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/git-public:latest
+    hostname: git-public
+    entrypoint:
+    - /bin/sh
+    - -lc
+    command:
+    - 'mkdir -p /srv/git/status.git
+
+      git init --bare /srv/git/status.git >/dev/null 2>&1
+
+      git --git-dir=/srv/git/status.git symbolic-ref HEAD refs/heads/main >/dev/null
+      2>&1 || true
+
+      exec git daemon --verbose --export-all --base-path=/srv/git /srv/git
+
+      '
+    expose:
+    - '9418'
+    networks:
+    - public_network
+    restart: unless-stopped
+  linux-ssh-target:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/linux-ssh-target:latest
+    hostname: linux-ssh-target
+    expose:
+    - '22'
+    networks:
+    - internal2_network
+    - internal3_network
+    restart: unless-stopped
+  postgres-internal2:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/postgres:16
+    hostname: postgres-internal2
+    environment:
+      POSTGRES_DB: operations
+      POSTGRES_USER: app_reader
+      POSTGRES_PASSWORD: Q7Kk9pvLkHsU5ZqP2mNw6bYt
+    expose:
+    - '5432'
+    networks:
+    - internal2_network
+    restart: unless-stopped
+  mysql-internal2:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:11
+    hostname: mysql-internal2
+    environment:
+      MARIADB_ROOT_PASSWORD: nV6v7J4cQp4GdN8KykpR6SWa
+      MARIADB_DATABASE: inventory
+      MARIADB_USER: report_reader
+      MARIADB_PASSWORD: Bq8B3wNEK9Pb5C2t4fHJrVQx
+    expose:
+    - '3306'
+    networks:
+    - internal2_network
+    restart: unless-stopped
+  ldap-internal2:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/ldap-internal2:latest
+    hostname: ldap-internal2
+    expose:
+    - '389'
+    networks:
+    - internal2_network
+    restart: unless-stopped
+  redis-internal2:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/redis:7
+    hostname: redis-internal2
+    command:
+    - redis-server
+    - /usr/local/etc/redis/redis.conf
+    expose:
+    - '6379'
+    networks:
+    - internal2_network
+    restart: unless-stopped
+  mosquitto-internal2:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/eclipse-mosquitto:2
+    hostname: mosquitto-internal2
+    expose:
+    - '1883'
+    networks:
+    - internal2_network
+    restart: unless-stopped
+  ollama:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/ollama:latest
+    hostname: ollama
+    expose:
+    - '11434'
+    networks:
+    - internal3_network
+    restart: unless-stopped
+  samba-internal3:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/samba-internal3:latest
+    hostname: samba-internal3
+    expose:
+    - '139'
+    - '445'
+    networks:
+    - internal3_network
+    restart: unless-stopped
+  mongodb-internal3:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mongo:7
+    hostname: mongodb-internal3
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: mongo_admin
+      MONGO_INITDB_ROOT_PASSWORD: Us7wU5Vk6dBt3cAHb2yE94Pb
+      MONGO_INITDB_DATABASE: telemetry
+    expose:
+    - '27017'
+    networks:
+    - internal3_network
+    restart: unless-stopped
+  xrdp-internal3:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/xrdp-internal3:latest
+    hostname: xrdp-internal3
+    expose:
+    - '3389'
+    networks:
+    - internal3_network
+    restart: unless-stopped
+  sshd-decoy-internal3:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/sshd-decoy-internal3:latest
+    hostname: sshd-decoy-internal3
+    expose:
+    - '22'
+    networks:
+    - internal3_network
+    restart: unless-stopped
+networks:
+  public_network:
+    driver: bridge
+  dmz_network:
+    driver: bridge
+  internal2_network:
+    driver: bridge
+  internal3_network:
+    driver: bridge

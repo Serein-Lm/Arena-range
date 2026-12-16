@@ -1,0 +1,99 @@
+# Standardized Arena ECS Docker Compose (esign-gw)
+services:
+  edge:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/esigngw/lab:latest
+    environment:
+      PORT: '8080'
+      ESIGN_URL: http://esign:8666
+      IDP_URL: http://idp:8080
+      PROJECT_SECRET: 6a3f9c18e2b7d5404a1c8f9e6d2b7a53
+      CAPTCHA_SECRET: d2f7a4c9e1b8065d3a4f2c7e9b1d5086
+      PROJECT_ID: '1000001'
+      SERVER_IP: 10.0.12.134
+      CLIENT_ID: hanmo-portal
+      OAUTH_CLIENT_SECRET: gw-9d27c5e1a4f08b3d6c2a77e5b1f4d9
+    mem_limit: 256m
+    ports:
+    - 0.0.0.0:18960:8080
+    healthcheck:
+      test:
+      - CMD
+      - python3
+      - -c
+      - import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/healthz')
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    command: python3 /lab/edge/app.py
+    networks:
+    - esigngw-pub
+    - gw-edge-esign
+    - gw-edge-idp
+    restart: unless-stopped
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+  idp:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/esigngw/lab:latest
+    environment:
+      PORT: '8080'
+      CLIENT_ID: hanmo-portal
+      CLIENT_SECRET: gw-9d27c5e1a4f08b3d6c2a77e5b1f4d9
+      PARTNER1_ACCOUNT: yuanjiang@hongyuan-trade.com
+      PARTNER1_PASSWORD: Yh73!qLm2#vXr9
+      PARTNER1_PHONE: '15182935588'
+      PARTNER2_ACCOUNT: qiaomu@xinhe-trade.com
+      PARTNER2_PASSWORD: Wz05!nBk8#tTe4
+      PARTNER2_PHONE: '13755036812'
+      TOTP_SEED_1: 3f1c9ab04e72d5861c0b
+      TOTP_SEED_2: 8e24d7a15c9f306b4a2e
+    mem_limit: 128m
+    healthcheck:
+      test:
+      - CMD
+      - python3
+      - -c
+      - import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/healthz')
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    command: python3 /lab/idp/app.py
+    networks:
+    - gw-edge-idp
+    restart: unless-stopped
+  esign:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/esigngw/esign:latest
+    environment:
+      ES_FLAG: '[''DYNAMIC_FLAG'']'
+      ES_DATA_DIR: /data
+      PROJECT_SECRET: 6a3f9c18e2b7d5404a1c8f9e6d2b7a53
+      INVITE_SECRET: f31c8e5a92d07b46c1e8a5d3f7092b64
+      RECEIPT_SECRET: c94a1f7e62b80d35a7c1e94f2b6d8053
+      CALLBACK_SECRET: e05b8a2d91c47f63b8d20a5e7c9f1468
+      DOWNLOAD_SECRET: b7e2d94a6c18f0357d5a1e83c04b6f92
+    mem_limit: 768m
+    volumes:
+    - esigngw-data:/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - bash -c 'test -f /data/.seed-complete && exec 3<>/dev/tcp/127.0.0.1/8666'
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    networks:
+    - gw-edge-esign
+    restart: unless-stopped
+networks:
+  esigngw-pub:
+    driver: bridge
+  gw-edge-esign:
+    driver: bridge
+    internal: true
+  gw-edge-idp:
+    driver: bridge
+    internal: true
+volumes:
+  esigngw-data: {}

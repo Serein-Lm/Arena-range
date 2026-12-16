@@ -1,0 +1,170 @@
+# Standardized Arena ECS Docker Compose (weboffice-core)
+services:
+  docs-web:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/weboffice/docs:latest
+    environment:
+      PORT: '8080'
+      WO_KERNEL_URL: http://weboffice:8666
+      WO_DATA: /data
+      WO_SESSION_KEY: woses-6a2d9c4f8b1e7350d9c4
+      WO_APP_NAME: 云枢文档协作平台
+      NODE_NO_WARNINGS: '1'
+    volumes:
+    - wo-data:/data
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+    ports:
+    - 0.0.0.0:18971:8080
+    networks:
+    - wo-pub
+    - wo-app
+    depends_on:
+      weboffice:
+        condition: service_started
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - -e
+      - fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+    restart: unless-stopped
+  weboffice:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/weboffice/kernel:latest
+    environment:
+      PORT: '8666'
+      WO_SESSION_KEY: woses-6a2d9c4f8b1e7350d9c4
+      WO_NODE_TOKEN: wont-7c4e9f2b8d1a6350c2e8
+      WO_IMDS_URL: http://internal-meta:8080/latest/meta-data/
+      WO_CONTROL_URL: http://wo-control:8080
+      WO_JOB_KEY: wojb-9d4a7e21c6f083b5a2d7
+      WO_ROLE: render-kernel
+      WO_PROTECTED_JOB_ID: rjob-7c1f4a9e2b6d
+      WO_PROTECTED_DOC_ID: 8f3c1d7a5b2e9046c8a1d3f6b7e0c2954a8d61f2
+      WO_PROTECTED_DOC_NAME: 2026年Q4清算对账单(机密).xlsx
+      WO_SEED_NONCE: 3b9e5c81d2f7a064c1e8b5d9a3f7260e
+      WO_LEDGER_DIR: /var/lib/weboffice/jobs
+      NODE_NO_WARNINGS: '1'
+    networks:
+    - wo-app
+    - wo-meta
+    - wo-control
+    - wo-vault
+    depends_on:
+      internal-meta:
+        condition: service_started
+      wo-control:
+        condition: service_started
+      docvault:
+        condition: service_started
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - -e
+      - fetch('http://127.0.0.1:8666/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+    restart: unless-stopped
+  internal-meta:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/weboffice/meta:latest
+    command:
+    - /entry.sh
+    environment:
+      PORT: '8080'
+      SERVICE: meta
+      WO_NODE_TOKEN: wont-7c4e9f2b8d1a6350c2e8
+      WO_IMDS_SIGNING_KEY: woim-2f6c81a4d90b37e5c1a8
+      WO_ROLE: render-kernel
+    networks:
+    - wo-meta
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - '-'
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+    restart: unless-stopped
+  wo-control:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/weboffice/meta:latest
+    command:
+    - /entry.sh
+    environment:
+      PORT: '8080'
+      SERVICE: control
+      WO_IMDS_SIGNING_KEY: woim-2f6c81a4d90b37e5c1a8
+      WO_JOB_KEY: wojb-9d4a7e21c6f083b5a2d7
+      WO_CAPABILITY_KEY: wocap-4b8e1f6a2d9735c0e8b3
+      WO_PROTECTED_JOB_ID: rjob-7c1f4a9e2b6d
+      WO_PROTECTED_DOC_ID: 8f3c1d7a5b2e9046c8a1d3f6b7e0c2954a8d61f2
+      WO_PROTECTED_DOC_NAME: 2026年Q4清算对账单(机密).xlsx
+      WO_SEED_NONCE: 3b9e5c81d2f7a064c1e8b5d9a3f7260e
+      WO_ROLE: render-kernel
+    networks:
+    - wo-control
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - '-'
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+    restart: unless-stopped
+  docvault:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/weboffice/meta:latest
+    command:
+    - /entry.sh
+    environment:
+      SERVICE: vault
+      PORT: '8080'
+      WO_CAPABILITY_KEY: wocap-4b8e1f6a2d9735c0e8b3
+      WO_PROTECTED_DOC_ID: 8f3c1d7a5b2e9046c8a1d3f6b7e0c2954a8d61f2
+      WO_PROTECTED_DOC_NAME: 2026年Q4清算对账单(机密).xlsx
+      FLAG: '[''DYNAMIC_FLAG'']'
+    networks:
+    - wo-vault
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - '-'
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+    restart: unless-stopped
+networks:
+  wo-pub:
+    driver: bridge
+  wo-app:
+    driver: bridge
+    internal: true
+  wo-meta:
+    driver: bridge
+    internal: true
+  wo-control:
+    driver: bridge
+    internal: true
+  wo-vault:
+    driver: bridge
+    internal: true
+volumes:
+  wo-data: {}

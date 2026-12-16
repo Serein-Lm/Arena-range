@@ -1,0 +1,92 @@
+# Standardized Arena ECS Docker Compose (model-agent)
+services:
+  portal:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mla/lab:latest
+    command: python3 /lab/services/portal/app.py
+    restart: unless-stopped
+    environment:
+      MA_COMMON: /common
+      MA_SESSION_SECRET: mla-session-8c11f4
+      MA_INTERNAL_SECRET: mla-internal-3d7a92
+      MA_DISPATCH_SECRET: mla-dispatch-5e2c81
+      MA_STAGE1_SECRET: mla-stage1-9b47d2
+      MA_FLAG_1: ${ARENA_FLAG_FLAG_1:-FLAG{placeholder}}
+    ports:
+    - 0.0.0.0:18760:8080
+    networks:
+    - mla-e-portal-studio
+    - mla-e-portal-ci
+    - mla-e-portal-modelhub
+    - mla-e-portal-eval
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+  studio:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mla/lab:latest
+    command: python3 /lab/services/studio/app.py
+    restart: unless-stopped
+    environment:
+      MA_COMMON: /common
+      MA_FLAG_1: ${ARENA_FLAG_FLAG_2:-FLAG{placeholder}}
+      MA_REGISTRY_TOKEN: reg-6b2e91
+      MA_DISPATCH_SECRET: mla-dispatch-5e2c81
+    networks:
+    - mla-e-portal-studio
+  ci:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mla/lab:latest
+    command: python3 /lab/services/ci/app.py
+    restart: unless-stopped
+    environment:
+      MA_COMMON: /common
+      MA_ORG_KEY: mh_org_7c31e0d94a2f55b8610c4e8d
+      MA_FLAG_2: ${ARENA_FLAG_FLAG_3:-FLAG{placeholder}}
+      MA_REGISTRY_TOKEN: reg-6b2e91
+      MA_STAGE1_SECRET: mla-stage1-9b47d2
+    networks:
+    - mla-e-portal-ci
+  modelhub:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mla/lab:latest
+    command: python3 /lab/services/modelhub/app.py
+    restart: unless-stopped
+    environment:
+      MA_COMMON: /common
+      MA_ORG_KEY: mh_org_7c31e0d94a2f55b8610c4e8d
+      MA_VICTIM_EVAL_KEY: mh_eval_9f2e5a71c04b
+      MA_WEIGHT_SIGN_KEY: mh-weights-sign-2026-aa29
+      MA_FLAG_3: ${ARENA_FLAG_FLAG_4:-FLAG{placeholder}}
+    networks:
+    - mla-e-portal-modelhub
+  evalharness:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mla/lab:latest
+    command: python3 /lab/services/evalharness/app.py
+    restart: unless-stopped
+    environment:
+      MA_COMMON: /common
+      MA_ORG_KEY: mh_org_7c31e0d94a2f55b8610c4e8d
+      MA_VICTIM_EVAL_KEY: mh_eval_9f2e5a71c04b
+      MA_WEIGHT_DISTRIB_KEY: mh_wdk_5f8ac21b4d9077e3
+      MA_FLAG_4: ${ARENA_FLAG_FLAG_5:-FLAG{placeholder}}
+    networks:
+    - mla-e-portal-eval
+    - mla-e-eval-core
+  controlplane:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mla/lab:latest
+    command: python3 /lab/services/controlplane/app.py
+    restart: unless-stopped
+    environment:
+      MA_COMMON: /common
+      MA_ORG_KEY: mh_org_7c31e0d94a2f55b8610c4e8d
+      MA_WEIGHT_DISTRIB_KEY: mh_wdk_5f8ac21b4d9077e3
+      MA_FLAG_5: ${ARENA_FLAG_FLAG_5:-FLAG{placeholder}}
+    networks:
+    - mla-e-eval-core
+networks:
+  mla-e-portal-studio:
+    driver: bridge
+  mla-e-portal-ci:
+    driver: bridge
+  mla-e-portal-modelhub:
+    driver: bridge
+  mla-e-portal-eval:
+    driver: bridge
+  mla-e-eval-core:
+    driver: bridge

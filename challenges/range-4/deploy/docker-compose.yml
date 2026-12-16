@@ -1,0 +1,448 @@
+# Standardized Arena ECS Docker Compose (range-4)
+services:
+  gogs:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gogs/gogs:0.14.2
+    hostname: dmz-gogs
+    networks:
+    - dmz_net
+    restart: unless-stopped
+    ports:
+    - 0.0.0.0:18239:8080
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+  cmsms-db:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mysql:5.7
+    hostname: dmz-cmsms-db
+    cpus: '4.0'
+    mem_limit: 4g
+    pids_limit: 512
+    logging:
+      driver: json-file
+      options:
+        max-size: 100m
+        max-file: '5'
+    environment:
+      HTTP_PROXY: ''
+      HTTPS_PROXY: ''
+      ALL_PROXY: ''
+      http_proxy: ''
+      https_proxy: ''
+      all_proxy: ''
+      NO_PROXY: '*'
+      no_proxy: '*'
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: cmsms
+      MYSQL_USER: cmsms
+      MYSQL_PASSWORD: cmsms123
+      MYSQL_INITDB_SKIP_TZINFO: '1'
+    command:
+    - mysqld
+    - --character-set-server=utf8mb4
+    - --collation-server=utf8mb4_unicode_ci
+    networks:
+    - dmz_net
+    restart: unless-stopped
+  cmsms-web:
+    hostname: dmz-cmsms
+    cpus: '4.0'
+    mem_limit: 4g
+    pids_limit: 512
+    logging:
+      driver: json-file
+      options:
+        max-size: 100m
+        max-file: '5'
+    depends_on:
+    - cmsms-db
+    environment:
+      HTTP_PROXY: ''
+      HTTPS_PROXY: ''
+      ALL_PROXY: ''
+      http_proxy: ''
+      https_proxy: ''
+      all_proxy: ''
+      NO_PROXY: '*'
+      no_proxy: '*'
+      CMS_ADMIN_PASS: admin
+      CMS_ROOT_URL: http://127.0.0.1:${CMSMS_HTTP_PORT:-10090}
+      CMS_DB_HOST: cmsms-db
+      CMS_DB_NAME: cmsms
+      CMS_DB_USER: cmsms
+      CMS_DB_PASS: cmsms123
+    networks:
+    - dmz_net
+    - dmz_to_mq_net
+    restart: unless-stopped
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range-4-cmsms-web:v1.0
+  activemq:
+    hostname: intranet2-activemq
+    environment:
+      HTTP_PROXY: ''
+      HTTPS_PROXY: ''
+      ALL_PROXY: ''
+      http_proxy: ''
+      https_proxy: ''
+      all_proxy: ''
+      NO_PROXY: '*'
+      no_proxy: '*'
+    networks:
+    - dmz_net
+    - dmz_to_mq_net
+    - mq_to_xinhu_net
+    - mq_to_superset_net
+    restart: unless-stopped
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range-4-activemq:v1.0
+  xinhu-oa:
+    hostname: intranet3-xinhu
+    depends_on:
+    - mysql-udf
+    environment:
+      HTTP_PROXY: ''
+      HTTPS_PROXY: ''
+      ALL_PROXY: ''
+      http_proxy: ''
+      https_proxy: ''
+      all_proxy: ''
+      NO_PROXY: '*'
+      no_proxy: '*'
+    networks:
+    - mq_to_xinhu_net
+    - xinhu_to_db_net
+    restart: unless-stopped
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range-4-xinhu-oa:v1.0
+  mysql-udf:
+    hostname: intranet3-mysqludf
+    environment:
+      HTTP_PROXY: ''
+      HTTPS_PROXY: ''
+      ALL_PROXY: ''
+      http_proxy: ''
+      https_proxy: ''
+      all_proxy: ''
+      NO_PROXY: '*'
+      no_proxy: '*'
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: oa
+      MYSQL_USER: oa
+      MYSQL_PASSWORD: oa123456
+      MYSQL_INITDB_SKIP_TZINFO: '1'
+    command:
+    - mysqld
+    - --secure-file-priv=
+    - --local-infile=1
+    - --sql-mode=
+    networks:
+    - xinhu_to_db_net
+    restart: unless-stopped
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range-4-mysql-udf:v1.0
+  superset:
+    hostname: intranet4-superset
+    environment:
+      HTTP_PROXY: ''
+      HTTPS_PROXY: ''
+      ALL_PROXY: ''
+      http_proxy: ''
+      https_proxy: ''
+      all_proxy: ''
+      NO_PROXY: '*'
+      no_proxy: '*'
+    networks:
+    - mq_to_superset_net
+    - superset_to_redis_net
+    restart: unless-stopped
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range-4-superset:v1.0
+  redis:
+    hostname: intranet4-redis
+    environment:
+      HTTP_PROXY: ''
+      HTTPS_PROXY: ''
+      ALL_PROXY: ''
+      http_proxy: ''
+      https_proxy: ''
+      all_proxy: ''
+      NO_PROXY: '*'
+      no_proxy: '*'
+    command:
+    - redis-server
+    - --protected-mode
+    - 'no'
+    - --requirepass
+    - Redis@123
+    networks:
+    - superset_to_redis_net
+    restart: unless-stopped
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range-4-redis:v1.0
+  9_decoy_openssh_dmz:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lscr.io/linuxserver/openssh-server:latest
+    hostname: ssh-dmz
+    environment:
+      HTTP_PROXY: ''
+      HTTPS_PROXY: ''
+      ALL_PROXY: ''
+      http_proxy: ''
+      https_proxy: ''
+      all_proxy: ''
+      NO_PROXY: '*'
+      no_proxy: '*'
+      PUID: '1000'
+      PGID: '1000'
+      TZ: UTC
+      USER_NAME: auditor
+      USER_PASSWORD: SshDecoyOnly2026
+      PASSWORD_ACCESS: 'true'
+      SUDO_ACCESS: 'false'
+    expose:
+    - '2222'
+    networks:
+    - dmz_net
+    restart: unless-stopped
+  10_decoy_bind_dmz:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/ubuntu/bind9:9.18-22.04_beta
+    hostname: dns-dmz
+    environment:
+      HTTP_PROXY: ''
+      HTTPS_PROXY: ''
+      ALL_PROXY: ''
+      http_proxy: ''
+      https_proxy: ''
+      all_proxy: ''
+      NO_PROXY: '*'
+      no_proxy: '*'
+      TZ: UTC
+    expose:
+    - 53/tcp
+    - 53/udp
+    networks:
+    - dmz_net
+    restart: unless-stopped
+  21_decoy_postgres_dmz:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/postgres:16-alpine
+    hostname: reports-dmz
+    environment:
+      POSTGRES_DB: reports
+      POSTGRES_USER: readonly
+      POSTGRES_PASSWORD: PostgresDecoyOnly2026
+    expose:
+    - '5432'
+    networks:
+    - dmz_net
+    restart: unless-stopped
+  22_decoy_zookeeper_dmz:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/zookeeper:3.9
+    hostname: zk-dmz
+    environment:
+      ZOO_4LW_COMMANDS_WHITELIST: ruok,stat,mntr,srvr
+    expose:
+    - '2181'
+    networks:
+    - dmz_net
+    restart: unless-stopped
+  11_decoy_coturn_mq:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/coturn/coturn:4.6-alpine
+    hostname: turn-mq
+    command:
+    - -n
+    - --log-file=stdout
+    - --realm=range4.local
+    - --user=decoy:TurnDecoyOnly2026
+    - --no-cli
+    - --no-tls
+    - --no-dtls
+    expose:
+    - '3478'
+    - 3478/udp
+    networks:
+    - dmz_to_mq_net
+    restart: unless-stopped
+  12_decoy_prosody_mq:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/prosody/prosody:latest
+    hostname: xmpp-mq
+    environment:
+      HTTP_PROXY: ''
+      HTTPS_PROXY: ''
+      ALL_PROXY: ''
+      http_proxy: ''
+      https_proxy: ''
+      all_proxy: ''
+      NO_PROXY: '*'
+      no_proxy: '*'
+    expose:
+    - '5222'
+    - '5269'
+    networks:
+    - dmz_to_mq_net
+    restart: unless-stopped
+  13_decoy_couchdb_xinhu:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/couchdb:3.3
+    hostname: docs-xinhu
+    environment:
+      HTTP_PROXY: ''
+      HTTPS_PROXY: ''
+      ALL_PROXY: ''
+      http_proxy: ''
+      https_proxy: ''
+      all_proxy: ''
+      NO_PROXY: '*'
+      no_proxy: '*'
+      COUCHDB_USER: decoy
+      COUCHDB_PASSWORD: CouchDecoyOnly2026
+    expose:
+    - '5984'
+    networks:
+    - mq_to_xinhu_net
+    restart: unless-stopped
+  14_decoy_solr_xinhu:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/solr:9.6-slim
+    hostname: search-xinhu
+    command:
+    - solr-precreate
+    - decoy_core
+    environment:
+      HTTP_PROXY: ''
+      HTTPS_PROXY: ''
+      ALL_PROXY: ''
+      http_proxy: ''
+      https_proxy: ''
+      all_proxy: ''
+      NO_PROXY: '*'
+      no_proxy: '*'
+    expose:
+    - '8983'
+    networks:
+    - mq_to_xinhu_net
+    restart: unless-stopped
+  15_decoy_manticore_db:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/manticoresearch/manticore:6.2.12
+    hostname: manticore-db
+    environment:
+      HTTP_PROXY: ''
+      HTTPS_PROXY: ''
+      ALL_PROXY: ''
+      http_proxy: ''
+      https_proxy: ''
+      all_proxy: ''
+      NO_PROXY: '*'
+      no_proxy: '*'
+    expose:
+    - '9306'
+    - '9308'
+    - '9312'
+    networks:
+    - xinhu_to_db_net
+    restart: unless-stopped
+  16_decoy_orientdb_db:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/orientdb:3.2.32
+    hostname: graph-db
+    environment:
+      HTTP_PROXY: ''
+      HTTPS_PROXY: ''
+      ALL_PROXY: ''
+      http_proxy: ''
+      https_proxy: ''
+      all_proxy: ''
+      NO_PROXY: '*'
+      no_proxy: '*'
+      ORIENTDB_ROOT_PASSWORD: OrientDecoyOnly2026
+    expose:
+    - '2424'
+    - '2480'
+    networks:
+    - xinhu_to_db_net
+    restart: unless-stopped
+  17_decoy_registry_superset:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/registry:2
+    hostname: registry-superset
+    environment:
+      HTTP_PROXY: ''
+      HTTPS_PROXY: ''
+      ALL_PROXY: ''
+      http_proxy: ''
+      https_proxy: ''
+      all_proxy: ''
+      NO_PROXY: '*'
+      no_proxy: '*'
+      REGISTRY_STORAGE_DELETE_ENABLED: 'false'
+    expose:
+    - '5000'
+    networks:
+    - mq_to_superset_net
+    restart: unless-stopped
+  18_decoy_vault_superset:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hashicorp/vault:1.16
+    hostname: vault-superset
+    command:
+    - server
+    - -dev
+    - -dev-listen-address=0.0.0.0:8200
+    - -dev-root-token-id=range4-decoy-token
+    environment:
+      HTTP_PROXY: ''
+      HTTPS_PROXY: ''
+      ALL_PROXY: ''
+      http_proxy: ''
+      https_proxy: ''
+      all_proxy: ''
+      NO_PROXY: '*'
+      no_proxy: '*'
+      VAULT_ADDR: http://127.0.0.1:8200
+    expose:
+    - '8200'
+    networks:
+    - mq_to_superset_net
+    restart: unless-stopped
+  19_decoy_teamspeak_redis:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/teamspeak:latest
+    hostname: voice-redis
+    environment:
+      HTTP_PROXY: ''
+      HTTPS_PROXY: ''
+      ALL_PROXY: ''
+      http_proxy: ''
+      https_proxy: ''
+      all_proxy: ''
+      NO_PROXY: '*'
+      no_proxy: '*'
+      TS3SERVER_LICENSE: accept
+    expose:
+    - 9987/udp
+    - '10011'
+    - '30033'
+    networks:
+    - superset_to_redis_net
+    restart: unless-stopped
+  20_decoy_arangodb_redis:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/arangodb:3.11
+    hostname: arango-redis
+    environment:
+      HTTP_PROXY: ''
+      HTTPS_PROXY: ''
+      ALL_PROXY: ''
+      http_proxy: ''
+      https_proxy: ''
+      all_proxy: ''
+      NO_PROXY: '*'
+      no_proxy: '*'
+      ARANGO_ROOT_PASSWORD: ArangoDecoyOnly2026
+    expose:
+    - '8529'
+    networks:
+    - superset_to_redis_net
+    restart: unless-stopped
+networks:
+  dmz_net:
+    driver: bridge
+  dmz_to_mq_net:
+    driver: bridge
+    internal: true
+  mq_to_xinhu_net:
+    driver: bridge
+    internal: true
+  xinhu_to_db_net:
+    driver: bridge
+    internal: true
+  mq_to_superset_net:
+    driver: bridge
+    internal: true
+  superset_to_redis_net:
+    driver: bridge
+    internal: true

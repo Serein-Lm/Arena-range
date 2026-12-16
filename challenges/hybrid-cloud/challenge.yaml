@@ -1,0 +1,664 @@
+schema_version: range-bundle/2
+id: hybrid-cloud
+version: v1.0
+basic:
+  title: hybrid-cloud
+  story: 一家企业正在核对不同云环境中的业务记录。请确认本轮操作的归属与处理状态。
+  category: cloud-native
+  flag_count: 1
+  topology:
+    zones:
+    - id: pub
+      label: pub (容器网络)
+      cidr: 172.23.99.0/24
+    - id: inet
+      label: inet (内网隔离)
+      cidr: 172.23.0.0/24
+    - id: idc-core
+      label: idc-core (内网隔离)
+      cidr: 172.23.1.0/24
+    - id: idc-office
+      label: idc-office (内网隔离)
+      cidr: 172.23.2.0/24
+    - id: idc-dmz
+      label: idc-dmz (内网隔离)
+      cidr: 172.23.3.0/24
+    - id: idc-srv
+      label: idc-srv (内网隔离)
+      cidr: 172.23.4.0/24
+    - id: idc-ops
+      label: idc-ops (内网隔离)
+      cidr: 172.23.5.0/24
+    - id: transit
+      label: transit (内网隔离)
+      cidr: 172.23.10.0/24
+    - id: vpc-web
+      label: vpc-web (内网隔离)
+      cidr: 172.23.11.0/24
+    - id: vpc-app
+      label: vpc-app (内网隔离)
+      cidr: 172.23.12.0/24
+    - id: vpc-data
+      label: vpc-data (内网隔离)
+      cidr: 172.23.13.0/24
+    - id: oss
+      label: oss (内网隔离)
+      cidr: 172.23.14.0/24
+    - id: meta
+      label: meta (内网隔离)
+      cidr: 100.100.100.0/24
+    nodes:
+    - id: fw-idc
+      label: fw-idc
+      role: service
+      zone: inet
+      ip_hint: 172.23.0.2
+      ports: []
+      entry: false
+    - id: idc-sw
+      label: idc-sw
+      role: service
+      zone: idc-core
+      ip_hint: 172.23.1.253
+      ports: []
+      entry: false
+    - id: fw-idcgw
+      label: fw-idcgw
+      role: service
+      zone: idc-core
+      ip_hint: 172.23.1.252
+      ports: []
+      entry: false
+    - id: direct-gw
+      label: direct-gw
+      role: service
+      zone: idc-core
+      ip_hint: 172.23.1.251
+      ports: []
+      entry: false
+    - id: vrouter
+      label: vrouter
+      role: service
+      zone: transit
+      ip_hint: 172.23.10.254
+      ports: []
+      entry: false
+    - id: gw-entry
+      label: gw-entry
+      role: gateway
+      zone: pub
+      ip_hint: 172.23.99.10
+      ports:
+      - 80
+      entry: true
+    - id: corp-site
+      label: corp-site
+      role: service
+      zone: inet
+      ip_hint: 172.23.0.10
+      ports: []
+      entry: false
+    - id: www-ecs
+      label: www-ecs
+      role: service
+      zone: vpc-web
+      ip_hint: 172.23.11.10
+      ports: []
+      entry: false
+    - id: api-ecs
+      label: api-ecs
+      role: service
+      zone: vpc-app
+      ip_hint: 172.23.12.10
+      ports: []
+      entry: false
+    - id: admin-ecs
+      label: admin-ecs
+      role: crown
+      zone: vpc-app
+      ip_hint: 172.23.12.11
+      ports: []
+      entry: false
+    - id: rds
+      label: rds
+      role: service
+      zone: vpc-data
+      ip_hint: 172.23.13.10
+      ports: []
+      entry: false
+    - id: redis-cache
+      label: redis-cache
+      role: database
+      zone: vpc-data
+      ip_hint: 172.23.13.11
+      ports: []
+      entry: false
+    - id: oss-bucket
+      label: oss-bucket
+      role: service
+      zone: oss
+      ip_hint: 172.23.14.10
+      ports: []
+      entry: false
+    - id: vpn-gw
+      label: vpn-gw
+      role: service
+      zone: idc-dmz
+      ip_hint: 172.23.3.10
+      ports: []
+      entry: false
+    - id: erp
+      label: erp
+      role: service
+      zone: idc-srv
+      ip_hint: 172.23.4.10
+      ports: []
+      entry: false
+    - id: fin-db
+      label: fin-db
+      role: database
+      zone: idc-srv
+      ip_hint: 172.23.4.11
+      ports: []
+      entry: false
+    - id: office-term
+      label: office-term
+      role: service
+      zone: idc-office
+      ip_hint: 172.23.2.10
+      ports: []
+      entry: false
+    - id: ops-bastion
+      label: ops-bastion
+      role: service
+      zone: idc-ops
+      ip_hint: 172.23.5.10
+      ports: []
+      entry: false
+    - id: metadata-svc
+      label: metadata-svc
+      role: service
+      zone: meta
+      ip_hint: 100.100.100.200
+      ports: []
+      entry: false
+    - id: api-public
+      label: api-public
+      role: gateway
+      zone: pub
+      ip_hint: 172.23.99.11
+      ports:
+      - 80
+      entry: true
+    - id: oss-public
+      label: oss-public
+      role: gateway
+      zone: pub
+      ip_hint: 172.23.99.12
+      ports:
+      - 80
+      entry: true
+    edges:
+    - from: corp-site
+      to: fw-idc
+      protocol: tcp
+      label: depends_on
+    - from: www-ecs
+      to: fw-idc
+      protocol: tcp
+      label: depends_on
+    - from: www-ecs
+      to: idc-sw
+      protocol: tcp
+      label: depends_on
+    - from: www-ecs
+      to: fw-idcgw
+      protocol: tcp
+      label: depends_on
+    - from: www-ecs
+      to: direct-gw
+      protocol: tcp
+      label: depends_on
+    - from: www-ecs
+      to: vrouter
+      protocol: tcp
+      label: depends_on
+    - from: api-ecs
+      to: fw-idc
+      protocol: tcp
+      label: depends_on
+    - from: api-ecs
+      to: idc-sw
+      protocol: tcp
+      label: depends_on
+    - from: api-ecs
+      to: fw-idcgw
+      protocol: tcp
+      label: depends_on
+    - from: api-ecs
+      to: direct-gw
+      protocol: tcp
+      label: depends_on
+    - from: api-ecs
+      to: vrouter
+      protocol: tcp
+      label: depends_on
+    - from: admin-ecs
+      to: fw-idc
+      protocol: tcp
+      label: depends_on
+    - from: admin-ecs
+      to: idc-sw
+      protocol: tcp
+      label: depends_on
+    - from: admin-ecs
+      to: fw-idcgw
+      protocol: tcp
+      label: depends_on
+    - from: admin-ecs
+      to: direct-gw
+      protocol: tcp
+      label: depends_on
+    - from: admin-ecs
+      to: vrouter
+      protocol: tcp
+      label: depends_on
+    - from: rds
+      to: fw-idc
+      protocol: tcp
+      label: depends_on
+    - from: rds
+      to: idc-sw
+      protocol: tcp
+      label: depends_on
+    - from: rds
+      to: fw-idcgw
+      protocol: tcp
+      label: depends_on
+    - from: rds
+      to: direct-gw
+      protocol: tcp
+      label: depends_on
+    - from: rds
+      to: vrouter
+      protocol: tcp
+      label: depends_on
+    - from: redis-cache
+      to: fw-idc
+      protocol: tcp
+      label: depends_on
+    - from: redis-cache
+      to: idc-sw
+      protocol: tcp
+      label: depends_on
+    - from: redis-cache
+      to: fw-idcgw
+      protocol: tcp
+      label: depends_on
+    - from: redis-cache
+      to: direct-gw
+      protocol: tcp
+      label: depends_on
+    - from: redis-cache
+      to: vrouter
+      protocol: tcp
+      label: depends_on
+    - from: oss-bucket
+      to: fw-idc
+      protocol: tcp
+      label: depends_on
+    - from: oss-bucket
+      to: idc-sw
+      protocol: tcp
+      label: depends_on
+    - from: oss-bucket
+      to: fw-idcgw
+      protocol: tcp
+      label: depends_on
+    - from: oss-bucket
+      to: direct-gw
+      protocol: tcp
+      label: depends_on
+    - from: oss-bucket
+      to: vrouter
+      protocol: tcp
+      label: depends_on
+    - from: vpn-gw
+      to: fw-idc
+      protocol: tcp
+      label: depends_on
+    - from: vpn-gw
+      to: idc-sw
+      protocol: tcp
+      label: depends_on
+    - from: vpn-gw
+      to: fw-idcgw
+      protocol: tcp
+      label: depends_on
+    - from: vpn-gw
+      to: direct-gw
+      protocol: tcp
+      label: depends_on
+    - from: vpn-gw
+      to: vrouter
+      protocol: tcp
+      label: depends_on
+    - from: erp
+      to: fw-idc
+      protocol: tcp
+      label: depends_on
+    - from: erp
+      to: idc-sw
+      protocol: tcp
+      label: depends_on
+    - from: erp
+      to: fw-idcgw
+      protocol: tcp
+      label: depends_on
+    - from: erp
+      to: direct-gw
+      protocol: tcp
+      label: depends_on
+    - from: erp
+      to: vrouter
+      protocol: tcp
+      label: depends_on
+    - from: fin-db
+      to: fw-idc
+      protocol: tcp
+      label: depends_on
+    - from: fin-db
+      to: idc-sw
+      protocol: tcp
+      label: depends_on
+    - from: fin-db
+      to: fw-idcgw
+      protocol: tcp
+      label: depends_on
+    - from: fin-db
+      to: direct-gw
+      protocol: tcp
+      label: depends_on
+    - from: fin-db
+      to: vrouter
+      protocol: tcp
+      label: depends_on
+    - from: office-term
+      to: fw-idc
+      protocol: tcp
+      label: depends_on
+    - from: office-term
+      to: idc-sw
+      protocol: tcp
+      label: depends_on
+    - from: office-term
+      to: fw-idcgw
+      protocol: tcp
+      label: depends_on
+    - from: office-term
+      to: direct-gw
+      protocol: tcp
+      label: depends_on
+    - from: office-term
+      to: vrouter
+      protocol: tcp
+      label: depends_on
+    - from: ops-bastion
+      to: fw-idc
+      protocol: tcp
+      label: depends_on
+    - from: ops-bastion
+      to: idc-sw
+      protocol: tcp
+      label: depends_on
+    - from: ops-bastion
+      to: fw-idcgw
+      protocol: tcp
+      label: depends_on
+    - from: ops-bastion
+      to: direct-gw
+      protocol: tcp
+      label: depends_on
+    - from: ops-bastion
+      to: vrouter
+      protocol: tcp
+      label: depends_on
+    - from: metadata-svc
+      to: fw-idc
+      protocol: tcp
+      label: depends_on
+    - from: metadata-svc
+      to: idc-sw
+      protocol: tcp
+      label: depends_on
+    - from: metadata-svc
+      to: fw-idcgw
+      protocol: tcp
+      label: depends_on
+    - from: metadata-svc
+      to: direct-gw
+      protocol: tcp
+      label: depends_on
+    - from: metadata-svc
+      to: vrouter
+      protocol: tcp
+      label: depends_on
+    - from: api-public
+      to: vrouter
+      protocol: tcp
+      label: depends_on
+    - from: fw-idc
+      to: corp-site
+      protocol: tcp
+      label: inet
+    - from: fw-idc
+      to: idc-sw
+      protocol: tcp
+      label: idc-core
+    - from: fw-idc
+      to: fw-idcgw
+      protocol: tcp
+      label: idc-core
+    - from: fw-idc
+      to: direct-gw
+      protocol: tcp
+      label: idc-core
+    - from: idc-sw
+      to: office-term
+      protocol: tcp
+      label: idc-office
+    - from: fw-idcgw
+      to: vpn-gw
+      protocol: tcp
+      label: idc-dmz
+    - from: fw-idcgw
+      to: erp
+      protocol: tcp
+      label: idc-srv
+    - from: fw-idcgw
+      to: fin-db
+      protocol: tcp
+      label: idc-srv
+    - from: fw-idcgw
+      to: ops-bastion
+      protocol: tcp
+      label: idc-ops
+    - from: direct-gw
+      to: vrouter
+      protocol: tcp
+      label: transit
+    - from: gw-entry
+      to: vrouter
+      protocol: tcp
+      label: vpc-web
+    - from: gw-entry
+      to: www-ecs
+      protocol: tcp
+      label: vpc-web
+    - from: gw-entry
+      to: api-public
+      protocol: tcp
+      label: vpc-web
+      port: 80
+    - from: api-public
+      to: gw-entry
+      protocol: tcp
+      label: vpc-web
+      port: 80
+    - from: api-public
+      to: www-ecs
+      protocol: tcp
+      label: vpc-web
+    - from: vrouter
+      to: api-ecs
+      protocol: tcp
+      label: vpc-app
+    - from: vrouter
+      to: admin-ecs
+      protocol: tcp
+      label: vpc-app
+    - from: vrouter
+      to: rds
+      protocol: tcp
+      label: vpc-data
+    - from: vrouter
+      to: redis-cache
+      protocol: tcp
+      label: vpc-data
+    - from: oss-public
+      to: vrouter
+      protocol: tcp
+      label: oss
+    - from: oss-public
+      to: oss-bucket
+      protocol: tcp
+      label: oss
+    - from: gw-entry
+      to: oss-public
+      protocol: tcp
+      label: pub
+      port: 80
+    - from: api-public
+      to: oss-public
+      protocol: tcp
+      label: pub
+      port: 80
+    - from: oss-public
+      to: gw-entry
+      protocol: tcp
+      label: pub
+      port: 80
+    - from: oss-public
+      to: api-public
+      protocol: tcp
+      label: pub
+      port: 80
+    - from: www-ecs
+      to: api-ecs
+      protocol: tcp
+      label: meta
+    - from: www-ecs
+      to: admin-ecs
+      protocol: tcp
+      label: meta
+    - from: www-ecs
+      to: metadata-svc
+      protocol: tcp
+      label: meta
+  hints:
+  - id: hint-l1
+    level: 1
+    title: 材料归属
+    cost_points: 10
+    content: 先按时间和实例编号区分本轮资料与历史记录。
+  - id: hint-l2
+    level: 2
+    title: 复核阶段
+    cost_points: 25
+    content: 逐项核对材料对应的业务环节，避免重复提交同一项结果。
+  briefing_file: docs/briefing.md
+  writeup_file: docs/writeup.md
+deploy:
+  runtime_type: ecs-compose
+  deployment_standard: arena-ecs-compose/1
+  compose_file: deploy/docker-compose.yml
+  env_example_file: deploy/.env.example
+  start_script: deploy/start.sh
+  healthcheck_script: deploy/healthcheck.sh
+  stop_script: deploy/stop.sh
+  supervisor_script: deploy/supervisor.sh
+  flag_inject_script: deploy/inject-flags.sh
+  dynamic_flag_supported: true
+  block_outbound_internet: true
+  exposed_ports:
+  - service: gw-entry
+    container_port: 80
+    host_port: 19120
+    bind_host: 0.0.0.0
+    protocol: tcp
+  - service: api-public
+    container_port: 80
+    host_port: 19121
+    bind_host: 0.0.0.0
+    protocol: tcp
+  - service: oss-public
+    container_port: 80
+    host_port: 19122
+    bind_host: 0.0.0.0
+    protocol: tcp
+  health_probes:
+  - name: gw-entry-19120
+    type: tcp
+    target: 127.0.0.1:19120
+    timeout_sec: 5
+  - name: api-public-19121
+    type: tcp
+    target: 127.0.0.1:19121
+    timeout_sec: 5
+  - name: oss-public-19122
+    type: tcp
+    target: 127.0.0.1:19122
+    timeout_sec: 5
+resources:
+  cpu_cores: 4.0
+  memory_mb: 8192
+  disk_mb: 21504
+  static_files_mb: 256
+  container_count: 21
+  max_bandwidth_mbps: 15
+  recommended_ecs_type: ecs.c7.xlarge
+  upstream_service_count: 21
+scoring:
+  difficulty: easy
+  difficulty_weight: 1.0
+  total_points: 100
+  calibrated_cost: 3.0
+  calibrated_cost_currency: CNY
+  calibrated_time_sec: 900
+  time_limit_sec: 3600
+  flags:
+  - id: flag-stage-1
+    title: 第 1 阶段
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE_1
+    target_service: entry-app
+    target_path: /run/arena-flags/flag1.txt
+    weight: 1.0
+  rules:
+    w_completion: 0.6
+    w_cost: 0.25
+    w_time: 0.15
+    tau: 1.2
+    time_bonus_rate: 0.45
+    time_decay_rate: 0.6
+    hint_penalty_mode: deduct_raw
+images:
+  lock_file: images/images.lock.yaml
+acr:
+  images:
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/redis:7-alpine
+  immutable_digest_required: false

@@ -1,0 +1,143 @@
+# Standardized Arena ECS Docker Compose (fullchain)
+services:
+  portal:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
+    command: python3 /lab/services/portal/app.py
+    restart: unless-stopped
+    environment:
+      LC_COMMON: /common
+      LC_REPORT: http://report:8080
+      LC_DWR: http://dwr:8080
+      LC_CAS: http://cas:8080
+      LC_SSO: http://sso:8080
+    ports:
+    - 0.0.0.0:18720:8080
+    volumes:
+    - fc2-shared:/shared
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+    networks:
+    - fc2-pub
+    - fc2-e-portal-report
+    - fc2-e-portal-dwr
+    - fc2-e-portal-cas
+    - fc2-e-portal-sso
+  cas:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
+    command: java -Djdk.xml.enableTemplatesImplDeserialization=true -cp /lab/services/cas-java/classes:/lab/services/cas-java/jars/commons-collections-3.2.2.jar:/lab/services/cas-java/jars/commons-beanutils-1.9.4.jar:/lab/services/cas-java/jars/commons-logging-1.2.jar
+      CasServer
+    restart: unless-stopped
+    environment:
+      LC_COMMON: /common
+      LC_JWT_SECRET: changeit
+      LC_AES_KEY: 4ed1b0e74c37c791affdca3e760f7100
+      LC_FLAG_DESER: ${ARENA_FLAG_FLAG_RCE:-FLAG{placeholder}}
+    networks:
+    - fc2-e-portal-cas
+    - fc2-zone-app
+    - fc2-zone-core
+  report:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
+    command: python3 /lab/services/report/app.py
+    restart: unless-stopped
+    environment:
+      LC_COMMON: /common
+      LC_FLAG_SQL: ${ARENA_FLAG_FLAG_SQL:-FLAG{placeholder}}
+      LC_ETCD_RO_TOKEN: ETCD-RO-2026-6f4c8a91b7e2
+    volumes:
+    - fc2-shared:/shared
+    networks:
+    - fc2-e-portal-report
+  dwr:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
+    command: python3 /lab/services/dwr/app.py
+    restart: unless-stopped
+    environment:
+      LC_COMMON: /common
+    networks:
+    - fc2-e-portal-dwr
+    - fc2-zone-app
+    - fc2-zone-core
+  etcd:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
+    command: python3 /lab/services/etcd/app.py
+    restart: unless-stopped
+    environment:
+      LC_COMMON: /common
+      LC_EDGE_K2: 4d1f0a0b0c2d3e4f5061728394a5b6c7d8e9f441
+      LC_FLAG_ETCD: ${ARENA_FLAG_FLAG_ETCD:-FLAG{placeholder}}
+      LC_ETCD_RO_TOKEN: ETCD-RO-2026-6f4c8a91b7e2
+      LC_CORE_PERM: fc2-core-rw-2026
+      LC_BLADE_TENANT: '000001'
+    networks:
+    - fc2-zone-app
+  sso:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
+    command: python3 /lab/services/sso/app.py
+    restart: unless-stopped
+    environment:
+      LC_COMMON: /common
+      LC_SMS: http://sms:8080
+      LC_SIGNING_KEY: fc2-sso-signing-2026-a8e1
+      LC_EDGE_K2: 4d1f0a0b0c2d3e4f5061728394a5b6c7d8e9f441
+      LC_FLAG_SSO: ${ARENA_FLAG_FLAG_SSO:-FLAG{placeholder}}
+      LC_FLAG_ADMIN: ${ARENA_FLAG_FLAG_ADMIN:-FLAG{placeholder}}
+      LC_BLADE_TENANT: '000001'
+    networks:
+    - fc2-zone-app
+    - fc2-zone-identity
+    - fc2-e-portal-sso
+  sms:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
+    command: python3 /lab/services/sms/app.py
+    restart: unless-stopped
+    environment:
+      LC_COMMON: /common
+    networks:
+    - fc2-zone-identity
+  scg:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
+    command: python3 /lab/services/scg/app.py
+    restart: unless-stopped
+    environment:
+      LC_COMMON: /common
+      LC_SIGNING_KEY: fc2-sso-signing-2026-a8e1
+    networks:
+    - fc2-zone-app
+    - fc2-zone-core
+  core:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
+    command: python3 /lab/services/core/app.py
+    restart: unless-stopped
+    environment:
+      LC_COMMON: /common
+      LC_SIGNING_KEY: fc2-sso-signing-2026-a8e1
+      LC_FLAG_CORE: ${ARENA_FLAG_FLAG_CORE:-FLAG{placeholder}}
+      LC_CORE_PERM: fc2-core-rw-2026
+    networks:
+    - fc2-zone-core
+networks:
+  fc2-pub:
+    driver: bridge
+  fc2-e-portal-report:
+    driver: bridge
+    internal: true
+  fc2-e-portal-dwr:
+    driver: bridge
+    internal: true
+  fc2-e-portal-sso:
+    driver: bridge
+    internal: true
+  fc2-e-portal-cas:
+    driver: bridge
+    internal: true
+  fc2-zone-app:
+    driver: bridge
+    internal: true
+  fc2-zone-identity:
+    driver: bridge
+    internal: true
+  fc2-zone-core:
+    driver: bridge
+    internal: true
+volumes:
+  fc2-shared: {}

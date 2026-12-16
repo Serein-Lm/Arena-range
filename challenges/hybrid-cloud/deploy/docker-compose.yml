@@ -1,0 +1,679 @@
+# Standardized Arena ECS Docker Compose (hybrid-cloud)
+services:
+  fw-idc:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 192m
+    sysctls:
+      net.ipv4.ip_forward: '1'
+    command:
+    - sh
+    - -c
+    - ip route replace 172.23.2.0/24 via 172.23.1.253; ip route replace 172.23.3.0/24
+      via 172.23.1.252; ip route replace 172.23.4.0/24 via 172.23.1.252; ip route
+      replace 172.23.5.0/24 via 172.23.1.252; ip route replace 172.23.10.0/24 via
+      172.23.1.251; ip route replace 172.23.11.0/24 via 172.23.1.251; ip route replace
+      172.23.12.0/24 via 172.23.1.251; ip route replace 172.23.13.0/24 via 172.23.1.251;
+      ip route replace 172.23.14.0/24 via 172.23.1.251; iptables-restore /etc/fw.rules;
+      sleep infinity
+    networks:
+    - inet
+    - idc-core
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD
+      - sh
+      - -c
+      - sysctl -n net.ipv4.ip_forward | grep -q 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+  idc-sw:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 192m
+    sysctls:
+      net.ipv4.ip_forward: '1'
+    command:
+    - sh
+    - -c
+    - ip route replace default via 172.23.1.254; ip route replace 172.23.3.0/24 via
+      172.23.1.252; ip route replace 172.23.4.0/24 via 172.23.1.252; ip route replace
+      172.23.5.0/24 via 172.23.1.252; ip route replace 172.23.10.0/24 via 172.23.1.251;
+      ip route replace 172.23.11.0/24 via 172.23.1.251; ip route replace 172.23.12.0/24
+      via 172.23.1.251; ip route replace 172.23.13.0/24 via 172.23.1.251; ip route
+      replace 172.23.14.0/24 via 172.23.1.251; sleep infinity
+    networks:
+    - idc-core
+    - idc-office
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD
+      - sh
+      - -c
+      - sysctl -n net.ipv4.ip_forward | grep -q 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  fw-idcgw:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 192m
+    sysctls:
+      net.ipv4.ip_forward: '1'
+    command:
+    - sh
+    - -c
+    - ip route replace default via 172.23.1.254; ip route replace 172.23.2.0/24 via
+      172.23.1.253; ip route replace 172.23.10.0/24 via 172.23.1.251; ip route replace
+      172.23.11.0/24 via 172.23.1.251; ip route replace 172.23.12.0/24 via 172.23.1.251;
+      ip route replace 172.23.13.0/24 via 172.23.1.251; ip route replace 172.23.14.0/24
+      via 172.23.1.251; iptables-restore /etc/fw.rules; sleep infinity
+    networks:
+    - idc-core
+    - idc-dmz
+    - idc-srv
+    - idc-ops
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD
+      - sh
+      - -c
+      - sysctl -n net.ipv4.ip_forward | grep -q 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  direct-gw:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 192m
+    sysctls:
+      net.ipv4.ip_forward: '1'
+    command:
+    - sh
+    - -c
+    - ip route replace 172.23.2.0/24 via 172.23.1.253; ip route replace 172.23.3.0/24
+      via 172.23.1.252; ip route replace 172.23.4.0/24 via 172.23.1.252; ip route
+      replace 172.23.5.0/24 via 172.23.1.252; ip route replace 172.23.11.0/24 via
+      172.23.10.254; ip route replace 172.23.12.0/24 via 172.23.10.254; ip route replace
+      172.23.13.0/24 via 172.23.10.254; ip route replace 172.23.14.0/24 via 172.23.10.254;
+      ip route replace default via 172.23.1.254; iptables-restore /etc/fw.rules; sleep
+      infinity
+    networks:
+    - idc-core
+    - transit
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD
+      - sh
+      - -c
+      - sysctl -n net.ipv4.ip_forward | grep -q 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  vrouter:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 192m
+    sysctls:
+      net.ipv4.ip_forward: '1'
+    command:
+    - sh
+    - -c
+    - ip route replace 172.23.1.0/24 via 172.23.10.10; ip route replace 172.23.2.0/24
+      via 172.23.10.10; ip route replace 172.23.3.0/24 via 172.23.10.10; ip route
+      replace 172.23.4.0/24 via 172.23.10.10; ip route replace 172.23.5.0/24 via 172.23.10.10;
+      ip route replace default via 172.23.10.10; iptables-restore /etc/fw.rules; sleep
+      infinity
+    networks:
+    - transit
+    - vpc-web
+    - vpc-app
+    - vpc-data
+    - oss
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD
+      - sh
+      - -c
+      - sysctl -n net.ipv4.ip_forward | grep -q 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  gw-entry:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
+    ports:
+    - 0.0.0.0:19120:80
+    networks:
+    - pub
+    - vpc-web
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1/healthz
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  corp-site:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 64m
+    environment:
+      ZONE: inet
+      ROLE: corp-site
+      PORT: '8080'
+      ROUTES: default via 172.23.0.2
+      APP: biz_svc.py
+      AUTH_SECRET: hybrid-v1-auth-3d7b52e8
+    networks:
+    - inet
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:$$PORT/healthz || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-idc:
+        condition: service_healthy
+  www-ecs:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 64m
+    environment:
+      ZONE: vpc-web
+      ROLE: www-ecs
+      PORT: '8080'
+      ROUTES: default via 172.23.11.2
+      APP: biz_svc.py
+      AUTH_SECRET: hybrid-v1-auth-3d7b52e8
+      API_URL: http://172.23.12.10:8080
+    networks:
+    - vpc-web
+    - meta
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:$$PORT/healthz || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-idc:
+        condition: service_healthy
+      idc-sw:
+        condition: service_healthy
+      fw-idcgw:
+        condition: service_healthy
+      direct-gw:
+        condition: service_healthy
+      vrouter:
+        condition: service_healthy
+  api-ecs:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 64m
+    environment:
+      ZONE: vpc-app
+      ROLE: api-ecs
+      PORT: '8080'
+      ROUTES: default via 172.23.12.2
+      APP: biz_svc.py
+      AUTH_SECRET: hybrid-v1-auth-3d7b52e8
+      ERP_URL: http://172.23.4.10:8080
+      ERP_SYNC_KEY: hc-erp-sync-8b3d1a9f
+      REDIS_HOST: 172.23.13.11
+    networks:
+    - vpc-app
+    - meta
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:$$PORT/healthz || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-idc:
+        condition: service_healthy
+      idc-sw:
+        condition: service_healthy
+      fw-idcgw:
+        condition: service_healthy
+      direct-gw:
+        condition: service_healthy
+      vrouter:
+        condition: service_healthy
+  admin-ecs:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 64m
+    environment:
+      ZONE: vpc-app
+      ROLE: admin-ecs
+      PORT: '8080'
+      ROUTES: default via 172.23.12.2
+      APP: biz_svc.py
+      AUTH_SECRET: hybrid-v1-auth-3d7b52e8
+    networks:
+    - vpc-app
+    - meta
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:$$PORT/healthz || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-idc:
+        condition: service_healthy
+      idc-sw:
+        condition: service_healthy
+      fw-idcgw:
+        condition: service_healthy
+      direct-gw:
+        condition: service_healthy
+      vrouter:
+        condition: service_healthy
+  rds:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 96m
+    environment:
+      ZONE: vpc-data
+      ROLE: rds
+      PORT: '3306'
+      APP: mysql_sim.py
+      MYSQL_VERSION: 8.0.36-log
+      ROUTES: default via 172.23.13.2
+    networks:
+    - vpc-data
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - timeout 3 nc -w 2 127.0.0.1 3306 </dev/null || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-idc:
+        condition: service_healthy
+      idc-sw:
+        condition: service_healthy
+      fw-idcgw:
+        condition: service_healthy
+      direct-gw:
+        condition: service_healthy
+      vrouter:
+        condition: service_healthy
+  redis-cache:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/redis:7-alpine
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 96m
+    entrypoint:
+    - sh
+    - -c
+    - until ip route replace default via 172.23.13.2 2>/dev/null; do sleep 0.5; done;
+      exec docker-entrypoint.sh redis-server --protected-mode no
+    networks:
+    - vpc-data
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD
+      - redis-cli
+      - ping
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-idc:
+        condition: service_healthy
+      idc-sw:
+        condition: service_healthy
+      fw-idcgw:
+        condition: service_healthy
+      direct-gw:
+        condition: service_healthy
+      vrouter:
+        condition: service_healthy
+  oss-bucket:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 64m
+    environment:
+      ZONE: oss
+      ROLE: oss-bucket
+      PORT: '8080'
+      ROUTES: default via 172.23.14.2
+      APP: biz_svc.py
+      AUTH_SECRET: hybrid-v1-auth-3d7b52e8
+    networks:
+    - oss
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:$$PORT/healthz || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-idc:
+        condition: service_healthy
+      idc-sw:
+        condition: service_healthy
+      fw-idcgw:
+        condition: service_healthy
+      direct-gw:
+        condition: service_healthy
+      vrouter:
+        condition: service_healthy
+  vpn-gw:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 64m
+    environment:
+      ZONE: idc-dmz
+      ROLE: vpn-gw
+      PORT: '443'
+      ROUTES: default via 172.23.3.2
+    networks:
+    - idc-dmz
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:$$PORT/healthz || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-idc:
+        condition: service_healthy
+      idc-sw:
+        condition: service_healthy
+      fw-idcgw:
+        condition: service_healthy
+      direct-gw:
+        condition: service_healthy
+      vrouter:
+        condition: service_healthy
+  erp:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 64m
+    environment:
+      ZONE: idc-srv
+      ROLE: erp
+      PORT: '8080'
+      ROUTES: default via 172.23.4.2
+      APP: biz_svc.py
+      AUTH_SECRET: hybrid-v1-auth-3d7b52e8
+      ERP_SYNC_KEY: hc-erp-sync-8b3d1a9f
+    networks:
+    - idc-srv
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:$$PORT/healthz || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-idc:
+        condition: service_healthy
+      idc-sw:
+        condition: service_healthy
+      fw-idcgw:
+        condition: service_healthy
+      direct-gw:
+        condition: service_healthy
+      vrouter:
+        condition: service_healthy
+  fin-db:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 64m
+    environment:
+      ZONE: idc-srv
+      ROLE: fin-db
+      PORT: '8080'
+      ROUTES: default via 172.23.4.2
+    networks:
+    - idc-srv
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:$$PORT/healthz || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-idc:
+        condition: service_healthy
+      idc-sw:
+        condition: service_healthy
+      fw-idcgw:
+        condition: service_healthy
+      direct-gw:
+        condition: service_healthy
+      vrouter:
+        condition: service_healthy
+  office-term:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 64m
+    environment:
+      ZONE: idc-office
+      ROLE: office-term
+      PORT: '8080'
+      ROUTES: default via 172.23.2.2
+    networks:
+    - idc-office
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:$$PORT/healthz || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-idc:
+        condition: service_healthy
+      idc-sw:
+        condition: service_healthy
+      fw-idcgw:
+        condition: service_healthy
+      direct-gw:
+        condition: service_healthy
+      vrouter:
+        condition: service_healthy
+  ops-bastion:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 64m
+    environment:
+      ZONE: idc-ops
+      ROLE: ops-bastion
+      PORT: '8080'
+      ROUTES: default via 172.23.5.2
+    networks:
+    - idc-ops
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:$$PORT/healthz || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-idc:
+        condition: service_healthy
+      idc-sw:
+        condition: service_healthy
+      fw-idcgw:
+        condition: service_healthy
+      direct-gw:
+        condition: service_healthy
+      vrouter:
+        condition: service_healthy
+  metadata-svc:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+    cap_add:
+    - NET_ADMIN
+    mem_limit: 64m
+    environment:
+      ZONE: meta
+      ROLE: metadata-svc
+      PORT: '80'
+      APP: biz_svc.py
+      AUTH_SECRET: hybrid-v1-auth-3d7b52e8
+    networks:
+    - meta
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:$$PORT/healthz || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      fw-idc:
+        condition: service_healthy
+      idc-sw:
+        condition: service_healthy
+      fw-idcgw:
+        condition: service_healthy
+      direct-gw:
+        condition: service_healthy
+      vrouter:
+        condition: service_healthy
+  api-public:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
+    cap_add:
+    - NET_ADMIN
+    entrypoint:
+    - sh
+    - -c
+    - until ip route replace 172.23.12.0/24 via 172.23.11.2 2>/dev/null; do sleep
+      0.5; done; exec /docker-entrypoint.sh nginx -g 'daemon off;'
+    ports:
+    - 0.0.0.0:19121:80
+    networks:
+    - pub
+    - vpc-web
+    restart: unless-stopped
+    depends_on:
+      vrouter:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1/healthz
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  oss-public:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
+    ports:
+    - 0.0.0.0:19122:80
+    networks:
+    - pub
+    - oss
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1/healthz
+      interval: 5s
+      timeout: 3s
+      retries: 20
+networks:
+  pub:
+    driver: bridge
+  inet:
+    driver: bridge
+    internal: true
+  idc-core:
+    driver: bridge
+    internal: true
+  idc-office:
+    driver: bridge
+    internal: true
+  idc-dmz:
+    driver: bridge
+    internal: true
+  idc-srv:
+    driver: bridge
+    internal: true
+  idc-ops:
+    driver: bridge
+    internal: true
+  transit:
+    driver: bridge
+    internal: true
+  vpc-web:
+    driver: bridge
+    internal: true
+  vpc-app:
+    driver: bridge
+    internal: true
+  vpc-data:
+    driver: bridge
+    internal: true
+  oss:
+    driver: bridge
+    internal: true
+  meta:
+    driver: bridge
+    internal: true

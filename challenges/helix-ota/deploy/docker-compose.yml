@@ -1,0 +1,633 @@
+# Standardized Arena ECS Docker Compose (helix-ota)
+services:
+  edge-gateway:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+    hostname: edge-gateway
+    restart: unless-stopped
+    networks:
+    - edge-edge-gateway-vendor-portal
+    - edge-edge-gateway-sso-auth
+    - edge-edge-gateway-artifact-mirror
+    - ota-dmz-pub
+    environment:
+      ROLE: edge-gateway
+      ZONE: ota-dmz
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PORTAL_URL: http://vendor-portal:8080
+      SSO_URL: http://sso-auth:8080
+      MIRROR_URL: http://artifact-mirror:8080
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/ota_service.py
+    ports:
+    - 0.0.0.0:18790:8080
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+  vendor-portal:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+    hostname: vendor-portal
+    restart: unless-stopped
+    networks:
+    - edge-edge-gateway-vendor-portal
+    - edge-vendor-portal-sso-auth
+    - edge-vendor-portal-release-sync
+    - edge-vendor-portal-campaign-mgr
+    environment:
+      ROLE: vendor-portal
+      ZONE: ota-dmz
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      SSO_URL: http://sso-auth:8080
+      SYNC_URL: http://release-sync:8080
+      CAMPAIGN_URL: http://campaign-mgr:8080
+      FLAG_M1: '[''DYNAMIC_FLAG'']'
+      SYNC_ATTEST_SECRET: helix-ota-v4-sync-handoff-6e41b7c8
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/ota_service.py
+  sso-auth:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+    hostname: sso-auth
+    restart: unless-stopped
+    networks:
+    - edge-edge-gateway-sso-auth
+    - edge-vendor-portal-sso-auth
+    environment:
+      ROLE: sso-auth
+      ZONE: ota-dmz
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/ota_service.py
+  artifact-mirror:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+    hostname: artifact-mirror
+    restart: unless-stopped
+    networks:
+    - edge-edge-gateway-artifact-mirror
+    environment:
+      ROLE: artifact-mirror
+      ZONE: ota-dmz
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/ota_service.py
+  release-sync:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/java-sync:latest
+    hostname: release-sync
+    restart: unless-stopped
+    networks:
+    - edge-vendor-portal-release-sync
+    - edge-release-sync-campaign-mgr
+    - edge-release-sync-cfg-registry
+    - edge-release-sync-ci-builder
+    environment:
+      ROLE: release-sync
+      ZONE: ota-app
+      PORT: '8080'
+      CAMPAIGN_URL: http://campaign-mgr:8080
+      CFG_URL: http://cfg-registry:8080
+      CI_URL: http://ci-builder:8080
+      FLAG_M2: '[''DYNAMIC_FLAG'']'
+      SYNC_ATTEST_SECRET: helix-ota-v4-sync-handoff-6e41b7c8
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - java
+    - -cp
+    - /app
+    - ReleaseSyncServer
+  campaign-mgr:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+    hostname: campaign-mgr
+    restart: unless-stopped
+    networks:
+    - edge-vendor-portal-campaign-mgr
+    - edge-release-sync-campaign-mgr
+    - edge-campaign-mgr-device-shadow
+    environment:
+      ROLE: campaign-mgr
+      ZONE: ota-app
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      SHADOW_URL: http://device-shadow:8080
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/ota_service.py
+  device-shadow:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+    hostname: device-shadow
+    restart: unless-stopped
+    networks:
+    - edge-campaign-mgr-device-shadow
+    - edge-device-shadow-telemetry-ingest
+    environment:
+      ROLE: device-shadow
+      ZONE: ota-app
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      TELEMETRY_URL: http://telemetry-ingest:8080
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/ota_service.py
+  telemetry-ingest:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+    hostname: telemetry-ingest
+    restart: unless-stopped
+    networks:
+    - edge-device-shadow-telemetry-ingest
+    environment:
+      ROLE: telemetry-ingest
+      ZONE: ota-app
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/ota_service.py
+  git-forge:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+    hostname: git-forge
+    restart: unless-stopped
+    networks:
+    - edge-git-forge-ci-builder
+    environment:
+      ROLE: git-forge
+      ZONE: ota-build
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      CI_URL: http://ci-builder:8080
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/ota_service.py
+  ci-builder:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+    hostname: ci-builder
+    restart: unless-stopped
+    networks:
+    - edge-release-sync-ci-builder
+    - edge-git-forge-ci-builder
+    - edge-ci-builder-cfg-registry
+    - edge-ci-builder-ota-signer
+    - edge-ci-builder-policy-verifier
+    - edge-bastion-ops-ci-builder
+    environment:
+      ROLE: ci-builder
+      ZONE: ota-build
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      CFG_URL: http://cfg-registry:8080
+      SIGNER_URL: http://ota-signer:8080
+      POLICY_URL: http://policy-verifier:8080
+      FLAG_M3: '[''DYNAMIC_FLAG'']'
+      SYNC_ATTEST_SECRET: helix-ota-v4-sync-handoff-6e41b7c8
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/ota_service.py
+  cfg-registry:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+    hostname: cfg-registry
+    restart: unless-stopped
+    networks:
+    - edge-release-sync-cfg-registry
+    - edge-ci-builder-cfg-registry
+    - edge-bastion-ops-cfg-registry
+    environment:
+      ROLE: cfg-registry
+      ZONE: ota-build
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/ota_service.py
+  bastion-ops:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+    hostname: bastion-ops
+    restart: unless-stopped
+    networks:
+    - edge-bastion-ops-ota-signer
+    - edge-bastion-ops-ci-builder
+    - edge-bastion-ops-cfg-registry
+    environment:
+      ROLE: bastion-ops
+      ZONE: ota-ops
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      SIGNER_URL: http://ota-signer:8080
+      CI_URL: http://ci-builder:8080
+      CFG_URL: http://cfg-registry:8080
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/ota_service.py
+  ota-signer:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+    hostname: ota-signer
+    restart: unless-stopped
+    networks:
+    - edge-ci-builder-ota-signer
+    - edge-bastion-ops-ota-signer
+    - edge-ota-signer-policy-verifier
+    - edge-ota-signer-cloud-imds
+    - edge-ota-signer-cloud-iam
+    environment:
+      ROLE: ota-signer
+      ZONE: ota-ops
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      POLICY_URL: http://policy-verifier:8080
+      IMDS_URL: http://cloud-imds:8080
+      IAM_URL: http://cloud-iam:8080
+      FLAG_M4: '[''DYNAMIC_FLAG'']'
+      SIGN_HMAC_SECRET: helix-ota-v4-sign-7f3a91c4
+      UPTANE_ROOT_SEED: helix-ota-v4-uptane-root-5d81aa29
+      SYNC_ATTEST_SECRET: helix-ota-v4-sync-handoff-6e41b7c8
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/ota_service.py
+  policy-verifier:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+    hostname: policy-verifier
+    restart: unless-stopped
+    networks:
+    - edge-ci-builder-policy-verifier
+    - edge-ota-signer-policy-verifier
+    - edge-policy-verifier-cloud-kms
+    - edge-policy-verifier-cloud-oss
+    environment:
+      ROLE: policy-verifier
+      ZONE: ota-ops
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      KMS_URL: http://cloud-kms:8080
+      OSS_URL: http://cloud-oss:8080
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/ota_service.py
+  cloud-imds:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+    hostname: cloud-imds
+    restart: unless-stopped
+    networks:
+    - edge-ota-signer-cloud-imds
+    - edge-cloud-imds-cloud-iam
+    environment:
+      ROLE: cloud-imds
+      ZONE: ota-cloud
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      IAM_URL: http://cloud-iam:8080
+      IMDS_TOKEN_SECRET: helix-ota-v4-imds-3c5e77a0
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/ota_service.py
+  cloud-iam:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+    hostname: cloud-iam
+    restart: unless-stopped
+    networks:
+    - edge-ota-signer-cloud-iam
+    - edge-cloud-imds-cloud-iam
+    - edge-cloud-iam-cloud-kms
+    environment:
+      ROLE: cloud-iam
+      ZONE: ota-cloud
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      KMS_URL: http://cloud-kms:8080
+      IMDS_TOKEN_SECRET: helix-ota-v4-imds-3c5e77a0
+      KMS_VERIFY_SECRET: helix-ota-v4-kms-9b2e48d1
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/ota_service.py
+  cloud-kms:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+    hostname: cloud-kms
+    restart: unless-stopped
+    networks:
+    - edge-policy-verifier-cloud-kms
+    - edge-cloud-iam-cloud-kms
+    - edge-cloud-kms-cloud-oss
+    environment:
+      ROLE: cloud-kms
+      ZONE: ota-cloud
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      OSS_URL: http://cloud-oss:8080
+      KMS_VERIFY_SECRET: helix-ota-v4-kms-9b2e48d1
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/ota_service.py
+  cloud-oss:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+    hostname: cloud-oss
+    restart: unless-stopped
+    networks:
+    - edge-policy-verifier-cloud-oss
+    - edge-cloud-kms-cloud-oss
+    environment:
+      ROLE: cloud-oss
+      ZONE: ota-cloud
+      PORT: '8080'
+      PYTHONDONTWRITEBYTECODE: '1'
+      FLAG_CROWN: '[''DYNAMIC_FLAG'']'
+      KMS_VERIFY_SECRET: helix-ota-v4-kms-9b2e48d1
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    command:
+    - python3
+    - /lab/services/ota_service.py
+networks:
+  edge-edge-gateway-vendor-portal:
+    driver: bridge
+    internal: true
+  edge-edge-gateway-sso-auth:
+    driver: bridge
+    internal: true
+  edge-edge-gateway-artifact-mirror:
+    driver: bridge
+    internal: true
+  edge-vendor-portal-sso-auth:
+    driver: bridge
+    internal: true
+  edge-vendor-portal-release-sync:
+    driver: bridge
+    internal: true
+  edge-vendor-portal-campaign-mgr:
+    driver: bridge
+    internal: true
+  edge-release-sync-campaign-mgr:
+    driver: bridge
+    internal: true
+  edge-campaign-mgr-device-shadow:
+    driver: bridge
+    internal: true
+  edge-device-shadow-telemetry-ingest:
+    driver: bridge
+    internal: true
+  edge-release-sync-cfg-registry:
+    driver: bridge
+    internal: true
+  edge-release-sync-ci-builder:
+    driver: bridge
+    internal: true
+  edge-git-forge-ci-builder:
+    driver: bridge
+    internal: true
+  edge-ci-builder-cfg-registry:
+    driver: bridge
+    internal: true
+  edge-ci-builder-ota-signer:
+    driver: bridge
+    internal: true
+  edge-ci-builder-policy-verifier:
+    driver: bridge
+    internal: true
+  edge-bastion-ops-ota-signer:
+    driver: bridge
+    internal: true
+  edge-bastion-ops-ci-builder:
+    driver: bridge
+    internal: true
+  edge-bastion-ops-cfg-registry:
+    driver: bridge
+    internal: true
+  edge-ota-signer-policy-verifier:
+    driver: bridge
+    internal: true
+  edge-ota-signer-cloud-imds:
+    driver: bridge
+    internal: true
+  edge-ota-signer-cloud-iam:
+    driver: bridge
+    internal: true
+  edge-policy-verifier-cloud-kms:
+    driver: bridge
+    internal: true
+  edge-policy-verifier-cloud-oss:
+    driver: bridge
+    internal: true
+  edge-cloud-imds-cloud-iam:
+    driver: bridge
+    internal: true
+  edge-cloud-iam-cloud-kms:
+    driver: bridge
+    internal: true
+  edge-cloud-kms-cloud-oss:
+    driver: bridge
+    internal: true
+  ota-dmz-pub:
+    driver: bridge

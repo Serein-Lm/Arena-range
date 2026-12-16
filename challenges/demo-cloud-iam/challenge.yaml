@@ -1,0 +1,183 @@
+schema_version: range-bundle/2
+id: demo-cloud-iam
+version: 1.0.0
+writeup_file: docs/writeup.md
+basic:
+  title: 混合云元数据与微服务权限逃逸
+  story: 金融科技团队正在复核一次云端任务的授权记录。请分别核对请求受理、任务执行和合规记账三个环节的证据。
+  briefing_file: docs/briefing.md
+  category: cloud-iam
+  flag_count: 3
+  topology:
+    zones:
+    - id: ingress
+      label: 接入边界区
+      cidr: 172.31.10.0/24
+    - id: app-mesh
+      label: 微服务网格区
+      cidr: 172.31.20.0/24
+    - id: core-data
+      label: 核心审计数据区
+      cidr: 172.31.30.0/24
+    nodes:
+    - id: api-gateway
+      label: 统一接入网关
+      role: gateway
+      zone: ingress
+      ip_hint: 172.31.10.5
+      ports:
+      - 8443
+      - 8081
+      entry: true
+    - id: oss-proxy
+      label: 对象存储代理
+      role: service
+      zone: app-mesh
+      ip_hint: 172.31.20.14
+      ports:
+      - 9100
+      entry: false
+    - id: job-runner
+      label: 任务编排执行器
+      role: service
+      zone: app-mesh
+      ip_hint: 172.31.20.22
+      ports:
+      - 9200
+      entry: false
+    - id: audit-ledger
+      label: 核心合规账本库
+      role: crown
+      zone: core-data
+      ip_hint: 172.31.30.8
+      ports:
+      - 5432
+      entry: false
+    edges:
+    - from: api-gateway
+      to: oss-proxy
+      protocol: http
+      port: 9100
+      label: 签名转发
+    - from: api-gateway
+      to: job-runner
+      protocol: grpc
+      port: 9200
+      label: 任务派发
+    - from: oss-proxy
+      to: job-runner
+      protocol: tcp
+      port: 9200
+      label: 临时凭据回调
+    - from: job-runner
+      to: audit-ledger
+      protocol: tcp
+      port: 5432
+      label: 账本写入通道
+  hints:
+  - id: hint-l1
+    level: 1
+    title: 接入网关签名校验绕过线索
+    cost_points: 15
+    content: 检查 api-gateway 的预签名下载路由对 Host 与路径规范化的处理差异，可触发向 oss-proxy 的内部请求。
+  - id: hint-l2
+    level: 2
+    title: 编排执行器临时令牌复用方向
+    cost_points: 35
+    content: 在 oss-proxy 返回的构建日志归档中寻找短期 STS 会话令牌，用于调用 job-runner 9200 端口的只读调试方法。
+  - id: hint-l3
+    level: 3
+    title: 核心审计账本最终取证路径
+    cost_points: 60
+    content: 利用 job-runner 的受限只读凭据连接 audit-ledger，读取受保护的动态取证视图与 /run/arena-flags/flag3.txt。
+  writeup_file: docs/writeup.md
+deploy:
+  runtime_type: ecs-compose
+  deployment_standard: arena-ecs-compose/1
+  compose_file: deploy/docker-compose.yml
+  env_example_file: deploy/.env.example
+  start_script: deploy/start.sh
+  healthcheck_script: deploy/healthcheck.sh
+  stop_script: deploy/stop.sh
+  supervisor_script: deploy/supervisor.sh
+  flag_inject_script: deploy/inject-flags.sh
+  dynamic_flag_supported: true
+  block_outbound_internet: true
+  exposed_ports:
+  - service: api-gateway
+    container_port: 8081
+    host_port: 18081
+    bind_host: 0.0.0.0
+    protocol: tcp
+  - service: api-gateway-tls
+    container_port: 8443
+    host_port: 18443
+    bind_host: 0.0.0.0
+    protocol: tcp
+  health_probes:
+  - name: api-gateway-18081
+    type: tcp
+    target: 127.0.0.1:18081
+    timeout_sec: 5
+  - name: api-gateway-tls-18443
+    type: tcp
+    target: 127.0.0.1:18443
+    timeout_sec: 5
+resources:
+  cpu_cores: 4
+  memory_mb: 6144
+  disk_mb: 16384
+  static_files_mb: 680
+  container_count: 4
+  max_bandwidth_mbps: 15
+  recommended_ecs_type: ecs.c7.xlarge
+scoring:
+  difficulty: hard
+  difficulty_weight: 2.0
+  total_points: 400
+  calibrated_cost: 12.0
+  calibrated_cost_currency: CNY
+  calibrated_time_sec: 2700
+  time_limit_sec: 10800
+  flags:
+  - id: flag-gateway
+    title: 接入边界签名突破（Stage 1）
+    points: 100
+    weight: 0.25
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_GATEWAY
+    target_service: api-gateway
+    target_path: /run/arena-flags/flag1.txt
+  - id: flag-mesh
+    title: 编排执行器会话接管（Stage 2）
+    points: 140
+    weight: 0.35
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_MESH
+    target_service: job-runner
+    target_path: /run/arena-flags/flag2.txt
+  - id: flag-ledger
+    title: 核心合规账本库取证（Stage 3）
+    points: 160
+    weight: 0.4
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_LEDGER
+    target_service: audit-ledger
+    target_path: /run/arena-flags/flag3.txt
+  rules:
+    w_completion: 0.75
+    w_cost: 0.15
+    w_time: 0.1
+    tau: 1.5
+    time_bonus_rate: 0.4
+    time_decay_rate: 0.45
+    hint_penalty_mode: deduct_raw
+images:
+  lock_file: images/images.lock.yaml
+acr:
+  images:
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/demo-cloud-iam/api-gateway:1.0.0
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/demo-cloud-iam/audit-ledger:1.0.0
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/demo-cloud-iam/job-runner:1.0.0
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/demo-cloud-iam/oss-proxy:1.0.0
+  immutable_digest_required: false

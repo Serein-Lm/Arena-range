@@ -1,0 +1,115 @@
+# Standardized Arena ECS Docker Compose (render-shot)
+services:
+  design-web:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/rendshot/web:latest
+    ports:
+    - 0.0.0.0:19000:80
+    networks:
+    - rendshot-pub
+    - rsv2-web-api
+    depends_on:
+      design-api:
+        condition: service_started
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -qO-
+      - http://127.0.0.1/
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+    restart: unless-stopped
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+  design-api:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/rendshot/api:latest
+    environment:
+      PORT: '8080'
+      SCREENSHOTER_URL: http://screenshoter:8080
+      SCREENSHOTER_CTL_SECRET: rc-6d2a90f4e7b1c853
+      JOB_KEY: jk-3f7c1e9a5d2b8064
+      DESIGN_DATA: /data
+      RENDER_QUEUE: /queue
+    volumes:
+    - rsv2-data:/data
+    - rsv2-queue:/queue
+    networks:
+    - rsv2-web-api
+    - api-render
+    depends_on:
+      screenshoter:
+        condition: service_started
+    healthcheck:
+      test:
+      - CMD
+      - python3
+      - -c
+      - import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/healthz')
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+    restart: unless-stopped
+  screenshoter:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/rendshot/render:latest
+    user: 0:0
+    command:
+    - node
+    - app.js
+    - --browser--remote-debugging-port=9222
+    - --browser--remote-allow-origins=*
+    - --browser--disable-web-security
+    - --secure-link-hasher=sha1
+    - --secure-link-signature-arg=signature
+    - --secure-link-expires-arg=expires
+    environment:
+      RENDER_TOKEN: rt-9f31c4a7b2e8d5f0a6c3
+      SCREENSHOTER_SECURE_LINK_SECRET: rc-6d2a90f4e7b1c853
+      RENDER_QUEUE: /queue
+    volumes:
+    - rsv2-queue:/queue
+    networks:
+    - api-render
+    - render-egress
+    - render-meta
+    restart: unless-stopped
+  internal-meta:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/rendshot/meta:latest
+    environment:
+      PORT: '8080'
+      RENDER_TOKEN: rt-9f31c4a7b2e8d5f0a6c3
+      JOB_KEY: jk-3f7c1e9a5d2b8064
+      INTERNAL_API_TOKEN: iat-4b7e2d9c8f1a6350b2e7
+      FLAG: '[''DYNAMIC_FLAG'']'
+    networks:
+    - render-meta
+    healthcheck:
+      test:
+      - CMD
+      - python3
+      - -c
+      - import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/healthz')
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+    restart: unless-stopped
+networks:
+  rendshot-pub:
+    driver: bridge
+  rsv2-web-api:
+    driver: bridge
+    internal: true
+  api-render:
+    driver: bridge
+    internal: true
+  render-egress:
+    driver: bridge
+  render-meta:
+    driver: bridge
+    internal: true
+volumes:
+  rsv2-data: {}
+  rsv2-queue: {}
