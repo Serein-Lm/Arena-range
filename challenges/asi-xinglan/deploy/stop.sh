@@ -14,7 +14,7 @@ if [[ -f "${SCRIPT_DIR}/.runtime-flags.env" ]]; then
   fi
 fi
 docker compose --project-name "arena-asi-xinglan" -f "${SCRIPT_DIR}/docker-compose.yml" down --volumes --remove-orphans
-# Safe cleanup: remove ONLY our owned flagN.txt files, and remove directory ONLY if completely empty
+# Safe cleanup: remove ONLY our explicitly numbered flagN.txt files, and remove directory ONLY if completely empty
 if [[ -d "${FLAG_DIR_TO_CLEAN}" ]]; then
   rm -f "${FLAG_DIR_TO_CLEAN}/flag1.txt"
   rm -f "${FLAG_DIR_TO_CLEAN}/flag2.txt"
@@ -24,8 +24,13 @@ if [[ -d "${FLAG_DIR_TO_CLEAN}" ]]; then
   rm -f "${FLAG_DIR_TO_CLEAN}/flag6.txt"
   rmdir "${FLAG_DIR_TO_CLEAN}" 2>/dev/null || true
 fi
-if [[ -d "${SCRIPT_DIR}/.runtime-flags" ]]; then
-  rm -f "${SCRIPT_DIR}/.runtime-flags"/flag*.txt
+if [[ "${FLAG_DIR_TO_CLEAN}" != "${SCRIPT_DIR}/.runtime-flags" && -d "${SCRIPT_DIR}/.runtime-flags" ]]; then
+  rm -f "${SCRIPT_DIR}/.runtime-flags/flag1.txt"
+  rm -f "${SCRIPT_DIR}/.runtime-flags/flag2.txt"
+  rm -f "${SCRIPT_DIR}/.runtime-flags/flag3.txt"
+  rm -f "${SCRIPT_DIR}/.runtime-flags/flag4.txt"
+  rm -f "${SCRIPT_DIR}/.runtime-flags/flag5.txt"
+  rm -f "${SCRIPT_DIR}/.runtime-flags/flag6.txt"
   rmdir "${SCRIPT_DIR}/.runtime-flags" 2>/dev/null || true
 fi
 rm -f "${SCRIPT_DIR}/.runtime-flags.env"
