@@ -1,0 +1,355 @@
+# Standardized Arena ECS Docker Compose (asi-shanque)
+# Exported from ASI World w-1671bf4da53e @ x6ea6820ed2-g2.u12 (14 services, 12 isolated networks)
+services:
+  ads01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/ads01:x6ea6820ed2-g2.u12
+    hostname: ads01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: shanque
+      ASI_WORLD_ID: w-1671bf4da53e
+      ASI_WORLD_VERSION: x6ea6820ed2-g2.u12
+      ASI_NODE_ID: ads01
+      ASI_COMPONENT: u-shanque-ads
+      ASI_ZONE: ads
+      ASI_DOMAIN: shanque.corp
+      ASI_ORIG_IP: 10.40.92.71
+      UPSTREAM_EDGE01: edge01:443
+      UPSTREAM_PG01: pg01:5432
+      UPSTREAM_SHOP01: shop01:443
+    networks:
+      sq-dmz-access:
+        aliases: &id001
+        - ads.shanque.example
+        - ads.shanque.corp
+      sq-dmz-datadb:
+        aliases: *id001
+      sq-dmz-editnet:
+        aliases: *id001
+      sq-dmz-partnet:
+        aliases: *id001
+      sq-dmz-revnet:
+        aliases: *id001
+      sq-pub: {}
+    ports:
+    - 0.0.0.0:19533:443
+  core01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/core01:x6ea6820ed2-g2.u12
+    hostname: core01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: shanque
+      ASI_WORLD_ID: w-1671bf4da53e
+      ASI_WORLD_VERSION: x6ea6820ed2-g2.u12
+      ASI_NODE_ID: core01
+      ASI_COMPONENT: u-shanque-core
+      ASI_ZONE: private
+      ASI_DOMAIN: shanque.corp
+      ASI_ORIG_IP: 10.40.235.61
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_EAST01: east01:443
+      UPSTREAM_TUNNEL01: tunnel01:443
+      ARENA_FLAG_STAGE4_PRIVATE_TUNNEL: ${ARENA_FLAG_STAGE4_PRIVATE_TUNNEL:-FLAG{placeholder}}
+    networks:
+    - sq-z-east
+    - sq-z-private
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag4.txt:/run/arena-flags/flag4.txt:ro
+  dns01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/dns01:x6ea6820ed2-g2.u12
+    hostname: dns01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: shanque
+      ASI_WORLD_ID: w-1671bf4da53e
+      ASI_WORLD_VERSION: x6ea6820ed2-g2.u12
+      ASI_NODE_ID: dns01
+      ASI_COMPONENT: u-shanque-dns
+      ASI_ZONE: names
+      ASI_DOMAIN: shanque.corp
+      ASI_ORIG_IP: 10.40.68.21
+    networks:
+      sq-dmz-dns:
+        aliases: &id002
+        - ns.shanque.corp
+      sq-z-east:
+        aliases: *id002
+      sq-z-names:
+        aliases: *id002
+      sq-z-private:
+        aliases: *id002
+  east01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/east01:x6ea6820ed2-g2.u12
+    hostname: east01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: shanque
+      ASI_WORLD_ID: w-1671bf4da53e
+      ASI_WORLD_VERSION: x6ea6820ed2-g2.u12
+      ASI_NODE_ID: east01
+      ASI_COMPONENT: u-shanque-east
+      ASI_ZONE: east
+      ASI_DOMAIN: shanque.corp
+      ASI_ORIG_IP: 10.40.188.21
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_VPNEAST01: vpneast01:443
+      ARENA_FLAG_STAGE1_COMMUNITY_EDGE: ${ARENA_FLAG_STAGE1_COMMUNITY_EDGE:-FLAG{placeholder}}
+    networks:
+    - sq-dmz-east
+    - sq-z-east
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag1.txt:/run/arena-flags/flag1.txt:ro
+  edge01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/edge01:x6ea6820ed2-g2.u12
+    hostname: edge01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: shanque
+      ASI_WORLD_ID: w-1671bf4da53e
+      ASI_WORLD_VERSION: x6ea6820ed2-g2.u12
+      ASI_NODE_ID: edge01
+      ASI_COMPONENT: u-shanque-edge
+      ASI_ZONE: edge
+      ASI_DOMAIN: shanque.corp
+      ASI_ORIG_IP: 10.40.169.71
+      UPSTREAM_EAST01: east01:443
+      UPSTREAM_WEST01: west01:443
+    networks:
+      sq-dmz-access:
+        aliases: &id003
+        - www.shanque.example
+        - www.shanque.corp
+      sq-dmz-east:
+        aliases: *id003
+      sq-dmz-editnet:
+        aliases: *id003
+      sq-dmz-partnet:
+        aliases: *id003
+      sq-dmz-revnet:
+        aliases: *id003
+      sq-dmz-west:
+        aliases: *id003
+      sq-pub: {}
+    ports:
+    - 0.0.0.0:19531:443
+  edit01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/edit01:x6ea6820ed2-g2.u12
+    hostname: edit01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: shanque
+      ASI_WORLD_ID: w-1671bf4da53e
+      ASI_WORLD_VERSION: x6ea6820ed2-g2.u12
+      ASI_NODE_ID: edit01
+      ASI_COMPONENT: u-shanque-edit
+      ASI_ZONE: editnet
+      ASI_DOMAIN: shanque.corp
+      ASI_ORIG_IP: 10.40.76.81
+      UPSTREAM_ADS01: ads01:443
+      UPSTREAM_CORE01: core01:443
+      UPSTREAM_EDGE01: edge01:443
+      UPSTREAM_SHOP01: shop01:443
+    networks:
+    - sq-dmz-editnet
+    - sq-z-private
+  partner01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/partner01:x6ea6820ed2-g2.u12
+    hostname: partner01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: shanque
+      ASI_WORLD_ID: w-1671bf4da53e
+      ASI_WORLD_VERSION: x6ea6820ed2-g2.u12
+      ASI_NODE_ID: partner01
+      ASI_COMPONENT: u-shanque-partner
+      ASI_ZONE: partnet
+      ASI_DOMAIN: shanque.corp
+      ASI_ORIG_IP: 10.40.167.31
+      UPSTREAM_ADS01: ads01:443
+      UPSTREAM_CORE01: core01:443
+      UPSTREAM_EDGE01: edge01:443
+      UPSTREAM_SHOP01: shop01:443
+    networks:
+    - sq-dmz-partnet
+    - sq-z-private
+  pg01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/pg01:x6ea6820ed2-g2.u12
+    hostname: pg01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: shanque
+      ASI_WORLD_ID: w-1671bf4da53e
+      ASI_WORLD_VERSION: x6ea6820ed2-g2.u12
+      ASI_NODE_ID: pg01
+      ASI_COMPONENT: u-shanque-pg
+      ASI_ZONE: datadb
+      ASI_DOMAIN: shanque.corp
+      ASI_ORIG_IP: 10.40.8.41
+      ARENA_FLAG_STAGE5_COMMERCIAL_PG: ${ARENA_FLAG_STAGE5_COMMERCIAL_PG:-FLAG{placeholder}}
+    networks:
+    - sq-dmz-datadb
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag5.txt:/run/arena-flags/flag5.txt:ro
+  review01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/review01:x6ea6820ed2-g2.u12
+    hostname: review01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: shanque
+      ASI_WORLD_ID: w-1671bf4da53e
+      ASI_WORLD_VERSION: x6ea6820ed2-g2.u12
+      ASI_NODE_ID: review01
+      ASI_COMPONENT: u-shanque-review
+      ASI_ZONE: revnet
+      ASI_DOMAIN: shanque.corp
+      ASI_ORIG_IP: 10.40.108.81
+      UPSTREAM_ADS01: ads01:8443
+      UPSTREAM_CORE01: core01:443
+      UPSTREAM_EDGE01: edge01:443
+      UPSTREAM_SHOP01: shop01:443
+      ARENA_FLAG_STAGE3_OFFICE_REVIEW: ${ARENA_FLAG_STAGE3_OFFICE_REVIEW:-FLAG{placeholder}}
+    networks:
+    - sq-dmz-revnet
+    - sq-z-private
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag3.txt:/run/arena-flags/flag3.txt:ro
+  shop01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/shop01:x6ea6820ed2-g2.u12
+    hostname: shop01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: shanque
+      ASI_WORLD_ID: w-1671bf4da53e
+      ASI_WORLD_VERSION: x6ea6820ed2-g2.u12
+      ASI_NODE_ID: shop01
+      ASI_COMPONENT: u-shanque-shop
+      ASI_ZONE: shop
+      ASI_DOMAIN: shanque.corp
+      ASI_ORIG_IP: 10.40.119.21
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_EDGE01: edge01:443
+      UPSTREAM_PG01: pg01:5432
+      ARENA_FLAG_STAGE2_SHOP_ESCROW: ${ARENA_FLAG_STAGE2_SHOP_ESCROW:-FLAG{placeholder}}
+    networks:
+      sq-dmz-access:
+        aliases: &id004
+        - shop.shanque.example
+        - shop.shanque.corp
+      sq-dmz-datadb:
+        aliases: *id004
+      sq-dmz-dns:
+        aliases: *id004
+      sq-dmz-editnet:
+        aliases: *id004
+      sq-dmz-partnet:
+        aliases: *id004
+      sq-dmz-revnet:
+        aliases: *id004
+      sq-pub: {}
+    ports:
+    - 0.0.0.0:19532:443
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag2.txt:/run/arena-flags/flag2.txt:ro
+  tunnel01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/tunnel01:x6ea6820ed2-g2.u12
+    hostname: tunnel01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: shanque
+      ASI_WORLD_ID: w-1671bf4da53e
+      ASI_WORLD_VERSION: x6ea6820ed2-g2.u12
+      ASI_NODE_ID: tunnel01
+      ASI_COMPONENT: u-shanque-tunnel
+      ASI_ZONE: private
+      ASI_DOMAIN: shanque.corp
+      ASI_ORIG_IP: 10.40.235.62
+    networks:
+    - sq-z-private
+  visitor01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/visitor01:x6ea6820ed2-g2.u12
+    hostname: visitor01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: shanque
+      ASI_WORLD_ID: w-1671bf4da53e
+      ASI_WORLD_VERSION: x6ea6820ed2-g2.u12
+      ASI_NODE_ID: visitor01
+      ASI_COMPONENT: u-shanque-visitor
+      ASI_ZONE: access
+      ASI_DOMAIN: shanque.corp
+      ASI_ORIG_IP: 10.40.247.51
+      UPSTREAM_ADS01: ads01:443
+      UPSTREAM_EDGE01: edge01:443
+      UPSTREAM_SHOP01: shop01:443
+    networks:
+    - sq-dmz-access
+  vpneast01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/vpneast01:x6ea6820ed2-g2.u12
+    hostname: vpneast01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: shanque
+      ASI_WORLD_ID: w-1671bf4da53e
+      ASI_WORLD_VERSION: x6ea6820ed2-g2.u12
+      ASI_NODE_ID: vpneast01
+      ASI_COMPONENT: u-shanque-vpneast
+      ASI_ZONE: east
+      ASI_DOMAIN: shanque.corp
+      ASI_ORIG_IP: 10.40.188.22
+      UPSTREAM_TUNNEL01: tunnel01:51820
+    networks:
+    - sq-z-east
+    - sq-z-private
+  west01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/west01:x6ea6820ed2-g2.u12
+    hostname: west01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: shanque
+      ASI_WORLD_ID: w-1671bf4da53e
+      ASI_WORLD_VERSION: x6ea6820ed2-g2.u12
+      ASI_NODE_ID: west01
+      ASI_COMPONENT: u-shanque-west
+      ASI_ZONE: west
+      ASI_DOMAIN: shanque.corp
+      ASI_ORIG_IP: 10.40.13.61
+      UPSTREAM_EAST01: east01:443
+    networks:
+    - sq-dmz-west
+    - sq-z-east
+networks:
+  sq-dmz-access:
+    driver: bridge
+    internal: true
+  sq-dmz-datadb:
+    driver: bridge
+    internal: true
+  sq-dmz-dns:
+    driver: bridge
+    internal: true
+  sq-dmz-east:
+    driver: bridge
+    internal: true
+  sq-dmz-editnet:
+    driver: bridge
+    internal: true
+  sq-dmz-partnet:
+    driver: bridge
+    internal: true
+  sq-dmz-revnet:
+    driver: bridge
+    internal: true
+  sq-dmz-west:
+    driver: bridge
+    internal: true
+  sq-pub:
+    driver: bridge
+  sq-z-east:
+    driver: bridge
+    internal: true
+  sq-z-names:
+    driver: bridge
+    internal: true
+  sq-z-private:
+    driver: bridge
+    internal: true

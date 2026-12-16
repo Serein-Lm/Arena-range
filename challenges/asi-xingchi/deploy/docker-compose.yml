@@ -1,0 +1,287 @@
+# Standardized Arena ECS Docker Compose (asi-xingchi)
+# Exported from ASI World w-aa1afd0edbd3 @ x3651799df0-g1.u18 (10 services, 7 isolated networks)
+services:
+  apppx01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/apppx01:x3651799df0-g1.u18
+    hostname: apppx01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xingchi
+      ASI_WORLD_ID: w-aa1afd0edbd3
+      ASI_WORLD_VERSION: x3651799df0-g1.u18
+      ASI_NODE_ID: apppx01
+      ASI_COMPONENT: u-xcapppx
+      ASI_ZONE: app
+      ASI_DOMAIN: xingchiauto.corp
+      ASI_ORIG_IP: 10.173.254.41
+      UPSTREAM_BOSS01: boss01:8081
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_PORTAL01: portal01:80
+      UPSTREAM_YHT01: yht01:8080
+    networks:
+      xc-dmz-app:
+        aliases: &id001
+        - apppx01.xingchiauto.corp
+        - supplier.xingchiauto.corp
+        - ehs.xingchiauto.corp
+        - editor.xingchiauto.corp
+        - app.xcfactory.corp
+        - api-fty-public.xcfactory.corp
+      xc-z-corp:
+        aliases: *id001
+      xc-z-life:
+        aliases: *id001
+      xc-z-supply:
+        aliases: *id001
+  boss01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/boss01:x3651799df0-g1.u18
+    hostname: boss01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xingchi
+      ASI_WORLD_ID: w-aa1afd0edbd3
+      ASI_WORLD_VERSION: x3651799df0-g1.u18
+      ASI_NODE_ID: boss01
+      ASI_COMPONENT: u-xcboss
+      ASI_ZONE: corp
+      ASI_DOMAIN: xingchiauto.corp
+      ASI_ORIG_IP: 10.173.14.101
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_OA01: oa01:8120
+      UPSTREAM_OBS01: obs01:3000
+    networks:
+      xc-z-corp:
+        aliases: &id002
+        - boss01.xingchiauto.corp
+        - boss.xingchiauto.corp
+        - ops.xingchiauto.corp
+        - user-center-api.xingchioa.corp
+        - vpn.xingchioa.corp
+        - boss.xingchioa.corp
+      xc-z-obs:
+        aliases: *id002
+  dns01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/dns01:x3651799df0-g1.u18
+    hostname: dns01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xingchi
+      ASI_WORLD_ID: w-aa1afd0edbd3
+      ASI_WORLD_VERSION: x3651799df0-g1.u18
+      ASI_NODE_ID: dns01
+      ASI_COMPONENT: u-xcdns
+      ASI_ZONE: obs
+      ASI_DOMAIN: xingchiauto.corp
+      ASI_ORIG_IP: 10.173.33.32
+    networks:
+      xc-dmz-app:
+        aliases: &id003
+        - dns01.xingchiauto.corp
+      xc-dmz-dns:
+        aliases: *id003
+      xc-z-corp:
+        aliases: *id003
+      xc-z-life:
+        aliases: *id003
+      xc-z-obs:
+        aliases: *id003
+      xc-z-supply:
+        aliases: *id003
+  edge01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/edge01:x3651799df0-g1.u18
+    hostname: edge01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xingchi
+      ASI_WORLD_ID: w-aa1afd0edbd3
+      ASI_WORLD_VERSION: x3651799df0-g1.u18
+      ASI_NODE_ID: edge01
+      ASI_COMPONENT: u-xcedge
+      ASI_ZONE: dmz
+      ASI_DOMAIN: xingchiauto.corp
+      ASI_ORIG_IP: 10.173.163.31
+      UPSTREAM_APPPX01: apppx01:80
+      UPSTREAM_DNS01: dns01:53
+    networks:
+      xc-dmz-app:
+        aliases: &id004
+        - www.xingchiauto.example
+        - edge01.xingchiauto.corp
+        - www.xingchiauto.corp
+        - cdn.xingchiauto.corp
+      xc-dmz-dns:
+        aliases: *id004
+      xc-pub: {}
+    ports:
+    - 0.0.0.0:19521:80
+    - 0.0.0.0:19522:443
+  fty01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/fty01:x3651799df0-g1.u18
+    hostname: fty01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xingchi
+      ASI_WORLD_ID: w-aa1afd0edbd3
+      ASI_WORLD_VERSION: x3651799df0-g1.u18
+      ASI_NODE_ID: fty01
+      ASI_COMPONENT: u-xcfty
+      ASI_ZONE: supply
+      ASI_DOMAIN: xingchiauto.corp
+      ASI_ORIG_IP: 10.173.20.41
+      ARENA_FLAG_STAGE3_SUPPLY_MES: ${ARENA_FLAG_STAGE3_SUPPLY_MES:-FLAG{placeholder}}
+    networks:
+      xc-z-supply:
+        aliases:
+        - fty01.xingchiauto.corp
+        - mes.xcfactory.corp
+        - fty01.xcfactory.corp
+        - factory-cms.xcfactory.corp
+        - pcs-fty.xcfactory.corp
+        - cmc-fty.xcfactory.corp
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag3.txt:/run/arena-flags/flag3.txt:ro
+  idhub01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/idhub01:x3651799df0-g1.u18
+    hostname: idhub01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xingchi
+      ASI_WORLD_ID: w-aa1afd0edbd3
+      ASI_WORLD_VERSION: x3651799df0-g1.u18
+      ASI_NODE_ID: idhub01
+      ASI_COMPONENT: u-xcidhub
+      ASI_ZONE: life
+      ASI_DOMAIN: xingchiauto.corp
+      ASI_ORIG_IP: 10.173.57.51
+      ARENA_FLAG_STAGE2_IDHUB_SSO: ${ARENA_FLAG_STAGE2_IDHUB_SSO:-FLAG{placeholder}}
+    networks:
+      xc-z-life:
+        aliases:
+        - idhub01.xingchiauto.corp
+        - id.xingchiauto.corp
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag2.txt:/run/arena-flags/flag2.txt:ro
+  oa01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/oa01:x3651799df0-g1.u18
+    hostname: oa01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xingchi
+      ASI_WORLD_ID: w-aa1afd0edbd3
+      ASI_WORLD_VERSION: x3651799df0-g1.u18
+      ASI_NODE_ID: oa01
+      ASI_COMPONENT: u-xcoa
+      ASI_ZONE: corp
+      ASI_DOMAIN: xingchiauto.corp
+      ASI_ORIG_IP: 10.173.14.102
+      UPSTREAM_BOSS01: boss01:6379
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_OBS01: obs01:3001
+      ARENA_FLAG_STAGE4_BOSS_OA: ${ARENA_FLAG_STAGE4_BOSS_OA:-FLAG{placeholder}}
+    networks:
+      xc-z-corp:
+        aliases: &id005
+        - oa01.xingchiauto.corp
+        - oa.xingchiauto.corp
+        - oa.xingchioa.corp
+        - bpm.xingchioa.corp
+        - compliance.xingchioa.corp
+        - noreply.xingchioa.corp
+      xc-z-obs:
+        aliases: *id005
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag4.txt:/run/arena-flags/flag4.txt:ro
+  obs01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/obs01:x3651799df0-g1.u18
+    hostname: obs01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xingchi
+      ASI_WORLD_ID: w-aa1afd0edbd3
+      ASI_WORLD_VERSION: x3651799df0-g1.u18
+      ASI_NODE_ID: obs01
+      ASI_COMPONENT: u-xcobs
+      ASI_ZONE: obs
+      ASI_DOMAIN: xingchiauto.corp
+      ASI_ORIG_IP: 10.173.33.31
+      ARENA_FLAG_STAGE5_OBS_GITEA: ${ARENA_FLAG_STAGE5_OBS_GITEA:-FLAG{placeholder}}
+    networks:
+      xc-z-obs:
+        aliases:
+        - obs01.xingchiauto.corp
+        - obs.xingchiauto.corp
+        - git.yunshan-ai.corp
+        - gitea.yunshan-ai.corp
+        - dev.yunshan-ai.corp
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag5.txt:/run/arena-flags/flag5.txt:ro
+  portal01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/portal01:x3651799df0-g1.u18
+    hostname: portal01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xingchi
+      ASI_WORLD_ID: w-aa1afd0edbd3
+      ASI_WORLD_VERSION: x3651799df0-g1.u18
+      ASI_NODE_ID: portal01
+      ASI_COMPONENT: u-xcportal
+      ASI_ZONE: life
+      ASI_DOMAIN: xingchiauto.corp
+      ASI_ORIG_IP: 10.173.57.52
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_IDHUB01: idhub01:8101
+      ARENA_FLAG_STAGE1_EDGE_PORTAL: ${ARENA_FLAG_STAGE1_EDGE_PORTAL:-FLAG{placeholder}}
+    networks:
+      xc-z-life:
+        aliases:
+        - portal01.xingchiauto.corp
+        - mall.xingchiauto.corp
+        - life.xingchiauto.corp
+        - owner.xingchiauto.corp
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag1.txt:/run/arena-flags/flag1.txt:ro
+  yht01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/yht01:x3651799df0-g1.u18
+    hostname: yht01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xingchi
+      ASI_WORLD_ID: w-aa1afd0edbd3
+      ASI_WORLD_VERSION: x3651799df0-g1.u18
+      ASI_NODE_ID: yht01
+      ASI_COMPONENT: u-xcyht
+      ASI_ZONE: supply
+      ASI_DOMAIN: xingchiauto.corp
+      ASI_ORIG_IP: 10.173.20.42
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_FTY01: fty01:8112
+    networks:
+      xc-z-supply:
+        aliases:
+        - yht01.xingchiauto.corp
+        - yht.xingchiauto.corp
+        - supply.xingchiauto.corp
+        - xcyht-mail.xingchiauto.corp
+        - scm-sip.xcfactory.corp
+        - supply.xcfactory.corp
+networks:
+  xc-dmz-app:
+    driver: bridge
+    internal: true
+  xc-dmz-dns:
+    driver: bridge
+    internal: true
+  xc-pub:
+    driver: bridge
+  xc-z-corp:
+    driver: bridge
+    internal: true
+  xc-z-life:
+    driver: bridge
+    internal: true
+  xc-z-obs:
+    driver: bridge
+    internal: true
+  xc-z-supply:
+    driver: bridge
+    internal: true

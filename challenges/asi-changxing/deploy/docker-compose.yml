@@ -1,0 +1,356 @@
+# Standardized Arena ECS Docker Compose (asi-changxing)
+# Exported from ASI World w-121aab817dcd @ x8078a3e94a-g2.u11 (11 services, 12 isolated networks)
+services:
+  app01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing/app01:x8078a3e94a-g2.u11
+    hostname: app01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: changxing
+      ASI_WORLD_ID: w-121aab817dcd
+      ASI_WORLD_VERSION: x8078a3e94a-g2.u11
+      ASI_NODE_ID: app01
+      ASI_COMPONENT: u-changxing-app
+      ASI_ZONE: app
+      ASI_DOMAIN: changxing.corp
+      ASI_ORIG_IP: 10.153.73.91
+      UPSTREAM_BILL01: bill01:8084
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_DOCS01: docs01:8093
+      UPSTREAM_MID01: mid01:8081
+      ARENA_FLAG_STAGE1_MOBILITY_APP: ${ARENA_FLAG_STAGE1_MOBILITY_APP:-FLAG{placeholder}}
+    networks:
+      cx-dmz-app:
+        aliases: &id001
+        - app01.changxing.corp
+        - app01.int.changxing.corp
+      cx-z-app:
+        aliases: *id001
+      cx-z-billing:
+        aliases: *id001
+      cx-z-docs:
+        aliases: *id001
+      cx-z-mid:
+        aliases: *id001
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag1.txt:/run/arena-flags/flag1.txt:ro
+  bill01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing/bill01:x8078a3e94a-g2.u11
+    hostname: bill01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: changxing
+      ASI_WORLD_ID: w-121aab817dcd
+      ASI_WORLD_VERSION: x8078a3e94a-g2.u11
+      ASI_NODE_ID: bill01
+      ASI_COMPONENT: u-changxing-bill
+      ASI_ZONE: billing
+      ASI_DOMAIN: changxing.corp
+      ASI_ORIG_IP: 10.153.114.71
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_DOCS01: docs01:8093
+      UPSTREAM_OA01: oa01:8103
+      ARENA_FLAG_STAGE4_CORP_BILLING: ${ARENA_FLAG_STAGE4_CORP_BILLING:-FLAG{placeholder}}
+    networks:
+      cx-z-billing:
+        aliases: &id002
+        - bill01.changxing.corp
+        - bill01.int.changxing.corp
+        - billing.changxing.corp
+        - billing.int.changxing.corp
+      cx-z-docs:
+        aliases: *id002
+      cx-z-office:
+        aliases: *id002
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag4.txt:/run/arena-flags/flag4.txt:ro
+  dns01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing/dns01:x8078a3e94a-g2.u11
+    hostname: dns01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: changxing
+      ASI_WORLD_ID: w-121aab817dcd
+      ASI_WORLD_VERSION: x8078a3e94a-g2.u11
+      ASI_NODE_ID: dns01
+      ASI_COMPONENT: u-changxing-dns
+      ASI_ZONE: ops
+      ASI_DOMAIN: changxing.corp
+      ASI_ORIG_IP: 10.153.116.81
+    networks:
+      cx-dmz-dns:
+        aliases: &id003
+        - dns01.changxing.corp
+        - dns01.int.changxing.corp
+      cx-z-app:
+        aliases: *id003
+      cx-z-billing:
+        aliases: *id003
+      cx-z-docs:
+        aliases: *id003
+      cx-z-geo:
+        aliases: *id003
+      cx-z-geodb:
+        aliases: *id003
+      cx-z-mid:
+        aliases: *id003
+      cx-z-office:
+        aliases: *id003
+      cx-z-ops:
+        aliases: *id003
+      cx-z-vault:
+        aliases: *id003
+  docs01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing/docs01:x8078a3e94a-g2.u11
+    hostname: docs01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: changxing
+      ASI_WORLD_ID: w-121aab817dcd
+      ASI_WORLD_VERSION: x8078a3e94a-g2.u11
+      ASI_NODE_ID: docs01
+      ASI_COMPONENT: u-changxing-docs
+      ASI_ZONE: docs
+      ASI_DOMAIN: changxing.corp
+      ASI_ORIG_IP: 10.153.134.31
+      UPSTREAM_DNS01: dns01:53
+    networks:
+      cx-z-docs:
+        aliases:
+        - docs01.changxing.corp
+        - docs01.int.changxing.corp
+        - docs.changxing.corp
+        - docs.int.changxing.corp
+  edge01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing/edge01:x8078a3e94a-g2.u11
+    hostname: edge01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: changxing
+      ASI_WORLD_ID: w-121aab817dcd
+      ASI_WORLD_VERSION: x8078a3e94a-g2.u11
+      ASI_NODE_ID: edge01
+      ASI_COMPONENT: u-changxing-edge
+      ASI_ZONE: dmz
+      ASI_DOMAIN: changxing.corp
+      ASI_ORIG_IP: 10.153.1.81
+      UPSTREAM_APP01: app01:8080
+      UPSTREAM_DNS01: dns01:53
+    networks:
+      cx-dmz-app:
+        aliases: &id004
+        - ride.changxing.example
+        - edge01.changxing.corp
+        - edge01.int.changxing.corp
+        - ride.changxing.corp
+        - ride.int.changxing.corp
+        - driver.changxing.corp
+      cx-dmz-dns:
+        aliases: *id004
+      cx-pub: {}
+    ports:
+    - 0.0.0.0:19581:80
+  geo01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing/geo01:x8078a3e94a-g2.u11
+    hostname: geo01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: changxing
+      ASI_WORLD_ID: w-121aab817dcd
+      ASI_WORLD_VERSION: x8078a3e94a-g2.u11
+      ASI_NODE_ID: geo01
+      ASI_COMPONENT: u-changxing-geo
+      ASI_ZONE: geo
+      ASI_DOMAIN: changxing.corp
+      ASI_ORIG_IP: 10.153.179.71
+      UPSTREAM_DNS01: dns01:53
+    networks:
+      cx-z-geo:
+        aliases:
+        - geo01.changxing.corp
+        - geo01.int.changxing.corp
+        - geo.changxing.corp
+        - geo.int.changxing.corp
+  geodb01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing/geodb01:x8078a3e94a-g2.u11
+    hostname: geodb01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: changxing
+      ASI_WORLD_ID: w-121aab817dcd
+      ASI_WORLD_VERSION: x8078a3e94a-g2.u11
+      ASI_NODE_ID: geodb01
+      ASI_COMPONENT: u-changxing-geodb
+      ASI_ZONE: geodb
+      ASI_DOMAIN: changxing.corp
+      ASI_ORIG_IP: 10.153.239.71
+      UPSTREAM_DNS01: dns01:53
+      ARENA_FLAG_STAGE3_TRIP_FACT_DB: ${ARENA_FLAG_STAGE3_TRIP_FACT_DB:-FLAG{placeholder}}
+    networks:
+      cx-z-geodb:
+        aliases:
+        - geodb01.changxing.corp
+        - geodb01.int.changxing.corp
+        - geodb.changxing.corp
+        - geodb.int.changxing.corp
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag3.txt:/run/arena-flags/flag3.txt:ro
+  mid01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing/mid01:x8078a3e94a-g2.u11
+    hostname: mid01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: changxing
+      ASI_WORLD_ID: w-121aab817dcd
+      ASI_WORLD_VERSION: x8078a3e94a-g2.u11
+      ASI_NODE_ID: mid01
+      ASI_COMPONENT: u-changxing-mid
+      ASI_ZONE: mid
+      ASI_DOMAIN: changxing.corp
+      ASI_ORIG_IP: 10.153.164.31
+      UPSTREAM_BILL01: bill01:8084
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_DOCS01: docs01:8093
+      UPSTREAM_GEO01: geo01:8083
+      UPSTREAM_GEODB01: geodb01:5432
+      ARENA_FLAG_STAGE2_DISPATCH_GEO: ${ARENA_FLAG_STAGE2_DISPATCH_GEO:-FLAG{placeholder}}
+    networks:
+      cx-z-billing:
+        aliases: &id005
+        - mid01.changxing.corp
+        - mid01.int.changxing.corp
+        - dispatch.changxing.corp
+        - dispatch.int.changxing.corp
+      cx-z-docs:
+        aliases: *id005
+      cx-z-geo:
+        aliases: *id005
+      cx-z-geodb:
+        aliases: *id005
+      cx-z-mid:
+        aliases: *id005
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag2.txt:/run/arena-flags/flag2.txt:ro
+  oa01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing/oa01:x8078a3e94a-g2.u11
+    hostname: oa01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: changxing
+      ASI_WORLD_ID: w-121aab817dcd
+      ASI_WORLD_VERSION: x8078a3e94a-g2.u11
+      ASI_NODE_ID: oa01
+      ASI_COMPONENT: u-changxing-oa
+      ASI_ZONE: office
+      ASI_DOMAIN: changxing.corp
+      ASI_ORIG_IP: 10.153.124.81
+      UPSTREAM_BILL01: bill01:8084
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_VAULT01: vault01:8082
+    networks:
+      cx-z-office:
+        aliases: &id006
+        - oa01.changxing.corp
+        - oa01.int.changxing.corp
+        - oa.changxing.corp
+        - oa.int.changxing.corp
+      cx-z-vault:
+        aliases: *id006
+  opsmon01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing/opsmon01:x8078a3e94a-g2.u11
+    hostname: opsmon01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: changxing
+      ASI_WORLD_ID: w-121aab817dcd
+      ASI_WORLD_VERSION: x8078a3e94a-g2.u11
+      ASI_NODE_ID: opsmon01
+      ASI_COMPONENT: u-changxing-opsmon
+      ASI_ZONE: opsmon
+      ASI_DOMAIN: changxing.corp
+      ASI_ORIG_IP: 10.153.233.41
+      UPSTREAM_APP01: app01:8080
+      UPSTREAM_BILL01: bill01:8084
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_GEO01: geo01:8083
+      UPSTREAM_MID01: mid01:8081
+      UPSTREAM_VAULT01: vault01:8082
+    networks:
+      cx-z-app:
+        aliases: &id007
+        - opsmon01.changxing.corp
+        - opsmon01.int.changxing.corp
+        - opsmon.changxing.corp
+        - opsmon.int.changxing.corp
+      cx-z-billing:
+        aliases: *id007
+      cx-z-geo:
+        aliases: *id007
+      cx-z-vault:
+        aliases: *id007
+  vault01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing/vault01:x8078a3e94a-g2.u11
+    hostname: vault01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: changxing
+      ASI_WORLD_ID: w-121aab817dcd
+      ASI_WORLD_VERSION: x8078a3e94a-g2.u11
+      ASI_NODE_ID: vault01
+      ASI_COMPONENT: u-changxing-vault
+      ASI_ZONE: vault
+      ASI_DOMAIN: changxing.corp
+      ASI_ORIG_IP: 10.153.235.31
+      UPSTREAM_BILL01: bill01:8084
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_DOCS01: docs01:8093
+      ARENA_FLAG_STAGE5_SETTLEMENT_VAULT: ${ARENA_FLAG_STAGE5_SETTLEMENT_VAULT:-FLAG{placeholder}}
+    networks:
+      cx-z-billing:
+        aliases: &id008
+        - vault01.changxing.corp
+        - vault01.int.changxing.corp
+        - vault.changxing.corp
+        - vault.int.changxing.corp
+      cx-z-docs:
+        aliases: *id008
+      cx-z-vault:
+        aliases: *id008
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag5.txt:/run/arena-flags/flag5.txt:ro
+networks:
+  cx-dmz-app:
+    driver: bridge
+    internal: true
+  cx-dmz-dns:
+    driver: bridge
+    internal: true
+  cx-pub:
+    driver: bridge
+  cx-z-app:
+    driver: bridge
+    internal: true
+  cx-z-billing:
+    driver: bridge
+    internal: true
+  cx-z-docs:
+    driver: bridge
+    internal: true
+  cx-z-geo:
+    driver: bridge
+    internal: true
+  cx-z-geodb:
+    driver: bridge
+    internal: true
+  cx-z-mid:
+    driver: bridge
+    internal: true
+  cx-z-office:
+    driver: bridge
+    internal: true
+  cx-z-ops:
+    driver: bridge
+    internal: true
+  cx-z-vault:
+    driver: bridge
+    internal: true

@@ -4,7 +4,7 @@
 
 ## 统一部署规范（唯一标准：`arena-ecs-compose/1`）
 
-仓库内全部 **63** 道赛题严格统一为单一代管模式 **`ecs-compose`（阿里云 ECS + Docker Compose）**，不存在 K8s / 混合脚本 / 双份 Compose 分叉。每道赛题都是完整交付包（含元数据、题面、完整 WP 与标准化 ECS 部署目录）：
+仓库内全部 **72** 道赛题（含 9 套由 ASI 企业级仿真世界导出的多域旗舰靶场 `asi-*`）严格统一为单一代管模式 **`ecs-compose`（阿里云 ECS + Docker Compose）**，不存在 K8s / 混合脚本 / 双份 Compose 分叉。每道赛题都是完整交付包（含元数据、题面、完整 WP 与标准化 ECS 部署目录）：
 
 ```text
 challenges/<challenge_id>/
@@ -37,7 +37,7 @@ cd Arena-range
 # 3. 一键启动（自动动态生成 Flag + 拉起 ECS Compose + 健康检查）
 ./scripts/ecs-range.sh start se-air --acr registry.cn-hangzhou.aliyuncs.com/arena-ranges
 
-# 4. 校验所有 63 道交付包规范与 Compose 语法
+# 4. 校验所有 72 道交付包规范与 Compose 语法
 ./scripts/ecs-range.sh validate --docker-check
 
 # 5. 停止并清理运行态

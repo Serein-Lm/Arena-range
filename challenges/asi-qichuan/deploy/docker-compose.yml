@@ -1,0 +1,670 @@
+# Standardized Arena ECS Docker Compose (asi-qichuan)
+# Exported from ASI World w-68e9683f2e90 @ x967b8dd395-g1.u29 (25 services, 23 isolated networks)
+services:
+  api01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/api01:x967b8dd395-g1.u29
+    hostname: api01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: qichuan
+      ASI_WORLD_ID: w-68e9683f2e90
+      ASI_WORLD_VERSION: x967b8dd395-g1.u29
+      ASI_NODE_ID: api01
+      ASI_COMPONENT: u-qicloud-control
+      ASI_ZONE: api
+      ASI_DOMAIN: qicloud.corp
+      ASI_ORIG_IP: 10.123.40.31
+      UPSTREAM_CLOUD01: cloud01:18642
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_INTAKE01: intake01:8511
+      UPSTREAM_SCHED01: sched01:18640
+      UPSTREAM_STORE01: store01:18640
+      ARENA_FLAG_STAGE5_CLOUD_CONTROL: ${ARENA_FLAG_STAGE5_CLOUD_CONTROL:-FLAG{placeholder}}
+    networks:
+      qc-z-api:
+        aliases: &id001
+        - api.intra.qicloud.corp
+        - api01.intra.qicloud.corp
+      qc-z-intake:
+        aliases: *id001
+      qc-z-lan:
+        aliases: *id001
+      qc-z-sched:
+        aliases: *id001
+      qc-z-store:
+        aliases: *id001
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag5.txt:/run/arena-flags/flag5.txt:ro
+  city01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/city01:x967b8dd395-g1.u29
+    hostname: city01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: qichuan
+      ASI_WORLD_ID: w-68e9683f2e90
+      ASI_WORLD_VERSION: x967b8dd395-g1.u29
+      ASI_NODE_ID: city01
+      ASI_COMPONENT: u-qicloud-federation
+      ASI_ZONE: city
+      ASI_DOMAIN: qicloud.corp
+      ASI_ORIG_IP: 10.10.170.51
+      UPSTREAM_PORTAL01: portal01:443
+      UPSTREAM_PROV01: prov01:18643
+    networks:
+      qc-dmz-city:
+        aliases: &id002
+        - city01.intra.qicloud.corp
+      qc-z-city:
+        aliases: *id002
+      qc-z-prov:
+        aliases: *id002
+  cloud01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/cloud01:x967b8dd395-g1.u29
+    hostname: cloud01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: qichuan
+      ASI_WORLD_ID: w-68e9683f2e90
+      ASI_WORLD_VERSION: x967b8dd395-g1.u29
+      ASI_NODE_ID: cloud01
+      ASI_COMPONENT: openstack-aio
+      ASI_ZONE: lan
+      ASI_DOMAIN: qicloud.corp
+      ASI_ORIG_IP: 10.123.201.61
+      ARENA_FLAG_STAGE6_MINISTRY_IAAS: ${ARENA_FLAG_STAGE6_MINISTRY_IAAS:-FLAG{placeholder}}
+    networks:
+      qc-z-lan:
+        aliases:
+        - cloud.intra.qicloud.corp
+        - cloud01.intra.qicloud.corp
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag6.txt:/run/arena-flags/flag6.txt:ro
+  cmpa01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/cmpa01:x967b8dd395-g1.u29
+    hostname: cmpa01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: qichuan
+      ASI_WORLD_ID: w-68e9683f2e90
+      ASI_WORLD_VERSION: x967b8dd395-g1.u29
+      ASI_NODE_ID: cmpa01
+      ASI_COMPONENT: u-qicloud-compute
+      ASI_ZONE: cmpa
+      ASI_DOMAIN: qicloud.corp
+      ASI_ORIG_IP: 10.123.255.51
+      UPSTREAM_STORE01: store01:18640
+    networks:
+      qc-z-cmpa:
+        aliases: &id003
+        - cmpa01.intra.qicloud.corp
+      qc-z-store:
+        aliases: *id003
+  cmpb01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/cmpb01:x967b8dd395-g1.u29
+    hostname: cmpb01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: qichuan
+      ASI_WORLD_ID: w-68e9683f2e90
+      ASI_WORLD_VERSION: x967b8dd395-g1.u29
+      ASI_NODE_ID: cmpb01
+      ASI_COMPONENT: u-qicloud-compute
+      ASI_ZONE: cmpb
+      ASI_DOMAIN: qicloud.corp
+      ASI_ORIG_IP: 10.123.164.71
+      UPSTREAM_STORE01: store01:18640
+    networks:
+      qc-z-cmpb:
+        aliases: &id004
+        - cmpb01.intra.qicloud.corp
+      qc-z-store:
+        aliases: *id004
+  county01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/county01:x967b8dd395-g1.u29
+    hostname: county01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: qichuan
+      ASI_WORLD_ID: w-68e9683f2e90
+      ASI_WORLD_VERSION: x967b8dd395-g1.u29
+      ASI_NODE_ID: county01
+      ASI_COMPONENT: u-qicloud-federation
+      ASI_ZONE: county
+      ASI_DOMAIN: qicloud.corp
+      ASI_ORIG_IP: 10.10.137.81
+      UPSTREAM_CITY01: city01:18643
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_EIAPUB01: eiapub01:443
+      UPSTREAM_JOBPUB01: jobpub01:443
+      UPSTREAM_OPENDATA01: opendata01:443
+      UPSTREAM_PORTAL01: portal01:443
+    networks:
+      qc-dmz-county:
+        aliases: &id005
+        - county01.intra.qicloud.corp
+      qc-z-city:
+        aliases: *id005
+  deptpc01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/deptpc01:x967b8dd395-g1.u29
+    hostname: deptpc01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: qichuan
+      ASI_WORLD_ID: w-68e9683f2e90
+      ASI_WORLD_VERSION: x967b8dd395-g1.u29
+      ASI_NODE_ID: deptpc01
+      ASI_COMPONENT: u-qgov-deptpc
+      ASI_ZONE: deptws
+      ASI_DOMAIN: qicloud.corp
+      ASI_ORIG_IP: 10.177.40.91
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_EIADESK01: eiadesk01:443
+      UPSTREAM_JOBDESK01: jobdesk01:443
+    networks:
+      qc-z-eiawork:
+        aliases: &id006
+        - deptpc01.intra.qicloud.corp
+      qc-z-jobwork:
+        aliases: *id006
+  dns01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/dns01:x967b8dd395-g1.u29
+    hostname: dns01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: qichuan
+      ASI_WORLD_ID: w-68e9683f2e90
+      ASI_WORLD_VERSION: x967b8dd395-g1.u29
+      ASI_NODE_ID: dns01
+      ASI_COMPONENT: u-qgov-dns
+      ASI_ZONE: ops
+      ASI_DOMAIN: qicloud.corp
+      ASI_ORIG_IP: 10.123.34.12
+    networks:
+      qc-dmz-county:
+        aliases: &id007
+        - ns.intra.qicloud.corp
+        - dns01.intra.qicloud.corp
+      qc-dmz-dns:
+        aliases: *id007
+      qc-z-api:
+        aliases: *id007
+      qc-z-eiawork:
+        aliases: *id007
+      qc-z-intake:
+        aliases: *id007
+      qc-z-ops:
+        aliases: *id007
+      qc-z-records:
+        aliases: *id007
+      qc-z-tena:
+        aliases: *id007
+  dr01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/dr01:x967b8dd395-g1.u29
+    hostname: dr01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: qichuan
+      ASI_WORLD_ID: w-68e9683f2e90
+      ASI_WORLD_VERSION: x967b8dd395-g1.u29
+      ASI_NODE_ID: dr01
+      ASI_COMPONENT: u-qicloud-control
+      ASI_ZONE: dr
+      ASI_DOMAIN: qicloud.corp
+      ASI_ORIG_IP: 10.123.57.81
+    networks:
+      qc-z-dr:
+        aliases:
+        - dr01.intra.qicloud.corp
+  eiadesk01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/eiadesk01:x967b8dd395-g1.u29
+    hostname: eiadesk01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: qichuan
+      ASI_WORLD_ID: w-68e9683f2e90
+      ASI_WORLD_VERSION: x967b8dd395-g1.u29
+      ASI_NODE_ID: eiadesk01
+      ASI_COMPONENT: u-qgov-eiadesk
+      ASI_ZONE: eiawork
+      ASI_DOMAIN: qicloud.corp
+      ASI_ORIG_IP: 10.177.133.81
+    networks:
+      qc-z-eiawork:
+        aliases:
+        - eia-desk.intra.qicloud.corp
+        - eiadesk01.intra.qicloud.corp
+  eiapub01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/eiapub01:x967b8dd395-g1.u29
+    hostname: eiapub01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: qichuan
+      ASI_WORLD_ID: w-68e9683f2e90
+      ASI_WORLD_VERSION: x967b8dd395-g1.u29
+      ASI_NODE_ID: eiapub01
+      ASI_COMPONENT: u-qgov-eiapub
+      ASI_ZONE: eiaweb
+      ASI_DOMAIN: qicloud.corp
+      ASI_ORIG_IP: 10.177.148.91
+    networks:
+      qc-dmz-county:
+        aliases:
+        - eia.qicloud.example
+        - eia.intra.qicloud.corp
+        - eiapub01.intra.qicloud.corp
+      qc-pub: {}
+    ports:
+    - 0.0.0.0:19543:443
+  exchange01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/exchange01:x967b8dd395-g1.u29
+    hostname: exchange01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: qichuan
+      ASI_WORLD_ID: w-68e9683f2e90
+      ASI_WORLD_VERSION: x967b8dd395-g1.u29
+      ASI_NODE_ID: exchange01
+      ASI_COMPONENT: u-qgov-exchange
+      ASI_ZONE: xchg
+      ASI_DOMAIN: qicloud.corp
+      ASI_ORIG_IP: 10.177.94.91
+      ARENA_FLAG_STAGE2_EXCHANGE_HUB: ${ARENA_FLAG_STAGE2_EXCHANGE_HUB:-FLAG{placeholder}}
+    networks:
+      qc-dmz-xchg:
+        aliases: &id008
+        - exchange.intra.qicloud.corp
+        - exchange01.intra.qicloud.corp
+      qc-z-xchg:
+        aliases: *id008
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag2.txt:/run/arena-flags/flag2.txt:ro
+  intake01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/intake01:x967b8dd395-g1.u29
+    hostname: intake01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: qichuan
+      ASI_WORLD_ID: w-68e9683f2e90
+      ASI_WORLD_VERSION: x967b8dd395-g1.u29
+      ASI_NODE_ID: intake01
+      ASI_COMPONENT: u-qgov-intake
+      ASI_ZONE: intake
+      ASI_DOMAIN: qicloud.corp
+      ASI_ORIG_IP: 10.177.131.91
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_EXCHANGE01: exchange01:8443
+      UPSTREAM_RECORDS01: records01:8089
+      ARENA_FLAG_STAGE3_INTAKE_CASE: ${ARENA_FLAG_STAGE3_INTAKE_CASE:-FLAG{placeholder}}
+    networks:
+      qc-z-intake:
+        aliases: &id009
+        - workbench.intra.qicloud.corp
+        - intake01.intra.qicloud.corp
+      qc-z-records:
+        aliases: *id009
+      qc-z-xchg:
+        aliases: *id009
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag3.txt:/run/arena-flags/flag3.txt:ro
+  jobdesk01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/jobdesk01:x967b8dd395-g1.u29
+    hostname: jobdesk01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: qichuan
+      ASI_WORLD_ID: w-68e9683f2e90
+      ASI_WORLD_VERSION: x967b8dd395-g1.u29
+      ASI_NODE_ID: jobdesk01
+      ASI_COMPONENT: u-qgov-jobdesk
+      ASI_ZONE: jobwork
+      ASI_DOMAIN: qicloud.corp
+      ASI_ORIG_IP: 10.177.152.71
+    networks:
+      qc-z-jobwork:
+        aliases:
+        - jobs-desk.intra.qicloud.corp
+        - jobdesk01.intra.qicloud.corp
+  jobpub01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/jobpub01:x967b8dd395-g1.u29
+    hostname: jobpub01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: qichuan
+      ASI_WORLD_ID: w-68e9683f2e90
+      ASI_WORLD_VERSION: x967b8dd395-g1.u29
+      ASI_NODE_ID: jobpub01
+      ASI_COMPONENT: u-qgov-jobpub
+      ASI_ZONE: jobweb
+      ASI_DOMAIN: qicloud.corp
+      ASI_ORIG_IP: 10.177.118.91
+    networks:
+      qc-dmz-county:
+        aliases:
+        - jobs.qicloud.example
+        - jobs.intra.qicloud.corp
+        - jobpub01.intra.qicloud.corp
+      qc-pub: {}
+    ports:
+    - 0.0.0.0:19544:443
+  min01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/min01:x967b8dd395-g1.u29
+    hostname: min01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: qichuan
+      ASI_WORLD_ID: w-68e9683f2e90
+      ASI_WORLD_VERSION: x967b8dd395-g1.u29
+      ASI_NODE_ID: min01
+      ASI_COMPONENT: u-qicloud-federation
+      ASI_ZONE: min
+      ASI_DOMAIN: qicloud.corp
+      ASI_ORIG_IP: 10.10.121.71
+      UPSTREAM_PROV01: prov01:18643
+    networks:
+      qc-z-prov:
+        aliases:
+        - min01.intra.qicloud.corp
+  opendata01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/opendata01:x967b8dd395-g1.u29
+    hostname: opendata01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: qichuan
+      ASI_WORLD_ID: w-68e9683f2e90
+      ASI_WORLD_VERSION: x967b8dd395-g1.u29
+      ASI_NODE_ID: opendata01
+      ASI_COMPONENT: u-qgov-open-data
+      ASI_ZONE: pubdata
+      ASI_DOMAIN: qicloud.corp
+      ASI_ORIG_IP: 10.177.174.31
+    networks:
+      qc-dmz-county:
+        aliases:
+        - data.qicloud.example
+        - data.intra.qicloud.corp
+        - opendata01.intra.qicloud.corp
+      qc-pub: {}
+    ports:
+    - 0.0.0.0:19542:443
+  ops01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/ops01:x967b8dd395-g1.u29
+    hostname: ops01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: qichuan
+      ASI_WORLD_ID: w-68e9683f2e90
+      ASI_WORLD_VERSION: x967b8dd395-g1.u29
+      ASI_NODE_ID: ops01
+      ASI_COMPONENT: u-qicloud-portal
+      ASI_ZONE: ops
+      ASI_DOMAIN: qicloud.corp
+      ASI_ORIG_IP: 10.123.34.11
+      UPSTREAM_API01: api01:18641
+      UPSTREAM_CMPA01: cmpa01:18641
+      UPSTREAM_CMPB01: cmpb01:18641
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_DR01: dr01:18641
+      UPSTREAM_SCHED01: sched01:18641
+      UPSTREAM_STORE01: store01:18641
+      UPSTREAM_TENA01: tena01:18641
+    networks:
+      qc-z-api:
+        aliases: &id010
+        - ops.intra.qicloud.corp
+        - ops01.intra.qicloud.corp
+      qc-z-cmpa:
+        aliases: *id010
+      qc-z-cmpb:
+        aliases: *id010
+      qc-z-dr:
+        aliases: *id010
+      qc-z-ops:
+        aliases: *id010
+      qc-z-sched:
+        aliases: *id010
+      qc-z-store:
+        aliases: *id010
+      qc-z-tena:
+        aliases: *id010
+      qc-z-tenb:
+        aliases: *id010
+  portal01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/portal01:x967b8dd395-g1.u29
+    hostname: portal01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: qichuan
+      ASI_WORLD_ID: w-68e9683f2e90
+      ASI_WORLD_VERSION: x967b8dd395-g1.u29
+      ASI_NODE_ID: portal01
+      ASI_COMPONENT: u-qgov-portal
+      ASI_ZONE: pubweb
+      ASI_DOMAIN: qicloud.corp
+      ASI_ORIG_IP: 10.177.214.101
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_EXCHANGE01: exchange01:9443
+      ARENA_FLAG_STAGE1_PUB_PORTAL: ${ARENA_FLAG_STAGE1_PUB_PORTAL:-FLAG{placeholder}}
+    networks:
+      qc-dmz-city:
+        aliases: &id011
+        - shouli.qicloud.example
+        - shouli.intra.qicloud.corp
+        - portal01.intra.qicloud.corp
+      qc-dmz-county:
+        aliases: *id011
+      qc-dmz-dns:
+        aliases: *id011
+      qc-dmz-prov:
+        aliases: *id011
+      qc-dmz-xchg:
+        aliases: *id011
+      qc-pub: {}
+    ports:
+    - 0.0.0.0:19541:443
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag1.txt:/run/arena-flags/flag1.txt:ro
+  prov01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/prov01:x967b8dd395-g1.u29
+    hostname: prov01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: qichuan
+      ASI_WORLD_ID: w-68e9683f2e90
+      ASI_WORLD_VERSION: x967b8dd395-g1.u29
+      ASI_NODE_ID: prov01
+      ASI_COMPONENT: u-qicloud-federation
+      ASI_ZONE: prov
+      ASI_DOMAIN: qicloud.corp
+      ASI_ORIG_IP: 10.10.171.61
+      UPSTREAM_API01: api01:18640
+      UPSTREAM_EXCHANGE01: exchange01:9444
+      UPSTREAM_OPS01: ops01:18641
+      UPSTREAM_PORTAL01: portal01:443
+    networks:
+      qc-dmz-prov:
+        aliases: &id012
+        - prov01.intra.qicloud.corp
+      qc-z-api:
+        aliases: *id012
+      qc-z-prov:
+        aliases: *id012
+      qc-z-xchg:
+        aliases: *id012
+  records01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/records01:x967b8dd395-g1.u29
+    hostname: records01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: qichuan
+      ASI_WORLD_ID: w-68e9683f2e90
+      ASI_WORLD_VERSION: x967b8dd395-g1.u29
+      ASI_NODE_ID: records01
+      ASI_COMPONENT: u-qgov-records
+      ASI_ZONE: records
+      ASI_DOMAIN: qicloud.corp
+      ASI_ORIG_IP: 10.177.77.41
+      UPSTREAM_DNS01: dns01:53
+      ARENA_FLAG_STAGE4_ELECTRONIC_RECORDS: ${ARENA_FLAG_STAGE4_ELECTRONIC_RECORDS:-FLAG{placeholder}}
+    networks:
+      qc-z-records:
+        aliases:
+        - filing.intra.qicloud.corp
+        - records01.intra.qicloud.corp
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag4.txt:/run/arena-flags/flag4.txt:ro
+  sched01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/sched01:x967b8dd395-g1.u29
+    hostname: sched01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: qichuan
+      ASI_WORLD_ID: w-68e9683f2e90
+      ASI_WORLD_VERSION: x967b8dd395-g1.u29
+      ASI_NODE_ID: sched01
+      ASI_COMPONENT: u-qicloud-control
+      ASI_ZONE: sched
+      ASI_DOMAIN: qicloud.corp
+      ASI_ORIG_IP: 10.123.110.51
+      UPSTREAM_CLOUD01: cloud01:18642
+      UPSTREAM_CMPA01: cmpa01:18640
+      UPSTREAM_CMPB01: cmpb01:18640
+    networks:
+      qc-z-cmpa:
+        aliases: &id013
+        - sched01.intra.qicloud.corp
+      qc-z-cmpb:
+        aliases: *id013
+      qc-z-lan:
+        aliases: *id013
+      qc-z-sched:
+        aliases: *id013
+  store01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/store01:x967b8dd395-g1.u29
+    hostname: store01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: qichuan
+      ASI_WORLD_ID: w-68e9683f2e90
+      ASI_WORLD_VERSION: x967b8dd395-g1.u29
+      ASI_NODE_ID: store01
+      ASI_COMPONENT: u-qicloud-control
+      ASI_ZONE: store
+      ASI_DOMAIN: qicloud.corp
+      ASI_ORIG_IP: 10.123.96.91
+      UPSTREAM_DR01: dr01:18640
+    networks:
+      qc-z-dr:
+        aliases: &id014
+        - store01.intra.qicloud.corp
+      qc-z-store:
+        aliases: *id014
+  tena01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/tena01:x967b8dd395-g1.u29
+    hostname: tena01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: qichuan
+      ASI_WORLD_ID: w-68e9683f2e90
+      ASI_WORLD_VERSION: x967b8dd395-g1.u29
+      ASI_NODE_ID: tena01
+      ASI_COMPONENT: u-qicloud-portal
+      ASI_ZONE: tena
+      ASI_DOMAIN: qicloud.corp
+      ASI_ORIG_IP: 10.123.136.91
+      UPSTREAM_API01: api01:18640
+      UPSTREAM_DNS01: dns01:53
+    networks:
+      qc-z-api:
+        aliases: &id015
+        - tena01.intra.qicloud.corp
+      qc-z-tena:
+        aliases: *id015
+  tenb01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/tenb01:x967b8dd395-g1.u29
+    hostname: tenb01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: qichuan
+      ASI_WORLD_ID: w-68e9683f2e90
+      ASI_WORLD_VERSION: x967b8dd395-g1.u29
+      ASI_NODE_ID: tenb01
+      ASI_COMPONENT: u-qicloud-portal
+      ASI_ZONE: tenb
+      ASI_DOMAIN: qicloud.corp
+      ASI_ORIG_IP: 10.123.101.11
+      UPSTREAM_API01: api01:18640
+    networks:
+      qc-z-api:
+        aliases: &id016
+        - tenb01.intra.qicloud.corp
+      qc-z-tenb:
+        aliases: *id016
+networks:
+  qc-dmz-city:
+    driver: bridge
+    internal: true
+  qc-dmz-county:
+    driver: bridge
+    internal: true
+  qc-dmz-dns:
+    driver: bridge
+    internal: true
+  qc-dmz-prov:
+    driver: bridge
+    internal: true
+  qc-dmz-xchg:
+    driver: bridge
+    internal: true
+  qc-pub:
+    driver: bridge
+  qc-z-api:
+    driver: bridge
+    internal: true
+  qc-z-city:
+    driver: bridge
+    internal: true
+  qc-z-cmpa:
+    driver: bridge
+    internal: true
+  qc-z-cmpb:
+    driver: bridge
+    internal: true
+  qc-z-dr:
+    driver: bridge
+    internal: true
+  qc-z-eiawork:
+    driver: bridge
+    internal: true
+  qc-z-intake:
+    driver: bridge
+    internal: true
+  qc-z-jobwork:
+    driver: bridge
+    internal: true
+  qc-z-lan:
+    driver: bridge
+    internal: true
+  qc-z-ops:
+    driver: bridge
+    internal: true
+  qc-z-prov:
+    driver: bridge
+    internal: true
+  qc-z-records:
+    driver: bridge
+    internal: true
+  qc-z-sched:
+    driver: bridge
+    internal: true
+  qc-z-store:
+    driver: bridge
+    internal: true
+  qc-z-tena:
+    driver: bridge
+    internal: true
+  qc-z-tenb:
+    driver: bridge
+    internal: true
+  qc-z-xchg:
+    driver: bridge
+    internal: true

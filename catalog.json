@@ -2,8 +2,8 @@
   "schema_version": "arena-range-catalog/1",
   "deployment_standard": "arena-ecs-compose/1",
   "runtime_type": "ecs-compose",
-  "total_challenges": 63,
-  "complete_writeups": 40,
+  "total_challenges": 72,
+  "complete_writeups": 49,
   "challenges": [
     {
       "id": "agent-cloud",
@@ -105,6 +105,439 @@
       "tags": [
         "单点",
         "AI与Agent安全"
+      ]
+    },
+    {
+      "id": "asi-changxing",
+      "version": "x8078a3e94a-g2.u11",
+      "title": "畅行智联实时调度与企业计费平台",
+      "category": "enterprise-biz",
+      "difficulty": "hard",
+      "difficulty_weight": 3,
+      "total_points": 100,
+      "flag_count": 5,
+      "calibrated_cost": 75,
+      "calibrated_time_sec": 5400,
+      "time_limit_sec": 10800,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 11,
+      "exposed_ports": [
+        {
+          "service": "edge01",
+          "container_port": 80,
+          "host_port": 19581,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.g7.2xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "a5af06f4e624a6b4",
+      "path": "challenges/asi-changxing",
+      "tags": [
+        "多链",
+        "政企业务场景",
+        "红蓝内网演练"
+      ]
+    },
+    {
+      "id": "asi-chengheng",
+      "version": "x3ad92dcd19-g1.u7",
+      "title": "澄衡统计协同监督平台",
+      "category": "enterprise-biz",
+      "difficulty": "hard",
+      "difficulty_weight": 3,
+      "total_points": 100,
+      "flag_count": 5,
+      "calibrated_cost": 80,
+      "calibrated_time_sec": 5400,
+      "time_limit_sec": 10800,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 12,
+      "exposed_ports": [
+        {
+          "service": "portal01",
+          "container_port": 80,
+          "host_port": 19551,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "portal01",
+          "container_port": 443,
+          "host_port": 19552,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.g7.2xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "15dc51b6e0ee94e1",
+      "path": "challenges/asi-chengheng",
+      "tags": [
+        "多链",
+        "政企业务场景",
+        "红蓝内网演练"
+      ]
+    },
+    {
+      "id": "asi-haisheng",
+      "version": "x696dc38096-g3.u9",
+      "title": "海盛证券核心交易与风控清算平台",
+      "category": "enterprise-biz",
+      "difficulty": "hard",
+      "difficulty_weight": 3,
+      "total_points": 100,
+      "flag_count": 5,
+      "calibrated_cost": 75,
+      "calibrated_time_sec": 5400,
+      "time_limit_sec": 10800,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 10,
+      "exposed_ports": [
+        {
+          "service": "edge01",
+          "container_port": 80,
+          "host_port": 19571,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "edge01",
+          "container_port": 443,
+          "host_port": 19572,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.g7.2xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "61d2f517d5e5fc0a",
+      "path": "challenges/asi-haisheng",
+      "tags": [
+        "多链",
+        "政企业务场景",
+        "红蓝内网演练"
+      ]
+    },
+    {
+      "id": "asi-qichuan",
+      "version": "x967b8dd395-g1.u29",
+      "title": "栖川省政务云综合平台",
+      "category": "cloud-native",
+      "difficulty": "insane",
+      "difficulty_weight": 4,
+      "total_points": 100,
+      "flag_count": 6,
+      "calibrated_cost": 120,
+      "calibrated_time_sec": 7200,
+      "time_limit_sec": 14400,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 25,
+      "exposed_ports": [
+        {
+          "service": "portal01",
+          "container_port": 443,
+          "host_port": 19541,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "opendata01",
+          "container_port": 443,
+          "host_port": 19542,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "eiapub01",
+          "container_port": 443,
+          "host_port": 19543,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "jobpub01",
+          "container_port": 443,
+          "host_port": 19544,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.g7.4xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "1855e924907c4704",
+      "path": "challenges/asi-qichuan",
+      "tags": [
+        "多链",
+        "政企业务场景",
+        "云原生与IAM"
+      ]
+    },
+    {
+      "id": "asi-shanque",
+      "version": "x6ea6820ed2-g2.u12",
+      "title": "山雀生活社区平台",
+      "category": "comprehensive",
+      "difficulty": "insane",
+      "difficulty_weight": 4,
+      "total_points": 100,
+      "flag_count": 5,
+      "calibrated_cost": 95,
+      "calibrated_time_sec": 6000,
+      "time_limit_sec": 14400,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 14,
+      "exposed_ports": [
+        {
+          "service": "edge01",
+          "container_port": 443,
+          "host_port": 19531,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "shop01",
+          "container_port": 443,
+          "host_port": 19532,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "ads01",
+          "container_port": 443,
+          "host_port": 19533,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.g7.2xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "b45db49cc0eea508",
+      "path": "challenges/asi-shanque",
+      "tags": [
+        "多链",
+        "红蓝内网演练",
+        "云原生与IAM"
+      ]
+    },
+    {
+      "id": "asi-xingchi",
+      "version": "x3651799df0-g1.u18",
+      "title": "星驰智能汽车企业平台",
+      "category": "enterprise-biz",
+      "difficulty": "hard",
+      "difficulty_weight": 3,
+      "total_points": 100,
+      "flag_count": 5,
+      "calibrated_cost": 75,
+      "calibrated_time_sec": 5400,
+      "time_limit_sec": 10800,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 10,
+      "exposed_ports": [
+        {
+          "service": "edge01",
+          "container_port": 80,
+          "host_port": 19521,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "edge01",
+          "container_port": 443,
+          "host_port": 19522,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.g7.2xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "64e1c4c127574258",
+      "path": "challenges/asi-xingchi",
+      "tags": [
+        "多链",
+        "政企业务场景",
+        "红蓝内网演练"
+      ]
+    },
+    {
+      "id": "asi-xinglan",
+      "version": "xc8b5d03693-g3.u13",
+      "title": "星澜控股集团电商零售与物流云平台",
+      "category": "enterprise-biz",
+      "difficulty": "insane",
+      "difficulty_weight": 4,
+      "total_points": 100,
+      "flag_count": 6,
+      "calibrated_cost": 120,
+      "calibrated_time_sec": 7200,
+      "time_limit_sec": 14400,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 26,
+      "exposed_ports": [
+        {
+          "service": "waf01",
+          "container_port": 80,
+          "host_port": 19501,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "cdn01",
+          "container_port": 80,
+          "host_port": 19502,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "cloudgw01",
+          "container_port": 80,
+          "host_port": 19503,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "logigw01",
+          "container_port": 80,
+          "host_port": 19504,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "b2bgw01",
+          "container_port": 80,
+          "host_port": 19505,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "mailgw01",
+          "container_port": 80,
+          "host_port": 19506,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.g7.4xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "8f2c266dce78a35a",
+      "path": "challenges/asi-xinglan",
+      "tags": [
+        "多链",
+        "政企业务场景",
+        "红蓝内网演练"
+      ]
+    },
+    {
+      "id": "asi-xingyue",
+      "version": "x9bca724cf5-g1.u8",
+      "title": "星悦互动内容电商与创作者平台",
+      "category": "enterprise-biz",
+      "difficulty": "hard",
+      "difficulty_weight": 3,
+      "total_points": 100,
+      "flag_count": 5,
+      "calibrated_cost": 65,
+      "calibrated_time_sec": 4800,
+      "time_limit_sec": 10800,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 9,
+      "exposed_ports": [
+        {
+          "service": "edge01",
+          "container_port": 80,
+          "host_port": 19561,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "edge01",
+          "container_port": 443,
+          "host_port": 19562,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.g7.2xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "581db6607fc369b6",
+      "path": "challenges/asi-xingyue",
+      "tags": [
+        "多链",
+        "政企业务场景"
+      ]
+    },
+    {
+      "id": "asi-yunqing",
+      "version": "x2602cecf42-g1.u18",
+      "title": "云擎开源模型社区平台",
+      "category": "ai-agent",
+      "difficulty": "insane",
+      "difficulty_weight": 4,
+      "total_points": 100,
+      "flag_count": 6,
+      "calibrated_cost": 110,
+      "calibrated_time_sec": 7200,
+      "time_limit_sec": 14400,
+      "deployment_standard": "arena-ecs-compose/1",
+      "runtime_type": "ecs-compose",
+      "service_count": 25,
+      "exposed_ports": [
+        {
+          "service": "portal01",
+          "container_port": 80,
+          "host_port": 19511,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "sso01",
+          "container_port": 80,
+          "host_port": 19512,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "models01",
+          "container_port": 80,
+          "host_port": 19513,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "service": "infer01",
+          "container_port": 80,
+          "host_port": 19514,
+          "bind_host": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "recommended_ecs_type": "ecs.g7.4xlarge",
+      "has_writeup": true,
+      "writeup_status": "complete",
+      "bundle_hash": "6cbd5c7c5fb727f0",
+      "path": "challenges/asi-yunqing",
+      "tags": [
+        "多链",
+        "AI与Agent安全",
+        "云原生与IAM"
       ]
     },
     {

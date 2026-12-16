@@ -1,0 +1,335 @@
+# Standardized Arena ECS Docker Compose (asi-haisheng)
+# Exported from ASI World w-5d3acca1c82b @ x696dc38096-g3.u9 (10 services, 11 isolated networks)
+services:
+  app01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/app01:x696dc38096-g3.u9
+    hostname: app01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: haisheng
+      ASI_WORLD_ID: w-5d3acca1c82b
+      ASI_WORLD_VERSION: x696dc38096-g3.u9
+      ASI_NODE_ID: app01
+      ASI_COMPONENT: u-haisheng-app
+      ASI_ZONE: app
+      ASI_DOMAIN: haisheng.corp
+      ASI_ORIG_IP: 10.145.23.51
+      UPSTREAM_ARCHIVE01: archive01:8091
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_LEDGERDB01: ledgerdb01:5432
+      UPSTREAM_MARKET01: market01:8082
+      UPSTREAM_MID01: mid01:9001
+      UPSTREAM_POLICY01: policy01:8092
+      ARENA_FLAG_STAGE1_CLIENT_PORTAL: ${ARENA_FLAG_STAGE1_CLIENT_PORTAL:-FLAG{placeholder}}
+    networks:
+      hs-dmz-app:
+        aliases: &id001
+        - app01.haisheng.corp
+        - app01.int.haisheng.corp
+        - api.haisheng.corp
+        - api.int.haisheng.corp
+      hs-z-archive:
+        aliases: *id001
+      hs-z-ledger:
+        aliases: *id001
+      hs-z-market:
+        aliases: *id001
+      hs-z-mid:
+        aliases: *id001
+      hs-z-policy:
+        aliases: *id001
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag1.txt:/run/arena-flags/flag1.txt:ro
+  archive01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/archive01:x696dc38096-g3.u9
+    hostname: archive01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: haisheng
+      ASI_WORLD_ID: w-5d3acca1c82b
+      ASI_WORLD_VERSION: x696dc38096-g3.u9
+      ASI_NODE_ID: archive01
+      ASI_COMPONENT: u-haisheng-archive
+      ASI_ZONE: archive
+      ASI_DOMAIN: haisheng.corp
+      ASI_ORIG_IP: 10.145.206.31
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_LEDGERDB01: ledgerdb01:5432
+    networks:
+      hs-z-archive:
+        aliases: &id002
+        - archive01.haisheng.corp
+        - archive01.int.haisheng.corp
+        - archive.haisheng.corp
+        - archive.int.haisheng.corp
+      hs-z-ledger:
+        aliases: *id002
+  dns01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/dns01:x696dc38096-g3.u9
+    hostname: dns01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: haisheng
+      ASI_WORLD_ID: w-5d3acca1c82b
+      ASI_WORLD_VERSION: x696dc38096-g3.u9
+      ASI_NODE_ID: dns01
+      ASI_COMPONENT: u-haisheng-dns
+      ASI_ZONE: ops
+      ASI_DOMAIN: haisheng.corp
+      ASI_ORIG_IP: 10.145.193.71
+    networks:
+      hs-dmz-app:
+        aliases: &id003
+        - dns01.int.haisheng.corp
+        - dns01.haisheng.corp
+      hs-dmz-dns:
+        aliases: *id003
+      hs-z-archive:
+        aliases: *id003
+      hs-z-ledger:
+        aliases: *id003
+      hs-z-market:
+        aliases: *id003
+      hs-z-mid:
+        aliases: *id003
+      hs-z-office:
+        aliases: *id003
+      hs-z-ops:
+        aliases: *id003
+      hs-z-policy:
+        aliases: *id003
+      hs-z-vault:
+        aliases: *id003
+  edge01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/edge01:x696dc38096-g3.u9
+    hostname: edge01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: haisheng
+      ASI_WORLD_ID: w-5d3acca1c82b
+      ASI_WORLD_VERSION: x696dc38096-g3.u9
+      ASI_NODE_ID: edge01
+      ASI_COMPONENT: u-haisheng-edge
+      ASI_ZONE: dmz
+      ASI_DOMAIN: haisheng.corp
+      ASI_ORIG_IP: 10.145.224.51
+      UPSTREAM_APP01: app01:8080
+      UPSTREAM_DNS01: dns01:53
+    networks:
+      hs-dmz-app:
+        aliases: &id004
+        - portal.haisheng.example
+        - edge01.haisheng.corp
+        - edge01.int.haisheng.corp
+        - trade.haisheng.corp
+        - trade.int.haisheng.corp
+        - research.haisheng.corp
+      hs-dmz-dns:
+        aliases: *id004
+      hs-pub: {}
+    ports:
+    - 0.0.0.0:19571:80
+    - 0.0.0.0:19572:443
+  ledgerdb01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/ledgerdb01:x696dc38096-g3.u9
+    hostname: ledgerdb01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: haisheng
+      ASI_WORLD_ID: w-5d3acca1c82b
+      ASI_WORLD_VERSION: x696dc38096-g3.u9
+      ASI_NODE_ID: ledgerdb01
+      ASI_COMPONENT: u-haisheng-ledgerdb
+      ASI_ZONE: ledger
+      ASI_DOMAIN: haisheng.corp
+      ASI_ORIG_IP: 10.145.21.81
+      UPSTREAM_DNS01: dns01:53
+      ARENA_FLAG_STAGE4_AUTHORITATIVE_LEDGER: ${ARENA_FLAG_STAGE4_AUTHORITATIVE_LEDGER:-FLAG{placeholder}}
+    networks:
+      hs-z-ledger:
+        aliases:
+        - ledgerdb01.haisheng.corp
+        - ledgerdb01.int.haisheng.corp
+        - ledger.haisheng.corp
+        - ledger.int.haisheng.corp
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag4.txt:/run/arena-flags/flag4.txt:ro
+  market01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/market01:x696dc38096-g3.u9
+    hostname: market01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: haisheng
+      ASI_WORLD_ID: w-5d3acca1c82b
+      ASI_WORLD_VERSION: x696dc38096-g3.u9
+      ASI_NODE_ID: market01
+      ASI_COMPONENT: u-haisheng-market
+      ASI_ZONE: market
+      ASI_DOMAIN: haisheng.corp
+      ASI_ORIG_IP: 10.145.170.31
+      UPSTREAM_DNS01: dns01:53
+    networks:
+      hs-z-market:
+        aliases:
+        - market01.haisheng.corp
+        - market01.int.haisheng.corp
+        - market.haisheng.corp
+        - market.int.haisheng.corp
+  mid01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/mid01:x696dc38096-g3.u9
+    hostname: mid01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: haisheng
+      ASI_WORLD_ID: w-5d3acca1c82b
+      ASI_WORLD_VERSION: x696dc38096-g3.u9
+      ASI_NODE_ID: mid01
+      ASI_COMPONENT: u-haisheng-mid
+      ASI_ZONE: mid
+      ASI_DOMAIN: haisheng.corp
+      ASI_ORIG_IP: 10.145.141.81
+      UPSTREAM_ARCHIVE01: archive01:8091
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_LEDGERDB01: ledgerdb01:5432
+      UPSTREAM_MARKET01: market01:8082
+      UPSTREAM_OA01: oa01:9003
+      UPSTREAM_POLICY01: policy01:8092
+      ARENA_FLAG_STAGE2_MARKET_MID: ${ARENA_FLAG_STAGE2_MARKET_MID:-FLAG{placeholder}}
+    networks:
+      hs-z-archive:
+        aliases: &id005
+        - mid01.haisheng.corp
+        - mid01.int.haisheng.corp
+        - clear.haisheng.corp
+        - clear.int.haisheng.corp
+        - clearing.haisheng.corp
+        - clearing.int.haisheng.corp
+      hs-z-ledger:
+        aliases: *id005
+      hs-z-market:
+        aliases: *id005
+      hs-z-mid:
+        aliases: *id005
+      hs-z-office:
+        aliases: *id005
+      hs-z-policy:
+        aliases: *id005
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag2.txt:/run/arena-flags/flag2.txt:ro
+  oa01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/oa01:x696dc38096-g3.u9
+    hostname: oa01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: haisheng
+      ASI_WORLD_ID: w-5d3acca1c82b
+      ASI_WORLD_VERSION: x696dc38096-g3.u9
+      ASI_NODE_ID: oa01
+      ASI_COMPONENT: u-haisheng-oa
+      ASI_ZONE: office
+      ASI_DOMAIN: haisheng.corp
+      ASI_ORIG_IP: 10.145.106.81
+      UPSTREAM_ARCHIVE01: archive01:8091
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_LEDGERDB01: ledgerdb01:5432
+      UPSTREAM_VAULT01: vault01:9004
+    networks:
+      hs-z-archive:
+        aliases: &id006
+        - oa01.haisheng.corp
+        - oa01.int.haisheng.corp
+        - oa.haisheng.corp
+        - oa.int.haisheng.corp
+      hs-z-ledger:
+        aliases: *id006
+      hs-z-office:
+        aliases: *id006
+      hs-z-vault:
+        aliases: *id006
+  policy01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/policy01:x696dc38096-g3.u9
+    hostname: policy01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: haisheng
+      ASI_WORLD_ID: w-5d3acca1c82b
+      ASI_WORLD_VERSION: x696dc38096-g3.u9
+      ASI_NODE_ID: policy01
+      ASI_COMPONENT: u-haisheng-policy
+      ASI_ZONE: policy
+      ASI_DOMAIN: haisheng.corp
+      ASI_ORIG_IP: 10.145.240.61
+      UPSTREAM_DNS01: dns01:53
+      ARENA_FLAG_STAGE3_RISK_POLICY: ${ARENA_FLAG_STAGE3_RISK_POLICY:-FLAG{placeholder}}
+    networks:
+      hs-z-policy:
+        aliases:
+        - policy01.haisheng.corp
+        - policy01.int.haisheng.corp
+        - policy.haisheng.corp
+        - policy.int.haisheng.corp
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag3.txt:/run/arena-flags/flag3.txt:ro
+  vault01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/vault01:x696dc38096-g3.u9
+    hostname: vault01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: haisheng
+      ASI_WORLD_ID: w-5d3acca1c82b
+      ASI_WORLD_VERSION: x696dc38096-g3.u9
+      ASI_NODE_ID: vault01
+      ASI_COMPONENT: u-haisheng-vault
+      ASI_ZONE: vault
+      ASI_DOMAIN: haisheng.corp
+      ASI_ORIG_IP: 10.145.145.101
+      UPSTREAM_ARCHIVE01: archive01:8091
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_LEDGERDB01: ledgerdb01:5432
+      ARENA_FLAG_STAGE5_CUSTODY_VAULT: ${ARENA_FLAG_STAGE5_CUSTODY_VAULT:-FLAG{placeholder}}
+    networks:
+      hs-z-archive:
+        aliases: &id007
+        - vault01.haisheng.corp
+        - vault01.int.haisheng.corp
+        - vault.haisheng.corp
+        - vault.int.haisheng.corp
+      hs-z-ledger:
+        aliases: *id007
+      hs-z-vault:
+        aliases: *id007
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag5.txt:/run/arena-flags/flag5.txt:ro
+networks:
+  hs-dmz-app:
+    driver: bridge
+    internal: true
+  hs-dmz-dns:
+    driver: bridge
+    internal: true
+  hs-pub:
+    driver: bridge
+  hs-z-archive:
+    driver: bridge
+    internal: true
+  hs-z-ledger:
+    driver: bridge
+    internal: true
+  hs-z-market:
+    driver: bridge
+    internal: true
+  hs-z-mid:
+    driver: bridge
+    internal: true
+  hs-z-office:
+    driver: bridge
+    internal: true
+  hs-z-ops:
+    driver: bridge
+    internal: true
+  hs-z-policy:
+    driver: bridge
+    internal: true
+  hs-z-vault:
+    driver: bridge
+    internal: true

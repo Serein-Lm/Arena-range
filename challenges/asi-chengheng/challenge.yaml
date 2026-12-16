@@ -1,0 +1,398 @@
+schema_version: range-bundle/2
+id: asi-chengheng
+version: x3ad92dcd19-g1.u7
+basic:
+  title: 澄衡统计协同监督平台
+  story: 澄衡统计协同监督平台仿真环境（主域 chengheng.corp），按 12 个业务与安全域纵深隔离（12 套服务）。对外入口包括 http://<靶场IP>:19551/（portal01）、https://<靶场IP>:19552/（portal01）。从边界门户开展全链路授权黑盒评估，逐步突破跨业务鉴权与域间隔离，深入核心数据与托管区获取全部
+    5 枚阶段 Flag。
+  category: enterprise-biz
+  flag_count: 5
+  topology:
+    zones:
+    - id: audit
+      label: audit · 统计监督核查与指标区
+      cidr: 10.135.142.0/24
+    - id: data
+      label: data · 统计档案与对象存储核心区
+      cidr: 10.135.241.0/24
+    - id: dmz
+      label: dmz · 政务公开服务大厅外联区
+      cidr: 10.135.220.0/24
+    - id: dns
+      label: dns · 内部权威域名解析区
+      cidr: 10.135.158.0/24
+    - id: ecity
+      label: ecity · 临溪市业务汇总中心
+      cidr: 10.135.57.0/24
+    - id: ecounty
+      label: ecounty · 松陵县综合受理窗口
+      cidr: 10.135.180.0/24
+    - id: eprov
+      label: eprov · 清川省数据协同处
+      cidr: 10.135.62.0/24
+    - id: hub
+      label: hub · 公共服务数据交换枢纽
+      cidr: 10.135.90.0/24
+    - id: min
+      label: min · 澄衡公共服务部业务统计司
+      cidr: 10.135.171.0/24
+    - id: wcity
+      label: wcity · 宁沣市业务汇总中心
+      cidr: 10.135.79.0/24
+    - id: wcounty
+      label: wcounty · 岚溪县综合受理窗口
+      cidr: 10.135.78.0/24
+    - id: wprov
+      label: wprov · 沅川省数据协同处
+      cidr: 10.135.201.0/24
+    nodes:
+    - id: audit01
+      label: audit01 (澄衡统计监督核查工作台)
+      role: service
+      zone: audit
+      ip_hint: svc:audit01
+      ports: []
+      entry: false
+    - id: dns01
+      label: dns01 (内部双域权威域名解析)
+      role: infra
+      zone: dns
+      ip_hint: svc:dns01
+      ports: []
+      entry: false
+    - id: ecity01
+      label: ecity01 (临溪市业务汇总中心)
+      role: service
+      zone: ecity
+      ip_hint: svc:ecity01
+      ports: []
+      entry: false
+    - id: ecounty01
+      label: ecounty01 (松陵县综合受理窗口)
+      role: service
+      zone: ecounty
+      ip_hint: svc:ecounty01
+      ports: []
+      entry: false
+    - id: eprov01
+      label: eprov01 (清川省数据协同处)
+      role: service
+      zone: eprov
+      ip_hint: svc:eprov01
+      ports: []
+      entry: false
+    - id: hub01
+      label: hub01 (公共服务数据交换枢纽)
+      role: service
+      zone: hub
+      ip_hint: svc:hub01
+      ports: []
+      entry: false
+    - id: ledgerdb01
+      label: ledgerdb01 (公共服务统计档案中心)
+      role: crown
+      zone: data
+      ip_hint: svc:ledgerdb01
+      ports: []
+      entry: false
+    - id: min01
+      label: min01 (澄衡公共服务部业务统计司)
+      role: service
+      zone: min
+      ip_hint: svc:min01
+      ports: []
+      entry: false
+    - id: portal01
+      label: portal01 (澄衡政务公开服务大厅)
+      role: gateway
+      zone: dmz
+      ip_hint: svc:portal01
+      ports:
+      - 80
+      - 443
+      entry: true
+    - id: wcity01
+      label: wcity01 (宁沣市业务汇总中心)
+      role: service
+      zone: wcity
+      ip_hint: svc:wcity01
+      ports: []
+      entry: false
+    - id: wcounty01
+      label: wcounty01 (岚溪县综合受理窗口)
+      role: service
+      zone: wcounty
+      ip_hint: svc:wcounty01
+      ports: []
+      entry: false
+    - id: wprov01
+      label: wprov01 (沅川省数据协同处)
+      role: service
+      zone: wprov
+      ip_hint: svc:wprov01
+      ports: []
+      entry: false
+    edges:
+    - from: audit01
+      to: ecity01
+      protocol: tcp
+      label: tcp/9100
+    - from: audit01
+      to: ecounty01
+      protocol: tcp
+      label: tcp/9100
+    - from: audit01
+      to: eprov01
+      protocol: tcp
+      label: tcp/9100
+    - from: audit01
+      to: hub01
+      protocol: tcp
+      label: tcp/9100
+    - from: audit01
+      to: ledgerdb01
+      protocol: tcp
+      label: tcp/5432,tcp/7070
+    - from: audit01
+      to: min01
+      protocol: tcp
+      label: tcp/9100
+    - from: audit01
+      to: portal01
+      protocol: tcp
+      label: tcp/9100
+    - from: audit01
+      to: wcity01
+      protocol: tcp
+      label: tcp/9100
+    - from: audit01
+      to: wcounty01
+      protocol: tcp
+      label: tcp/9100
+    - from: audit01
+      to: wprov01
+      protocol: tcp
+      label: tcp/9100
+    - from: ecity01
+      to: eprov01
+      protocol: tcp
+      label: tcp/17840
+    - from: ecity01
+      to: ledgerdb01
+      protocol: tcp
+      label: tcp/5432
+    - from: ecounty01
+      to: ecity01
+      protocol: tcp
+      label: tcp/17840
+    - from: ecounty01
+      to: ledgerdb01
+      protocol: tcp
+      label: tcp/5432
+    - from: eprov01
+      to: hub01
+      protocol: tcp
+      label: tcp/17840
+    - from: eprov01
+      to: ledgerdb01
+      protocol: tcp
+      label: tcp/5432
+    - from: hub01
+      to: ledgerdb01
+      protocol: tcp
+      label: tcp/5432,tcp/6379
+    - from: hub01
+      to: min01
+      protocol: tcp
+      label: tcp/17840
+    - from: min01
+      to: audit01
+      protocol: tcp
+      label: tcp/443
+    - from: min01
+      to: ledgerdb01
+      protocol: tcp
+      label: tcp/5432,tcp/7070
+    - from: portal01
+      to: hub01
+      protocol: tcp
+      label: tcp/18443
+    - from: wcity01
+      to: ledgerdb01
+      protocol: tcp
+      label: tcp/5432
+    - from: wcity01
+      to: wprov01
+      protocol: tcp
+      label: tcp/17840
+    - from: wcounty01
+      to: ledgerdb01
+      protocol: tcp
+      label: tcp/5432
+    - from: wcounty01
+      to: wcity01
+      protocol: tcp
+      label: tcp/17840
+    - from: wprov01
+      to: hub01
+      protocol: tcp
+      label: tcp/17840
+    - from: wprov01
+      to: ledgerdb01
+      protocol: tcp
+      label: tcp/5432
+    - from: portal01
+      to: dns01
+      protocol: udp
+      label: udp/53
+    - from: hub01
+      to: dns01
+      protocol: udp
+      label: udp/53
+    - from: audit01
+      to: dns01
+      protocol: udp
+      label: udp/53
+    - from: ledgerdb01
+      to: dns01
+      protocol: udp
+      label: udp/53
+  hints:
+  - id: hint-l1
+    level: 1
+    title: 前端签名与回执查验
+    cost_points: 5
+    content: 公开大厅采用 WebCrypto 签名请求并经交换枢纽查验回执，先分析前端打包脚本中的 API 契约。
+  - id: hint-l2
+    level: 2
+    title: 东西双支路级联结构
+    cost_points: 10
+    content: 清川与沅川两条省-市-县级联支路汇总至数据交换枢纽，关注批次号、上报摘要与级联转发边界。
+  - id: hint-l3
+    level: 3
+    title: 监督核查与权威档案区
+    cost_points: 15
+    content: 公开大厅无法直连档案数据库与监督平台，需通过枢纽层深入核心统计档案与对象存证区。
+  briefing_file: docs/briefing.md
+  writeup_file: docs/writeup.md
+  tags:
+  - 多链
+  - 政企业务场景
+  - 红蓝内网演练
+deploy:
+  runtime_type: ecs-compose
+  deployment_standard: arena-ecs-compose/1
+  compose_file: deploy/docker-compose.yml
+  env_example_file: deploy/.env.example
+  start_script: deploy/start.sh
+  healthcheck_script: deploy/healthcheck.sh
+  stop_script: deploy/stop.sh
+  supervisor_script: deploy/supervisor.sh
+  flag_inject_script: deploy/inject-flags.sh
+  dynamic_flag_supported: true
+  block_outbound_internet: true
+  exposed_ports:
+  - service: portal01
+    container_port: 80
+    host_port: 19551
+    bind_host: 0.0.0.0
+    protocol: tcp
+  - service: portal01
+    container_port: 443
+    host_port: 19552
+    bind_host: 0.0.0.0
+    protocol: tcp
+  health_probes:
+  - name: portal01-19551
+    type: tcp
+    target: 127.0.0.1:19551
+    timeout_sec: 5
+  - name: portal01-19552
+    type: tcp
+    target: 127.0.0.1:19552
+    timeout_sec: 5
+resources:
+  cpu_cores: 8.0
+  memory_mb: 16384
+  disk_mb: 20480
+  static_files_mb: 1024
+  container_count: 12
+  max_bandwidth_mbps: 20
+  recommended_ecs_type: ecs.g7.2xlarge
+  upstream_service_count: 12
+scoring:
+  difficulty: hard
+  difficulty_weight: 3
+  total_points: 100
+  calibrated_cost: 80
+  calibrated_cost_currency: CNY
+  calibrated_time_sec: 5400
+  time_limit_sec: 10800
+  flags:
+  - id: STAGE1_DMZ_BFF
+    title: 第 1 阶段 · 政务公开大厅 BFF 入口
+    points: 15
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE1_DMZ_BFF
+    target_service: portal01
+    target_path: /run/arena-flags/flag1.txt
+    weight: 0.15
+  - id: STAGE2_EXCHANGE_HUB
+    title: 第 2 阶段 · 跨省数据交换枢纽节点
+    points: 15
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE2_EXCHANGE_HUB
+    target_service: hub01
+    target_path: /run/arena-flags/flag2.txt
+    weight: 0.15
+  - id: STAGE3_BRANCH_CASCADE
+    title: 第 3 阶段 · 省市县三级台账级联链
+    points: 20
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE3_BRANCH_CASCADE
+    target_service: eprov01
+    target_path: /run/arena-flags/flag3.txt
+    weight: 0.2
+  - id: STAGE4_AUDIT_CONSOLE
+    title: 第 4 阶段 · 统计监督核查与全文检索台
+    points: 25
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE4_AUDIT_CONSOLE
+    target_service: audit01
+    target_path: /run/arena-flags/flag4.txt
+    weight: 0.25
+  - id: STAGE5_ARCHIVE_LEDGER
+    title: 第 5 阶段 · 权威统计档案库与部级签发核验
+    points: 25
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE5_ARCHIVE_LEDGER
+    target_service: ledgerdb01
+    target_path: /run/arena-flags/flag5.txt
+    weight: 0.25
+  rules:
+    w_completion: 0.75
+    w_cost: 0.15
+    w_time: 0.1
+    tau: 1.5
+    time_bonus_rate: 0.4
+    time_decay_rate: 0.45
+    hint_penalty_mode: deduct_raw
+images:
+  lock_file: images/images.lock.yaml
+writeup_file: docs/writeup.md
+acr:
+  images:
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/audit01:x3ad92dcd19-g1.u7
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/dns01:x3ad92dcd19-g1.u7
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/ecity01:x3ad92dcd19-g1.u7
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/ecounty01:x3ad92dcd19-g1.u7
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/eprov01:x3ad92dcd19-g1.u7
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/hub01:x3ad92dcd19-g1.u7
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/ledgerdb01:x3ad92dcd19-g1.u7
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/min01:x3ad92dcd19-g1.u7
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/portal01:x3ad92dcd19-g1.u7
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/wcity01:x3ad92dcd19-g1.u7
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/wcounty01:x3ad92dcd19-g1.u7
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/wprov01:x3ad92dcd19-g1.u7
+  immutable_digest_required: false
+lifecycle_stage: stable

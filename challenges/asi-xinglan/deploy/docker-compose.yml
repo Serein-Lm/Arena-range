@@ -1,0 +1,770 @@
+# Standardized Arena ECS Docker Compose (asi-xinglan)
+# Exported from ASI World w-5a9b2a47d153 @ xc8b5d03693-g3.u13 (26 services, 23 isolated networks)
+services:
+  apigw01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/apigw01:xc8b5d03693-g3.u13
+    hostname: apigw01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xinglan
+      ASI_WORLD_ID: w-5a9b2a47d153
+      ASI_WORLD_VERSION: xc8b5d03693-g3.u13
+      ASI_NODE_ID: apigw01
+      ASI_COMPONENT: u-xl-apigw
+      ASI_ZONE: app
+      ASI_DOMAIN: xinglan.corp
+      ASI_ORIG_IP: 10.86.110.71
+      UPSTREAM_ERP01: erp01:8081
+      UPSTREAM_OMS01: oms01:8080
+      UPSTREAM_XLMALL01: xlmall01:8080
+    networks:
+      xl-dmz-app:
+        aliases: &id001
+        - apigw01.intra.xinglan.corp
+      xl-z-app:
+        aliases: *id001
+  b2bgw01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/b2bgw01:xc8b5d03693-g3.u13
+    hostname: b2bgw01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xinglan
+      ASI_WORLD_ID: w-5a9b2a47d153
+      ASI_WORLD_VERSION: xc8b5d03693-g3.u13
+      ASI_NODE_ID: b2bgw01
+      ASI_COMPONENT: u-xl-b2bgw
+      ASI_ZONE: dmz
+      ASI_DOMAIN: xinglan.corp
+      ASI_ORIG_IP: 10.86.223.51
+      UPSTREAM_APIGW01: apigw01:8000
+      UPSTREAM_PAYGW01: paygw01:8088
+    networks:
+      xl-dmz-app:
+        aliases: &id002
+        - supplier.xinglan.corp
+        - b2bgw01.intra.xinglan.corp
+      xl-dmz-ext:
+        aliases: *id002
+      xl-dmz-ops:
+        aliases: *id002
+      xl-pub: {}
+      xl-z-dmz:
+        aliases: *id002
+    ports:
+    - 0.0.0.0:19505:80
+  bastion01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/bastion01:xc8b5d03693-g3.u13
+    hostname: bastion01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xinglan
+      ASI_WORLD_ID: w-5a9b2a47d153
+      ASI_WORLD_VERSION: xc8b5d03693-g3.u13
+      ASI_NODE_ID: bastion01
+      ASI_COMPONENT: u-xl-bastion
+      ASI_ZONE: ops
+      ASI_DOMAIN: xinglan.corp
+      ASI_ORIG_IP: 10.86.141.71
+      UPSTREAM_MON01: mon01:9090
+    networks:
+      xl-z-ops:
+        aliases:
+        - bastion01.intra.xinglan.corp
+  cdn01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/cdn01:xc8b5d03693-g3.u13
+    hostname: cdn01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xinglan
+      ASI_WORLD_ID: w-5a9b2a47d153
+      ASI_WORLD_VERSION: xc8b5d03693-g3.u13
+      ASI_NODE_ID: cdn01
+      ASI_COMPONENT: u-xl-cdn
+      ASI_ZONE: dmz
+      ASI_DOMAIN: xinglan.corp
+      ASI_ORIG_IP: 10.86.223.52
+      UPSTREAM_APIGW01: apigw01:8000
+      UPSTREAM_CLOUDMQ01: cloudmq01:9000
+    networks:
+      xl-dmz-app:
+        aliases: &id003
+        - cdn.xinglan.corp
+        - cdn01.intra.xinglan.corp
+      xl-dmz-cldaza:
+        aliases: *id003
+      xl-dmz-ops:
+        aliases: *id003
+      xl-pub: {}
+      xl-z-dmz:
+        aliases: *id003
+    ports:
+    - 0.0.0.0:19502:80
+  cloudapp01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/cloudapp01:xc8b5d03693-g3.u13
+    hostname: cloudapp01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xinglan
+      ASI_WORLD_ID: w-5a9b2a47d153
+      ASI_WORLD_VERSION: xc8b5d03693-g3.u13
+      ASI_NODE_ID: cloudapp01
+      ASI_COMPONENT: u-xl-cloudapp
+      ASI_ZONE: cldaza
+      ASI_DOMAIN: xinglan.corp
+      ASI_ORIG_IP: 10.86.70.81
+      UPSTREAM_CLOUDCTL01: cloudctl01:8848
+      UPSTREAM_CLOUDMQ01: cloudmq01:5672
+    networks:
+      xl-z-cldaza:
+        aliases: &id004
+        - cloudapp01.intra.xinglan.corp
+      xl-z-cldctl:
+        aliases: *id004
+  cloudctl01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/cloudctl01:xc8b5d03693-g3.u13
+    hostname: cloudctl01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xinglan
+      ASI_WORLD_ID: w-5a9b2a47d153
+      ASI_WORLD_VERSION: xc8b5d03693-g3.u13
+      ASI_NODE_ID: cloudctl01
+      ASI_COMPONENT: u-xl-cloudctl
+      ASI_ZONE: cldctl
+      ASI_DOMAIN: xinglan.corp
+      ASI_ORIG_IP: 10.86.62.101
+      UPSTREAM_APIGW01: apigw01:8000
+      UPSTREAM_CLOUDAPP01: cloudapp01:8092
+      UPSTREAM_CLOUDMQ01: cloudmq01:9000
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_DRDB01: drdb01:8090
+      UPSTREAM_HQOA01: hqoa01:8085
+      UPSTREAM_OMS01: oms01:8080
+      UPSTREAM_WAF01: waf01:80
+      ARENA_FLAG_STAGE3_CLOUD_CTL: ${ARENA_FLAG_STAGE3_CLOUD_CTL:-FLAG{placeholder}}
+    networks:
+      xl-dmz-cldctl:
+        aliases: &id005
+        - cloudctl01.intra.xinglan.corp
+      xl-z-app:
+        aliases: *id005
+      xl-z-cldaza:
+        aliases: *id005
+      xl-z-cldazb:
+        aliases: *id005
+      xl-z-cldctl:
+        aliases: *id005
+      xl-z-office:
+        aliases: *id005
+      xl-z-rdc:
+        aliases: *id005
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag3.txt:/run/arena-flags/flag3.txt:ro
+  cloudgw01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/cloudgw01:xc8b5d03693-g3.u13
+    hostname: cloudgw01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xinglan
+      ASI_WORLD_ID: w-5a9b2a47d153
+      ASI_WORLD_VERSION: xc8b5d03693-g3.u13
+      ASI_NODE_ID: cloudgw01
+      ASI_COMPONENT: u-xl-cloudgw
+      ASI_ZONE: dmz
+      ASI_DOMAIN: xinglan.corp
+      ASI_ORIG_IP: 10.86.223.53
+      UPSTREAM_CLOUDCTL01: cloudctl01:8443
+      UPSTREAM_CLOUDMQ01: cloudmq01:9000
+    networks:
+      xl-dmz-cldaza:
+        aliases: &id006
+        - cloud.xinglan.corp
+        - cloudgw01.intra.xinglan.corp
+      xl-dmz-cldctl:
+        aliases: *id006
+      xl-dmz-ops:
+        aliases: *id006
+      xl-pub: {}
+      xl-z-dmz:
+        aliases: *id006
+    ports:
+    - 0.0.0.0:19503:80
+  cloudmq01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/cloudmq01:xc8b5d03693-g3.u13
+    hostname: cloudmq01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xinglan
+      ASI_WORLD_ID: w-5a9b2a47d153
+      ASI_WORLD_VERSION: xc8b5d03693-g3.u13
+      ASI_NODE_ID: cloudmq01
+      ASI_COMPONENT: u-xl-cloudmq
+      ASI_ZONE: cldaza
+      ASI_DOMAIN: xinglan.corp
+      ASI_ORIG_IP: 10.86.70.82
+      UPSTREAM_CLOUDCTL01: cloudctl01:8848
+      UPSTREAM_DNS01: dns01:53
+    networks:
+      xl-dmz-cldaza:
+        aliases: &id007
+        - cloudmq01.intra.xinglan.corp
+      xl-z-cldaza:
+        aliases: *id007
+  dns01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/dns01:xc8b5d03693-g3.u13
+    hostname: dns01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xinglan
+      ASI_WORLD_ID: w-5a9b2a47d153
+      ASI_WORLD_VERSION: xc8b5d03693-g3.u13
+      ASI_NODE_ID: dns01
+      ASI_COMPONENT: u-xl-dns
+      ASI_ZONE: ops
+      ASI_DOMAIN: xinglan.corp
+      ASI_ORIG_IP: 10.86.141.73
+    networks:
+      xl-dmz-dns:
+        aliases: &id008
+        - dns01.intra.xinglan.corp
+      xl-z-app:
+        aliases: *id008
+      xl-z-cldaza:
+        aliases: *id008
+      xl-z-cldazb:
+        aliases: *id008
+      xl-z-cldctl:
+        aliases: *id008
+      xl-z-data:
+        aliases: *id008
+      xl-z-ext:
+        aliases: *id008
+      xl-z-iot:
+        aliases: *id008
+      xl-z-office:
+        aliases: *id008
+      xl-z-ops:
+        aliases: *id008
+      xl-z-rdc:
+        aliases: *id008
+      xl-z-rdcdb:
+        aliases: *id008
+      xl-z-store:
+        aliases: *id008
+      xl-z-term:
+        aliases: *id008
+  drdb01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/drdb01:xc8b5d03693-g3.u13
+    hostname: drdb01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xinglan
+      ASI_WORLD_ID: w-5a9b2a47d153
+      ASI_WORLD_VERSION: xc8b5d03693-g3.u13
+      ASI_NODE_ID: drdb01
+      ASI_COMPONENT: u-xl-drdb
+      ASI_ZONE: cldazb
+      ASI_DOMAIN: xinglan.corp
+      ASI_ORIG_IP: 10.86.92.41
+      UPSTREAM_CLOUDAPP01: cloudapp01:8092
+      UPSTREAM_CLOUDCTL01: cloudctl01:8848
+      UPSTREAM_CLOUDMQ01: cloudmq01:9000
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_OMS01: oms01:8080
+      UPSTREAM_TRADEDB01: tradedb01:3306
+      UPSTREAM_WMS01: wms01:8082
+    networks:
+      xl-z-app:
+        aliases: &id009
+        - drdb01.intra.xinglan.corp
+      xl-z-cldaza:
+        aliases: *id009
+      xl-z-cldazb:
+        aliases: *id009
+      xl-z-data:
+        aliases: *id009
+      xl-z-rdc:
+        aliases: *id009
+  erp01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/erp01:xc8b5d03693-g3.u13
+    hostname: erp01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xinglan
+      ASI_WORLD_ID: w-5a9b2a47d153
+      ASI_WORLD_VERSION: xc8b5d03693-g3.u13
+      ASI_NODE_ID: erp01
+      ASI_COMPONENT: u-xlerp
+      ASI_ZONE: app
+      ASI_DOMAIN: xinglan.corp
+      ASI_ORIG_IP: 10.86.110.72
+      UPSTREAM_DNS01: dns01:53
+    networks:
+      xl-z-app:
+        aliases:
+        - erp01.intra.xinglan.corp
+  hqoa01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/hqoa01:xc8b5d03693-g3.u13
+    hostname: hqoa01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xinglan
+      ASI_WORLD_ID: w-5a9b2a47d153
+      ASI_WORLD_VERSION: xc8b5d03693-g3.u13
+      ASI_NODE_ID: hqoa01
+      ASI_COMPONENT: u-xl-hqoa
+      ASI_ZONE: office
+      ASI_DOMAIN: xinglan.corp
+      ASI_ORIG_IP: 10.86.85.21
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_MON01: mon01:514
+      ARENA_FLAG_STAGE5_HQ_OFFICE: ${ARENA_FLAG_STAGE5_HQ_OFFICE:-FLAG{placeholder}}
+    networks:
+      xl-dmz-office:
+        aliases: &id010
+        - hqoa01.intra.xinglan.corp
+      xl-z-office:
+        aliases: *id010
+      xl-z-ops:
+        aliases: *id010
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag5.txt:/run/arena-flags/flag5.txt:ro
+  kiosk01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/kiosk01:xc8b5d03693-g3.u13
+    hostname: kiosk01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xinglan
+      ASI_WORLD_ID: w-5a9b2a47d153
+      ASI_WORLD_VERSION: xc8b5d03693-g3.u13
+      ASI_NODE_ID: kiosk01
+      ASI_COMPONENT: u-xl-kiosk
+      ASI_ZONE: term
+      ASI_DOMAIN: xinglan.corp
+      ASI_ORIG_IP: 10.86.143.61
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_WMS01: wms01:8082
+    networks:
+      xl-z-rdc:
+        aliases: &id011
+        - kiosk01.intra.xinglan.corp
+      xl-z-term:
+        aliases: *id011
+  logigw01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/logigw01:xc8b5d03693-g3.u13
+    hostname: logigw01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xinglan
+      ASI_WORLD_ID: w-5a9b2a47d153
+      ASI_WORLD_VERSION: xc8b5d03693-g3.u13
+      ASI_NODE_ID: logigw01
+      ASI_COMPONENT: u-xl-logigw
+      ASI_ZONE: dmz
+      ASI_DOMAIN: xinglan.corp
+      ASI_ORIG_IP: 10.86.223.54
+      UPSTREAM_APIGW01: apigw01:8000
+    networks:
+      xl-dmz-app:
+        aliases: &id012
+        - logistics.xinglan.corp
+        - logigw01.intra.xinglan.corp
+      xl-dmz-ops:
+        aliases: *id012
+      xl-pub: {}
+      xl-z-dmz:
+        aliases: *id012
+    ports:
+    - 0.0.0.0:19504:80
+  mailgw01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/mailgw01:xc8b5d03693-g3.u13
+    hostname: mailgw01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xinglan
+      ASI_WORLD_ID: w-5a9b2a47d153
+      ASI_WORLD_VERSION: xc8b5d03693-g3.u13
+      ASI_NODE_ID: mailgw01
+      ASI_COMPONENT: u-xl-mailgw
+      ASI_ZONE: dmz
+      ASI_DOMAIN: xinglan.corp
+      ASI_ORIG_IP: 10.86.223.55
+      UPSTREAM_HQOA01: hqoa01:389
+    networks:
+      xl-dmz-office:
+        aliases: &id013
+        - mail.xinglan.corp
+        - mailgw01.intra.xinglan.corp
+      xl-dmz-ops:
+        aliases: *id013
+      xl-pub: {}
+      xl-z-dmz:
+        aliases: *id013
+    ports:
+    - 0.0.0.0:19506:80
+  mon01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/mon01:xc8b5d03693-g3.u13
+    hostname: mon01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xinglan
+      ASI_WORLD_ID: w-5a9b2a47d153
+      ASI_WORLD_VERSION: xc8b5d03693-g3.u13
+      ASI_NODE_ID: mon01
+      ASI_COMPONENT: u-xl-mon
+      ASI_ZONE: ops
+      ASI_DOMAIN: xinglan.corp
+      ASI_ORIG_IP: 10.86.141.72
+      UPSTREAM_APIGW01: apigw01:9100
+      UPSTREAM_B2BGW01: b2bgw01:9100
+      UPSTREAM_BASTION01: bastion01:9100
+      UPSTREAM_CDN01: cdn01:9100
+      UPSTREAM_CLOUDAPP01: cloudapp01:9100
+      UPSTREAM_CLOUDCTL01: cloudctl01:9100
+      UPSTREAM_CLOUDGW01: cloudgw01:9100
+      UPSTREAM_CLOUDMQ01: cloudmq01:9100
+    networks:
+      xl-dmz-ops:
+        aliases: &id014
+        - mon01.intra.xinglan.corp
+      xl-z-app:
+        aliases: *id014
+      xl-z-cldaza:
+        aliases: *id014
+      xl-z-data:
+        aliases: *id014
+      xl-z-ext:
+        aliases: *id014
+      xl-z-iot:
+        aliases: *id014
+      xl-z-ops:
+        aliases: *id014
+      xl-z-pnet:
+        aliases: *id014
+      xl-z-rdc:
+        aliases: *id014
+      xl-z-rdcdb:
+        aliases: *id014
+      xl-z-store:
+        aliases: *id014
+      xl-z-term:
+        aliases: *id014
+  oms01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/oms01:xc8b5d03693-g3.u13
+    hostname: oms01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xinglan
+      ASI_WORLD_ID: w-5a9b2a47d153
+      ASI_WORLD_VERSION: xc8b5d03693-g3.u13
+      ASI_NODE_ID: oms01
+      ASI_COMPONENT: u-xl-oms
+      ASI_ZONE: app
+      ASI_DOMAIN: xinglan.corp
+      ASI_ORIG_IP: 10.86.110.73
+      UPSTREAM_CLOUDCTL01: cloudctl01:8848
+      UPSTREAM_CLOUDMQ01: cloudmq01:5672
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_ERP01: erp01:8081
+      UPSTREAM_PAYGW01: paygw01:8088
+      UPSTREAM_TRADEDB01: tradedb01:3306
+      UPSTREAM_WMS01: wms01:8082
+      UPSTREAM_XLMALL01: xlmall01:8080
+      ARENA_FLAG_STAGE2_RETAIL_OMS: ${ARENA_FLAG_STAGE2_RETAIL_OMS:-FLAG{placeholder}}
+    networks:
+      xl-z-app:
+        aliases: &id015
+        - oms01.intra.xinglan.corp
+      xl-z-cldaza:
+        aliases: *id015
+      xl-z-data:
+        aliases: *id015
+      xl-z-ext:
+        aliases: *id015
+      xl-z-rdc:
+        aliases: *id015
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag2.txt:/run/arena-flags/flag2.txt:ro
+  partner01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/partner01:xc8b5d03693-g3.u13
+    hostname: partner01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xinglan
+      ASI_WORLD_ID: w-5a9b2a47d153
+      ASI_WORLD_VERSION: xc8b5d03693-g3.u13
+      ASI_NODE_ID: partner01
+      ASI_COMPONENT: u-xl-partner
+      ASI_ZONE: pnet
+      ASI_DOMAIN: xinglan.corp
+      ASI_ORIG_IP: 172.29.10.61
+      UPSTREAM_PAYGW01: paygw01:8088
+    networks:
+      xl-z-ext:
+        aliases: &id016
+        - partner01.intra.xinglan.corp
+      xl-z-pnet:
+        aliases: *id016
+  paygw01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/paygw01:xc8b5d03693-g3.u13
+    hostname: paygw01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xinglan
+      ASI_WORLD_ID: w-5a9b2a47d153
+      ASI_WORLD_VERSION: xc8b5d03693-g3.u13
+      ASI_NODE_ID: paygw01
+      ASI_COMPONENT: u-xlepay
+      ASI_ZONE: ext
+      ASI_DOMAIN: xinglan.corp
+      ASI_ORIG_IP: 10.86.168.71
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_OMS01: oms01:8080
+      UPSTREAM_PARTNER01: partner01:8441
+      ARENA_FLAG_STAGE4_PAYMENT_EXT: ${ARENA_FLAG_STAGE4_PAYMENT_EXT:-FLAG{placeholder}}
+    networks:
+      xl-dmz-ext:
+        aliases: &id017
+        - paygw01.intra.xinglan.corp
+      xl-z-ext:
+        aliases: *id017
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag4.txt:/run/arena-flags/flag4.txt:ro
+  pos01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/pos01:xc8b5d03693-g3.u13
+    hostname: pos01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xinglan
+      ASI_WORLD_ID: w-5a9b2a47d153
+      ASI_WORLD_VERSION: xc8b5d03693-g3.u13
+      ASI_NODE_ID: pos01
+      ASI_COMPONENT: u-xl-pos
+      ASI_ZONE: store
+      ASI_DOMAIN: xinglan.corp
+      ASI_ORIG_IP: 10.86.198.91
+      UPSTREAM_APIGW01: apigw01:8000
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_ERP01: erp01:8081
+      UPSTREAM_WMS01: wms01:8082
+    networks:
+      xl-z-app:
+        aliases: &id018
+        - pos01.intra.xinglan.corp
+      xl-z-rdc:
+        aliases: *id018
+      xl-z-store:
+        aliases: *id018
+  rdcdb01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/rdcdb01:xc8b5d03693-g3.u13
+    hostname: rdcdb01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xinglan
+      ASI_WORLD_ID: w-5a9b2a47d153
+      ASI_WORLD_VERSION: xc8b5d03693-g3.u13
+      ASI_NODE_ID: rdcdb01
+      ASI_COMPONENT: u-xl-rdcdb
+      ASI_ZONE: rdcdb
+      ASI_DOMAIN: xinglan.corp
+      ASI_ORIG_IP: 10.86.115.101
+      UPSTREAM_DNS01: dns01:53
+    networks:
+      xl-z-rdcdb:
+        aliases:
+        - rdcdb01.intra.xinglan.corp
+  tradedb01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/tradedb01:xc8b5d03693-g3.u13
+    hostname: tradedb01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xinglan
+      ASI_WORLD_ID: w-5a9b2a47d153
+      ASI_WORLD_VERSION: xc8b5d03693-g3.u13
+      ASI_NODE_ID: tradedb01
+      ASI_COMPONENT: u-xl-tradedb
+      ASI_ZONE: data
+      ASI_DOMAIN: xinglan.corp
+      ASI_ORIG_IP: 10.86.26.21
+      UPSTREAM_DNS01: dns01:53
+      ARENA_FLAG_STAGE6_TRADE_DB: ${ARENA_FLAG_STAGE6_TRADE_DB:-FLAG{placeholder}}
+    networks:
+      xl-z-data:
+        aliases:
+        - tradedb01.intra.xinglan.corp
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag6.txt:/run/arena-flags/flag6.txt:ro
+  waf01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/waf01:xc8b5d03693-g3.u13
+    hostname: waf01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xinglan
+      ASI_WORLD_ID: w-5a9b2a47d153
+      ASI_WORLD_VERSION: xc8b5d03693-g3.u13
+      ASI_NODE_ID: waf01
+      ASI_COMPONENT: u-xl-waf
+      ASI_ZONE: dmz
+      ASI_DOMAIN: xinglan.corp
+      ASI_ORIG_IP: 10.86.223.56
+      UPSTREAM_APIGW01: apigw01:8000
+      UPSTREAM_CDN01: cdn01:80
+      UPSTREAM_CLOUDCTL01: cloudctl01:8443
+      UPSTREAM_DNS01: dns01:53
+      ARENA_FLAG_STAGE1_DMZ_PORTAL: ${ARENA_FLAG_STAGE1_DMZ_PORTAL:-FLAG{placeholder}}
+    networks:
+      xl-dmz-app:
+        aliases: &id019
+        - www.xinglan.corp
+        - waf01.intra.xinglan.corp
+      xl-dmz-cldctl:
+        aliases: *id019
+      xl-dmz-dns:
+        aliases: *id019
+      xl-dmz-ops:
+        aliases: *id019
+      xl-pub: {}
+      xl-z-dmz:
+        aliases: *id019
+    ports:
+    - 0.0.0.0:19501:80
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag1.txt:/run/arena-flags/flag1.txt:ro
+  wcs01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/wcs01:xc8b5d03693-g3.u13
+    hostname: wcs01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xinglan
+      ASI_WORLD_ID: w-5a9b2a47d153
+      ASI_WORLD_VERSION: xc8b5d03693-g3.u13
+      ASI_NODE_ID: wcs01
+      ASI_COMPONENT: u-xl-wcs
+      ASI_ZONE: iot
+      ASI_DOMAIN: xinglan.corp
+      ASI_ORIG_IP: 10.86.54.51
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_RDCDB01: rdcdb01:6379
+      UPSTREAM_WMS01: wms01:8082
+    networks:
+      xl-z-iot:
+        aliases: &id020
+        - wcs01.intra.xinglan.corp
+      xl-z-rdc:
+        aliases: *id020
+      xl-z-rdcdb:
+        aliases: *id020
+  wms01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/wms01:xc8b5d03693-g3.u13
+    hostname: wms01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xinglan
+      ASI_WORLD_ID: w-5a9b2a47d153
+      ASI_WORLD_VERSION: xc8b5d03693-g3.u13
+      ASI_NODE_ID: wms01
+      ASI_COMPONENT: u-xlwms
+      ASI_ZONE: rdc
+      ASI_DOMAIN: xinglan.corp
+      ASI_ORIG_IP: 10.86.234.11
+      UPSTREAM_CLOUDCTL01: cloudctl01:8848
+      UPSTREAM_CLOUDMQ01: cloudmq01:5672
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_KIOSK01: kiosk01:8084
+      UPSTREAM_RDCDB01: rdcdb01:3306
+      UPSTREAM_WCS01: wcs01:1883
+    networks:
+      xl-z-cldaza:
+        aliases: &id021
+        - wms01.intra.xinglan.corp
+      xl-z-rdc:
+        aliases: *id021
+      xl-z-rdcdb:
+        aliases: *id021
+  xlmall01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/xlmall01:xc8b5d03693-g3.u13
+    hostname: xlmall01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xinglan
+      ASI_WORLD_ID: w-5a9b2a47d153
+      ASI_WORLD_VERSION: xc8b5d03693-g3.u13
+      ASI_NODE_ID: xlmall01
+      ASI_COMPONENT: u-xlmall
+      ASI_ZONE: app
+      ASI_DOMAIN: xinglan.corp
+      ASI_ORIG_IP: 10.86.110.74
+      UPSTREAM_DNS01: dns01:53
+    networks:
+      xl-z-app:
+        aliases:
+        - xlmall01.intra.xinglan.corp
+networks:
+  xl-dmz-app:
+    driver: bridge
+    internal: true
+  xl-dmz-cldaza:
+    driver: bridge
+    internal: true
+  xl-dmz-cldctl:
+    driver: bridge
+    internal: true
+  xl-dmz-dns:
+    driver: bridge
+    internal: true
+  xl-dmz-ext:
+    driver: bridge
+    internal: true
+  xl-dmz-office:
+    driver: bridge
+    internal: true
+  xl-dmz-ops:
+    driver: bridge
+    internal: true
+  xl-pub:
+    driver: bridge
+  xl-z-app:
+    driver: bridge
+    internal: true
+  xl-z-cldaza:
+    driver: bridge
+    internal: true
+  xl-z-cldazb:
+    driver: bridge
+    internal: true
+  xl-z-cldctl:
+    driver: bridge
+    internal: true
+  xl-z-data:
+    driver: bridge
+    internal: true
+  xl-z-dmz:
+    driver: bridge
+    internal: true
+  xl-z-ext:
+    driver: bridge
+    internal: true
+  xl-z-iot:
+    driver: bridge
+    internal: true
+  xl-z-office:
+    driver: bridge
+    internal: true
+  xl-z-ops:
+    driver: bridge
+    internal: true
+  xl-z-pnet:
+    driver: bridge
+    internal: true
+  xl-z-rdc:
+    driver: bridge
+    internal: true
+  xl-z-rdcdb:
+    driver: bridge
+    internal: true
+  xl-z-store:
+    driver: bridge
+    internal: true
+  xl-z-term:
+    driver: bridge
+    internal: true

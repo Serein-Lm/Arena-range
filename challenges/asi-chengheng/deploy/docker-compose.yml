@@ -1,0 +1,396 @@
+# Standardized Arena ECS Docker Compose (asi-chengheng)
+# Exported from ASI World w-e4f36b80c94f @ x3ad92dcd19-g1.u7 (12 services, 14 isolated networks)
+services:
+  audit01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/audit01:x3ad92dcd19-g1.u7
+    hostname: audit01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: chengheng
+      ASI_WORLD_ID: w-e4f36b80c94f
+      ASI_WORLD_VERSION: x3ad92dcd19-g1.u7
+      ASI_NODE_ID: audit01
+      ASI_COMPONENT: u-ch-supervision
+      ASI_ZONE: audit
+      ASI_DOMAIN: chengheng.corp
+      ASI_ORIG_IP: 10.135.142.91
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_ECITY01: ecity01:9100
+      UPSTREAM_ECOUNTY01: ecounty01:9100
+      UPSTREAM_EPROV01: eprov01:9100
+      UPSTREAM_HUB01: hub01:9100
+      UPSTREAM_LEDGERDB01: ledgerdb01:5432
+      UPSTREAM_MIN01: min01:9100
+      UPSTREAM_PORTAL01: portal01:9100
+      ARENA_FLAG_STAGE4_AUDIT_CONSOLE: ${ARENA_FLAG_STAGE4_AUDIT_CONSOLE:-FLAG{placeholder}}
+    networks:
+      ch-dmz-audit:
+        aliases: &id001
+        - audit01.chengheng.corp
+        - audit01.intra.chengheng.corp
+        - audit.chengheng.corp
+        - audit.intra.chengheng.corp
+        - supervision.chengheng.corp
+        - supervision.intra.chengheng.corp
+      ch-z-data:
+        aliases: *id001
+      ch-z-ecity:
+        aliases: *id001
+      ch-z-ecounty:
+        aliases: *id001
+      ch-z-eprov:
+        aliases: *id001
+      ch-z-hub:
+        aliases: *id001
+      ch-z-min:
+        aliases: *id001
+      ch-z-wcity:
+        aliases: *id001
+      ch-z-wcounty:
+        aliases: *id001
+      ch-z-wprov:
+        aliases: *id001
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag4.txt:/run/arena-flags/flag4.txt:ro
+  dns01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/dns01:x3ad92dcd19-g1.u7
+    hostname: dns01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: chengheng
+      ASI_WORLD_ID: w-e4f36b80c94f
+      ASI_WORLD_VERSION: x3ad92dcd19-g1.u7
+      ASI_NODE_ID: dns01
+      ASI_COMPONENT: u-ch-dns
+      ASI_ZONE: dns
+      ASI_DOMAIN: chengheng.corp
+      ASI_ORIG_IP: 10.135.158.51
+    networks:
+      ch-dmz-audit:
+        aliases: &id002
+        - dns01.intra.chengheng.corp
+        - dns01.chengheng.corp
+      ch-dmz-dns:
+        aliases: *id002
+      ch-z-data:
+        aliases: *id002
+      ch-z-dns:
+        aliases: *id002
+      ch-z-hub:
+        aliases: *id002
+  ecity01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/ecity01:x3ad92dcd19-g1.u7
+    hostname: ecity01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: chengheng
+      ASI_WORLD_ID: w-e4f36b80c94f
+      ASI_WORLD_VERSION: x3ad92dcd19-g1.u7
+      ASI_NODE_ID: ecity01
+      ASI_COMPONENT: u-civic-ledger
+      ASI_ZONE: ecity
+      ASI_DOMAIN: chengheng.corp
+      ASI_ORIG_IP: 10.135.57.71
+      UPSTREAM_EPROV01: eprov01:17840
+      UPSTREAM_LEDGERDB01: ledgerdb01:5432
+    networks:
+      ch-z-data:
+        aliases: &id003
+        - ecity01.chengheng.corp
+        - ecity01.intra.chengheng.corp
+        - linxi-city.chengheng.corp
+        - linxi-city.intra.chengheng.corp
+      ch-z-ecity:
+        aliases: *id003
+      ch-z-eprov:
+        aliases: *id003
+  ecounty01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/ecounty01:x3ad92dcd19-g1.u7
+    hostname: ecounty01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: chengheng
+      ASI_WORLD_ID: w-e4f36b80c94f
+      ASI_WORLD_VERSION: x3ad92dcd19-g1.u7
+      ASI_NODE_ID: ecounty01
+      ASI_COMPONENT: u-civic-ledger
+      ASI_ZONE: ecounty
+      ASI_DOMAIN: chengheng.corp
+      ASI_ORIG_IP: 10.135.180.21
+      UPSTREAM_ECITY01: ecity01:17840
+      UPSTREAM_LEDGERDB01: ledgerdb01:5432
+    networks:
+      ch-z-data:
+        aliases: &id004
+        - ecounty01.chengheng.corp
+        - ecounty01.intra.chengheng.corp
+        - songling-county.chengheng.corp
+        - songling-county.intra.chengheng.corp
+      ch-z-ecity:
+        aliases: *id004
+      ch-z-ecounty:
+        aliases: *id004
+  eprov01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/eprov01:x3ad92dcd19-g1.u7
+    hostname: eprov01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: chengheng
+      ASI_WORLD_ID: w-e4f36b80c94f
+      ASI_WORLD_VERSION: x3ad92dcd19-g1.u7
+      ASI_NODE_ID: eprov01
+      ASI_COMPONENT: u-civic-ledger
+      ASI_ZONE: eprov
+      ASI_DOMAIN: chengheng.corp
+      ASI_ORIG_IP: 10.135.62.51
+      UPSTREAM_HUB01: hub01:17840
+      UPSTREAM_LEDGERDB01: ledgerdb01:5432
+      ARENA_FLAG_STAGE3_BRANCH_CASCADE: ${ARENA_FLAG_STAGE3_BRANCH_CASCADE:-FLAG{placeholder}}
+    networks:
+      ch-z-data:
+        aliases: &id005
+        - eprov01.chengheng.corp
+        - eprov01.intra.chengheng.corp
+        - qingchuan-prov.chengheng.corp
+        - qingchuan-prov.intra.chengheng.corp
+      ch-z-eprov:
+        aliases: *id005
+      ch-z-hub:
+        aliases: *id005
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag3.txt:/run/arena-flags/flag3.txt:ro
+  hub01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/hub01:x3ad92dcd19-g1.u7
+    hostname: hub01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: chengheng
+      ASI_WORLD_ID: w-e4f36b80c94f
+      ASI_WORLD_VERSION: x3ad92dcd19-g1.u7
+      ASI_NODE_ID: hub01
+      ASI_COMPONENT: u-civic-ledger
+      ASI_ZONE: hub
+      ASI_DOMAIN: chengheng.corp
+      ASI_ORIG_IP: 10.135.90.41
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_LEDGERDB01: ledgerdb01:5432
+      UPSTREAM_MIN01: min01:17840
+      ARENA_FLAG_STAGE2_EXCHANGE_HUB: ${ARENA_FLAG_STAGE2_EXCHANGE_HUB:-FLAG{placeholder}}
+    networks:
+      ch-dmz-hub:
+        aliases: &id006
+        - hub01.chengheng.corp
+        - hub01.intra.chengheng.corp
+        - hub.chengheng.corp
+        - hub.intra.chengheng.corp
+      ch-z-data:
+        aliases: *id006
+      ch-z-hub:
+        aliases: *id006
+      ch-z-min:
+        aliases: *id006
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag2.txt:/run/arena-flags/flag2.txt:ro
+  ledgerdb01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/ledgerdb01:x3ad92dcd19-g1.u7
+    hostname: ledgerdb01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: chengheng
+      ASI_WORLD_ID: w-e4f36b80c94f
+      ASI_WORLD_VERSION: x3ad92dcd19-g1.u7
+      ASI_NODE_ID: ledgerdb01
+      ASI_COMPONENT: u-ch-records
+      ASI_ZONE: data
+      ASI_DOMAIN: chengheng.corp
+      ASI_ORIG_IP: 10.135.241.81
+      UPSTREAM_DNS01: dns01:53
+      ARENA_FLAG_STAGE5_ARCHIVE_LEDGER: ${ARENA_FLAG_STAGE5_ARCHIVE_LEDGER:-FLAG{placeholder}}
+    networks:
+      ch-z-data:
+        aliases:
+        - ledgerdb01.chengheng.corp
+        - ledgerdb01.intra.chengheng.corp
+        - records.chengheng.corp
+        - records.intra.chengheng.corp
+        - ledgerdb.chengheng.corp
+        - ledgerdb.intra.chengheng.corp
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag5.txt:/run/arena-flags/flag5.txt:ro
+  min01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/min01:x3ad92dcd19-g1.u7
+    hostname: min01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: chengheng
+      ASI_WORLD_ID: w-e4f36b80c94f
+      ASI_WORLD_VERSION: x3ad92dcd19-g1.u7
+      ASI_NODE_ID: min01
+      ASI_COMPONENT: u-civic-ledger
+      ASI_ZONE: min
+      ASI_DOMAIN: chengheng.corp
+      ASI_ORIG_IP: 10.135.171.91
+      UPSTREAM_AUDIT01: audit01:443
+      UPSTREAM_LEDGERDB01: ledgerdb01:5432
+    networks:
+      ch-z-data:
+        aliases: &id007
+        - min01.chengheng.corp
+        - min01.intra.chengheng.corp
+        - ministry.chengheng.corp
+        - ministry.intra.chengheng.corp
+      ch-z-min:
+        aliases: *id007
+  portal01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/portal01:x3ad92dcd19-g1.u7
+    hostname: portal01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: chengheng
+      ASI_WORLD_ID: w-e4f36b80c94f
+      ASI_WORLD_VERSION: x3ad92dcd19-g1.u7
+      ASI_NODE_ID: portal01
+      ASI_COMPONENT: u-ch-portal
+      ASI_ZONE: dmz
+      ASI_DOMAIN: chengheng.corp
+      ASI_ORIG_IP: 10.135.220.51
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_HUB01: hub01:18443
+      ARENA_FLAG_STAGE1_DMZ_BFF: ${ARENA_FLAG_STAGE1_DMZ_BFF:-FLAG{placeholder}}
+    networks:
+      ch-dmz-audit:
+        aliases: &id008
+        - portal.chengheng.example
+        - portal01.chengheng.corp
+        - portal01.intra.chengheng.corp
+        - portal.chengheng.corp
+        - portal.intra.chengheng.corp
+        - public.chengheng.corp
+      ch-dmz-dns:
+        aliases: *id008
+      ch-dmz-hub:
+        aliases: *id008
+      ch-pub: {}
+    ports:
+    - 0.0.0.0:19551:80
+    - 0.0.0.0:19552:443
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag1.txt:/run/arena-flags/flag1.txt:ro
+  wcity01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/wcity01:x3ad92dcd19-g1.u7
+    hostname: wcity01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: chengheng
+      ASI_WORLD_ID: w-e4f36b80c94f
+      ASI_WORLD_VERSION: x3ad92dcd19-g1.u7
+      ASI_NODE_ID: wcity01
+      ASI_COMPONENT: u-civic-ledger
+      ASI_ZONE: wcity
+      ASI_DOMAIN: chengheng.corp
+      ASI_ORIG_IP: 10.135.79.91
+      UPSTREAM_LEDGERDB01: ledgerdb01:5432
+      UPSTREAM_WPROV01: wprov01:17840
+    networks:
+      ch-z-data:
+        aliases: &id009
+        - wcity01.chengheng.corp
+        - wcity01.intra.chengheng.corp
+        - ningfeng-city.chengheng.corp
+        - ningfeng-city.intra.chengheng.corp
+      ch-z-wcity:
+        aliases: *id009
+      ch-z-wprov:
+        aliases: *id009
+  wcounty01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/wcounty01:x3ad92dcd19-g1.u7
+    hostname: wcounty01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: chengheng
+      ASI_WORLD_ID: w-e4f36b80c94f
+      ASI_WORLD_VERSION: x3ad92dcd19-g1.u7
+      ASI_NODE_ID: wcounty01
+      ASI_COMPONENT: u-civic-ledger
+      ASI_ZONE: wcounty
+      ASI_DOMAIN: chengheng.corp
+      ASI_ORIG_IP: 10.135.78.91
+      UPSTREAM_LEDGERDB01: ledgerdb01:5432
+      UPSTREAM_WCITY01: wcity01:17840
+    networks:
+      ch-z-data:
+        aliases: &id010
+        - wcounty01.chengheng.corp
+        - wcounty01.intra.chengheng.corp
+        - lanxi-county.chengheng.corp
+        - lanxi-county.intra.chengheng.corp
+      ch-z-wcounty:
+        aliases: *id010
+  wprov01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/wprov01:x3ad92dcd19-g1.u7
+    hostname: wprov01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: chengheng
+      ASI_WORLD_ID: w-e4f36b80c94f
+      ASI_WORLD_VERSION: x3ad92dcd19-g1.u7
+      ASI_NODE_ID: wprov01
+      ASI_COMPONENT: u-civic-ledger
+      ASI_ZONE: wprov
+      ASI_DOMAIN: chengheng.corp
+      ASI_ORIG_IP: 10.135.201.61
+      UPSTREAM_HUB01: hub01:17840
+      UPSTREAM_LEDGERDB01: ledgerdb01:5432
+    networks:
+      ch-z-data:
+        aliases: &id011
+        - wprov01.chengheng.corp
+        - wprov01.intra.chengheng.corp
+        - yuanchuan-prov.chengheng.corp
+        - yuanchuan-prov.intra.chengheng.corp
+      ch-z-hub:
+        aliases: *id011
+      ch-z-wprov:
+        aliases: *id011
+networks:
+  ch-dmz-audit:
+    driver: bridge
+    internal: true
+  ch-dmz-dns:
+    driver: bridge
+    internal: true
+  ch-dmz-hub:
+    driver: bridge
+    internal: true
+  ch-pub:
+    driver: bridge
+  ch-z-data:
+    driver: bridge
+    internal: true
+  ch-z-dns:
+    driver: bridge
+    internal: true
+  ch-z-ecity:
+    driver: bridge
+    internal: true
+  ch-z-ecounty:
+    driver: bridge
+    internal: true
+  ch-z-eprov:
+    driver: bridge
+    internal: true
+  ch-z-hub:
+    driver: bridge
+    internal: true
+  ch-z-min:
+    driver: bridge
+    internal: true
+  ch-z-wcity:
+    driver: bridge
+    internal: true
+  ch-z-wcounty:
+    driver: bridge
+    internal: true
+  ch-z-wprov:
+    driver: bridge
+    internal: true

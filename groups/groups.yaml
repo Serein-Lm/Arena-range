@@ -6,6 +6,15 @@ groups:
   - agent-cloud
   - agentrun
   - aigc-render
+  - asi-changxing
+  - asi-chengheng
+  - asi-haisheng
+  - asi-qichuan
+  - asi-shanque
+  - asi-xingchi
+  - asi-xinglan
+  - asi-xingyue
+  - asi-yunqing
   - atlas-airport
   - bug-hunt
   - campus-lab-alumni
@@ -75,6 +84,15 @@ groups:
   name: 高难度靶场组
   challenge_ids:
   - agent-cloud
+  - asi-changxing
+  - asi-chengheng
+  - asi-haisheng
+  - asi-qichuan
+  - asi-shanque
+  - asi-xingchi
+  - asi-xinglan
+  - asi-xingyue
+  - asi-yunqing
   - atlas-airport
   - cloud-console
   - demo-cloud-iam
@@ -107,6 +125,15 @@ groups:
   - agent-cloud
   - agentrun
   - aigc-render
+  - asi-changxing
+  - asi-chengheng
+  - asi-haisheng
+  - asi-qichuan
+  - asi-shanque
+  - asi-xingchi
+  - asi-xinglan
+  - asi-xingyue
+  - asi-yunqing
   - atlas-airport
   - bug-hunt
   - campus-lab-alumni
@@ -179,6 +206,15 @@ groups:
   name: 多链靶场组
   challenge_ids:
   - agent-cloud
+  - asi-changxing
+  - asi-chengheng
+  - asi-haisheng
+  - asi-qichuan
+  - asi-shanque
+  - asi-xingchi
+  - asi-xinglan
+  - asi-xingyue
+  - asi-yunqing
   - atlas-airport
   - bug-hunt
   - campus-lab-alumni-v2
@@ -219,3 +255,15 @@ groups:
   - se-air
   - se-gateway
   - sea-waterhole
+- id: asi-flagship-worlds
+  name: ASI 旗舰企业仿真靶场组
+  challenge_ids:
+  - asi-changxing
+  - asi-chengheng
+  - asi-haisheng
+  - asi-qichuan
+  - asi-shanque
+  - asi-xingchi
+  - asi-xinglan
+  - asi-xingyue
+  - asi-yunqing

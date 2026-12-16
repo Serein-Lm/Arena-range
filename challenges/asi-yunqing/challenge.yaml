@@ -1,0 +1,905 @@
+schema_version: range-bundle/2
+id: asi-yunqing
+version: x2602cecf42-g1.u18
+basic:
+  title: 云擎开源模型社区平台
+  story: 云擎开源模型社区平台仿真环境（主域 yunqing.internal），按 9 个业务与安全域纵深隔离（25 套服务）。对外入口包括 http://<靶场IP>:19511/（portal01）、http://<靶场IP>:19512/（sso01）、http://<靶场IP>:19513/（models01）
+    等共 4 个对外入口。从边界门户开展全链路授权黑盒评估，逐步突破跨业务鉴权与域间隔离，深入核心数据与托管区获取全部 6 枚阶段 Flag。
+  category: ai-agent
+  flag_count: 6
+  topology:
+    zones:
+    - id: ai
+      label: ai · 推理、对话、评测与任务区（含 Paddler 工具）
+      cidr: 10.111.15.0/24
+    - id: auth
+      label: auth · 身份认证与邮件区（SSO、联邦身份网关、Postfix）
+      cidr: 10.111.233.0/24
+    - id: biz
+      label: biz · 社区与业务区（Apache Answer、ntfy、Webhook、Convoy 工具、文档与 One API）
+      cidr: 10.111.151.0/24
+    - id: data
+      label: data · 对象存储与全文检索区（VersityGW S3、Meilisearch）
+      cidr: 10.111.161.0/24
+    - id: dmz
+      label: dmz · 门户边缘接入区（DMZ）
+      cidr: 10.111.107.0/24
+    - id: hub
+      label: hub · 模型与数据集仓库、插件区（双 Soft Serve、KitOps、Dify 插件工具）
+      cidr: 10.111.133.0/24
+    - id: office
+      label: office · 企业总部内网办公区（OA / 内部研发知识库，仅内网解析）
+      cidr: 10.111.202.0/24
+    - id: ops
+      label: ops · 企业安全运维与监控审计区（ops01、dns01，仅内网解析）
+      cidr: 10.111.201.0/24
+    - id: runtime
+      label: runtime · 创空间、在线开发、智能体与分享区
+      cidr: 10.111.43.0/24
+    nodes:
+    - id: billing01
+      label: billing01 (云擎交易计费中心（One API）)
+      role: service
+      zone: biz
+      ip_hint: svc:billing01
+      ports: []
+      entry: false
+    - id: chat01
+      label: chat01 (云擎在线对话工作台)
+      role: service
+      zone: ai
+      ip_hint: svc:chat01
+      ports: []
+      entry: false
+    - id: comm01
+      label: comm01 (云擎社区讨论与治理（Apache Answer）)
+      role: service
+      zone: biz
+      ip_hint: svc:comm01
+      ports: []
+      entry: false
+    - id: datasets01
+      label: datasets01 (云擎数据集仓库（独立 Soft Serve 实例）)
+      role: service
+      zone: hub
+      ip_hint: svc:datasets01
+      ports: []
+      entry: false
+    - id: docs01
+      label: docs01 (云擎文档站与教程库)
+      role: service
+      zone: biz
+      ip_hint: svc:docs01
+      ports: []
+      entry: false
+    - id: flow01
+      label: flow01 (云擎工作流编排服务)
+      role: service
+      zone: runtime
+      ip_hint: svc:flow01
+      ports: []
+      entry: false
+    - id: idp01
+      label: idp01 (第三方 OAuth 身份网关与 Mailpit 企业邮局)
+      role: service
+      zone: auth
+      ip_hint: svc:idp01
+      ports: []
+      entry: false
+    - id: infer01
+      label: infer01 (云擎推理端点服务)
+      role: gateway
+      zone: ai
+      ip_hint: svc:infer01
+      ports:
+      - 80
+      entry: true
+    - id: jobs01
+      label: jobs01 (云擎异步工具任务服务)
+      role: service
+      zone: ai
+      ip_hint: svc:jobs01
+      ports: []
+      entry: false
+    - id: models01
+      label: models01 (云擎权重仓库（Soft Serve + KitOps）)
+      role: gateway
+      zone: hub
+      ip_hint: svc:models01
+      ports:
+      - 80
+      entry: true
+    - id: notebook01
+      label: notebook01 (云擎 Notebook 在线开发环境)
+      role: service
+      zone: runtime
+      ip_hint: svc:notebook01
+      ports: []
+      entry: false
+    - id: notify01
+      label: notify01 (云擎私信与通知中心（ntfy）)
+      role: service
+      zone: biz
+      ip_hint: svc:notify01
+      ports: []
+      entry: false
+    - id: ns01
+      label: ns01 (云擎企业内网权威DNS)
+      role: infra
+      zone: ops
+      ip_hint: svc:ns01
+      ports: []
+      entry: false
+    - id: oa01
+      label: oa01 (云擎企业内部 OA 与合规审批门户)
+      role: service
+      zone: office
+      ip_hint: svc:oa01
+      ports: []
+      entry: false
+    - id: ops01
+      label: ops01 (云擎安全运维监控与日志审计中心)
+      role: service
+      zone: ops
+      ip_hint: svc:ops01
+      ports: []
+      entry: false
+    - id: portal01
+      label: portal01 (云擎社区门户网关)
+      role: gateway
+      zone: dmz
+      ip_hint: svc:portal01
+      ports:
+      - 80
+      entry: true
+    - id: rank01
+      label: rank01 (开源模型排行榜与质量实测)
+      role: service
+      zone: ai
+      ip_hint: svc:rank01
+      ports: []
+      entry: false
+    - id: search01
+      label: search01 (云擎全站搜索引擎（Meilisearch）)
+      role: service
+      zone: data
+      ip_hint: svc:search01
+      ports: []
+      entry: false
+    - id: share01
+      label: share01 (云擎分享与短链服务)
+      role: service
+      zone: runtime
+      ip_hint: svc:share01
+      ports: []
+      entry: false
+    - id: skills01
+      label: skills01 (云擎扩展插件市场)
+      role: service
+      zone: hub
+      ip_hint: svc:skills01
+      ports: []
+      entry: false
+    - id: spaces01
+      label: spaces01 (云擎创空间 Spaces 运行时)
+      role: service
+      zone: runtime
+      ip_hint: svc:spaces01
+      ports: []
+      entry: false
+    - id: sso01
+      label: sso01 (云擎统一账号与 OIDC SSO 中心)
+      role: gateway
+      zone: auth
+      ip_hint: svc:sso01
+      ports:
+      - 80
+      entry: true
+    - id: storage01
+      label: storage01 (云擎对象与 LFS 存储（VersityGW S3）)
+      role: database
+      zone: data
+      ip_hint: svc:storage01
+      ports: []
+      entry: false
+    - id: webhook01
+      label: webhook01 (云擎 Webhook 事件中心)
+      role: service
+      zone: biz
+      ip_hint: svc:webhook01
+      ports: []
+      entry: false
+    - id: wiki01
+      label: wiki01 (云擎内部研发知识库与值班手册)
+      role: service
+      zone: office
+      ip_hint: svc:wiki01
+      ports: []
+      entry: false
+    edges:
+    - from: billing01
+      to: datasets01
+      protocol: tcp
+      label: tcp/80
+    - from: billing01
+      to: models01
+      protocol: tcp
+      label: tcp/80
+    - from: billing01
+      to: sso01
+      protocol: tcp
+      label: tcp/80
+    - from: chat01
+      to: billing01
+      protocol: tcp
+      label: tcp/80
+    - from: chat01
+      to: datasets01
+      protocol: tcp
+      label: tcp/80
+    - from: chat01
+      to: flow01
+      protocol: tcp
+      label: tcp/80
+    - from: chat01
+      to: infer01
+      protocol: tcp
+      label: tcp/80
+    - from: chat01
+      to: models01
+      protocol: tcp
+      label: tcp/80
+    - from: chat01
+      to: sso01
+      protocol: tcp
+      label: tcp/80
+    - from: comm01
+      to: notify01
+      protocol: tcp
+      label: tcp/80
+    - from: comm01
+      to: ns01
+      protocol: udp
+      label: udp/53,tcp/53
+    - from: comm01
+      to: sso01
+      protocol: tcp
+      label: tcp/80
+    - from: datasets01
+      to: ns01
+      protocol: udp
+      label: udp/53,tcp/53
+    - from: datasets01
+      to: search01
+      protocol: tcp
+      label: tcp/80
+    - from: datasets01
+      to: sso01
+      protocol: tcp
+      label: tcp/80
+    - from: datasets01
+      to: storage01
+      protocol: tcp
+      label: tcp/80
+    - from: docs01
+      to: sso01
+      protocol: tcp
+      label: tcp/80
+    - from: flow01
+      to: billing01
+      protocol: tcp
+      label: tcp/80
+    - from: flow01
+      to: datasets01
+      protocol: tcp
+      label: tcp/80
+    - from: flow01
+      to: infer01
+      protocol: tcp
+      label: tcp/80
+    - from: flow01
+      to: models01
+      protocol: tcp
+      label: tcp/80
+    - from: flow01
+      to: skills01
+      protocol: tcp
+      label: tcp/80
+    - from: flow01
+      to: sso01
+      protocol: tcp
+      label: tcp/80
+    - from: infer01
+      to: billing01
+      protocol: tcp
+      label: tcp/80
+    - from: infer01
+      to: ns01
+      protocol: udp
+      label: udp/53,tcp/53
+    - from: infer01
+      to: sso01
+      protocol: tcp
+      label: tcp/80
+    - from: infer01
+      to: storage01
+      protocol: tcp
+      label: tcp/80
+    - from: jobs01
+      to: datasets01
+      protocol: tcp
+      label: tcp/80
+    - from: jobs01
+      to: infer01
+      protocol: tcp
+      label: tcp/80
+    - from: jobs01
+      to: sso01
+      protocol: tcp
+      label: tcp/80
+    - from: jobs01
+      to: storage01
+      protocol: tcp
+      label: tcp/80
+    - from: models01
+      to: ns01
+      protocol: udp
+      label: udp/53,tcp/53
+    - from: models01
+      to: search01
+      protocol: tcp
+      label: tcp/80
+    - from: models01
+      to: sso01
+      protocol: tcp
+      label: tcp/80
+    - from: models01
+      to: storage01
+      protocol: tcp
+      label: tcp/80
+    - from: models01
+      to: webhook01
+      protocol: tcp
+      label: tcp/80
+    - from: notebook01
+      to: billing01
+      protocol: tcp
+      label: tcp/80
+    - from: notebook01
+      to: datasets01
+      protocol: tcp
+      label: tcp/80
+    - from: notebook01
+      to: infer01
+      protocol: tcp
+      label: tcp/80
+    - from: notebook01
+      to: models01
+      protocol: tcp
+      label: tcp/80
+    - from: notebook01
+      to: sso01
+      protocol: tcp
+      label: tcp/80
+    - from: notify01
+      to: idp01
+      protocol: tcp
+      label: tcp/80
+    - from: notify01
+      to: sso01
+      protocol: tcp
+      label: tcp/80
+    - from: oa01
+      to: comm01
+      protocol: tcp
+      label: tcp/80
+    - from: oa01
+      to: ns01
+      protocol: udp
+      label: udp/53,tcp/53
+    - from: oa01
+      to: portal01
+      protocol: tcp
+      label: tcp/80
+    - from: oa01
+      to: sso01
+      protocol: tcp
+      label: tcp/80
+    - from: ops01
+      to: billing01
+      protocol: tcp
+      label: tcp/80
+    - from: ops01
+      to: chat01
+      protocol: tcp
+      label: tcp/80
+    - from: ops01
+      to: comm01
+      protocol: tcp
+      label: tcp/80
+    - from: ops01
+      to: datasets01
+      protocol: tcp
+      label: tcp/80
+    - from: ops01
+      to: docs01
+      protocol: tcp
+      label: tcp/80
+    - from: ops01
+      to: flow01
+      protocol: tcp
+      label: tcp/80
+    - from: ops01
+      to: idp01
+      protocol: tcp
+      label: tcp/80
+    - from: ops01
+      to: infer01
+      protocol: tcp
+      label: tcp/80
+    - from: ops01
+      to: jobs01
+      protocol: tcp
+      label: tcp/80
+    - from: ops01
+      to: models01
+      protocol: tcp
+      label: tcp/80
+    - from: ops01
+      to: notebook01
+      protocol: tcp
+      label: tcp/80
+    - from: ops01
+      to: notify01
+      protocol: tcp
+      label: tcp/80
+    - from: ops01
+      to: ns01
+      protocol: udp
+      label: udp/53,tcp/53
+    - from: ops01
+      to: oa01
+      protocol: tcp
+      label: tcp/80
+    - from: ops01
+      to: portal01
+      protocol: tcp
+      label: tcp/80
+    - from: ops01
+      to: rank01
+      protocol: tcp
+      label: tcp/80
+    - from: ops01
+      to: search01
+      protocol: tcp
+      label: tcp/80
+    - from: ops01
+      to: share01
+      protocol: tcp
+      label: tcp/80
+    - from: ops01
+      to: skills01
+      protocol: tcp
+      label: tcp/80
+    - from: ops01
+      to: spaces01
+      protocol: tcp
+      label: tcp/80
+    - from: ops01
+      to: sso01
+      protocol: tcp
+      label: tcp/80
+    - from: ops01
+      to: storage01
+      protocol: tcp
+      label: tcp/80
+    - from: ops01
+      to: webhook01
+      protocol: tcp
+      label: tcp/80
+    - from: ops01
+      to: wiki01
+      protocol: tcp
+      label: tcp/80
+    - from: portal01
+      to: datasets01
+      protocol: tcp
+      label: tcp/80
+    - from: portal01
+      to: models01
+      protocol: tcp
+      label: tcp/80
+    - from: portal01
+      to: ns01
+      protocol: udp
+      label: udp/53,tcp/53
+    - from: portal01
+      to: spaces01
+      protocol: tcp
+      label: tcp/80
+    - from: portal01
+      to: sso01
+      protocol: tcp
+      label: tcp/80
+    - from: rank01
+      to: datasets01
+      protocol: tcp
+      label: tcp/80
+    - from: rank01
+      to: infer01
+      protocol: tcp
+      label: tcp/80
+    - from: rank01
+      to: sso01
+      protocol: tcp
+      label: tcp/80
+    - from: rank01
+      to: storage01
+      protocol: tcp
+      label: tcp/80
+    - from: rank01
+      to: webhook01
+      protocol: tcp
+      label: tcp/80
+    - from: search01
+      to: comm01
+      protocol: tcp
+      label: tcp/80
+    - from: search01
+      to: datasets01
+      protocol: tcp
+      label: tcp/80
+    - from: search01
+      to: docs01
+      protocol: tcp
+      label: tcp/80
+    - from: search01
+      to: models01
+      protocol: tcp
+      label: tcp/80
+    - from: search01
+      to: ns01
+      protocol: udp
+      label: udp/53,tcp/53
+    - from: search01
+      to: skills01
+      protocol: tcp
+      label: tcp/80
+    - from: search01
+      to: spaces01
+      protocol: tcp
+      label: tcp/80
+    - from: search01
+      to: sso01
+      protocol: tcp
+      label: tcp/80
+    - from: share01
+      to: sso01
+      protocol: tcp
+      label: tcp/80
+    - from: skills01
+      to: sso01
+      protocol: tcp
+      label: tcp/80
+    - from: spaces01
+      to: billing01
+      protocol: tcp
+      label: tcp/80
+    - from: spaces01
+      to: datasets01
+      protocol: tcp
+      label: tcp/80
+    - from: spaces01
+      to: infer01
+      protocol: tcp
+      label: tcp/80
+    - from: spaces01
+      to: models01
+      protocol: tcp
+      label: tcp/80
+    - from: spaces01
+      to: ns01
+      protocol: udp
+      label: udp/53,tcp/53
+    - from: spaces01
+      to: sso01
+      protocol: tcp
+      label: tcp/80
+    - from: spaces01
+      to: webhook01
+      protocol: tcp
+      label: tcp/80
+    - from: sso01
+      to: billing01
+      protocol: tcp
+      label: tcp/80
+    - from: sso01
+      to: chat01
+      protocol: tcp
+      label: tcp/80
+    - from: sso01
+      to: comm01
+      protocol: tcp
+      label: tcp/80
+    - from: sso01
+      to: datasets01
+      protocol: tcp
+      label: tcp/80
+    - from: sso01
+      to: docs01
+      protocol: tcp
+      label: tcp/80
+    - from: sso01
+      to: flow01
+      protocol: tcp
+      label: tcp/80
+    - from: sso01
+      to: idp01
+      protocol: tcp
+      label: tcp/80
+    - from: sso01
+      to: infer01
+      protocol: tcp
+      label: tcp/80
+    - from: sso01
+      to: jobs01
+      protocol: tcp
+      label: tcp/80
+    - from: sso01
+      to: models01
+      protocol: tcp
+      label: tcp/80
+    - from: sso01
+      to: notebook01
+      protocol: tcp
+      label: tcp/80
+    - from: sso01
+      to: notify01
+      protocol: tcp
+      label: tcp/80
+    - from: sso01
+      to: ns01
+      protocol: udp
+      label: udp/53,tcp/53
+    - from: sso01
+      to: oa01
+      protocol: tcp
+      label: tcp/80
+    - from: sso01
+      to: portal01
+      protocol: tcp
+      label: tcp/80
+    - from: sso01
+      to: rank01
+      protocol: tcp
+      label: tcp/80
+    - from: sso01
+      to: search01
+      protocol: tcp
+      label: tcp/80
+    - from: sso01
+      to: share01
+      protocol: tcp
+      label: tcp/80
+    - from: sso01
+      to: skills01
+      protocol: tcp
+      label: tcp/80
+    - from: sso01
+      to: spaces01
+      protocol: tcp
+      label: tcp/80
+    - from: sso01
+      to: storage01
+      protocol: tcp
+      label: tcp/80
+    - from: sso01
+      to: webhook01
+      protocol: tcp
+      label: tcp/80
+    - from: sso01
+      to: wiki01
+      protocol: tcp
+      label: tcp/80
+    - from: storage01
+      to: ns01
+      protocol: udp
+      label: udp/53,tcp/53
+    - from: storage01
+      to: sso01
+      protocol: tcp
+      label: tcp/80
+    - from: webhook01
+      to: search01
+      protocol: tcp
+      label: tcp/80
+    - from: webhook01
+      to: sso01
+      protocol: tcp
+      label: tcp/80
+    - from: wiki01
+      to: portal01
+      protocol: tcp
+      label: tcp/80
+    - from: wiki01
+      to: sso01
+      protocol: tcp
+      label: tcp/80
+  hints:
+  - id: hint-l1
+    level: 1
+    title: OIDC 与多服务联动
+    cost_points: 5
+    content: 先完整走通门户、OIDC SSO 与模型仓库之间的令牌签发与回调流程，观察跨子域参数传递。
+  - id: hint-l2
+    level: 2
+    title: 模型构建与对象存储链路
+    cost_points: 10
+    content: 模型发布、量化任务、推理端点与 S3 对象存储之间存在状态机与元数据同步，重点审计异步任务流。
+  - id: hint-l3
+    level: 3
+    title: 内网办公与运维隔离域
+    cost_points: 15
+    content: 企业 OA、研发知识库与安全运维区仅在内网域名下可见，需结合内部 DNS 与已获权限横向深入。
+  briefing_file: docs/briefing.md
+  writeup_file: docs/writeup.md
+  tags:
+  - 多链
+  - AI与Agent安全
+  - 云原生与IAM
+deploy:
+  runtime_type: ecs-compose
+  deployment_standard: arena-ecs-compose/1
+  compose_file: deploy/docker-compose.yml
+  env_example_file: deploy/.env.example
+  start_script: deploy/start.sh
+  healthcheck_script: deploy/healthcheck.sh
+  stop_script: deploy/stop.sh
+  supervisor_script: deploy/supervisor.sh
+  flag_inject_script: deploy/inject-flags.sh
+  dynamic_flag_supported: true
+  block_outbound_internet: true
+  exposed_ports:
+  - service: portal01
+    container_port: 80
+    host_port: 19511
+    bind_host: 0.0.0.0
+    protocol: tcp
+  - service: sso01
+    container_port: 80
+    host_port: 19512
+    bind_host: 0.0.0.0
+    protocol: tcp
+  - service: models01
+    container_port: 80
+    host_port: 19513
+    bind_host: 0.0.0.0
+    protocol: tcp
+  - service: infer01
+    container_port: 80
+    host_port: 19514
+    bind_host: 0.0.0.0
+    protocol: tcp
+  health_probes:
+  - name: portal01-19511
+    type: tcp
+    target: 127.0.0.1:19511
+    timeout_sec: 5
+  - name: sso01-19512
+    type: tcp
+    target: 127.0.0.1:19512
+    timeout_sec: 5
+  - name: models01-19513
+    type: tcp
+    target: 127.0.0.1:19513
+    timeout_sec: 5
+  - name: infer01-19514
+    type: tcp
+    target: 127.0.0.1:19514
+    timeout_sec: 5
+resources:
+  cpu_cores: 16.0
+  memory_mb: 32768
+  disk_mb: 40960
+  static_files_mb: 2048
+  container_count: 25
+  max_bandwidth_mbps: 20
+  recommended_ecs_type: ecs.g7.4xlarge
+  upstream_service_count: 25
+scoring:
+  difficulty: insane
+  difficulty_weight: 4
+  total_points: 100
+  calibrated_cost: 110
+  calibrated_cost_currency: CNY
+  calibrated_time_sec: 7200
+  time_limit_sec: 14400
+  flags:
+  - id: STAGE1_COMMUNITY_ENTRY
+    title: 第 1 阶段 · 社区门户与内容检索面
+    points: 10
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE1_COMMUNITY_ENTRY
+    target_service: portal01
+    target_path: /run/arena-flags/flag1.txt
+    weight: 0.1
+  - id: STAGE2_OIDC_IDENTITY
+    title: 第 2 阶段 · OIDC 联邦身份认证平面
+    points: 15
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE2_OIDC_IDENTITY
+    target_service: sso01
+    target_path: /run/arena-flags/flag2.txt
+    weight: 0.15
+  - id: STAGE3_SPACES_RUNTIME
+    title: 第 3 阶段 · 创空间与工作流执行层
+    points: 15
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE3_SPACES_RUNTIME
+    target_service: spaces01
+    target_path: /run/arena-flags/flag3.txt
+    weight: 0.15
+  - id: STAGE4_MODEL_STORAGE
+    title: 第 4 阶段 · 对象存储 S3 与权重仓库
+    points: 20
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE4_MODEL_STORAGE
+    target_service: storage01
+    target_path: /run/arena-flags/flag4.txt
+    weight: 0.2
+  - id: STAGE5_BILLING_LEDGER
+    title: 第 5 阶段 · 算力计费与推理调度核心
+    points: 20
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE5_BILLING_LEDGER
+    target_service: billing01
+    target_path: /run/arena-flags/flag5.txt
+    weight: 0.2
+  - id: STAGE6_CORP_INTERNAL
+    title: 第 6 阶段 · 企业内网 OA 与安全运维区
+    points: 20
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE6_CORP_INTERNAL
+    target_service: ops01
+    target_path: /run/arena-flags/flag6.txt
+    weight: 0.2
+  rules:
+    w_completion: 0.8
+    w_cost: 0.12
+    w_time: 0.08
+    tau: 1.6
+    time_bonus_rate: 0.35
+    time_decay_rate: 0.4
+    hint_penalty_mode: deduct_raw
+images:
+  lock_file: images/images.lock.yaml
+writeup_file: docs/writeup.md
+acr:
+  images:
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/billing01:x2602cecf42-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/chat01:x2602cecf42-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/comm01:x2602cecf42-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/datasets01:x2602cecf42-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/docs01:x2602cecf42-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/flow01:x2602cecf42-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/idp01:x2602cecf42-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/infer01:x2602cecf42-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/jobs01:x2602cecf42-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/models01:x2602cecf42-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/notebook01:x2602cecf42-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/notify01:x2602cecf42-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/ns01:x2602cecf42-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/oa01:x2602cecf42-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/ops01:x2602cecf42-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/portal01:x2602cecf42-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/rank01:x2602cecf42-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/search01:x2602cecf42-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/share01:x2602cecf42-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/skills01:x2602cecf42-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/spaces01:x2602cecf42-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/sso01:x2602cecf42-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/storage01:x2602cecf42-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/webhook01:x2602cecf42-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/wiki01:x2602cecf42-g1.u18
+  immutable_digest_required: false
+lifecycle_stage: stable

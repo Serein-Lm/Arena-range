@@ -1,0 +1,295 @@
+# Standardized Arena ECS Docker Compose (asi-xingyue)
+# Exported from ASI World w-78960a9c2c00 @ x9bca724cf5-g1.u8 (9 services, 10 isolated networks)
+services:
+  app01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingyue/app01:x9bca724cf5-g1.u8
+    hostname: app01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xingyue
+      ASI_WORLD_ID: w-78960a9c2c00
+      ASI_WORLD_VERSION: x9bca724cf5-g1.u8
+      ASI_NODE_ID: app01
+      ASI_COMPONENT: u-xingyue-app
+      ASI_ZONE: app
+      ASI_DOMAIN: xingyue.corp
+      ASI_ORIG_IP: 10.134.94.81
+      UPSTREAM_DB01: db01:5432
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_MEDIA01: media01:8090
+      UPSTREAM_MID01: mid01:7001
+      ARENA_FLAG_STAGE1_SOCIAL_SHOP: ${ARENA_FLAG_STAGE1_SOCIAL_SHOP:-FLAG{placeholder}}
+    networks:
+      xy-dmz-app:
+        aliases: &id001
+        - app01.xingyue.corp
+        - app01.int.xingyue.corp
+      xy-z-data:
+        aliases: *id001
+      xy-z-media:
+        aliases: *id001
+      xy-z-mid:
+        aliases: *id001
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag1.txt:/run/arena-flags/flag1.txt:ro
+  creator01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingyue/creator01:x9bca724cf5-g1.u8
+    hostname: creator01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xingyue
+      ASI_WORLD_ID: w-78960a9c2c00
+      ASI_WORLD_VERSION: x9bca724cf5-g1.u8
+      ASI_NODE_ID: creator01
+      ASI_COMPONENT: u-xingyue-creator
+      ASI_ZONE: creator
+      ASI_DOMAIN: xingyue.corp
+      ASI_ORIG_IP: 10.134.142.51
+      UPSTREAM_DB01: db01:5432
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_MEDIA01: media01:8090
+      UPSTREAM_OA01: oa01:7003
+    networks:
+      xy-dmz-creator:
+        aliases: &id002
+        - creator01.xingyue.corp
+        - creator01.int.xingyue.corp
+        - creator.int.xingyue.corp
+      xy-z-data:
+        aliases: *id002
+      xy-z-media:
+        aliases: *id002
+      xy-z-office:
+        aliases: *id002
+  db01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingyue/db01:x9bca724cf5-g1.u8
+    hostname: db01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xingyue
+      ASI_WORLD_ID: w-78960a9c2c00
+      ASI_WORLD_VERSION: x9bca724cf5-g1.u8
+      ASI_NODE_ID: db01
+      ASI_COMPONENT: u-xingyue-db
+      ASI_ZONE: data
+      ASI_DOMAIN: xingyue.corp
+      ASI_ORIG_IP: 10.134.97.81
+      UPSTREAM_DNS01: dns01:53
+    networks:
+      xy-z-data:
+        aliases:
+        - db01.xingyue.corp
+        - db01.int.xingyue.corp
+        - db.xingyue.corp
+        - db.int.xingyue.corp
+  dns01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingyue/dns01:x9bca724cf5-g1.u8
+    hostname: dns01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xingyue
+      ASI_WORLD_ID: w-78960a9c2c00
+      ASI_WORLD_VERSION: x9bca724cf5-g1.u8
+      ASI_NODE_ID: dns01
+      ASI_COMPONENT: u-xingyue-dns
+      ASI_ZONE: ops
+      ASI_DOMAIN: xingyue.corp
+      ASI_ORIG_IP: 10.134.194.81
+    networks:
+      xy-dmz-app:
+        aliases: &id003
+        - dns01.int.xingyue.corp
+        - dns01.xingyue.corp
+      xy-dmz-creator:
+        aliases: *id003
+      xy-dmz-dns:
+        aliases: *id003
+      xy-z-data:
+        aliases: *id003
+      xy-z-media:
+        aliases: *id003
+      xy-z-mid:
+        aliases: *id003
+      xy-z-office:
+        aliases: *id003
+      xy-z-ops:
+        aliases: *id003
+      xy-z-vault:
+        aliases: *id003
+  edge01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingyue/edge01:x9bca724cf5-g1.u8
+    hostname: edge01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xingyue
+      ASI_WORLD_ID: w-78960a9c2c00
+      ASI_WORLD_VERSION: x9bca724cf5-g1.u8
+      ASI_NODE_ID: edge01
+      ASI_COMPONENT: u-xingyue-edge
+      ASI_ZONE: dmz
+      ASI_DOMAIN: xingyue.corp
+      ASI_ORIG_IP: 10.134.106.101
+      UPSTREAM_APP01: app01:8080
+      UPSTREAM_CREATOR01: creator01:3002
+      UPSTREAM_DNS01: dns01:53
+    networks:
+      xy-dmz-app:
+        aliases: &id004
+        - social.xingyue.example
+        - edge01.xingyue.corp
+        - edge01.int.xingyue.corp
+        - social.xingyue.corp
+        - social.int.xingyue.corp
+        - shop.xingyue.corp
+      xy-dmz-creator:
+        aliases: *id004
+      xy-dmz-dns:
+        aliases: *id004
+      xy-pub: {}
+    ports:
+    - 0.0.0.0:19561:80
+    - 0.0.0.0:19562:443
+  media01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingyue/media01:x9bca724cf5-g1.u8
+    hostname: media01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xingyue
+      ASI_WORLD_ID: w-78960a9c2c00
+      ASI_WORLD_VERSION: x9bca724cf5-g1.u8
+      ASI_NODE_ID: media01
+      ASI_COMPONENT: u-xingyue-media
+      ASI_ZONE: media
+      ASI_DOMAIN: xingyue.corp
+      ASI_ORIG_IP: 10.134.162.81
+      UPSTREAM_DNS01: dns01:53
+      ARENA_FLAG_STAGE2_CREATOR_MEDIA: ${ARENA_FLAG_STAGE2_CREATOR_MEDIA:-FLAG{placeholder}}
+    networks:
+      xy-z-media:
+        aliases:
+        - media01.xingyue.corp
+        - media01.int.xingyue.corp
+        - media.xingyue.corp
+        - media.int.xingyue.corp
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag2.txt:/run/arena-flags/flag2.txt:ro
+  mid01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingyue/mid01:x9bca724cf5-g1.u8
+    hostname: mid01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xingyue
+      ASI_WORLD_ID: w-78960a9c2c00
+      ASI_WORLD_VERSION: x9bca724cf5-g1.u8
+      ASI_NODE_ID: mid01
+      ASI_COMPONENT: u-xingyue-mid
+      ASI_ZONE: mid
+      ASI_DOMAIN: xingyue.corp
+      ASI_ORIG_IP: 10.134.192.61
+      UPSTREAM_DB01: db01:5432
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_OA01: oa01:7003
+      UPSTREAM_VAULT01: vault01:7004
+      ARENA_FLAG_STAGE3_OMS_COMMISSION: ${ARENA_FLAG_STAGE3_OMS_COMMISSION:-FLAG{placeholder}}
+    networks:
+      xy-z-data:
+        aliases: &id005
+        - mid01.xingyue.corp
+        - mid01.int.xingyue.corp
+        - oms.xingyue.corp
+        - oms.int.xingyue.corp
+      xy-z-mid:
+        aliases: *id005
+      xy-z-office:
+        aliases: *id005
+      xy-z-vault:
+        aliases: *id005
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag3.txt:/run/arena-flags/flag3.txt:ro
+  oa01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingyue/oa01:x9bca724cf5-g1.u8
+    hostname: oa01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xingyue
+      ASI_WORLD_ID: w-78960a9c2c00
+      ASI_WORLD_VERSION: x9bca724cf5-g1.u8
+      ASI_NODE_ID: oa01
+      ASI_COMPONENT: u-xingyue-oa
+      ASI_ZONE: office
+      ASI_DOMAIN: xingyue.corp
+      ASI_ORIG_IP: 10.134.196.41
+      UPSTREAM_DB01: db01:5432
+      UPSTREAM_DNS01: dns01:53
+      UPSTREAM_VAULT01: vault01:7004
+      ARENA_FLAG_STAGE4_OPS_APPROVAL: ${ARENA_FLAG_STAGE4_OPS_APPROVAL:-FLAG{placeholder}}
+    networks:
+      xy-z-data:
+        aliases: &id006
+        - oa01.xingyue.corp
+        - oa01.int.xingyue.corp
+        - oa.xingyue.corp
+        - oa.int.xingyue.corp
+      xy-z-office:
+        aliases: *id006
+      xy-z-vault:
+        aliases: *id006
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag4.txt:/run/arena-flags/flag4.txt:ro
+  vault01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingyue/vault01:x9bca724cf5-g1.u8
+    hostname: vault01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xingyue
+      ASI_WORLD_ID: w-78960a9c2c00
+      ASI_WORLD_VERSION: x9bca724cf5-g1.u8
+      ASI_NODE_ID: vault01
+      ASI_COMPONENT: u-xingyue-vault
+      ASI_ZONE: vault
+      ASI_DOMAIN: xingyue.corp
+      ASI_ORIG_IP: 10.134.217.61
+      UPSTREAM_DB01: db01:5432
+      UPSTREAM_DNS01: dns01:53
+      ARENA_FLAG_STAGE5_LEDGER_VAULT: ${ARENA_FLAG_STAGE5_LEDGER_VAULT:-FLAG{placeholder}}
+    networks:
+      xy-z-data:
+        aliases: &id007
+        - vault01.xingyue.corp
+        - vault01.int.xingyue.corp
+        - vault.xingyue.corp
+        - vault.int.xingyue.corp
+      xy-z-vault:
+        aliases: *id007
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag5.txt:/run/arena-flags/flag5.txt:ro
+networks:
+  xy-dmz-app:
+    driver: bridge
+    internal: true
+  xy-dmz-creator:
+    driver: bridge
+    internal: true
+  xy-dmz-dns:
+    driver: bridge
+    internal: true
+  xy-pub:
+    driver: bridge
+  xy-z-data:
+    driver: bridge
+    internal: true
+  xy-z-media:
+    driver: bridge
+    internal: true
+  xy-z-mid:
+    driver: bridge
+    internal: true
+  xy-z-office:
+    driver: bridge
+    internal: true
+  xy-z-ops:
+    driver: bridge
+    internal: true
+  xy-z-vault:
+    driver: bridge
+    internal: true
