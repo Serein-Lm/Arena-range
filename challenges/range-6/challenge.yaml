@@ -253,9 +253,9 @@ resources:
   upstream_service_count: 15
 scoring:
   difficulty: medium
-  difficulty_weight: 1.5
+  difficulty_weight: 2
   total_points: 400
-  calibrated_cost: 6.0
+  calibrated_cost: 6
   calibrated_cost_currency: CNY
   calibrated_time_sec: 1800
   time_limit_sec: 7200
@@ -321,3 +321,4 @@ acr:
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/redpandadata/redpanda:v24.1.1
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/typesense/typesense:0.25.2
   immutable_digest_required: false
+lifecycle_stage: stable

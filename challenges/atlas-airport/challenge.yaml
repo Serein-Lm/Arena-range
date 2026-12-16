@@ -188,11 +188,11 @@ resources:
   recommended_ecs_type: ecs.c7.xlarge
 scoring:
   difficulty: hard
-  difficulty_weight: 2.0
+  difficulty_weight: 3
   total_points: 500
-  calibrated_cost: 12.0
+  calibrated_cost: 15
   calibrated_cost_currency: CNY
-  calibrated_time_sec: 2700
+  calibrated_time_sec: 3000
   time_limit_sec: 10800
   flags:
   - id: FLAG1
@@ -251,3 +251,4 @@ acr:
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-integration-java@sha256:d837b9bb4c349d7288d9c5999e3aedf574851a679a7a6a5764e7f1941d454247
   immutable_digest_required: false
+lifecycle_stage: stable

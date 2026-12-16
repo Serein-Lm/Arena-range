@@ -359,9 +359,9 @@ resources:
   upstream_service_count: 22
 scoring:
   difficulty: insane
-  difficulty_weight: 3.0
+  difficulty_weight: 4
   total_points: 1200
-  calibrated_cost: 20.0
+  calibrated_cost: 20
   calibrated_cost_currency: CNY
   calibrated_time_sec: 3600
   time_limit_sec: 14400
@@ -498,3 +498,4 @@ acr:
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/ubuntu/bind9:9.18-22.04_beta
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/zookeeper:3.9
   immutable_digest_required: false
+lifecycle_stage: stable

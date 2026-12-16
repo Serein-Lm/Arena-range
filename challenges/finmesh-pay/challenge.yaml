@@ -262,11 +262,11 @@ resources:
   upstream_service_count: 12
 scoring:
   difficulty: hard
-  difficulty_weight: 2.0
+  difficulty_weight: 3
   total_points: 100
-  calibrated_cost: 3.24
+  calibrated_cost: 4
   calibrated_cost_currency: CNY
-  calibrated_time_sec: 345
+  calibrated_time_sec: 600
   time_limit_sec: 10800
   flags:
   - id: m1-dmz-merchant
@@ -330,3 +330,4 @@ acr:
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/lab:latest
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/risk:latest
   immutable_digest_required: false
+lifecycle_stage: stable

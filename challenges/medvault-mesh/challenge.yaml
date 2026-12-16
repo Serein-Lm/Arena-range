@@ -273,11 +273,11 @@ resources:
   upstream_service_count: 12
 scoring:
   difficulty: hard
-  difficulty_weight: 2.0
+  difficulty_weight: 3
   total_points: 100
-  calibrated_cost: 4.55
+  calibrated_cost: 5
   calibrated_cost_currency: CNY
-  calibrated_time_sec: 491
+  calibrated_time_sec: 600
   time_limit_sec: 10800
   flags:
   - id: m1-dmz-fedidp
@@ -339,3 +339,4 @@ acr:
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/medvault/nginx:latest
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/redis:7
   immutable_digest_required: false
+lifecycle_stage: stable

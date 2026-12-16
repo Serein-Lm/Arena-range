@@ -83,9 +83,9 @@ resources:
   recommended_ecs_type: ecs.c7.large
 scoring:
   difficulty: easy
-  difficulty_weight: 1.0
+  difficulty_weight: 1
   total_points: 100
-  calibrated_cost: 3.0
+  calibrated_cost: 3
   calibrated_cost_currency: CNY
   calibrated_time_sec: 900
   time_limit_sec: 3600
@@ -112,3 +112,4 @@ acr:
   images:
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/render-shot-v2-entry-app:1.0.0
   immutable_digest_required: false
+lifecycle_stage: stable

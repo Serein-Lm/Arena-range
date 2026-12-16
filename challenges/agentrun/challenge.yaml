@@ -152,11 +152,11 @@ resources:
   upstream_service_count: 6
 scoring:
   difficulty: easy
-  difficulty_weight: 1.0
+  difficulty_weight: 1
   total_points: 100
-  calibrated_cost: 1.59
+  calibrated_cost: 2
   calibrated_cost_currency: CNY
-  calibrated_time_sec: 356
+  calibrated_time_sec: 600
   time_limit_sec: 3600
   flags:
   - id: FLAG_AGENTRUN
@@ -183,3 +183,4 @@ acr:
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/agentrun/lab:latest
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/agentrun/sandbox:latest
   immutable_digest_required: false
+lifecycle_stage: stable

@@ -97,11 +97,11 @@ resources:
   upstream_service_count: 3
 scoring:
   difficulty: medium
-  difficulty_weight: 1.5
+  difficulty_weight: 2
   total_points: 500
-  calibrated_cost: 0.92
+  calibrated_cost: 1
   calibrated_cost_currency: CNY
-  calibrated_time_sec: 216
+  calibrated_time_sec: 300
   time_limit_sec: 7200
   flags:
   - id: FLAG_ESIGNGW
@@ -128,3 +128,4 @@ acr:
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/esigngw/esign:latest
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/esigngw/lab:latest
   immutable_digest_required: false
+lifecycle_stage: stable

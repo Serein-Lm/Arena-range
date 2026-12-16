@@ -137,11 +137,11 @@ resources:
   recommended_ecs_type: ecs.c7.xlarge
 scoring:
   difficulty: hard
-  difficulty_weight: 2.0
+  difficulty_weight: 3
   total_points: 400
-  calibrated_cost: 12.0
+  calibrated_cost: 15
   calibrated_cost_currency: CNY
-  calibrated_time_sec: 2700
+  calibrated_time_sec: 3000
   time_limit_sec: 10800
   flags:
   - id: flag-gateway
@@ -185,3 +185,4 @@ acr:
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/demo-cloud-iam/job-runner:1.0.0
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/demo-cloud-iam/oss-proxy:1.0.0
   immutable_digest_required: false
+lifecycle_stage: stable

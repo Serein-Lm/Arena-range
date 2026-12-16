@@ -327,11 +327,11 @@ resources:
   upstream_service_count: 20
 scoring:
   difficulty: hard
-  difficulty_weight: 2.0
+  difficulty_weight: 3
   total_points: 600
-  calibrated_cost: 12.0
+  calibrated_cost: 15
   calibrated_cost_currency: CNY
-  calibrated_time_sec: 2700
+  calibrated_time_sec: 3000
   time_limit_sec: 10800
   flags:
   - id: flag-stage-1
@@ -416,3 +416,4 @@ acr:
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/stilliard/pure-ftpd:hardened
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/syncthing/syncthing:latest
   immutable_digest_required: false
+lifecycle_stage: stable

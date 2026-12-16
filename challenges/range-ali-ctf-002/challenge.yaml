@@ -83,9 +83,9 @@ resources:
   recommended_ecs_type: ecs.c7.xlarge
 scoring:
   difficulty: insane
-  difficulty_weight: 3.0
+  difficulty_weight: 4
   total_points: 900
-  calibrated_cost: 20.0
+  calibrated_cost: 20
   calibrated_cost_currency: CNY
   calibrated_time_sec: 3600
   time_limit_sec: 14400
@@ -176,3 +176,4 @@ acr:
   images:
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range-ali-ctf-002-entry-app:v2-live
   immutable_digest_required: false
+lifecycle_stage: stable

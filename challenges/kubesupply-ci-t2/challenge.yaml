@@ -83,11 +83,11 @@ resources:
   recommended_ecs_type: ecs.c7.large
 scoring:
   difficulty: hard
-  difficulty_weight: 2.0
+  difficulty_weight: 3
   total_points: 500
-  calibrated_cost: 3.07
+  calibrated_cost: 4
   calibrated_cost_currency: CNY
-  calibrated_time_sec: 356
+  calibrated_time_sec: 600
   time_limit_sec: 10800
   flags:
   - id: flag-stage-1
@@ -144,3 +144,4 @@ acr:
   images:
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply-ci-t2-entry-app:1.0.0
   immutable_digest_required: false
+lifecycle_stage: stable

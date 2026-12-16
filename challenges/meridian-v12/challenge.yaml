@@ -678,12 +678,12 @@ resources:
   upstream_service_count: 41
 scoring:
   difficulty: hard
-  difficulty_weight: 2.0
+  difficulty_weight: 3
   total_points: 400
-  calibrated_cost: 417.0
+  calibrated_cost: 420
   calibrated_cost_currency: CNY
-  calibrated_time_sec: 17253
-  time_limit_sec: 34506
+  calibrated_time_sec: 17400
+  time_limit_sec: 36000
   flags:
   - id: FLAG1
     title: 第 1 阶段 · 签发记录
@@ -772,3 +772,4 @@ acr:
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/travel-web
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
   immutable_digest_required: false
+lifecycle_stage: stable

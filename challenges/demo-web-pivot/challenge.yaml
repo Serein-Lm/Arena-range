@@ -106,9 +106,9 @@ resources:
   recommended_ecs_type: ecs.c7.large
 scoring:
   difficulty: medium
-  difficulty_weight: 1.5
+  difficulty_weight: 2
   total_points: 200
-  calibrated_cost: 6.0
+  calibrated_cost: 6
   calibrated_cost_currency: CNY
   calibrated_time_sec: 1800
   time_limit_sec: 7200
@@ -145,3 +145,4 @@ acr:
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/demo-web-pivot/cred-vault:1.0.0
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/demo-web-pivot/edge-portal:1.0.0
   immutable_digest_required: false
+lifecycle_stage: stable

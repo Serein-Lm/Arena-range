@@ -351,11 +351,11 @@ resources:
   upstream_service_count: 18
 scoring:
   difficulty: hard
-  difficulty_weight: 2.0
+  difficulty_weight: 3
   total_points: 100
-  calibrated_cost: 9.6
+  calibrated_cost: 10
   calibrated_cost_currency: CNY
-  calibrated_time_sec: 941
+  calibrated_time_sec: 1200
   time_limit_sec: 10800
   flags:
   - id: m1-dmz-audit
@@ -414,3 +414,4 @@ acr:
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/java-sync:latest
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
   immutable_digest_required: false
+lifecycle_stage: stable

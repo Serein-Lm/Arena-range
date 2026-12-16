@@ -82,11 +82,11 @@ resources:
   upstream_service_count: 2
 scoring:
   difficulty: easy
-  difficulty_weight: 1.0
+  difficulty_weight: 1
   total_points: 100
-  calibrated_cost: 6.81
+  calibrated_cost: 7
   calibrated_cost_currency: CNY
-  calibrated_time_sec: 1469
+  calibrated_time_sec: 1500
   time_limit_sec: 3600
   flags:
   - id: flag-stage-1
@@ -113,3 +113,4 @@ acr:
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/csiescape/plugin:latest
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/csiescape/tenant:latest
   immutable_digest_required: false
+lifecycle_stage: stable

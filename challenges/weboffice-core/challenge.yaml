@@ -123,11 +123,11 @@ resources:
   upstream_service_count: 5
 scoring:
   difficulty: medium
-  difficulty_weight: 1.5
+  difficulty_weight: 2
   total_points: 100
-  calibrated_cost: 3.29
+  calibrated_cost: 4
   calibrated_cost_currency: CNY
-  calibrated_time_sec: 408
+  calibrated_time_sec: 600
   time_limit_sec: 7200
   flags:
   - id: flag-stage-1
@@ -155,3 +155,4 @@ acr:
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/weboffice/kernel:latest
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/weboffice/meta:latest
   immutable_digest_required: false
+lifecycle_stage: stable

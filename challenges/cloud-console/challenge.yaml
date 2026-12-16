@@ -298,11 +298,11 @@ resources:
   upstream_service_count: 14
 scoring:
   difficulty: hard
-  difficulty_weight: 2.0
+  difficulty_weight: 3
   total_points: 500
-  calibrated_cost: 6.34
+  calibrated_cost: 7
   calibrated_cost_currency: CNY
-  calibrated_time_sec: 668
+  calibrated_time_sec: 900
   time_limit_sec: 10800
   flags:
   - id: FLAG_TENANT
@@ -373,3 +373,4 @@ acr:
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-storage:latest
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-vpc:latest
   immutable_digest_required: false
+lifecycle_stage: stable
