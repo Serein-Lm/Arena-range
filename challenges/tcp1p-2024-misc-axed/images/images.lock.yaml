@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: tcp1p-2024-misc-axed
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: tcp1p-2024-misc-axed
+  acr_repo_suffix: tcp1p-2024-misc-axed
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/tcp1p-2024-misc-axed:v20261217
+  tag: v20261217
+  digest: sha256:7ead970803c9c5f5ef56695540acc66659a9096f0e5fa1afad656adc194455ef
+  platform: linux/amd64
+  size_mb: 256

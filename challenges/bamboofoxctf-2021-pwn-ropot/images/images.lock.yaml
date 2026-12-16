@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: bamboofoxctf-2021-pwn-ropot
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: bamboofoxctf-2021-pwn-ropot
+  acr_repo_suffix: bamboofoxctf-2021-pwn-ropot
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/bamboofoxctf-2021-pwn-ropot:v20261217
+  tag: v20261217
+  digest: sha256:2698f0c9dfcac3226009eb640feb43df3e18b58d1c4caa87e9faaf291a9e2db9
+  platform: linux/amd64
+  size_mb: 256

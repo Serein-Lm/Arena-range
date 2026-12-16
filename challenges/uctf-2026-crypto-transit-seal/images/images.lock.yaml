@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: uctf-2026-crypto-transit-seal
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: uctf-2026-crypto-transit-seal
+  acr_repo_suffix: uctf-2026-crypto-transit-seal
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/uctf-2026-crypto-transit-seal:v20261217
+  tag: v20261217
+  digest: sha256:37b26fff842a97c1e6f874c8b6a9a55871057e27ffbbc548614991f77d299668
+  platform: linux/amd64
+  size_mb: 256

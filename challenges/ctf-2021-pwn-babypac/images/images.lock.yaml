@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: ctf-2021-pwn-babypac
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: ctf-2021-pwn-babypac
+  acr_repo_suffix: ctf-2021-pwn-babypac
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/ctf-2021-pwn-babypac:v20261217
+  tag: v20261217
+  digest: sha256:0f1b1ec5c30ac6cef4823af87d106467db3d91acaa165ede5b5144412aff3dd6
+  platform: linux/amd64
+  size_mb: 256

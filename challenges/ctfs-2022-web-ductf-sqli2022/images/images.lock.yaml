@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: ctfs-2022-web-ductf-sqli2022
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: ctfs-2022-web-ductf-sqli2022
+  acr_repo_suffix: ctfs-2022-web-ductf-sqli2022
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/ctfs-2022-web-ductf-sqli2022:v20261217
+  tag: v20261217
+  digest: sha256:41faa69fce4c8b78f7d667d05a970f53d9236431200b5d98813774349a601f44
+  platform: linux/amd64
+  size_mb: 256

@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: ctfzone-2025-pwn-baby-fpon
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: ctfzone-2025-pwn-baby-fpon
+  acr_repo_suffix: ctfzone-2025-pwn-baby-fpon
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/ctfzone-2025-pwn-baby-fpon:v20261217
+  tag: v20261217
+  digest: sha256:7ca4c59d3f4f376936ee9a62c674091e89eeaa68d38f840f63ad94273173215e
+  platform: linux/amd64
+  size_mb: 256

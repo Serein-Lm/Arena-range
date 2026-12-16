@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: bkiscctf-2026-pwn-l-language
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: bkiscctf-2026-pwn-l-language
+  acr_repo_suffix: bkiscctf-2026-pwn-l-language
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/bkiscctf-2026-pwn-l-language:v20261217
+  tag: v20261217
+  digest: sha256:aa981dfa60f5cc55c55330fc0336f34a40c0d51d31fd4017f63a4c8e9ea6fe79
+  platform: linux/amd64
+  size_mb: 256

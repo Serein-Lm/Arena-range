@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: tcp1p-2024-reverse-average-flag-checker
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: tcp1p-2024-reverse-average-flag-checker
+  acr_repo_suffix: tcp1p-2024-reverse-average-flag-checker
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/tcp1p-2024-reverse-average-flag-checker:v20261217
+  tag: v20261217
+  digest: sha256:e497e563ca3fc6a3ff3e1fa8ab4f5a65cedc31759bcd4d3394ccd221b89d2cb9
+  platform: linux/amd64
+  size_mb: 64

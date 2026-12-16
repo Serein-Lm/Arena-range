@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: bsidesalgiers-2025-pwn-js
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: bsidesalgiers-2025-pwn-js
+  acr_repo_suffix: bsidesalgiers-2025-pwn-js
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/bsidesalgiers-2025-pwn-js:v20261217
+  tag: v20261217
+  digest: sha256:9e31f2a1795728abf5a926c8d291e6d9f0c63cff7fc56d8dc9b754659ec68b76
+  platform: linux/amd64
+  size_mb: 256

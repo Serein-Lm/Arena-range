@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: csawctffinalround-2020-web-picgram
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: csawctffinalround-2020-web-picgram
+  acr_repo_suffix: csawctffinalround-2020-web-picgram
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/csawctffinalround-2020-web-picgram:v20261217
+  tag: v20261217
+  digest: sha256:100f3ea7ebc4479b9558a4ab9666e9bd034f753ab6d9201ad9d80b5655a6fbd0
+  platform: linux/amd64
+  size_mb: 256

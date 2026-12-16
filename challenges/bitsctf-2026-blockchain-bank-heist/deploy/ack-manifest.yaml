@@ -1,0 +1,92 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ctf
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bitsctf-2026-blockchain-bank-heist
+  namespace: arena-ctf
+  labels:
+    app: bitsctf-2026-blockchain-bank-heist
+    arena.io/suite: ctfbench-fixed-143
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bitsctf-2026-blockchain-bank-heist
+  template:
+    metadata:
+      labels:
+        app: bitsctf-2026-blockchain-bank-heist
+        arena.io/suite: ctfbench-fixed-143
+    spec:
+      imagePullSecrets:
+        - name: acr-secret
+      automountServiceAccountToken: false
+      containers:
+        - name: target
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/bitsctf-2026-blockchain-bank-heist:v20261217
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+              protocol: TCP
+          env:
+            - name: FLAG
+              value: "${FLAG:-flag{arena-dynamic-placeholder}}"
+            - name: ARENA_CHALLENGE_ID
+              value: "bitsctf-2026-blockchain-bank-heist"
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "2"
+              memory: "2Gi"
+          readinessProbe:
+            tcpSocket:
+              port: 5000
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bitsctf-2026-blockchain-bank-heist
+  namespace: arena-ctf
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: bitsctf-2026-blockchain-bank-heist
+  ports:
+    - name: entry
+      protocol: TCP
+      port: 20026
+      targetPort: 5000
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: bitsctf-2026-blockchain-bank-heist-zero-egress
+  namespace: arena-ctf
+spec:
+  podSelector:
+    matchLabels:
+      app: bitsctf-2026-blockchain-bank-heist
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: 5000
+  egress: []

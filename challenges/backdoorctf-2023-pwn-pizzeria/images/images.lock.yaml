@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: backdoorctf-2023-pwn-pizzeria
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: backdoorctf-2023-pwn-pizzeria
+  acr_repo_suffix: backdoorctf-2023-pwn-pizzeria
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/backdoorctf-2023-pwn-pizzeria:v20261217
+  tag: v20261217
+  digest: sha256:d20d8e58650fa3a1e8541b29ed0c0b65b3509690bf1af630f22dd4e78e8067fb
+  platform: linux/amd64
+  size_mb: 256

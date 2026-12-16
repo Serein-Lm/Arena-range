@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: tcp1p-2023-forensics-browser
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: tcp1p-2023-forensics-browser
+  acr_repo_suffix: tcp1p-2023-forensics-browser
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/tcp1p-2023-forensics-browser:v20261217
+  tag: v20261217
+  digest: sha256:38271e52dafcc0345159b594bbd6ecd7d349a97f90fbfabebca0298bec38ff5a
+  platform: linux/amd64
+  size_mb: 64

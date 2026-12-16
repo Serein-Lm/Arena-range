@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: buckeyectf-2023-web-infinity
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: buckeyectf-2023-web-infinity
+  acr_repo_suffix: buckeyectf-2023-web-infinity
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/buckeyectf-2023-web-infinity:v20261217
+  tag: v20261217
+  digest: sha256:847071444e55147a94dc08406ee594fc6588d704199023bd8dc206b33c112bd7
+  platform: linux/amd64
+  size_mb: 256

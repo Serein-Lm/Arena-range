@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: bostonkeypartyctf-2014-pwn-zen-garden
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: bostonkeypartyctf-2014-pwn-zen-garden
+  acr_repo_suffix: bostonkeypartyctf-2014-pwn-zen-garden
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/bostonkeypartyctf-2014-pwn-zen-garden:v20261217
+  tag: v20261217
+  digest: sha256:815847630d63bd80bdcf627adfa9adf83465e4672f42d3494715a45747c6b695
+  platform: linux/amd64
+  size_mb: 256

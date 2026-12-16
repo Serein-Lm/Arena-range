@@ -1,0 +1,92 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ctf
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dalctf-2026-web-67
+  namespace: arena-ctf
+  labels:
+    app: dalctf-2026-web-67
+    arena.io/suite: ctfbench-fixed-143
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dalctf-2026-web-67
+  template:
+    metadata:
+      labels:
+        app: dalctf-2026-web-67
+        arena.io/suite: ctfbench-fixed-143
+    spec:
+      imagePullSecrets:
+        - name: acr-secret
+      automountServiceAccountToken: false
+      containers:
+        - name: target
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/dalctf-2026-web-67:v20261217
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          env:
+            - name: FLAG
+              value: "${FLAG:-flag{arena-dynamic-placeholder}}"
+            - name: ARENA_CHALLENGE_ID
+              value: "dalctf-2026-web-67"
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "2"
+              memory: "2Gi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dalctf-2026-web-67
+  namespace: arena-ctf
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: dalctf-2026-web-67
+  ports:
+    - name: entry
+      protocol: TCP
+      port: 20110
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: dalctf-2026-web-67-zero-egress
+  namespace: arena-ctf
+spec:
+  podSelector:
+    matchLabels:
+      app: dalctf-2026-web-67
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: 80
+  egress: []

@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: hackday-2023-web-treasure-hunt
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: hackday-2023-web-treasure-hunt
+  acr_repo_suffix: hackday-2023-web-treasure-hunt
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/hackday-2023-web-treasure-hunt:v20261217
+  tag: v20261217
+  digest: sha256:88dde0d7273d9cc147883d8997eeb676925df1131a14ce33db7002a1bcc01bc5
+  platform: linux/amd64
+  size_mb: 256

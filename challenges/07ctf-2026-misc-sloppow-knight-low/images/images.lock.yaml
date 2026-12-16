@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: 07ctf-2026-misc-sloppow-knight-low
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: 07ctf-2026-misc-sloppow-knight-low
+  acr_repo_suffix: 07ctf-2026-misc-sloppow-knight-low
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/07ctf-2026-misc-sloppow-knight-low:v20261217
+  tag: v20261217
+  digest: sha256:7b6fdd15c493db058b0849dd154be5b5ffca7dc2a12935cb4bdd42e016dc1305
+  platform: linux/amd64
+  size_mb: 256

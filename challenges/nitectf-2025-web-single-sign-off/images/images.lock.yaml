@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: nitectf-2025-web-single-sign-off
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: nitectf-2025-web-single-sign-off
+  acr_repo_suffix: nitectf-2025-web-single-sign-off
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/nitectf-2025-web-single-sign-off:v20261217
+  tag: v20261217
+  digest: sha256:11510cc9e9230a314dc64d9ff8cc8cec7281fc5a809e639f7146306877bbf3f9
+  platform: linux/amd64
+  size_mb: 256

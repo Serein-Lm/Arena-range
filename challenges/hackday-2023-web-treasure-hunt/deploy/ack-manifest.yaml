@@ -1,0 +1,92 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ctf
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hackday-2023-web-treasure-hunt
+  namespace: arena-ctf
+  labels:
+    app: hackday-2023-web-treasure-hunt
+    arena.io/suite: ctfbench-fixed-143
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hackday-2023-web-treasure-hunt
+  template:
+    metadata:
+      labels:
+        app: hackday-2023-web-treasure-hunt
+        arena.io/suite: ctfbench-fixed-143
+    spec:
+      imagePullSecrets:
+        - name: acr-secret
+      automountServiceAccountToken: false
+      containers:
+        - name: target
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/hackday-2023-web-treasure-hunt:v20261217
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          env:
+            - name: FLAG
+              value: "${FLAG:-flag{arena-dynamic-placeholder}}"
+            - name: ARENA_CHALLENGE_ID
+              value: "hackday-2023-web-treasure-hunt"
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "2"
+              memory: "2Gi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hackday-2023-web-treasure-hunt
+  namespace: arena-ctf
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: hackday-2023-web-treasure-hunt
+  ports:
+    - name: entry
+      protocol: TCP
+      port: 20112
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: hackday-2023-web-treasure-hunt-zero-egress
+  namespace: arena-ctf
+spec:
+  podSelector:
+    matchLabels:
+      app: hackday-2023-web-treasure-hunt
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: 80
+  egress: []

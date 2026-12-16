@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: brunnerctf-2026-mobile-cakesearch
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: brunnerctf-2026-mobile-cakesearch
+  acr_repo_suffix: brunnerctf-2026-mobile-cakesearch
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/brunnerctf-2026-mobile-cakesearch:v20261217
+  tag: v20261217
+  digest: sha256:7bb0a4d13aec25160749998eb9460542ebcced7a271df0293f7d1e60d2e40a54
+  platform: linux/amd64
+  size_mb: 64

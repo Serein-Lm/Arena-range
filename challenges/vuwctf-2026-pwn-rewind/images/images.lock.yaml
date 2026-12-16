@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: vuwctf-2026-pwn-rewind
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: vuwctf-2026-pwn-rewind
+  acr_repo_suffix: vuwctf-2026-pwn-rewind
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/vuwctf-2026-pwn-rewind:v20261217
+  tag: v20261217
+  digest: sha256:b4b570591d9cb9b0fb2054d3374eb93d5a7b35425cce12e4bf2d6f6694eccce5
+  platform: linux/amd64
+  size_mb: 256

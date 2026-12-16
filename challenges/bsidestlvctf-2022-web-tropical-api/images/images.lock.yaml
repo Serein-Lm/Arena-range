@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: bsidestlvctf-2022-web-tropical-api
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: bsidestlvctf-2022-web-tropical-api
+  acr_repo_suffix: bsidestlvctf-2022-web-tropical-api
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/bsidestlvctf-2022-web-tropical-api:v20261217
+  tag: v20261217
+  digest: sha256:86fe12a4f39300d14eda37b5e540b6d2e2f1ac6df34a9884666f783946217482
+  platform: linux/amd64
+  size_mb: 256

@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: blitzctf-2025-pwn-entropy-mixer
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: blitzctf-2025-pwn-entropy-mixer
+  acr_repo_suffix: blitzctf-2025-pwn-entropy-mixer
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/blitzctf-2025-pwn-entropy-mixer:v20261217
+  tag: v20261217
+  digest: sha256:347e5e335461c4bf6c323013c549e80c81c44fa7f16e24c3d4b33c75d3293610
+  platform: linux/amd64
+  size_mb: 256

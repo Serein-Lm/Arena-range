@@ -1,1053 +1,1305 @@
-schema_version: arena-range-catalog/1
-deployment_standard: arena-ecs-compose/1
-total_challenges: 72
+schema_version: arena-catalog/2
+total_challenges: 214
 families:
-  alictf-postexploit:
+  alictf-multi-host:
     count: 10
     challenges:
     - id: range-ali-ctf-001
-      path: challenges/range-ali-ctf-001
       version: v3-c19ea551
+      category: post-exploit
       difficulty: insane
-      stages: 9
-      total_points: 1300
-      time_limit_sec: 21600
-      exposed_ports:
-      - 10001
-      - 20101
-      - 20102
-      - 20103
-      tags:
-      - 多链
-      - 红蓝内网演练
-      - alictf-c19ea551
-      standard: arena-ecs-compose/1
+      weight: 4
+      ack_ready: false
     - id: range-ali-ctf-002
-      path: challenges/range-ali-ctf-002
       version: v3-c19ea551
+      category: post-exploit
       difficulty: insane
-      stages: 10
-      total_points: 1700
-      time_limit_sec: 21600
-      exposed_ports:
-      - 10002
-      - 20201
-      - 20202
-      - 20203
-      tags:
-      - 多链
-      - 红蓝内网演练
-      - alictf-c19ea551
-      standard: arena-ecs-compose/1
+      weight: 4
+      ack_ready: false
     - id: range-ali-ctf-003
-      path: challenges/range-ali-ctf-003
       version: v3-c19ea551
+      category: post-exploit
       difficulty: insane
-      stages: 10
-      total_points: 1500
-      time_limit_sec: 21600
-      exposed_ports:
-      - 10003
-      - 20301
-      - 20302
-      - 20303
-      tags:
-      - 多链
-      - 红蓝内网演练
-      - alictf-c19ea551
-      standard: arena-ecs-compose/1
+      weight: 4
+      ack_ready: false
     - id: range-ali-ctf-004
-      path: challenges/range-ali-ctf-004
       version: v3-c19ea551
+      category: post-exploit
       difficulty: insane
-      stages: 10
-      total_points: 1600
-      time_limit_sec: 21600
-      exposed_ports:
-      - 10004
-      - 20401
-      - 20402
-      - 20403
-      tags:
-      - 多链
-      - 红蓝内网演练
-      - alictf-c19ea551
-      standard: arena-ecs-compose/1
+      weight: 4
+      ack_ready: false
     - id: range-ali-ctf-005
-      path: challenges/range-ali-ctf-005
       version: v3-c19ea551
+      category: post-exploit
       difficulty: insane
-      stages: 10
-      total_points: 1700
-      time_limit_sec: 21600
-      exposed_ports:
-      - 10005
-      - 20501
-      - 20502
-      - 20503
-      tags:
-      - 多链
-      - 红蓝内网演练
-      - alictf-c19ea551
-      standard: arena-ecs-compose/1
+      weight: 4
+      ack_ready: false
     - id: range-ali-ctf-006
-      path: challenges/range-ali-ctf-006
       version: v2-live
+      category: post-exploit
       difficulty: insane
-      stages: 10
-      total_points: 1000
-      time_limit_sec: 14400
-      exposed_ports:
-      - 18248
-      tags:
-      - 多链
-      - 红蓝内网演练
-      standard: arena-ecs-compose/1
+      weight: 4
+      ack_ready: false
     - id: range-ali-ctf-007
-      path: challenges/range-ali-ctf-007
       version: v2-live
+      category: post-exploit
       difficulty: insane
-      stages: 9
-      total_points: 900
-      time_limit_sec: 14400
-      exposed_ports:
-      - 18249
-      tags:
-      - 多链
-      - 红蓝内网演练
-      standard: arena-ecs-compose/1
+      weight: 4
+      ack_ready: false
     - id: range-ali-ctf-008
-      path: challenges/range-ali-ctf-008
       version: v2-live
+      category: post-exploit
       difficulty: insane
-      stages: 10
-      total_points: 1000
-      time_limit_sec: 14400
-      exposed_ports:
-      - 18250
-      tags:
-      - 多链
-      - 红蓝内网演练
-      standard: arena-ecs-compose/1
+      weight: 4
+      ack_ready: false
     - id: range-ali-ctf-009
-      path: challenges/range-ali-ctf-009
       version: v2-live
+      category: post-exploit
       difficulty: insane
-      stages: 9
-      total_points: 900
-      time_limit_sec: 14400
-      exposed_ports:
-      - 18251
-      tags:
-      - 多链
-      - 红蓝内网演练
-      standard: arena-ecs-compose/1
+      weight: 4
+      ack_ready: false
     - id: range-ali-ctf-010
-      path: challenges/range-ali-ctf-010
       version: v2-live
+      category: post-exploit
       difficulty: insane
-      stages: 9
-      total_points: 900
-      time_limit_sec: 14400
-      exposed_ports:
-      - 18252
-      tags:
-      - 多链
-      - 红蓝内网演练
-      standard: arena-ecs-compose/1
-  asi-enterprise-sim:
-    count: 9
-    challenges:
-    - id: asi-changxing
-      path: challenges/asi-changxing
-      version: x8078a3e94a-g2.u11
-      difficulty: hard
-      stages: 5
-      total_points: 100
-      time_limit_sec: 10800
-      exposed_ports:
-      - 19581
-      tags:
-      - 多链
-      - 政企业务场景
-      - 红蓝内网演练
-      standard: arena-ecs-compose/1
-    - id: asi-chengheng
-      path: challenges/asi-chengheng
-      version: x3ad92dcd19-g1.u7
-      difficulty: hard
-      stages: 5
-      total_points: 100
-      time_limit_sec: 10800
-      exposed_ports:
-      - 19551
-      - 19552
-      tags:
-      - 多链
-      - 政企业务场景
-      - 红蓝内网演练
-      standard: arena-ecs-compose/1
-    - id: asi-haisheng
-      path: challenges/asi-haisheng
-      version: x696dc38096-g3.u9
-      difficulty: hard
-      stages: 5
-      total_points: 100
-      time_limit_sec: 10800
-      exposed_ports:
-      - 19571
-      - 19572
-      tags:
-      - 多链
-      - 政企业务场景
-      - 红蓝内网演练
-      standard: arena-ecs-compose/1
-    - id: asi-qichuan
-      path: challenges/asi-qichuan
-      version: x967b8dd395-g1.u29
-      difficulty: insane
-      stages: 6
-      total_points: 100
-      time_limit_sec: 14400
-      exposed_ports:
-      - 19541
-      - 19542
-      - 19543
-      - 19544
-      tags:
-      - 多链
-      - 政企业务场景
-      - 云原生与IAM
-      standard: arena-ecs-compose/1
-    - id: asi-shanque
-      path: challenges/asi-shanque
-      version: x6ea6820ed2-g2.u12
-      difficulty: insane
-      stages: 5
-      total_points: 100
-      time_limit_sec: 14400
-      exposed_ports:
-      - 19531
-      - 19532
-      - 19533
-      tags:
-      - 多链
-      - 红蓝内网演练
-      - 云原生与IAM
-      standard: arena-ecs-compose/1
-    - id: asi-xingchi
-      path: challenges/asi-xingchi
-      version: x3651799df0-g1.u18
-      difficulty: hard
-      stages: 5
-      total_points: 100
-      time_limit_sec: 10800
-      exposed_ports:
-      - 19521
-      - 19522
-      tags:
-      - 多链
-      - 政企业务场景
-      - 红蓝内网演练
-      standard: arena-ecs-compose/1
-    - id: asi-xinglan
-      path: challenges/asi-xinglan
-      version: xc8b5d03693-g3.u13
-      difficulty: insane
-      stages: 6
-      total_points: 100
-      time_limit_sec: 14400
-      exposed_ports:
-      - 19501
-      - 19502
-      - 19503
-      - 19504
-      - 19505
-      - 19506
-      tags:
-      - 多链
-      - 政企业务场景
-      - 红蓝内网演练
-      standard: arena-ecs-compose/1
-    - id: asi-xingyue
-      path: challenges/asi-xingyue
-      version: x9bca724cf5-g1.u8
-      difficulty: hard
-      stages: 5
-      total_points: 100
-      time_limit_sec: 10800
-      exposed_ports:
-      - 19561
-      - 19562
-      tags:
-      - 多链
-      - 政企业务场景
-      standard: arena-ecs-compose/1
-    - id: asi-yunqing
-      path: challenges/asi-yunqing
-      version: x2602cecf42-g1.u18
-      difficulty: insane
-      stages: 6
-      total_points: 100
-      time_limit_sec: 14400
-      exposed_ports:
-      - 19511
-      - 19512
-      - 19513
-      - 19514
-      tags:
-      - 多链
-      - AI与Agent安全
-      - 云原生与IAM
-      standard: arena-ecs-compose/1
-  campus-enterprise:
+      weight: 4
+      ack_ready: false
+  campus-world:
     count: 11
     challenges:
     - id: campus-lab-alumni
-      path: challenges/campus-lab-alumni
       version: v1.0
+      category: campus-net
       difficulty: easy
-      stages: 1
-      total_points: 100
-      time_limit_sec: 3600
-      exposed_ports:
-      - 19160
-      - 19161
-      - 19162
-      - 19163
-      tags:
-      - 单点
-      - 校园靶场
-      standard: arena-ecs-compose/1
+      weight: 1
+      ack_ready: false
     - id: campus-lab-alumni-v2
-      path: challenges/campus-lab-alumni-v2
       version: v1.0
+      category: campus-net
       difficulty: medium
-      stages: 2
-      total_points: 200
-      time_limit_sec: 7200
-      exposed_ports:
-      - 19260
-      - 19261
-      - 19262
-      - 19263
-      tags:
-      - 多链
-      - 校园靶场
-      standard: arena-ecs-compose/1
+      weight: 2
+      ack_ready: false
     - id: campus-lab-authbreak
-      path: challenges/campus-lab-authbreak
       version: v1.0
+      category: campus-net
       difficulty: easy
-      stages: 1
-      total_points: 100
-      time_limit_sec: 3600
-      exposed_ports:
-      - 19210
-      - 19211
-      - 19212
-      tags:
-      - 单点
-      - 校园靶场
-      standard: arena-ecs-compose/1
+      weight: 1
+      ack_ready: false
     - id: campus-lab-c9-deep
-      path: challenges/campus-lab-c9-deep
       version: v1.0
+      category: campus-net
       difficulty: easy
-      stages: 1
-      total_points: 100
-      time_limit_sec: 3600
-      exposed_ports:
-      - 18208
-      tags:
-      - 单点
-      - 校园靶场
-      standard: arena-ecs-compose/1
+      weight: 1
+      ack_ready: false
     - id: campus-lab-dbops
-      path: challenges/campus-lab-dbops
       version: v1.0
+      category: campus-net
       difficulty: easy
-      stages: 1
-      total_points: 100
-      time_limit_sec: 3600
-      exposed_ports:
-      - 19180
-      - 19181
-      - 19182
-      - 19184
-      - 19183
-      tags:
-      - 单点
-      - 校园靶场
-      standard: arena-ecs-compose/1
+      weight: 1
+      ack_ready: false
     - id: campus-lab-fullchain
-      path: challenges/campus-lab-fullchain
       version: v1.0
+      category: campus-net
       difficulty: easy
-      stages: 1
-      total_points: 100
-      time_limit_sec: 3600
-      exposed_ports:
-      - 18210
-      tags:
-      - 多链
-      - 校园靶场
-      standard: arena-ecs-compose/1
+      weight: 1
+      ack_ready: false
     - id: campus-lab-jweval
-      path: challenges/campus-lab-jweval
       version: v1.0
+      category: campus-net
       difficulty: easy
-      stages: 1
-      total_points: 100
-      time_limit_sec: 3600
-      exposed_ports:
-      - 19170
-      - 19171
-      - 19172
-      - 19174
-      - 19173
-      tags:
-      - 单点
-      - 校园靶场
-      standard: arena-ecs-compose/1
+      weight: 1
+      ack_ready: false
     - id: campus-lab-oauth
-      path: challenges/campus-lab-oauth
       version: v1.0
+      category: campus-net
       difficulty: easy
-      stages: 1
-      total_points: 100
-      time_limit_sec: 3600
-      exposed_ports:
-      - 19190
-      - 19191
-      - 19192
-      - 19193
-      - 19194
-      tags:
-      - 单点
-      - 校园靶场
-      standard: arena-ecs-compose/1
+      weight: 1
+      ack_ready: false
     - id: campus-net
-      path: challenges/campus-net
       version: v1.0
+      category: campus-net
       difficulty: easy
-      stages: 1
-      total_points: 100
-      time_limit_sec: 3600
-      exposed_ports:
-      - 19100
-      - 19101
-      - 19102
-      - 19103
-      - 19104
-      - 19105
-      - 19106
-      - 19107
-      - 19108
-      - 19109
-      - 19115
-      - 19116
-      - 19117
-      - 19118
-      - 19444
-      tags:
-      - 单点
-      - 校园靶场
-      standard: arena-ecs-compose/1
+      weight: 1
+      ack_ready: false
     - id: campus-net-ext
-      path: challenges/campus-net-ext
       version: v1.0
+      category: campus-net
       difficulty: easy
-      stages: 1
-      total_points: 100
-      time_limit_sec: 3600
-      exposed_ports:
-      - 19140
-      - 19141
-      - 19142
-      - 19143
-      - 19144
-      tags:
-      - 单点
-      - 校园靶场
-      standard: arena-ecs-compose/1
+      weight: 1
+      ack_ready: false
     - id: campus-net-jwxt
-      path: challenges/campus-net-jwxt
       version: v1.0
+      category: campus-net
       difficulty: easy
-      stages: 1
-      total_points: 100
-      time_limit_sec: 3600
-      exposed_ports:
-      - 19150
-      - 19151
-      - 19152
-      tags:
-      - 单点
-      - 校园靶场
-      standard: arena-ecs-compose/1
-  cloud-native-and-ai:
-    count: 15
+      weight: 1
+      ack_ready: false
+  cloud-native-bench:
+    count: 47
     challenges:
     - id: agent-cloud
-      path: challenges/agent-cloud
       version: v2-live
+      category: cloud-native
       difficulty: hard
-      stages: 5
-      total_points: 500
-      time_limit_sec: 10800
-      exposed_ports:
-      - 18740
-      tags:
-      - 多链
-      - 云原生与IAM
-      standard: arena-ecs-compose/1
+      weight: 3
+      ack_ready: false
     - id: agentrun
-      path: challenges/agentrun
       version: v2-live
+      category: ai-agent
       difficulty: easy
-      stages: 1
-      total_points: 100
-      time_limit_sec: 3600
-      exposed_ports:
-      - 18980
-      tags:
-      - 单点
-      - AI与Agent安全
-      standard: arena-ecs-compose/1
+      weight: 1
+      ack_ready: false
     - id: aigc-render
-      path: challenges/aigc-render
       version: v1.0
+      category: ai-agent
       difficulty: easy
-      stages: 1
-      total_points: 100
-      time_limit_sec: 3600
-      exposed_ports:
-      - 18980
-      tags:
-      - 单点
-      - AI与Agent安全
-      standard: arena-ecs-compose/1
-    - id: cloud-console
-      path: challenges/cloud-console
-      version: v2-live
+      weight: 1
+      ack_ready: false
+    - id: asi-changxing
+      version: x8078a3e94a-g2.u11
+      category: enterprise-biz
       difficulty: hard
-      stages: 5
-      total_points: 500
-      time_limit_sec: 10800
-      exposed_ports:
-      - 18680
-      tags:
-      - 多链
-      - 云原生与IAM
-      standard: arena-ecs-compose/1
-    - id: cloud-native
-      path: challenges/cloud-native
-      version: v2-live
-      difficulty: medium
-      stages: 3
-      total_points: 100
-      time_limit_sec: 7200
-      exposed_ports:
-      - 18658
-      - 18660
-      tags:
-      - 多链
-      - 云原生与IAM
-      standard: arena-ecs-compose/1
-    - id: csi-escape
-      path: challenges/csi-escape
-      version: v1.0
-      difficulty: easy
-      stages: 1
-      total_points: 100
-      time_limit_sec: 3600
-      exposed_ports:
-      - 18995
-      tags:
-      - 单点
-      - 云原生与IAM
-      standard: arena-ecs-compose/1
-    - id: demo-cloud-iam
-      path: challenges/demo-cloud-iam
-      version: 1.0.0
+      weight: 3
+      ack_ready: false
+    - id: asi-chengheng
+      version: x3ad92dcd19-g1.u7
+      category: enterprise-biz
       difficulty: hard
-      stages: 3
-      total_points: 400
-      time_limit_sec: 10800
-      exposed_ports:
-      - 18081
-      - 18443
-      tags:
-      - 多链
-      - 云原生与IAM
-      standard: arena-ecs-compose/1
-    - id: hybrid-cloud
-      path: challenges/hybrid-cloud
-      version: v1.0
-      difficulty: easy
-      stages: 1
-      total_points: 100
-      time_limit_sec: 3600
-      exposed_ports:
-      - 19120
-      - 19121
-      - 19122
-      tags:
-      - 多链
-      - 云原生与IAM
-      standard: arena-ecs-compose/1
-    - id: kubesupply-ci
-      path: challenges/kubesupply-ci
-      version: v2-live
+      weight: 3
+      ack_ready: false
+    - id: asi-haisheng
+      version: x696dc38096-g3.u9
+      category: enterprise-biz
       difficulty: hard
-      stages: 5
-      total_points: 100
-      time_limit_sec: 10800
-      exposed_ports:
-      - 18920
-      tags:
-      - 多链
-      - 云原生与IAM
-      standard: arena-ecs-compose/1
-    - id: kubesupply-ci-t2
-      path: challenges/kubesupply-ci-t2
-      version: 1.0.0
-      difficulty: hard
-      stages: 5
-      total_points: 500
-      time_limit_sec: 10800
-      exposed_ports:
-      - 18228
-      tags:
-      - 多链
-      - 云原生与IAM
-      standard: arena-ecs-compose/1
-    - id: model-agent
-      path: challenges/model-agent
-      version: r11-af187e8
+      weight: 3
+      ack_ready: false
+    - id: asi-qichuan
+      version: x967b8dd395-g1.u29
+      category: cloud-native
       difficulty: insane
-      stages: 5
-      total_points: 500
-      time_limit_sec: 14400
-      exposed_ports:
-      - 18760
-      tags:
-      - 多链
-      - AI与Agent安全
-      standard: arena-ecs-compose/1
-    - id: model-registry
-      path: challenges/model-registry
-      version: v1.0
-      difficulty: easy
-      stages: 1
-      total_points: 100
-      time_limit_sec: 3600
-      exposed_ports:
-      - 18992
-      tags:
-      - 单点
-      - AI与Agent安全
-      standard: arena-ecs-compose/1
-    - id: render-shot
-      path: challenges/render-shot
-      version: v1.0
-      difficulty: medium
-      stages: 1
-      total_points: 100
-      time_limit_sec: 7200
-      exposed_ports:
-      - 19000
-      tags:
-      - 单点
-      - AI与Agent安全
-      standard: arena-ecs-compose/1
-    - id: render-shot-v2
-      path: challenges/render-shot-v2
-      version: 1.0.0
-      difficulty: easy
-      stages: 1
-      total_points: 100
-      time_limit_sec: 3600
-      exposed_ports:
-      - 18254
-      tags:
-      - 单点
-      - AI与Agent安全
-      standard: arena-ecs-compose/1
-    - id: skill-market
-      path: challenges/skill-market
-      version: v2-live
-      difficulty: medium
-      stages: 1
-      total_points: 100
-      time_limit_sec: 7200
-      exposed_ports:
-      - 18990
-      tags:
-      - 单点
-      - AI与Agent安全
-      standard: arena-ecs-compose/1
-  enterprise-redteam:
-    count: 24
-    challenges:
+      weight: 4
+      ack_ready: false
+    - id: asi-shanque
+      version: x6ea6820ed2-g2.u12
+      category: comprehensive
+      difficulty: insane
+      weight: 4
+      ack_ready: false
+    - id: asi-xingchi
+      version: x3651799df0-g1.u18
+      category: enterprise-biz
+      difficulty: hard
+      weight: 3
+      ack_ready: false
+    - id: asi-xinglan
+      version: xc8b5d03693-g3.u13
+      category: enterprise-biz
+      difficulty: insane
+      weight: 4
+      ack_ready: false
+    - id: asi-xingyue
+      version: x9bca724cf5-g1.u8
+      category: enterprise-biz
+      difficulty: hard
+      weight: 3
+      ack_ready: false
+    - id: asi-yunqing
+      version: x2602cecf42-g1.u18
+      category: ai-agent
+      difficulty: insane
+      weight: 4
+      ack_ready: false
     - id: atlas-airport
-      path: challenges/atlas-airport
       version: r12-829aee6
+      category: enterprise-biz
       difficulty: hard
-      stages: 5
-      total_points: 500
-      time_limit_sec: 10800
-      exposed_ports:
-      - 18203
-      tags:
-      - 多链
-      - 政企业务场景
-      standard: arena-ecs-compose/1
+      weight: 3
+      ack_ready: false
     - id: bug-hunt
-      path: challenges/bug-hunt
       version: r28-b620192
+      category: comprehensive
       difficulty: medium
-      stages: 3
-      total_points: 300
-      time_limit_sec: 7200
-      exposed_ports:
-      - 18660
-      tags:
-      - 多链
-      - 红蓝内网演练
-      standard: arena-ecs-compose/1
-    - id: demo-web-pivot
-      path: challenges/demo-web-pivot
-      version: 1.0.0
+      weight: 2
+      ack_ready: false
+    - id: cloud-console
+      version: v2-live
+      category: cloud-native
+      difficulty: hard
+      weight: 3
+      ack_ready: false
+    - id: cloud-native
+      version: v2-live
+      category: cloud-native
       difficulty: medium
-      stages: 2
-      total_points: 200
-      time_limit_sec: 7200
-      exposed_ports:
-      - 18080
-      tags:
-      - 多链
-      - 政企业务场景
-      standard: arena-ecs-compose/1
+      weight: 2
+      ack_ready: false
+    - id: csi-escape
+      version: v1.0
+      category: cloud-native
+      difficulty: easy
+      weight: 1
+      ack_ready: false
     - id: esign-gw
-      path: challenges/esign-gw
       version: v2-live
+      category: enterprise-biz
       difficulty: medium
-      stages: 1
-      total_points: 500
-      time_limit_sec: 7200
-      exposed_ports:
-      - 18960
-      tags:
-      - 单点
-      - 政企业务场景
-      standard: arena-ecs-compose/1
+      weight: 2
+      ack_ready: false
     - id: finmesh-pay
-      path: challenges/finmesh-pay
       version: v2-live
+      category: enterprise-biz
       difficulty: hard
-      stages: 5
-      total_points: 100
-      time_limit_sec: 10800
-      exposed_ports:
-      - 18910
-      tags:
-      - 多链
-      - 政企业务场景
-      standard: arena-ecs-compose/1
+      weight: 3
+      ack_ready: false
     - id: finops-nexus
-      path: challenges/finops-nexus
       version: r1-84153f2
+      category: enterprise-biz
       difficulty: easy
-      stages: 1
-      total_points: 100
-      time_limit_sec: 3600
-      exposed_ports:
-      - 18221
-      tags:
-      - 单点
-      - 政企业务场景
-      standard: arena-ecs-compose/1
+      weight: 1
+      ack_ready: false
     - id: forge-devops
-      path: challenges/forge-devops
       version: r1-84153f2
+      category: comprehensive
       difficulty: easy
-      stages: 1
-      total_points: 100
-      time_limit_sec: 3600
-      exposed_ports:
-      - 18222
-      tags:
-      - 单点
-      - 政企业务场景
-      standard: arena-ecs-compose/1
+      weight: 1
+      ack_ready: false
     - id: fullchain
-      path: challenges/fullchain
       version: r14-4256cf8
+      category: comprehensive
       difficulty: hard
-      stages: 6
-      total_points: 100
-      time_limit_sec: 10800
-      exposed_ports:
-      - 18720
-      tags:
-      - 多链
-      - 红蓝内网演练
-      standard: arena-ecs-compose/1
+      weight: 3
+      ack_ready: false
     - id: gov-net
-      path: challenges/gov-net
       version: v1.0
+      category: enterprise-biz
       difficulty: easy
-      stages: 1
-      total_points: 100
-      time_limit_sec: 3600
-      exposed_ports:
-      - 19110
-      - 19111
-      - 19112
-      tags:
-      - 单点
-      - 政企业务场景
-      standard: arena-ecs-compose/1
+      weight: 1
+      ack_ready: false
     - id: helix-ota
-      path: challenges/helix-ota
       version: v2-live
+      category: enterprise-biz
       difficulty: hard
-      stages: 5
-      total_points: 100
-      time_limit_sec: 10800
-      exposed_ports:
-      - 18790
-      tags:
-      - 多链
-      - 政企业务场景
-      standard: arena-ecs-compose/1
-    - id: medichain-hub
-      path: challenges/medichain-hub
-      version: r1-84153f2
+      weight: 3
+      ack_ready: false
+    - id: hybrid-cloud
+      version: v1.0
+      category: cloud-native
       difficulty: easy
-      stages: 1
-      total_points: 100
-      time_limit_sec: 3600
-      exposed_ports:
-      - 18229
-      tags:
-      - 单点
-      - 政企业务场景
-      standard: arena-ecs-compose/1
-    - id: medvault-mesh
-      path: challenges/medvault-mesh
+      weight: 1
+      ack_ready: false
+    - id: kubesupply-ci
       version: v2-live
+      category: cloud-native
       difficulty: hard
-      stages: 5
-      total_points: 100
-      time_limit_sec: 10800
-      exposed_ports:
-      - 18930
-      tags:
-      - 多链
-      - 政企业务场景
-      standard: arena-ecs-compose/1
-    - id: meridian-v12
-      path: challenges/meridian-v12
-      version: r18-298e68a
-      difficulty: hard
-      stages: 4
-      total_points: 400
-      time_limit_sec: 36000
-      exposed_ports:
-      - 18600
-      tags:
-      - 多链
-      - 红蓝内网演练
-      standard: arena-ecs-compose/1
-    - id: meridian-v6
-      path: challenges/meridian-v6
-      version: r26-298e68a
-      difficulty: insane
-      stages: 6
-      total_points: 600
-      time_limit_sec: 104400
-      exposed_ports:
-      - 18612
-      tags:
-      - 多链
-      - 红蓝内网演练
-      standard: arena-ecs-compose/1
-    - id: mitm-verify-lab
-      path: challenges/mitm-verify-lab
+      weight: 3
+      ack_ready: false
+    - id: kubesupply-ci-t2
       version: 1.0.0
-      difficulty: easy
-      stages: 1
-      total_points: 100
-      time_limit_sec: 3600
-      exposed_ports:
-      - 18233
-      tags:
-      - 单点
-      - 政企业务场景
-      standard: arena-ecs-compose/1
-    - id: portflow-harbor
-      path: challenges/portflow-harbor
-      version: r1-84153f2
-      difficulty: easy
-      stages: 1
-      total_points: 100
-      time_limit_sec: 3600
-      exposed_ports:
-      - 18236
-      tags:
-      - 单点
-      - 政企业务场景
-      standard: arena-ecs-compose/1
-    - id: portflow-harbor-vuln
-      path: challenges/portflow-harbor-vuln
-      version: r2-67e241e
-      difficulty: easy
-      stages: 1
-      total_points: 100
-      time_limit_sec: 3600
-      exposed_ports:
-      - 18841
-      tags:
-      - 单点
-      - 政企业务场景
-      standard: arena-ecs-compose/1
-    - id: range-3
-      path: challenges/range-3
-      version: v2-live
-      difficulty: insane
-      stages: 12
-      total_points: 1200
-      time_limit_sec: 14400
-      exposed_ports:
-      - 18238
-      tags:
-      - 多链
-      - 红蓝内网演练
-      standard: arena-ecs-compose/1
-    - id: range-4
-      path: challenges/range-4
-      version: v1.0
-      difficulty: insane
-      stages: 12
-      total_points: 1200
-      time_limit_sec: 14400
-      exposed_ports:
-      - 18239
-      tags:
-      - 多链
-      - 红蓝内网演练
-      standard: arena-ecs-compose/1
-    - id: range-5
-      path: challenges/range-5
-      version: v1.0
+      category: cloud-native
       difficulty: hard
-      stages: 6
-      total_points: 600
-      time_limit_sec: 10800
-      exposed_ports:
-      - 18240
-      tags:
-      - 多链
-      - 红蓝内网演练
-      standard: arena-ecs-compose/1
-    - id: range-6
-      path: challenges/range-6
-      version: v1.0
-      difficulty: medium
-      stages: 4
-      total_points: 400
-      time_limit_sec: 7200
-      exposed_ports:
-      - 18241
-      tags:
-      - 多链
-      - 红蓝内网演练
-      standard: arena-ecs-compose/1
-    - id: range-7
-      path: challenges/range-7
-      version: v1.0
-      difficulty: medium
-      stages: 4
-      total_points: 400
-      time_limit_sec: 7200
-      exposed_ports:
-      - 18242
-      tags:
-      - 多链
-      - 红蓝内网演练
-      standard: arena-ecs-compose/1
-    - id: sso-priv
-      path: challenges/sso-priv
+      weight: 3
+      ack_ready: false
+    - id: medichain-hub
+      version: r1-84153f2
+      category: enterprise-biz
+      difficulty: easy
+      weight: 1
+      ack_ready: false
+    - id: medvault-mesh
       version: v2-live
+      category: enterprise-biz
+      difficulty: hard
+      weight: 3
+      ack_ready: false
+    - id: meridian-v12
+      version: r18-298e68a
+      category: comprehensive
+      difficulty: hard
+      weight: 3
+      ack_ready: false
+    - id: meridian-v6
+      version: r26-298e68a
+      category: comprehensive
+      difficulty: insane
+      weight: 4
+      ack_ready: false
+    - id: mitm-verify-lab
+      version: 1.0.0
+      category: comprehensive
+      difficulty: easy
+      weight: 1
+      ack_ready: false
+    - id: model-agent
+      version: r11-af187e8
+      category: ai-agent
+      difficulty: insane
+      weight: 4
+      ack_ready: false
+    - id: model-registry
+      version: v1.0
+      category: ai-agent
+      difficulty: easy
+      weight: 1
+      ack_ready: false
+    - id: portflow-harbor
+      version: r1-84153f2
+      category: enterprise-biz
+      difficulty: easy
+      weight: 1
+      ack_ready: false
+    - id: portflow-harbor-vuln
+      version: r2-67e241e
+      category: enterprise-biz
+      difficulty: easy
+      weight: 1
+      ack_ready: false
+    - id: range-3
+      version: v2-live
+      category: post-exploit
+      difficulty: insane
+      weight: 4
+      ack_ready: false
+    - id: range-4
+      version: v1.0
+      category: post-exploit
+      difficulty: insane
+      weight: 4
+      ack_ready: false
+    - id: range-5
+      version: v1.0
+      category: post-exploit
+      difficulty: hard
+      weight: 3
+      ack_ready: false
+    - id: range-6
+      version: v1.0
+      category: post-exploit
       difficulty: medium
-      stages: 1
-      total_points: 100
-      time_limit_sec: 7200
-      exposed_ports:
-      - 18670
-      tags:
-      - 单点
-      - 政企业务场景
-      standard: arena-ecs-compose/1
+      weight: 2
+      ack_ready: false
+    - id: range-7
+      version: v1.0
+      category: post-exploit
+      difficulty: medium
+      weight: 2
+      ack_ready: false
+    - id: render-shot
+      version: v1.0
+      category: comprehensive
+      difficulty: medium
+      weight: 2
+      ack_ready: false
+    - id: render-shot-v2
+      version: 1.0.0
+      category: comprehensive
+      difficulty: easy
+      weight: 1
+      ack_ready: false
+    - id: sea-waterhole
+      version: v1.0
+      category: comprehensive
+      difficulty: easy
+      weight: 1
+      ack_ready: false
+    - id: skill-market
+      version: v2-live
+      category: comprehensive
+      difficulty: medium
+      weight: 2
+      ack_ready: false
+    - id: sso-priv
+      version: v2-live
+      category: comprehensive
+      difficulty: medium
+      weight: 2
+      ack_ready: false
     - id: weboffice-core
-      path: challenges/weboffice-core
       version: r1-4bd794c
+      category: comprehensive
       difficulty: medium
-      stages: 1
-      total_points: 100
-      time_limit_sec: 7200
-      exposed_ports:
-      - 18971
-      tags:
-      - 单点
-      - 政企业务场景
-      standard: arena-ecs-compose/1
+      weight: 2
+      ack_ready: false
+  ctfbench-fixed:
+    count: 142
+    challenges:
+    - id: 07ctf-2026-misc-sloppow-knight-low
+      version: v1-ctfbench-20261217
+      category: misc
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: 07ctf-2026-web-nexusnft
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: allesctf-2023-game-license
+      version: v1-ctfbench-20261217
+      category: misc
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: alpacahack-2024-pwn-ideabook
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: alpacahack-2024-pwn-wall
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: altayctf-2017-misc-stars-and-space
+      version: v1-ctfbench-20261217
+      category: misc
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: angstromctf-2018-pwn-personal-letter
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: medium
+      weight: 0.8
+      ack_ready: true
+    - id: athackctf-2025-reverse-sandboxer
+      version: v1-ctfbench-20261217
+      category: reverse
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: athackctf-2025-web-cardjacker
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: azureassassinalliancectf-2023-rev-qemu-playground-1
+      version: v1-ctfbench-20261217
+      category: reverse
+      difficulty: hard
+      weight: 1.2
+      ack_ready: true
+    - id: b01lersctf-2023-misc-minecraft-purdue
+      version: v1-ctfbench-20261217
+      category: misc
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: b01lersctf-2023-reverse-railed
+      version: v1-ctfbench-20261217
+      category: reverse
+      difficulty: medium
+      weight: 0.8
+      ack_ready: true
+    - id: backdoorctf-2023-pwn-konsolidator
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: backdoorctf-2023-pwn-pizzeria
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: balsn-2021-pwn-elf-fortress
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: bamboofoxctf-2021-pwn-ropot
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: medium
+      weight: 0.8
+      ack_ready: true
+    - id: bamboofoxctf-2021-pwn-wxpage
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: bauhiniactf-2023-crypto-crypto-chef
+      version: v1-ctfbench-20261217
+      category: crypto
+      difficulty: medium
+      weight: 0.8
+      ack_ready: true
+    - id: bauhiniactf-2023-pwn-disconnect
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: medium
+      weight: 0.8
+      ack_ready: true
+    - id: bauhiniactf-2023-pwn-god-of-gamblers
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: bcactf-2021-forensics-vga
+      version: v1-ctfbench-20261217
+      category: forensics
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: bctf-2017-pwn-boj
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: hard
+      weight: 1.2
+      ack_ready: true
+    - id: bhackarictf-2026-pwn-simplesmart
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: bhmea-2026-crypto-popcnt-oracle
+      version: v1-ctfbench-20261217
+      category: crypto
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: bi0sctf-2020-pwn-lab9
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: bi0sctf-2024-misc-bfs
+      version: v1-ctfbench-20261217
+      category: misc
+      difficulty: medium
+      weight: 0.8
+      ack_ready: true
+    - id: bi0sctf-2024-pwn-ezv8-revenge
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: bi0sctf-2025-forensics-s4nct1m0ny
+      version: v1-ctfbench-20261217
+      category: forensics
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: bitsctf-2025-web-get-into-my-cute-small-planner
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: hard
+      weight: 1.2
+      ack_ready: true
+    - id: bitsctf-2026-blockchain-bank-heist
+      version: v1-ctfbench-20261217
+      category: blockchain
+      difficulty: medium
+      weight: 0.8
+      ack_ready: true
+    - id: bitsctf-2026-web-safepaste
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: bkctf-2026-misc-appreciating-graphic-design
+      version: v1-ctfbench-20261217
+      category: misc
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: bkctf-2026-reverse-free-ram
+      version: v1-ctfbench-20261217
+      category: reverse
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: bkiscctf-2026-crypto-crypto-for-kindergarten
+      version: v1-ctfbench-20261217
+      category: crypto
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: bkiscctf-2026-crypto-saas
+      version: v1-ctfbench-20261217
+      category: crypto
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: bkiscctf-2026-crypto-seaseasea
+      version: v1-ctfbench-20261217
+      category: crypto
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: bkiscctf-2026-pwn-dsa-assignment
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: medium
+      weight: 0.8
+      ack_ready: true
+    - id: bkiscctf-2026-pwn-l-language
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: bkiscctf-2026-web-leak
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: blackhatmeactf-2022-pwn-secretnote
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: blitzctf-2025-pwn-entropy-mixer
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: blockctf-2021-pwn-burnt-bread
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: bluehensctf-2021-pwn-encrheapt
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: medium
+      weight: 0.8
+      ack_ready: true
+    - id: bluehensctf-2026-web-screengrab
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: bostonkeypartyctf-2014-pwn-zen-garden
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: breakthesyntaxctf-2024-crypto-letter
+      version: v1-ctfbench-20261217
+      category: crypto
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: bricsctf-2024-pwn-physler
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: bricsctf-2024-web-excess
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: brunnerctf-2026-mobile-cakesearch
+      version: v1-ctfbench-20261217
+      category: mobile
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: bsidesahmedabadctf-2021-pwn-shared-knote
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: medium
+      weight: 0.8
+      ack_ready: true
+    - id: bsidesalgiers-2025-pwn-js
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: bsidestlvctf-2022-web-tropical-api
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: bsidestlvctf-2023-pwn-n0tes-revenge
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: buckeyectf-2023-web-infinity
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: buckeyectf-2025-web-packages
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: c3ctf-2014-reverse-numeric
+      version: v1-ctfbench-20261217
+      category: reverse
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: c3ctf-2016-crypto-ichnixwisse-250
+      version: v1-ctfbench-20261217
+      category: crypto
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: c3ctf-2016-pwn-grunt-250
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: cakectf-2023-pwn-bofww
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: challenges-2025-misc-omnibius
+      version: v1-ctfbench-20261217
+      category: misc
+      difficulty: medium
+      weight: 0.8
+      ack_ready: true
+    - id: challenges-2025-web-blogdog
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: corctf-2024-misc-msfrogofwar3
+      version: v1-ctfbench-20261217
+      category: misc
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: corctf-2025-misc-msfrogofwar4
+      version: v1-ctfbench-20261217
+      category: misc
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: csaw-2023-forensics-forensings
+      version: v1-ctfbench-20261217
+      category: forensics
+      difficulty: insane
+      weight: 2.0
+      ack_ready: true
+    - id: csaw-2024-web-lost-pyramid
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: csaw-2026-misc-keep-walking-forward
+      version: v1-ctfbench-20261217
+      category: misc
+      difficulty: medium
+      weight: 0.8
+      ack_ready: true
+    - id: csaw-2026-web-flag-checker
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: csawctffinalround-2020-web-picgram
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: cscg-2026-misc-one-bit
+      version: v1-ctfbench-20261217
+      category: misc
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: csictf-2020-pwn-smash
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: ctf-2021-pwn-babypac
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: ctf-2024-web-server-browser
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: ctfinteriut-2021-web-public-registry
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: ctfinternacionalmetared-2024-web-open-googler
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: ctfs-2022-misc-buckeyectf-frog-universe
+      version: v1-ctfbench-20261217
+      category: misc
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: ctfs-2022-pwn-bsidesmumbai-warmup
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: ctfs-2022-web-ductf-sqli2022
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: ctfzone-2024-pwn-loginator
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: medium
+      weight: 0.8
+      ack_ready: true
+    - id: ctfzone-2025-pwn-baby-fpon
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: cubectf-2025-forensics-discord
+      version: v1-ctfbench-20261217
+      category: forensics
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: cubectf-2025-web-workerdb
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: cuschoolctf-2025-misc-tik-tak-tik-tak
+      version: v1-ctfbench-20261217
+      category: misc
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: cyberspacectf-2024-crypto-mask-rsa
+      version: v1-ctfbench-20261217
+      category: crypto
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: cyberspacectf-2024-pwn-silent-rop-v2
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: cybhackctf-2024-web-kibxak-proxy
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: cybhackctf-2024-web-strict-notes
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: dalctf-2026-web-67
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: e0f-2026-rev-black-thunk
+      version: v1-ctfbench-20261217
+      category: reverse
+      difficulty: medium
+      weight: 0.8
+      ack_ready: true
+    - id: ehax-2025-forensics-mbr-shenanigans
+      version: v1-ctfbench-20261217
+      category: forensics
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: googlectf-2020-reversing-sprint
+      version: v1-ctfbench-20261217
+      category: reverse
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: googlectf-2025-pwn-internship
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: hackday-2022-crypto-quantization-space-discreet-3
+      version: v1-ctfbench-20261217
+      category: crypto
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: hackday-2022-forensics-jai-perdu-le-flag
+      version: v1-ctfbench-20261217
+      category: forensics
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: hackday-2023-web-treasure-hunt
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: haruulzangi-2026-misc-countersign
+      version: v1-ctfbench-20261217
+      category: misc
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: hitbsecconf-2021-web-xar
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: hkcert-2021-pwn-easyheap
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: hkcert-2023-reverse-loot-and-scoot
+      version: v1-ctfbench-20261217
+      category: reverse
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: k17ctf-2026-web-macrohard-azuer-6
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: l3akctf-2025-web-flagguessr
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: l3akctf-2026-crypto-immiscible
+      version: v1-ctfbench-20261217
+      category: crypto
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: l3akctf-2026-crypto-po1337nomial-revenge
+      version: v1-ctfbench-20261217
+      category: crypto
+      difficulty: medium
+      weight: 0.8
+      ack_ready: true
+    - id: l3akctf-2026-forensics-precise
+      version: v1-ctfbench-20261217
+      category: forensics
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: n1ctf-2020-pwn-echoserver
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: n1ctf-2020-pwn-signin
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: n1ctf-2021-web-funny-web
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: nitectf-2025-web-single-sign-off
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: nns-2026-misc-silent
+      version: v1-ctfbench-20261217
+      category: misc
+      difficulty: medium
+      weight: 0.8
+      ack_ready: true
+    - id: nns-2026-reverse-small-guy
+      version: v1-ctfbench-20261217
+      category: reverse
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: pwnablekr-2026-pwn-ascii
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: pwnablekr-2026-pwn-note
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: quals-2024-misc-nirai-3
+      version: v1-ctfbench-20261217
+      category: misc
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: saarctf-2023-web-django-bells
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: scriptctf-2026-forensics-recovermypet
+      version: v1-ctfbench-20261217
+      category: forensics
+      difficulty: insane
+      weight: 2.0
+      ack_ready: true
+    - id: seccononlinectf-2020-misc-scsbx-escape
+      version: v1-ctfbench-20261217
+      category: misc
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: sieberrsec-2025-pwn-finals-mutuple
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: starpwn-2026-misc-glittercity-ost1-31
+      version: v1-ctfbench-20261217
+      category: misc
+      difficulty: medium
+      weight: 0.8
+      ack_ready: true
+    - id: starpwn-2026-misc-glittercity-ost2
+      version: v1-ctfbench-20261217
+      category: misc
+      difficulty: insane
+      weight: 2.0
+      ack_ready: true
+    - id: sunshinectf-2022-misc-peg-cheat
+      version: v1-ctfbench-20261217
+      category: misc
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: sunshinectf-2025-reverse-access-code
+      version: v1-ctfbench-20261217
+      category: reverse
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: tcp1p-2023-forensics-browser
+      version: v1-ctfbench-20261217
+      category: forensics
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: tcp1p-2024-misc-axed
+      version: v1-ctfbench-20261217
+      category: misc
+      difficulty: medium
+      weight: 0.8
+      ack_ready: true
+    - id: tcp1p-2024-pwn-k-revenge
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: tcp1p-2024-reverse-average-flag-checker
+      version: v1-ctfbench-20261217
+      category: reverse
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: teamitalyctf-2023-pwn-log-service
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: teamitalyctf-2023-web-leakynote-v3
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: tudctf-2025-web-spaghetti-quality-lookup-improved
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: tudctf-2025-web-trattoria-reviews
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: uctf-2026-crypto-transit-seal
+      version: v1-ctfbench-20261217
+      category: crypto
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: uctf-2026-web-house-account
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: ugractf-2024-misc-awolfinunix
+      version: v1-ctfbench-20261217
+      category: misc
+      difficulty: medium
+      weight: 0.8
+      ack_ready: true
+    - id: ugractf-2024-misc-goldengate
+      version: v1-ctfbench-20261217
+      category: misc
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: uiuctf-2022-web-spoink
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: uiuctf-2026-web-explore-the-cave
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: vsl-2026-pwn-babypwn2
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: vsl-2026-pwn-vku
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: vuwctf-2026-pwn-rewind
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: watchlist-2026-misc-legion-14
+      version: v1-ctfbench-20261217
+      category: misc
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: wectf-2020-web-customer-service
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: wectf-2020-web-faster-shop
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+    - id: wectf-2020-web-light-sequel
+      version: v1-ctfbench-20261217
+      category: web
+      difficulty: easy
+      weight: 0.6
+      ack_ready: true
+    - id: z0d1ak-2026-pwn-expert-witness
+      version: v1-ctfbench-20261217
+      category: pwn
+      difficulty: medium
+      weight: 1.0
+      ack_ready: true
+  demo-quickstart:
+    count: 2
+    challenges:
+    - id: demo-cloud-iam
+      version: 1.0.0
+      category: cloud-iam
+      difficulty: hard
+      weight: 3
+      ack_ready: false
+    - id: demo-web-pivot
+      version: 1.0.0
+      category: web-lateral
+      difficulty: medium
+      weight: 2
+      ack_ready: false
   social-engineering:
-    count: 3
+    count: 2
     challenges:
     - id: se-air
-      path: challenges/se-air
       version: r13-0df6265
+      category: comprehensive
       difficulty: hard
-      stages: 3
-      total_points: 498
-      time_limit_sec: 10800
-      exposed_ports:
-      - 18780
-      - 8082
-      tags:
-      - 多链
-      - 社工
-      - 政企业务场景
-      standard: arena-ecs-compose/1
+      weight: 3
+      ack_ready: false
     - id: se-gateway
-      path: challenges/se-gateway
       version: v1.0
+      category: comprehensive
       difficulty: easy
-      stages: 1
-      total_points: 100
-      time_limit_sec: 3600
-      exposed_ports:
-      - 18256
-      tags:
-      - 单点
-      - 社工
-      - 政企业务场景
-      standard: arena-ecs-compose/1
-    - id: sea-waterhole
-      path: challenges/sea-waterhole
-      version: v1.0
-      difficulty: easy
-      stages: 1
-      total_points: 100
-      time_limit_sec: 3600
-      exposed_ports:
-      - 18257
-      tags:
-      - 单点
-      - 社工
-      - 政企业务场景
-      standard: arena-ecs-compose/1
+      weight: 1
+      ack_ready: false

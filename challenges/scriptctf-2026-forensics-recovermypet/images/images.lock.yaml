@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: scriptctf-2026-forensics-recovermypet
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: scriptctf-2026-forensics-recovermypet
+  acr_repo_suffix: scriptctf-2026-forensics-recovermypet
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/scriptctf-2026-forensics-recovermypet:v20261217
+  tag: v20261217
+  digest: sha256:454f59b7d9a66a5e20485385857ae158fdd89bc493752983720dcc3ff7627d15
+  platform: linux/amd64
+  size_mb: 64

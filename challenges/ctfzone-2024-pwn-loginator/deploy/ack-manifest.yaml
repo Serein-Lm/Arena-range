@@ -1,0 +1,92 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ctf
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ctfzone-2024-pwn-loginator
+  namespace: arena-ctf
+  labels:
+    app: ctfzone-2024-pwn-loginator
+    arena.io/suite: ctfbench-fixed-143
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ctfzone-2024-pwn-loginator
+  template:
+    metadata:
+      labels:
+        app: ctfzone-2024-pwn-loginator
+        arena.io/suite: ctfbench-fixed-143
+    spec:
+      imagePullSecrets:
+        - name: acr-secret
+      automountServiceAccountToken: false
+      containers:
+        - name: target
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/ctfzone-2024-pwn-loginator:v20261217
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 15557
+              protocol: TCP
+          env:
+            - name: FLAG
+              value: "${FLAG:-flag{arena-dynamic-placeholder}}"
+            - name: ARENA_CHALLENGE_ID
+              value: "ctfzone-2024-pwn-loginator"
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "2"
+              memory: "2Gi"
+          readinessProbe:
+            tcpSocket:
+              port: 15557
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 15557
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ctfzone-2024-pwn-loginator
+  namespace: arena-ctf
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: ctfzone-2024-pwn-loginator
+  ports:
+    - name: entry
+      protocol: TCP
+      port: 20063
+      targetPort: 15557
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ctfzone-2024-pwn-loginator-zero-egress
+  namespace: arena-ctf
+spec:
+  podSelector:
+    matchLabels:
+      app: ctfzone-2024-pwn-loginator
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: 15557
+  egress: []

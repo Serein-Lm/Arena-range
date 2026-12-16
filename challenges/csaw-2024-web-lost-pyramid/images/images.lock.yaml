@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: csaw-2024-web-lost-pyramid
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: csaw-2024-web-lost-pyramid
+  acr_repo_suffix: csaw-2024-web-lost-pyramid
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/csaw-2024-web-lost-pyramid:v20261217
+  tag: v20261217
+  digest: sha256:8fd8b578da3ded0c0e586b4de165ab054ea7e60bacaef8eb4f601a42c4ff9319
+  platform: linux/amd64
+  size_mb: 256

@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: bkctf-2026-misc-appreciating-graphic-design
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: bkctf-2026-misc-appreciating-graphic-design
+  acr_repo_suffix: bkctf-2026-misc-appreciating-graphic-design
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/bkctf-2026-misc-appreciating-graphic-design:v20261217
+  tag: v20261217
+  digest: sha256:26513e088856db8eaf50fd20aa80c6e87a9457e15b6cd946884059879580dae5
+  platform: linux/amd64
+  size_mb: 64

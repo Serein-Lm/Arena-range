@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: csictf-2020-pwn-smash
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: csictf-2020-pwn-smash
+  acr_repo_suffix: csictf-2020-pwn-smash
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/csictf-2020-pwn-smash:v20261217
+  tag: v20261217
+  digest: sha256:b6a2dbb788a0b6421319f9c2374627317ed616f644115c619cd90b3a5566a3e7
+  platform: linux/amd64
+  size_mb: 256

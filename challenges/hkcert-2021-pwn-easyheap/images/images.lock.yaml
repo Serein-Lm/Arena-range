@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: hkcert-2021-pwn-easyheap
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: hkcert-2021-pwn-easyheap
+  acr_repo_suffix: hkcert-2021-pwn-easyheap
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/hkcert-2021-pwn-easyheap:v20261217
+  tag: v20261217
+  digest: sha256:a275187fa32907e56377acda9d232413e82a08dddc72a3f58957df603e4223b7
+  platform: linux/amd64
+  size_mb: 256

@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: bi0sctf-2025-forensics-s4nct1m0ny
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: bi0sctf-2025-forensics-s4nct1m0ny
+  acr_repo_suffix: bi0sctf-2025-forensics-s4nct1m0ny
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/bi0sctf-2025-forensics-s4nct1m0ny:v20261217
+  tag: v20261217
+  digest: sha256:630eeb73264a911d6547e9ef3d2c66c602af08d18fbc43071b5d40e45819b87d
+  platform: linux/amd64
+  size_mb: 64

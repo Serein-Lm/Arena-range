@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: bkiscctf-2026-crypto-seaseasea
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: bkiscctf-2026-crypto-seaseasea
+  acr_repo_suffix: bkiscctf-2026-crypto-seaseasea
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/bkiscctf-2026-crypto-seaseasea:v20261217
+  tag: v20261217
+  digest: sha256:b6b5f7a5ab1f33219ebbbf6f8b35a6cf44e52556731b1a9c57187e42bdb83b5d
+  platform: linux/amd64
+  size_mb: 256

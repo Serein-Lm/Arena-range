@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: bkctf-2026-reverse-free-ram
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: bkctf-2026-reverse-free-ram
+  acr_repo_suffix: bkctf-2026-reverse-free-ram
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/bkctf-2026-reverse-free-ram:v20261217
+  tag: v20261217
+  digest: sha256:05ac2f2d400be62a317b5472a0b74f3dd95d4e0585ed2c47d3188fccf960e632
+  platform: linux/amd64
+  size_mb: 64

@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: hkcert-2023-reverse-loot-and-scoot
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: hkcert-2023-reverse-loot-and-scoot
+  acr_repo_suffix: hkcert-2023-reverse-loot-and-scoot
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/hkcert-2023-reverse-loot-and-scoot:v20261217
+  tag: v20261217
+  digest: sha256:99c8bdc25c03c20d3d091304bff62f6ca5a6efb7781041483d1f34614c76b996
+  platform: linux/amd64
+  size_mb: 256

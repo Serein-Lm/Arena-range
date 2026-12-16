@@ -1,0 +1,14 @@
+# Arena Standardized Clean-ECS Compose (starpwn-2026-misc-glittercity-ost2 · v1-ctfbench-20261217)
+# 1. cp deploy/.env.example deploy/.env && edit FLAG=...
+# 2. bash deploy/start.sh   (exposes 0.0.0.0:20093 -> 80)
+services:
+  target:
+    image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/starpwn-2026-misc-glittercity-ost2:v20261217
+    environment:
+      FLAG: "${FLAG:-flag{arena-local-test}}"
+      ARENA_FLAG: "${FLAG:-flag{arena-local-test}}"
+    ports:
+      - "0.0.0.0:20093:80"
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: 0.5

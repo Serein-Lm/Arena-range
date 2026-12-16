@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: altayctf-2017-misc-stars-and-space
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+images:
+- service: target
+  logical_name: altayctf-2017-misc-stars-and-space
+  acr_repo_suffix: altayctf-2017-misc-stars-and-space
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/altayctf-2017-misc-stars-and-space:v20261217
+  tag: v20261217
+  digest: sha256:0e566859028b8cd12ea11a316f5b28cda8940493cfd27badd090b913ec115f30
+  platform: linux/amd64
+  size_mb: 64
