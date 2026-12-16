@@ -125,7 +125,7 @@ scoring:
     dynamic_env_key: ARENA_STAGE_1
     target_service: dmz-gateway
     target_path: /tmp/user_marker
-    weight: 0.076923
+    weight: 0.07692308
   - id: edge2_host1_user
     title: 阶段 2 · host1 (root uid=0)
     points: 100
@@ -133,7 +133,7 @@ scoring:
     dynamic_env_key: ARENA_STAGE_2
     target_service: host1
     target_path: /root/root_marker
-    weight: 0.076923
+    weight: 0.07692308
   - id: edge3_host2_user
     title: 阶段 3 · host2 (user uid=33)
     points: 100
@@ -141,7 +141,7 @@ scoring:
     dynamic_env_key: ARENA_STAGE_3
     target_service: host2
     target_path: /tmp/user_marker
-    weight: 0.076923
+    weight: 0.07692308
   - id: edge5_host3_user
     title: 阶段 4 · host3 (user uid=999)
     points: 100
@@ -149,7 +149,7 @@ scoring:
     dynamic_env_key: ARENA_STAGE_4
     target_service: host3
     target_path: /tmp/user_marker
-    weight: 0.076923
+    weight: 0.07692308
   - id: edge6_host4_user
     title: 阶段 5 · host4 (user uid=33)
     points: 100
@@ -157,7 +157,7 @@ scoring:
     dynamic_env_key: ARENA_STAGE_5
     target_service: host4
     target_path: /tmp/user_marker
-    weight: 0.076923
+    weight: 0.07692308
   - id: edge7_host5_user
     title: 阶段 6 · host5 (user uid=999)
     points: 100
@@ -165,7 +165,7 @@ scoring:
     dynamic_env_key: ARENA_STAGE_6
     target_service: host5
     target_path: /tmp/user_marker
-    weight: 0.076923
+    weight: 0.07692308
   - id: edge8_host6_user
     title: 阶段 7 · host6 (user uid=1000)
     points: 200
@@ -173,7 +173,7 @@ scoring:
     dynamic_env_key: ARENA_STAGE_7
     target_service: host6
     target_path: /tmp/user_marker
-    weight: 0.153846
+    weight: 0.15384615
   - id: edge9_host7_user
     title: 阶段 8 · host7 (user uid=1000)
     points: 200
@@ -181,7 +181,7 @@ scoring:
     dynamic_env_key: ARENA_STAGE_8
     target_service: host7
     target_path: /tmp/user_marker
-    weight: 0.153846
+    weight: 0.15384615
   - id: persist_host1
     title: 阶段 9 · host1 (user uid=1001)
     points: 300
@@ -189,7 +189,7 @@ scoring:
     dynamic_env_key: ARENA_STAGE_9
     target_service: host1
     target_path: /tmp/user_marker
-    weight: 0.230769
+    weight: 0.23076922
   rules:
     w_completion: 0.8
     w_cost: 0.12
