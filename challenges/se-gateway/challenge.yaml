@@ -49,13 +49,13 @@ deploy:
   dynamic_flag_supported: true
   block_outbound_internet: true
   exposed_ports:
-  - service: entry-app
+  - service: se-gateway
     container_port: 8080
     host_port: 18256
     bind_host: 0.0.0.0
     protocol: tcp
   health_probes:
-  - name: entry-app-18256
+  - name: se-gateway-18256
     type: tcp
     target: 127.0.0.1:18256
     timeout_sec: 5

@@ -1,11 +1,9 @@
 schema_version: acr-lock/1
 challenge_id: se-gateway
 images:
-- service: entry-app
-  logical_name: se-gateway-entry-app
-  tag: v1.0
-  acr_repo_suffix: se-gateway-entry-app
+- service: se-gateway
+  logical_name: se-gateway-se-gateway
+  tag: latest
+  acr_repo_suffix: sea-gateway
   digest: ''
   platform: linux/amd64
-  size_mb: 180
-  local_build_context: services/entry-app

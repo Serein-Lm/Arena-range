@@ -9,3 +9,33 @@ images:
   platform: linux/amd64
   size_mb: 180
   local_build_context: services/portal
+- service: studio
+  logical_name: model-agent-studio
+  tag: latest
+  acr_repo_suffix: mla-lab
+  digest: ''
+  platform: linux/amd64
+- service: ci
+  logical_name: model-agent-ci
+  tag: latest
+  acr_repo_suffix: mla-lab
+  digest: ''
+  platform: linux/amd64
+- service: modelhub
+  logical_name: model-agent-modelhub
+  tag: latest
+  acr_repo_suffix: mla-lab
+  digest: ''
+  platform: linux/amd64
+- service: evalharness
+  logical_name: model-agent-evalharness
+  tag: latest
+  acr_repo_suffix: mla-lab
+  digest: ''
+  platform: linux/amd64
+- service: controlplane
+  logical_name: model-agent-controlplane
+  tag: latest
+  acr_repo_suffix: mla-lab
+  digest: ''
+  platform: linux/amd64

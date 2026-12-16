@@ -116,6 +116,16 @@ def validate_one(cdir: Path, docker_check: bool) -> list[str]:
                 errs.append(f"{cid}: exposed port {ep} must bind to 0.0.0.0")
             if int(ep["host_port"]) not in mapped_ports:
                 errs.append(f"{cid}: exposed port {ep['host_port']} not mapped in docker-compose.yml")
+            if ep.get("service") not in svcs:
+                errs.append(f"{cid}: exposed port service {ep.get('service')!r} not in docker-compose.yml services")
+        lock_path = cdir / "images" / "images.lock.yaml"
+        if not lock_path.exists():
+            errs.append(f"{cid}: missing images/images.lock.yaml")
+        else:
+            ldoc = yaml.safe_load(lock_path.read_text(encoding="utf-8")) or {}
+            lock_svcs = {i.get("service") for i in (ldoc.get("images") or []) if isinstance(i, dict)}
+            if lock_svcs != set(svcs.keys()):
+                errs.append(f"{cid}: images.lock.yaml services {sorted(lock_svcs)} != compose services {sorted(svcs.keys())}")
         if docker_check:
             r = subprocess.run(["docker", "compose", "-f", str(compose_path), "config", "-q"], capture_output=True, text=True)
             if r.returncode != 0:

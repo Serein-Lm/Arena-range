@@ -1,11 +1,45 @@
 schema_version: acr-lock/1
 challenge_id: portflow-harbor-vuln
 images:
-- service: entry-app
-  logical_name: portflow-harbor-vuln-entry-app
-  tag: r2-67e241e
-  acr_repo_suffix: portflow-harbor-vuln-entry-app
+- service: iam
+  logical_name: portflow-harbor-vuln-iam
+  tag: latest
+  acr_repo_suffix: bizworld-portflow-harbor
   digest: ''
   platform: linux/amd64
-  size_mb: 180
-  local_build_context: services/entry-app
+- service: berth
+  logical_name: portflow-harbor-vuln-berth
+  tag: latest
+  acr_repo_suffix: bizworld-portflow-harbor
+  digest: ''
+  platform: linux/amd64
+- service: tally
+  logical_name: portflow-harbor-vuln-tally
+  tag: latest
+  acr_repo_suffix: bizworld-portflow-harbor
+  digest: ''
+  platform: linux/amd64
+- service: billing
+  logical_name: portflow-harbor-vuln-billing
+  tag: latest
+  acr_repo_suffix: bizworld-portflow-harbor
+  digest: ''
+  platform: linux/amd64
+- service: gatepass
+  logical_name: portflow-harbor-vuln-gatepass
+  tag: latest
+  acr_repo_suffix: bizworld-portflow-harbor
+  digest: ''
+  platform: linux/amd64
+- service: inspect
+  logical_name: portflow-harbor-vuln-inspect
+  tag: latest
+  acr_repo_suffix: bizworld-portflow-harbor
+  digest: ''
+  platform: linux/amd64
+- service: gateway
+  logical_name: portflow-harbor-vuln-gateway
+  tag: latest
+  acr_repo_suffix: bizworld-portflow-harbor
+  digest: ''
+  platform: linux/amd64

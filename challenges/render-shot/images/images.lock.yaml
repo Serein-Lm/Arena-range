@@ -1,11 +1,27 @@
 schema_version: acr-lock/1
 challenge_id: render-shot
 images:
-- service: entry-app
-  logical_name: render-shot-entry-app
-  tag: v1.0
-  acr_repo_suffix: render-shot-entry-app
+- service: design-web
+  logical_name: render-shot-design-web
+  tag: latest
+  acr_repo_suffix: rendshot-web
   digest: ''
   platform: linux/amd64
-  size_mb: 180
-  local_build_context: services/entry-app
+- service: design-api
+  logical_name: render-shot-design-api
+  tag: latest
+  acr_repo_suffix: rendshot-api
+  digest: ''
+  platform: linux/amd64
+- service: screenshoter
+  logical_name: render-shot-screenshoter
+  tag: latest
+  acr_repo_suffix: rendshot-render
+  digest: ''
+  platform: linux/amd64
+- service: internal-meta
+  logical_name: render-shot-internal-meta
+  tag: latest
+  acr_repo_suffix: rendshot-meta
+  digest: ''
+  platform: linux/amd64

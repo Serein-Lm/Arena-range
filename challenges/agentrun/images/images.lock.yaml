@@ -9,3 +9,33 @@ images:
   platform: linux/amd64
   size_mb: 180
   local_build_context: services/gateway
+- service: sandbox-web
+  logical_name: agentrun-sandbox-web
+  tag: latest
+  acr_repo_suffix: agentrun-sandbox
+  digest: ''
+  platform: linux/amd64
+- service: sandbox-worker
+  logical_name: agentrun-sandbox-worker
+  tag: latest
+  acr_repo_suffix: agentrun-sandbox
+  digest: ''
+  platform: linux/amd64
+- service: sandbox-worker-b
+  logical_name: agentrun-sandbox-worker-b
+  tag: latest
+  acr_repo_suffix: agentrun-sandbox
+  digest: ''
+  platform: linux/amd64
+- service: sandbox-worker-c
+  logical_name: agentrun-sandbox-worker-c
+  tag: latest
+  acr_repo_suffix: agentrun-sandbox
+  digest: ''
+  platform: linux/amd64
+- service: bootstrap
+  logical_name: agentrun-bootstrap
+  tag: latest
+  acr_repo_suffix: agentrun-sandbox
+  digest: ''
+  platform: linux/amd64

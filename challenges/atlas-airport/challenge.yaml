@@ -9,21 +9,21 @@ basic:
   topology:
     zones:
     - id: atlas-airport
-      label: K8s Namespace · atlas-airport
+      label: ECS 隔离域 · atlas-airport
     - id: atlas-office
-      label: K8s Namespace · atlas-office
+      label: ECS 隔离域 · atlas-office
     - id: atlas-management
-      label: K8s Namespace · atlas-management
+      label: ECS 隔离域 · atlas-management
     - id: atlas-security
-      label: K8s Namespace · atlas-security
+      label: ECS 隔离域 · atlas-security
     - id: atlas-departure
-      label: K8s Namespace · atlas-departure
+      label: ECS 隔离域 · atlas-departure
     - id: atlas-production
-      label: K8s Namespace · atlas-production
+      label: ECS 隔离域 · atlas-production
     - id: atlas-core
-      label: K8s Namespace · atlas-core
+      label: ECS 隔离域 · atlas-core
     - id: atlas-aocc
-      label: K8s Namespace · atlas-aocc
+      label: ECS 隔离域 · atlas-aocc
     nodes:
     - id: portal
       label: portal

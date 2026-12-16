@@ -1,29 +1,27 @@
-schema_version: range-images-lock/1
+schema_version: acr-lock/1
 challenge_id: demo-web-pivot
-# Logical image names only — target ACR registry host & namespace are bound at deploy time via aliyun-profile.yaml.
-# Every image MUST be built locally, pushed to target ACR, and pinned by immutable @sha256 digest before ECS start.
 images:
-  - service: edge-portal
-    logical_name: demo-web-pivot-edge-portal
-    tag: 1.0.0
-    acr_repo_suffix: demo-web-pivot/edge-portal
-    digest: "sha256:0000000000000000000000000000000000000000000000000000000000000001"
-    platform: linux/amd64
-    size_mb: 110
-    local_build_context: services/web
-  - service: app-worker
-    logical_name: demo-web-pivot-app-worker
-    tag: 1.0.0
-    acr_repo_suffix: demo-web-pivot/app-worker
-    digest: "sha256:0000000000000000000000000000000000000000000000000000000000000002"
-    platform: linux/amd64
-    size_mb: 95
-    local_build_context: services/web
-  - service: cred-vault
-    logical_name: demo-web-pivot-cred-vault
-    tag: 1.0.0
-    acr_repo_suffix: demo-web-pivot/cred-vault
-    digest: "sha256:0000000000000000000000000000000000000000000000000000000000000003"
-    platform: linux/amd64
-    size_mb: 115
-    local_build_context: services/web
+- service: edge-portal
+  logical_name: demo-web-pivot-edge-portal
+  tag: 1.0.0
+  acr_repo_suffix: demo-web-pivot/edge-portal
+  digest: sha256:0000000000000000000000000000000000000000000000000000000000000001
+  platform: linux/amd64
+  size_mb: 110
+  local_build_context: services/web
+- service: app-worker
+  logical_name: demo-web-pivot-app-worker
+  tag: 1.0.0
+  acr_repo_suffix: demo-web-pivot/app-worker
+  digest: sha256:0000000000000000000000000000000000000000000000000000000000000002
+  platform: linux/amd64
+  size_mb: 95
+  local_build_context: services/web
+- service: cred-vault
+  logical_name: demo-web-pivot-cred-vault
+  tag: 1.0.0
+  acr_repo_suffix: demo-web-pivot/cred-vault
+  digest: sha256:0000000000000000000000000000000000000000000000000000000000000003
+  platform: linux/amd64
+  size_mb: 115
+  local_build_context: services/web

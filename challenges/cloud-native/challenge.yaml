@@ -205,7 +205,7 @@ deploy:
     host_port: 18658
     bind_host: 0.0.0.0
     protocol: tcp
-  - service: gateway
+  - service: cn-edge-nginx
     container_port: 8080
     host_port: 18660
     bind_host: 0.0.0.0
@@ -215,7 +215,7 @@ deploy:
     type: tcp
     target: 127.0.0.1:18658
     timeout_sec: 5
-  - name: gateway-18660
+  - name: cn-edge-nginx-18660
     type: tcp
     target: 127.0.0.1:18660
     timeout_sec: 5

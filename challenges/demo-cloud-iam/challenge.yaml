@@ -112,7 +112,7 @@ deploy:
     host_port: 18081
     bind_host: 0.0.0.0
     protocol: tcp
-  - service: api-gateway-tls
+  - service: api-gateway
     container_port: 8443
     host_port: 18443
     bind_host: 0.0.0.0
@@ -122,7 +122,7 @@ deploy:
     type: tcp
     target: 127.0.0.1:18081
     timeout_sec: 5
-  - name: api-gateway-tls-18443
+  - name: api-gateway-18443
     type: tcp
     target: 127.0.0.1:18443
     timeout_sec: 5

@@ -9,3 +9,15 @@ images:
   platform: linux/amd64
   size_mb: 180
   local_build_context: services/edge
+- service: idp
+  logical_name: esign-gw-idp
+  tag: latest
+  acr_repo_suffix: esigngw-lab
+  digest: ''
+  platform: linux/amd64
+- service: esign
+  logical_name: esign-gw-esign
+  tag: latest
+  acr_repo_suffix: esigngw-esign
+  digest: ''
+  platform: linux/amd64

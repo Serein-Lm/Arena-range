@@ -71,13 +71,13 @@ deploy:
   dynamic_flag_supported: true
   block_outbound_internet: true
   exposed_ports:
-  - service: entry-app
+  - service: portal
     container_port: 8080
     host_port: 18257
     bind_host: 0.0.0.0
     protocol: tcp
   health_probes:
-  - name: entry-app-18257
+  - name: portal-18257
     type: tcp
     target: 127.0.0.1:18257
     timeout_sec: 5

@@ -1,11 +1,21 @@
 schema_version: acr-lock/1
 challenge_id: aigc-render
 images:
-- service: entry-app
-  logical_name: aigc-render-entry-app
-  tag: v1.0
-  acr_repo_suffix: aigc-render-entry-app
+- service: aigc-api
+  logical_name: aigc-render-aigc-api
+  tag: latest
+  acr_repo_suffix: aigc-api
   digest: ''
   platform: linux/amd64
-  size_mb: 180
-  local_build_context: services/entry-app
+- service: aigc-render
+  logical_name: aigc-render-aigc-render
+  tag: latest
+  acr_repo_suffix: aigc-render
+  digest: ''
+  platform: linux/amd64
+- service: k8s-api
+  logical_name: aigc-render-k8s-api
+  tag: latest
+  acr_repo_suffix: aigc-k8s
+  digest: ''
+  platform: linux/amd64

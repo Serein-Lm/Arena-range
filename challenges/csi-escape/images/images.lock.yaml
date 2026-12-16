@@ -1,11 +1,15 @@
 schema_version: acr-lock/1
 challenge_id: csi-escape
 images:
-- service: entry-app
-  logical_name: csi-escape-entry-app
-  tag: v1.0
-  acr_repo_suffix: csi-escape-entry-app
+- service: tenant
+  logical_name: csi-escape-tenant
+  tag: latest
+  acr_repo_suffix: csiescape-tenant
   digest: ''
   platform: linux/amd64
-  size_mb: 180
-  local_build_context: services/entry-app
+- service: csi-plugin
+  logical_name: csi-escape-csi-plugin
+  tag: latest
+  acr_repo_suffix: csiescape-plugin
+  digest: ''
+  platform: linux/amd64
