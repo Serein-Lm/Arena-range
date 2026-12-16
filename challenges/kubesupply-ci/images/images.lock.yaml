@@ -1,0 +1,11 @@
+schema_version: acr-lock/1
+challenge_id: kubesupply-ci
+images:
+- service: edge-nginx
+  logical_name: kubesupply-ci-edge-nginx
+  tag: v2-live
+  acr_repo_suffix: kubesupply-ci-edge-nginx
+  digest: ''
+  platform: linux/amd64
+  size_mb: 180
+  local_build_context: services/edge-nginx

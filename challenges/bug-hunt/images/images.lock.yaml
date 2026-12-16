@@ -1,0 +1,11 @@
+schema_version: acr-lock/1
+challenge_id: bug-hunt
+images:
+- service: web
+  logical_name: bug-hunt-web
+  tag: r28-b620192
+  acr_repo_suffix: bug-hunt-web
+  digest: ''
+  platform: linux/amd64
+  size_mb: 180
+  local_build_context: services/web

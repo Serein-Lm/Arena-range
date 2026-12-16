@@ -1,0 +1,11 @@
+schema_version: acr-lock/1
+challenge_id: skill-market
+images:
+- service: entry-app
+  logical_name: skill-market-entry-app
+  tag: v2-live
+  acr_repo_suffix: skill-market-entry-app
+  digest: ''
+  platform: linux/amd64
+  size_mb: 180
+  local_build_context: services/entry-app

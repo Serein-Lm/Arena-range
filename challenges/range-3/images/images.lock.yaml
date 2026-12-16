@@ -1,0 +1,11 @@
+schema_version: acr-lock/1
+challenge_id: range-3
+images:
+- service: gitea
+  logical_name: range-3-gitea
+  tag: v2-live
+  acr_repo_suffix: range-3-gitea
+  digest: ''
+  platform: linux/amd64
+  size_mb: 180
+  local_build_context: services/gitea

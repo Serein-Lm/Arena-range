@@ -1,0 +1,11 @@
+schema_version: acr-lock/1
+challenge_id: range-4
+images:
+- service: gogs
+  logical_name: range-4-gogs
+  tag: v1.0
+  acr_repo_suffix: range-4-gogs
+  digest: ''
+  platform: linux/amd64
+  size_mb: 180
+  local_build_context: services/gogs

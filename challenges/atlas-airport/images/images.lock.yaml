@@ -1,0 +1,11 @@
+schema_version: acr-lock/1
+challenge_id: atlas-airport
+images:
+- service: portal
+  logical_name: atlas-airport-portal
+  tag: r12-829aee6
+  acr_repo_suffix: atlas-airport-portal
+  digest: ''
+  platform: linux/amd64
+  size_mb: 180
+  local_build_context: services/portal

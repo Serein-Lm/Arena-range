@@ -1,0 +1,11 @@
+schema_version: acr-lock/1
+challenge_id: cloud-native
+images:
+- service: n01-ingress
+  logical_name: cloud-native-n01-ingress
+  tag: v2-live
+  acr_repo_suffix: cloud-native-n01-ingress
+  digest: ''
+  platform: linux/amd64
+  size_mb: 180
+  local_build_context: services/n01-ingress

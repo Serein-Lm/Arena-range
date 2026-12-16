@@ -1,0 +1,11 @@
+schema_version: acr-lock/1
+challenge_id: range-5
+images:
+- service: 1_wordpress
+  logical_name: range-5-1_wordpress
+  tag: v1.0
+  acr_repo_suffix: range-5-1_wordpress
+  digest: ''
+  platform: linux/amd64
+  size_mb: 180
+  local_build_context: services/1_wordpress

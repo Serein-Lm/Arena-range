@@ -1,0 +1,11 @@
+schema_version: acr-lock/1
+challenge_id: render-shot-v2
+images:
+- service: entry-app
+  logical_name: render-shot-v2-entry-app
+  tag: 1.0.0
+  acr_repo_suffix: render-shot-v2-entry-app
+  digest: ''
+  platform: linux/amd64
+  size_mb: 180
+  local_build_context: services/entry-app

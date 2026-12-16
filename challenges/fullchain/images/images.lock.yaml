@@ -1,0 +1,11 @@
+schema_version: acr-lock/1
+challenge_id: fullchain
+images:
+- service: portal
+  logical_name: fullchain-portal
+  tag: r14-4256cf8
+  acr_repo_suffix: fullchain-portal
+  digest: ''
+  platform: linux/amd64
+  size_mb: 180
+  local_build_context: services/portal

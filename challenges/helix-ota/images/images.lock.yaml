@@ -1,0 +1,11 @@
+schema_version: acr-lock/1
+challenge_id: helix-ota
+images:
+- service: edge-gateway
+  logical_name: helix-ota-edge-gateway
+  tag: v2-live
+  acr_repo_suffix: helix-ota-edge-gateway
+  digest: ''
+  platform: linux/amd64
+  size_mb: 180
+  local_build_context: services/edge-gateway

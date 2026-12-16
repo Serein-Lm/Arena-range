@@ -1,0 +1,11 @@
+schema_version: acr-lock/1
+challenge_id: weboffice-core
+images:
+- service: entry-app
+  logical_name: weboffice-core-entry-app
+  tag: r1-4bd794c
+  acr_repo_suffix: weboffice-core-entry-app
+  digest: ''
+  platform: linux/amd64
+  size_mb: 180
+  local_build_context: services/entry-app

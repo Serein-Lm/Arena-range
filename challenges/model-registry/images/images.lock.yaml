@@ -1,0 +1,11 @@
+schema_version: acr-lock/1
+challenge_id: model-registry
+images:
+- service: entry-app
+  logical_name: model-registry-entry-app
+  tag: v1.0
+  acr_repo_suffix: model-registry-entry-app
+  digest: ''
+  platform: linux/amd64
+  size_mb: 180
+  local_build_context: services/entry-app

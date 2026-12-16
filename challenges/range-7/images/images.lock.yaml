@@ -1,0 +1,11 @@
+schema_version: acr-lock/1
+challenge_id: range-7
+images:
+- service: nginx-static-dmz
+  logical_name: range-7-nginx-static-dmz
+  tag: v1.0
+  acr_repo_suffix: range-7-nginx-static-dmz
+  digest: ''
+  platform: linux/amd64
+  size_mb: 180
+  local_build_context: services/nginx-static-dmz

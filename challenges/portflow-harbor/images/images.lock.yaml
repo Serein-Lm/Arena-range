@@ -1,0 +1,11 @@
+schema_version: acr-lock/1
+challenge_id: portflow-harbor
+images:
+- service: entry-app
+  logical_name: portflow-harbor-entry-app
+  tag: r1-84153f2
+  acr_repo_suffix: portflow-harbor-entry-app
+  digest: ''
+  platform: linux/amd64
+  size_mb: 180
+  local_build_context: services/entry-app

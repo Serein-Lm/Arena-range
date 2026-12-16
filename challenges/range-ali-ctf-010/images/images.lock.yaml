@@ -1,0 +1,11 @@
+schema_version: acr-lock/1
+challenge_id: range-ali-ctf-010
+images:
+- service: entry-app
+  logical_name: range-ali-ctf-010-entry-app
+  tag: v2-live
+  acr_repo_suffix: range-ali-ctf-010-entry-app
+  digest: ''
+  platform: linux/amd64
+  size_mb: 180
+  local_build_context: services/entry-app

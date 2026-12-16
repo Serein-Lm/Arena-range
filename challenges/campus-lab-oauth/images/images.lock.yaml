@@ -1,0 +1,11 @@
+schema_version: acr-lock/1
+challenge_id: campus-lab-oauth
+images:
+- service: entry-app
+  logical_name: campus-lab-oauth-entry-app
+  tag: v1.0
+  acr_repo_suffix: campus-lab-oauth-entry-app
+  digest: ''
+  platform: linux/amd64
+  size_mb: 180
+  local_build_context: services/entry-app
