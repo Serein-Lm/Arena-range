@@ -201,5 +201,5 @@ images:
   acr_repo_suffix: range-ali-ctf-004-host24
   acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host24:c19ea551
   tag: c19ea551
-  digest: sha256:cefef60355fd390e26db1c0a1c4fb939e2c1d23b32f018c584f7bde0cd597b6a
+  digest: sha256:bd380465f31501eccd6b53118bc8793ed9e196bfeaefa05d34cc8cc30472c152
   platform: linux/amd64
