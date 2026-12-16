@@ -235,6 +235,9 @@ basic:
     content: 逐项核对材料对应的业务环节，避免重复提交同一项结果。
   briefing_file: docs/briefing.md
   writeup_file: docs/writeup.md
+  tags:
+  - 多链
+  - 政企业务场景
 deploy:
   runtime_type: ecs-compose
   deployment_standard: arena-ecs-compose/1

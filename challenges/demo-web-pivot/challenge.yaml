@@ -69,6 +69,9 @@ basic:
     cost_points: 40
     content: 核对 cred-vault 审计视图中的只读凭据表，结合动态 Flag 挂载路径 /run/arena-flags/ 读取二阶段 Flag。
   writeup_file: docs/writeup.md
+  tags:
+  - 多链
+  - 政企业务场景
 deploy:
   runtime_type: ecs-compose
   deployment_standard: arena-ecs-compose/1

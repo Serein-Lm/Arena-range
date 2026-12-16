@@ -74,6 +74,11 @@ def validate_one(cdir: Path, docker_check: bool) -> list[str]:
     if not writeup.exists() or len(writeup.read_text(encoding="utf-8").strip()) < 20:
         errs.append(f"{cid}: docs/writeup.md missing (complete delivery bundle requires WP)")
 
+    # Standardized attack-structure tags (单点 / 多链 / 社工)
+    tags = meta.get("basic", {}).get("tags") or []
+    if not isinstance(tags, list) or not any(t in ("单点", "多链", "社工") for t in tags):
+        errs.append(f"{cid}: basic.tags must contain at least one core structure tag (单点 / 多链 / 社工)")
+
     # Calibration ordering invariant
     sc = meta.get("scoring", {})
     t0 = int(sc.get("calibrated_time_sec", 0))

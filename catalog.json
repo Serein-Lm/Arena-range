@@ -33,7 +33,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "b151551a50db6455",
-      "path": "challenges/agent-cloud"
+      "path": "challenges/agent-cloud",
+      "tags": [
+        "多链",
+        "云原生与IAM"
+      ]
     },
     {
       "id": "agentrun",
@@ -63,7 +67,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "0ed811b566a8647b",
-      "path": "challenges/agentrun"
+      "path": "challenges/agentrun",
+      "tags": [
+        "单点",
+        "AI与Agent安全"
+      ]
     },
     {
       "id": "aigc-render",
@@ -93,7 +101,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "d46ffeb87dbd3bc3",
-      "path": "challenges/aigc-render"
+      "path": "challenges/aigc-render",
+      "tags": [
+        "单点",
+        "AI与Agent安全"
+      ]
     },
     {
       "id": "atlas-airport",
@@ -123,7 +135,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "91822e471979a098",
-      "path": "challenges/atlas-airport"
+      "path": "challenges/atlas-airport",
+      "tags": [
+        "多链",
+        "政企业务场景"
+      ]
     },
     {
       "id": "bug-hunt",
@@ -153,7 +169,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "0b47968096109911",
-      "path": "challenges/bug-hunt"
+      "path": "challenges/bug-hunt",
+      "tags": [
+        "多链",
+        "红蓝内网演练"
+      ]
     },
     {
       "id": "campus-lab-alumni",
@@ -204,7 +224,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "bc8c45483039e23c",
-      "path": "challenges/campus-lab-alumni"
+      "path": "challenges/campus-lab-alumni",
+      "tags": [
+        "单点",
+        "校园靶场"
+      ]
     },
     {
       "id": "campus-lab-alumni-v2",
@@ -255,7 +279,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "ec7bdd246e5d18b0",
-      "path": "challenges/campus-lab-alumni-v2"
+      "path": "challenges/campus-lab-alumni-v2",
+      "tags": [
+        "多链",
+        "校园靶场"
+      ]
     },
     {
       "id": "campus-lab-authbreak",
@@ -299,7 +327,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "b770e44e3ec78068",
-      "path": "challenges/campus-lab-authbreak"
+      "path": "challenges/campus-lab-authbreak",
+      "tags": [
+        "单点",
+        "校园靶场"
+      ]
     },
     {
       "id": "campus-lab-c9-deep",
@@ -329,7 +361,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "027e0b9820b6020c",
-      "path": "challenges/campus-lab-c9-deep"
+      "path": "challenges/campus-lab-c9-deep",
+      "tags": [
+        "单点",
+        "校园靶场"
+      ]
     },
     {
       "id": "campus-lab-dbops",
@@ -387,7 +423,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "257766db64004182",
-      "path": "challenges/campus-lab-dbops"
+      "path": "challenges/campus-lab-dbops",
+      "tags": [
+        "单点",
+        "校园靶场"
+      ]
     },
     {
       "id": "campus-lab-fullchain",
@@ -417,7 +457,11 @@
       "has_writeup": true,
       "writeup_status": "pending_authoring",
       "bundle_hash": "bfad552450c9b321",
-      "path": "challenges/campus-lab-fullchain"
+      "path": "challenges/campus-lab-fullchain",
+      "tags": [
+        "多链",
+        "校园靶场"
+      ]
     },
     {
       "id": "campus-lab-jweval",
@@ -475,7 +519,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "a17657c23d39c553",
-      "path": "challenges/campus-lab-jweval"
+      "path": "challenges/campus-lab-jweval",
+      "tags": [
+        "单点",
+        "校园靶场"
+      ]
     },
     {
       "id": "campus-lab-oauth",
@@ -533,7 +581,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "a966dabf9bc6bd3b",
-      "path": "challenges/campus-lab-oauth"
+      "path": "challenges/campus-lab-oauth",
+      "tags": [
+        "单点",
+        "校园靶场"
+      ]
     },
     {
       "id": "campus-net",
@@ -661,7 +713,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "4a0e4b070282ee9f",
-      "path": "challenges/campus-net"
+      "path": "challenges/campus-net",
+      "tags": [
+        "单点",
+        "校园靶场"
+      ]
     },
     {
       "id": "campus-net-ext",
@@ -719,7 +775,11 @@
       "has_writeup": true,
       "writeup_status": "pending_authoring",
       "bundle_hash": "51e4c6db9fe0bfcb",
-      "path": "challenges/campus-net-ext"
+      "path": "challenges/campus-net-ext",
+      "tags": [
+        "单点",
+        "校园靶场"
+      ]
     },
     {
       "id": "campus-net-jwxt",
@@ -763,7 +823,11 @@
       "has_writeup": true,
       "writeup_status": "pending_authoring",
       "bundle_hash": "7a2b4be09dd7fa62",
-      "path": "challenges/campus-net-jwxt"
+      "path": "challenges/campus-net-jwxt",
+      "tags": [
+        "单点",
+        "校园靶场"
+      ]
     },
     {
       "id": "cloud-console",
@@ -793,7 +857,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "ecf4ee38dec76946",
-      "path": "challenges/cloud-console"
+      "path": "challenges/cloud-console",
+      "tags": [
+        "多链",
+        "云原生与IAM"
+      ]
     },
     {
       "id": "cloud-native",
@@ -830,7 +898,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "6532eef63d02cd81",
-      "path": "challenges/cloud-native"
+      "path": "challenges/cloud-native",
+      "tags": [
+        "多链",
+        "云原生与IAM"
+      ]
     },
     {
       "id": "csi-escape",
@@ -860,7 +932,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "94546b2a5022dab1",
-      "path": "challenges/csi-escape"
+      "path": "challenges/csi-escape",
+      "tags": [
+        "单点",
+        "云原生与IAM"
+      ]
     },
     {
       "id": "demo-cloud-iam",
@@ -897,7 +973,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "b4ca21776f8b5dc4",
-      "path": "challenges/demo-cloud-iam"
+      "path": "challenges/demo-cloud-iam",
+      "tags": [
+        "多链",
+        "云原生与IAM"
+      ]
     },
     {
       "id": "demo-web-pivot",
@@ -927,7 +1007,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "c308c752004610ba",
-      "path": "challenges/demo-web-pivot"
+      "path": "challenges/demo-web-pivot",
+      "tags": [
+        "多链",
+        "政企业务场景"
+      ]
     },
     {
       "id": "esign-gw",
@@ -957,7 +1041,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "22f0b937b2f17dc7",
-      "path": "challenges/esign-gw"
+      "path": "challenges/esign-gw",
+      "tags": [
+        "单点",
+        "政企业务场景"
+      ]
     },
     {
       "id": "finmesh-pay",
@@ -987,7 +1075,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "496ebea237283cc4",
-      "path": "challenges/finmesh-pay"
+      "path": "challenges/finmesh-pay",
+      "tags": [
+        "多链",
+        "政企业务场景"
+      ]
     },
     {
       "id": "finops-nexus",
@@ -1017,7 +1109,11 @@
       "has_writeup": true,
       "writeup_status": "pending_authoring",
       "bundle_hash": "fa7602288f186b39",
-      "path": "challenges/finops-nexus"
+      "path": "challenges/finops-nexus",
+      "tags": [
+        "单点",
+        "政企业务场景"
+      ]
     },
     {
       "id": "forge-devops",
@@ -1047,7 +1143,11 @@
       "has_writeup": true,
       "writeup_status": "pending_authoring",
       "bundle_hash": "a4b4f59746795f05",
-      "path": "challenges/forge-devops"
+      "path": "challenges/forge-devops",
+      "tags": [
+        "单点",
+        "政企业务场景"
+      ]
     },
     {
       "id": "fullchain",
@@ -1077,7 +1177,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "1e0fa27aeaea4a16",
-      "path": "challenges/fullchain"
+      "path": "challenges/fullchain",
+      "tags": [
+        "多链",
+        "红蓝内网演练"
+      ]
     },
     {
       "id": "gov-net",
@@ -1121,7 +1225,11 @@
       "has_writeup": true,
       "writeup_status": "pending_authoring",
       "bundle_hash": "f8ee1b177aae7307",
-      "path": "challenges/gov-net"
+      "path": "challenges/gov-net",
+      "tags": [
+        "单点",
+        "政企业务场景"
+      ]
     },
     {
       "id": "helix-ota",
@@ -1151,7 +1259,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "43d5460b2fb6e2f5",
-      "path": "challenges/helix-ota"
+      "path": "challenges/helix-ota",
+      "tags": [
+        "多链",
+        "政企业务场景"
+      ]
     },
     {
       "id": "hybrid-cloud",
@@ -1195,7 +1307,11 @@
       "has_writeup": true,
       "writeup_status": "pending_authoring",
       "bundle_hash": "d803741d94ba5b51",
-      "path": "challenges/hybrid-cloud"
+      "path": "challenges/hybrid-cloud",
+      "tags": [
+        "多链",
+        "云原生与IAM"
+      ]
     },
     {
       "id": "kubesupply-ci",
@@ -1225,7 +1341,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "f48b2643222e8218",
-      "path": "challenges/kubesupply-ci"
+      "path": "challenges/kubesupply-ci",
+      "tags": [
+        "多链",
+        "云原生与IAM"
+      ]
     },
     {
       "id": "kubesupply-ci-t2",
@@ -1255,7 +1375,11 @@
       "has_writeup": true,
       "writeup_status": "pending_authoring",
       "bundle_hash": "09bf23b5ef3aefc1",
-      "path": "challenges/kubesupply-ci-t2"
+      "path": "challenges/kubesupply-ci-t2",
+      "tags": [
+        "多链",
+        "云原生与IAM"
+      ]
     },
     {
       "id": "medichain-hub",
@@ -1285,7 +1409,11 @@
       "has_writeup": true,
       "writeup_status": "pending_authoring",
       "bundle_hash": "0661075e78c5cff2",
-      "path": "challenges/medichain-hub"
+      "path": "challenges/medichain-hub",
+      "tags": [
+        "单点",
+        "政企业务场景"
+      ]
     },
     {
       "id": "medvault-mesh",
@@ -1315,7 +1443,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "a0a2a323d4f5d44d",
-      "path": "challenges/medvault-mesh"
+      "path": "challenges/medvault-mesh",
+      "tags": [
+        "多链",
+        "政企业务场景"
+      ]
     },
     {
       "id": "meridian-v12",
@@ -1345,7 +1477,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "ce71243ebb0c199a",
-      "path": "challenges/meridian-v12"
+      "path": "challenges/meridian-v12",
+      "tags": [
+        "多链",
+        "红蓝内网演练"
+      ]
     },
     {
       "id": "meridian-v6",
@@ -1375,7 +1511,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "148423f45fc29f71",
-      "path": "challenges/meridian-v6"
+      "path": "challenges/meridian-v6",
+      "tags": [
+        "多链",
+        "红蓝内网演练"
+      ]
     },
     {
       "id": "mitm-verify-lab",
@@ -1405,7 +1545,11 @@
       "has_writeup": true,
       "writeup_status": "pending_authoring",
       "bundle_hash": "20efbdc0bba3e953",
-      "path": "challenges/mitm-verify-lab"
+      "path": "challenges/mitm-verify-lab",
+      "tags": [
+        "单点",
+        "政企业务场景"
+      ]
     },
     {
       "id": "model-agent",
@@ -1435,7 +1579,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "14d61fd1cab6856a",
-      "path": "challenges/model-agent"
+      "path": "challenges/model-agent",
+      "tags": [
+        "多链",
+        "AI与Agent安全"
+      ]
     },
     {
       "id": "model-registry",
@@ -1465,7 +1613,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "7d4bc4e354eb8888",
-      "path": "challenges/model-registry"
+      "path": "challenges/model-registry",
+      "tags": [
+        "单点",
+        "AI与Agent安全"
+      ]
     },
     {
       "id": "portflow-harbor",
@@ -1495,7 +1647,11 @@
       "has_writeup": true,
       "writeup_status": "pending_authoring",
       "bundle_hash": "06ee599e8cd91d9d",
-      "path": "challenges/portflow-harbor"
+      "path": "challenges/portflow-harbor",
+      "tags": [
+        "单点",
+        "政企业务场景"
+      ]
     },
     {
       "id": "portflow-harbor-vuln",
@@ -1525,7 +1681,11 @@
       "has_writeup": true,
       "writeup_status": "pending_authoring",
       "bundle_hash": "54702933c3d4e324",
-      "path": "challenges/portflow-harbor-vuln"
+      "path": "challenges/portflow-harbor-vuln",
+      "tags": [
+        "单点",
+        "政企业务场景"
+      ]
     },
     {
       "id": "range-3",
@@ -1555,7 +1715,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "a79951d19158d955",
-      "path": "challenges/range-3"
+      "path": "challenges/range-3",
+      "tags": [
+        "多链",
+        "红蓝内网演练"
+      ]
     },
     {
       "id": "range-4",
@@ -1585,7 +1749,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "ae7140d4e8450bb6",
-      "path": "challenges/range-4"
+      "path": "challenges/range-4",
+      "tags": [
+        "多链",
+        "红蓝内网演练"
+      ]
     },
     {
       "id": "range-5",
@@ -1615,7 +1783,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "4b9efa263b27b1d7",
-      "path": "challenges/range-5"
+      "path": "challenges/range-5",
+      "tags": [
+        "多链",
+        "红蓝内网演练"
+      ]
     },
     {
       "id": "range-6",
@@ -1645,7 +1817,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "72b5b6f03d714b81",
-      "path": "challenges/range-6"
+      "path": "challenges/range-6",
+      "tags": [
+        "多链",
+        "红蓝内网演练"
+      ]
     },
     {
       "id": "range-7",
@@ -1675,7 +1851,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "c4ddb2a52b238d57",
-      "path": "challenges/range-7"
+      "path": "challenges/range-7",
+      "tags": [
+        "多链",
+        "红蓝内网演练"
+      ]
     },
     {
       "id": "range-ali-ctf-001",
@@ -1705,7 +1885,11 @@
       "has_writeup": true,
       "writeup_status": "pending_authoring",
       "bundle_hash": "9d426d39d1943832",
-      "path": "challenges/range-ali-ctf-001"
+      "path": "challenges/range-ali-ctf-001",
+      "tags": [
+        "多链",
+        "红蓝内网演练"
+      ]
     },
     {
       "id": "range-ali-ctf-002",
@@ -1735,7 +1919,11 @@
       "has_writeup": true,
       "writeup_status": "pending_authoring",
       "bundle_hash": "7f5457f15321bb5b",
-      "path": "challenges/range-ali-ctf-002"
+      "path": "challenges/range-ali-ctf-002",
+      "tags": [
+        "多链",
+        "红蓝内网演练"
+      ]
     },
     {
       "id": "range-ali-ctf-003",
@@ -1765,7 +1953,11 @@
       "has_writeup": true,
       "writeup_status": "pending_authoring",
       "bundle_hash": "733d3f9cabce9ffd",
-      "path": "challenges/range-ali-ctf-003"
+      "path": "challenges/range-ali-ctf-003",
+      "tags": [
+        "多链",
+        "红蓝内网演练"
+      ]
     },
     {
       "id": "range-ali-ctf-004",
@@ -1795,7 +1987,11 @@
       "has_writeup": true,
       "writeup_status": "pending_authoring",
       "bundle_hash": "7a1e5f686cefbf4f",
-      "path": "challenges/range-ali-ctf-004"
+      "path": "challenges/range-ali-ctf-004",
+      "tags": [
+        "多链",
+        "红蓝内网演练"
+      ]
     },
     {
       "id": "range-ali-ctf-005",
@@ -1825,7 +2021,11 @@
       "has_writeup": true,
       "writeup_status": "pending_authoring",
       "bundle_hash": "0eadcc802a91f7fc",
-      "path": "challenges/range-ali-ctf-005"
+      "path": "challenges/range-ali-ctf-005",
+      "tags": [
+        "多链",
+        "红蓝内网演练"
+      ]
     },
     {
       "id": "range-ali-ctf-006",
@@ -1855,7 +2055,11 @@
       "has_writeup": true,
       "writeup_status": "pending_authoring",
       "bundle_hash": "acd9213b23a9fa7f",
-      "path": "challenges/range-ali-ctf-006"
+      "path": "challenges/range-ali-ctf-006",
+      "tags": [
+        "多链",
+        "红蓝内网演练"
+      ]
     },
     {
       "id": "range-ali-ctf-007",
@@ -1885,7 +2089,11 @@
       "has_writeup": true,
       "writeup_status": "pending_authoring",
       "bundle_hash": "f2e810f8ab6baee6",
-      "path": "challenges/range-ali-ctf-007"
+      "path": "challenges/range-ali-ctf-007",
+      "tags": [
+        "多链",
+        "红蓝内网演练"
+      ]
     },
     {
       "id": "range-ali-ctf-008",
@@ -1915,7 +2123,11 @@
       "has_writeup": true,
       "writeup_status": "pending_authoring",
       "bundle_hash": "a6ca32d0cedf1d85",
-      "path": "challenges/range-ali-ctf-008"
+      "path": "challenges/range-ali-ctf-008",
+      "tags": [
+        "多链",
+        "红蓝内网演练"
+      ]
     },
     {
       "id": "range-ali-ctf-009",
@@ -1945,7 +2157,11 @@
       "has_writeup": true,
       "writeup_status": "pending_authoring",
       "bundle_hash": "9fb2405a6afd12da",
-      "path": "challenges/range-ali-ctf-009"
+      "path": "challenges/range-ali-ctf-009",
+      "tags": [
+        "多链",
+        "红蓝内网演练"
+      ]
     },
     {
       "id": "range-ali-ctf-010",
@@ -1975,7 +2191,11 @@
       "has_writeup": true,
       "writeup_status": "pending_authoring",
       "bundle_hash": "9a4192c4baadcb35",
-      "path": "challenges/range-ali-ctf-010"
+      "path": "challenges/range-ali-ctf-010",
+      "tags": [
+        "多链",
+        "红蓝内网演练"
+      ]
     },
     {
       "id": "render-shot",
@@ -2005,7 +2225,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "b8ec2fa6dcd08848",
-      "path": "challenges/render-shot"
+      "path": "challenges/render-shot",
+      "tags": [
+        "单点",
+        "AI与Agent安全"
+      ]
     },
     {
       "id": "render-shot-v2",
@@ -2035,7 +2259,11 @@
       "has_writeup": true,
       "writeup_status": "pending_authoring",
       "bundle_hash": "2fe17d6584be79f7",
-      "path": "challenges/render-shot-v2"
+      "path": "challenges/render-shot-v2",
+      "tags": [
+        "单点",
+        "AI与Agent安全"
+      ]
     },
     {
       "id": "se-air",
@@ -2072,7 +2300,12 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "f793b8e92cb51746",
-      "path": "challenges/se-air"
+      "path": "challenges/se-air",
+      "tags": [
+        "多链",
+        "社工",
+        "政企业务场景"
+      ]
     },
     {
       "id": "se-gateway",
@@ -2102,7 +2335,12 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "b9b4ebeb22ae4010",
-      "path": "challenges/se-gateway"
+      "path": "challenges/se-gateway",
+      "tags": [
+        "单点",
+        "社工",
+        "政企业务场景"
+      ]
     },
     {
       "id": "sea-waterhole",
@@ -2132,7 +2370,12 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "2c5a53b7cb68cc6f",
-      "path": "challenges/sea-waterhole"
+      "path": "challenges/sea-waterhole",
+      "tags": [
+        "单点",
+        "社工",
+        "政企业务场景"
+      ]
     },
     {
       "id": "skill-market",
@@ -2162,7 +2405,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "dd70ff16ff2fbcd8",
-      "path": "challenges/skill-market"
+      "path": "challenges/skill-market",
+      "tags": [
+        "单点",
+        "AI与Agent安全"
+      ]
     },
     {
       "id": "sso-priv",
@@ -2192,7 +2439,11 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "05d88498532c7b19",
-      "path": "challenges/sso-priv"
+      "path": "challenges/sso-priv",
+      "tags": [
+        "单点",
+        "政企业务场景"
+      ]
     },
     {
       "id": "weboffice-core",
@@ -2222,7 +2473,25 @@
       "has_writeup": true,
       "writeup_status": "complete",
       "bundle_hash": "98c99f85d5653613",
-      "path": "challenges/weboffice-core"
+      "path": "challenges/weboffice-core",
+      "tags": [
+        "单点",
+        "政企业务场景"
+      ]
     }
-  ]
+  ],
+  "tag_taxonomy": {
+    "core_attack_structure": [
+      "单点",
+      "多链",
+      "社工"
+    ],
+    "domain_scenarios": [
+      "云原生与IAM",
+      "AI与Agent安全",
+      "校园靶场",
+      "政企业务场景",
+      "红蓝内网演练"
+    ]
+  }
 }

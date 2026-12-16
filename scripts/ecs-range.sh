@@ -43,14 +43,14 @@ case "$CMD" in
     python3 - "$ROOT_DIR/catalog.json" <<'PY'
 import json, sys
 cat = json.load(open(sys.argv[1], encoding="utf-8"))
-print(f"{'ID':28s} {'DIFF':8s} {'FLAGS':5s} {'SVCS':4s} {'WP':8s} {'EXPOSED PORTS (0.0.0.0)'}")
-print("-" * 92)
+print(f"{'ID':26s} {'DIFF':7s} {'FLAGS':5s} {'TAGS':20s} {'EXPOSED PORTS (0.0.0.0)'}")
+print("-" * 100)
 for c in cat["challenges"]:
-    ports = ", ".join(f"{p['service']}:{p['host_port']}/{p['protocol']}" for p in c["exposed_ports"][:4])
-    if len(c["exposed_ports"]) > 4:
-        ports += f" (+{len(c['exposed_ports']) - 4})"
-    wp = "full" if c.get("writeup_status") == "complete" else "template"
-    print(f"{c['id']:28s} {c['difficulty']:8s} {c['flag_count']:<5d} {c['service_count']:<4d} {wp:8s} {ports}")
+    ports = ", ".join(f"{p['service']}:{p['host_port']}/{p['protocol']}" for p in c["exposed_ports"][:3])
+    if len(c["exposed_ports"]) > 3:
+        ports += f" (+{len(c['exposed_ports']) - 3})"
+    tags = ",".join(c.get("tags", []))
+    print(f"{c['id']:26s} {c['difficulty']:7s} {c['flag_count']:<5d} {tags:20s} {ports}")
 print(f"\nTotal: {cat['total_challenges']} challenges | Standard: {cat['deployment_standard']}")
 PY
     ;;

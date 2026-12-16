@@ -91,6 +91,9 @@ basic:
     cost_points: 60
     content: 利用 job-runner 的受限只读凭据连接 audit-ledger，读取受保护的动态取证视图与 /run/arena-flags/flag3.txt。
   writeup_file: docs/writeup.md
+  tags:
+  - 多链
+  - 云原生与IAM
 deploy:
   runtime_type: ecs-compose
   deployment_standard: arena-ecs-compose/1
