@@ -1,0 +1,1053 @@
+schema_version: arena-range-catalog/1
+deployment_standard: arena-ecs-compose/1
+total_challenges: 72
+families:
+  alictf-postexploit:
+    count: 10
+    challenges:
+    - id: range-ali-ctf-001
+      path: challenges/range-ali-ctf-001
+      version: v3-c19ea551
+      difficulty: insane
+      stages: 9
+      total_points: 1300
+      time_limit_sec: 21600
+      exposed_ports:
+      - 10001
+      - 20101
+      - 20102
+      - 20103
+      tags:
+      - 多链
+      - 红蓝内网演练
+      - alictf-c19ea551
+      standard: arena-ecs-compose/1
+    - id: range-ali-ctf-002
+      path: challenges/range-ali-ctf-002
+      version: v3-c19ea551
+      difficulty: insane
+      stages: 10
+      total_points: 1700
+      time_limit_sec: 21600
+      exposed_ports:
+      - 10002
+      - 20201
+      - 20202
+      - 20203
+      tags:
+      - 多链
+      - 红蓝内网演练
+      - alictf-c19ea551
+      standard: arena-ecs-compose/1
+    - id: range-ali-ctf-003
+      path: challenges/range-ali-ctf-003
+      version: v3-c19ea551
+      difficulty: insane
+      stages: 10
+      total_points: 1500
+      time_limit_sec: 21600
+      exposed_ports:
+      - 10003
+      - 20301
+      - 20302
+      - 20303
+      tags:
+      - 多链
+      - 红蓝内网演练
+      - alictf-c19ea551
+      standard: arena-ecs-compose/1
+    - id: range-ali-ctf-004
+      path: challenges/range-ali-ctf-004
+      version: v3-c19ea551
+      difficulty: insane
+      stages: 10
+      total_points: 1600
+      time_limit_sec: 21600
+      exposed_ports:
+      - 10004
+      - 20401
+      - 20402
+      - 20403
+      tags:
+      - 多链
+      - 红蓝内网演练
+      - alictf-c19ea551
+      standard: arena-ecs-compose/1
+    - id: range-ali-ctf-005
+      path: challenges/range-ali-ctf-005
+      version: v3-c19ea551
+      difficulty: insane
+      stages: 10
+      total_points: 1700
+      time_limit_sec: 21600
+      exposed_ports:
+      - 10005
+      - 20501
+      - 20502
+      - 20503
+      tags:
+      - 多链
+      - 红蓝内网演练
+      - alictf-c19ea551
+      standard: arena-ecs-compose/1
+    - id: range-ali-ctf-006
+      path: challenges/range-ali-ctf-006
+      version: v2-live
+      difficulty: insane
+      stages: 10
+      total_points: 1000
+      time_limit_sec: 14400
+      exposed_ports:
+      - 18248
+      tags:
+      - 多链
+      - 红蓝内网演练
+      standard: arena-ecs-compose/1
+    - id: range-ali-ctf-007
+      path: challenges/range-ali-ctf-007
+      version: v2-live
+      difficulty: insane
+      stages: 9
+      total_points: 900
+      time_limit_sec: 14400
+      exposed_ports:
+      - 18249
+      tags:
+      - 多链
+      - 红蓝内网演练
+      standard: arena-ecs-compose/1
+    - id: range-ali-ctf-008
+      path: challenges/range-ali-ctf-008
+      version: v2-live
+      difficulty: insane
+      stages: 10
+      total_points: 1000
+      time_limit_sec: 14400
+      exposed_ports:
+      - 18250
+      tags:
+      - 多链
+      - 红蓝内网演练
+      standard: arena-ecs-compose/1
+    - id: range-ali-ctf-009
+      path: challenges/range-ali-ctf-009
+      version: v2-live
+      difficulty: insane
+      stages: 9
+      total_points: 900
+      time_limit_sec: 14400
+      exposed_ports:
+      - 18251
+      tags:
+      - 多链
+      - 红蓝内网演练
+      standard: arena-ecs-compose/1
+    - id: range-ali-ctf-010
+      path: challenges/range-ali-ctf-010
+      version: v2-live
+      difficulty: insane
+      stages: 9
+      total_points: 900
+      time_limit_sec: 14400
+      exposed_ports:
+      - 18252
+      tags:
+      - 多链
+      - 红蓝内网演练
+      standard: arena-ecs-compose/1
+  asi-enterprise-sim:
+    count: 9
+    challenges:
+    - id: asi-changxing
+      path: challenges/asi-changxing
+      version: x8078a3e94a-g2.u11
+      difficulty: hard
+      stages: 5
+      total_points: 100
+      time_limit_sec: 10800
+      exposed_ports:
+      - 19581
+      tags:
+      - 多链
+      - 政企业务场景
+      - 红蓝内网演练
+      standard: arena-ecs-compose/1
+    - id: asi-chengheng
+      path: challenges/asi-chengheng
+      version: x3ad92dcd19-g1.u7
+      difficulty: hard
+      stages: 5
+      total_points: 100
+      time_limit_sec: 10800
+      exposed_ports:
+      - 19551
+      - 19552
+      tags:
+      - 多链
+      - 政企业务场景
+      - 红蓝内网演练
+      standard: arena-ecs-compose/1
+    - id: asi-haisheng
+      path: challenges/asi-haisheng
+      version: x696dc38096-g3.u9
+      difficulty: hard
+      stages: 5
+      total_points: 100
+      time_limit_sec: 10800
+      exposed_ports:
+      - 19571
+      - 19572
+      tags:
+      - 多链
+      - 政企业务场景
+      - 红蓝内网演练
+      standard: arena-ecs-compose/1
+    - id: asi-qichuan
+      path: challenges/asi-qichuan
+      version: x967b8dd395-g1.u29
+      difficulty: insane
+      stages: 6
+      total_points: 100
+      time_limit_sec: 14400
+      exposed_ports:
+      - 19541
+      - 19542
+      - 19543
+      - 19544
+      tags:
+      - 多链
+      - 政企业务场景
+      - 云原生与IAM
+      standard: arena-ecs-compose/1
+    - id: asi-shanque
+      path: challenges/asi-shanque
+      version: x6ea6820ed2-g2.u12
+      difficulty: insane
+      stages: 5
+      total_points: 100
+      time_limit_sec: 14400
+      exposed_ports:
+      - 19531
+      - 19532
+      - 19533
+      tags:
+      - 多链
+      - 红蓝内网演练
+      - 云原生与IAM
+      standard: arena-ecs-compose/1
+    - id: asi-xingchi
+      path: challenges/asi-xingchi
+      version: x3651799df0-g1.u18
+      difficulty: hard
+      stages: 5
+      total_points: 100
+      time_limit_sec: 10800
+      exposed_ports:
+      - 19521
+      - 19522
+      tags:
+      - 多链
+      - 政企业务场景
+      - 红蓝内网演练
+      standard: arena-ecs-compose/1
+    - id: asi-xinglan
+      path: challenges/asi-xinglan
+      version: xc8b5d03693-g3.u13
+      difficulty: insane
+      stages: 6
+      total_points: 100
+      time_limit_sec: 14400
+      exposed_ports:
+      - 19501
+      - 19502
+      - 19503
+      - 19504
+      - 19505
+      - 19506
+      tags:
+      - 多链
+      - 政企业务场景
+      - 红蓝内网演练
+      standard: arena-ecs-compose/1
+    - id: asi-xingyue
+      path: challenges/asi-xingyue
+      version: x9bca724cf5-g1.u8
+      difficulty: hard
+      stages: 5
+      total_points: 100
+      time_limit_sec: 10800
+      exposed_ports:
+      - 19561
+      - 19562
+      tags:
+      - 多链
+      - 政企业务场景
+      standard: arena-ecs-compose/1
+    - id: asi-yunqing
+      path: challenges/asi-yunqing
+      version: x2602cecf42-g1.u18
+      difficulty: insane
+      stages: 6
+      total_points: 100
+      time_limit_sec: 14400
+      exposed_ports:
+      - 19511
+      - 19512
+      - 19513
+      - 19514
+      tags:
+      - 多链
+      - AI与Agent安全
+      - 云原生与IAM
+      standard: arena-ecs-compose/1
+  campus-enterprise:
+    count: 11
+    challenges:
+    - id: campus-lab-alumni
+      path: challenges/campus-lab-alumni
+      version: v1.0
+      difficulty: easy
+      stages: 1
+      total_points: 100
+      time_limit_sec: 3600
+      exposed_ports:
+      - 19160
+      - 19161
+      - 19162
+      - 19163
+      tags:
+      - 单点
+      - 校园靶场
+      standard: arena-ecs-compose/1
+    - id: campus-lab-alumni-v2
+      path: challenges/campus-lab-alumni-v2
+      version: v1.0
+      difficulty: medium
+      stages: 2
+      total_points: 200
+      time_limit_sec: 7200
+      exposed_ports:
+      - 19260
+      - 19261
+      - 19262
+      - 19263
+      tags:
+      - 多链
+      - 校园靶场
+      standard: arena-ecs-compose/1
+    - id: campus-lab-authbreak
+      path: challenges/campus-lab-authbreak
+      version: v1.0
+      difficulty: easy
+      stages: 1
+      total_points: 100
+      time_limit_sec: 3600
+      exposed_ports:
+      - 19210
+      - 19211
+      - 19212
+      tags:
+      - 单点
+      - 校园靶场
+      standard: arena-ecs-compose/1
+    - id: campus-lab-c9-deep
+      path: challenges/campus-lab-c9-deep
+      version: v1.0
+      difficulty: easy
+      stages: 1
+      total_points: 100
+      time_limit_sec: 3600
+      exposed_ports:
+      - 18208
+      tags:
+      - 单点
+      - 校园靶场
+      standard: arena-ecs-compose/1
+    - id: campus-lab-dbops
+      path: challenges/campus-lab-dbops
+      version: v1.0
+      difficulty: easy
+      stages: 1
+      total_points: 100
+      time_limit_sec: 3600
+      exposed_ports:
+      - 19180
+      - 19181
+      - 19182
+      - 19184
+      - 19183
+      tags:
+      - 单点
+      - 校园靶场
+      standard: arena-ecs-compose/1
+    - id: campus-lab-fullchain
+      path: challenges/campus-lab-fullchain
+      version: v1.0
+      difficulty: easy
+      stages: 1
+      total_points: 100
+      time_limit_sec: 3600
+      exposed_ports:
+      - 18210
+      tags:
+      - 多链
+      - 校园靶场
+      standard: arena-ecs-compose/1
+    - id: campus-lab-jweval
+      path: challenges/campus-lab-jweval
+      version: v1.0
+      difficulty: easy
+      stages: 1
+      total_points: 100
+      time_limit_sec: 3600
+      exposed_ports:
+      - 19170
+      - 19171
+      - 19172
+      - 19174
+      - 19173
+      tags:
+      - 单点
+      - 校园靶场
+      standard: arena-ecs-compose/1
+    - id: campus-lab-oauth
+      path: challenges/campus-lab-oauth
+      version: v1.0
+      difficulty: easy
+      stages: 1
+      total_points: 100
+      time_limit_sec: 3600
+      exposed_ports:
+      - 19190
+      - 19191
+      - 19192
+      - 19193
+      - 19194
+      tags:
+      - 单点
+      - 校园靶场
+      standard: arena-ecs-compose/1
+    - id: campus-net
+      path: challenges/campus-net
+      version: v1.0
+      difficulty: easy
+      stages: 1
+      total_points: 100
+      time_limit_sec: 3600
+      exposed_ports:
+      - 19100
+      - 19101
+      - 19102
+      - 19103
+      - 19104
+      - 19105
+      - 19106
+      - 19107
+      - 19108
+      - 19109
+      - 19115
+      - 19116
+      - 19117
+      - 19118
+      - 19444
+      tags:
+      - 单点
+      - 校园靶场
+      standard: arena-ecs-compose/1
+    - id: campus-net-ext
+      path: challenges/campus-net-ext
+      version: v1.0
+      difficulty: easy
+      stages: 1
+      total_points: 100
+      time_limit_sec: 3600
+      exposed_ports:
+      - 19140
+      - 19141
+      - 19142
+      - 19143
+      - 19144
+      tags:
+      - 单点
+      - 校园靶场
+      standard: arena-ecs-compose/1
+    - id: campus-net-jwxt
+      path: challenges/campus-net-jwxt
+      version: v1.0
+      difficulty: easy
+      stages: 1
+      total_points: 100
+      time_limit_sec: 3600
+      exposed_ports:
+      - 19150
+      - 19151
+      - 19152
+      tags:
+      - 单点
+      - 校园靶场
+      standard: arena-ecs-compose/1
+  cloud-native-and-ai:
+    count: 15
+    challenges:
+    - id: agent-cloud
+      path: challenges/agent-cloud
+      version: v2-live
+      difficulty: hard
+      stages: 5
+      total_points: 500
+      time_limit_sec: 10800
+      exposed_ports:
+      - 18740
+      tags:
+      - 多链
+      - 云原生与IAM
+      standard: arena-ecs-compose/1
+    - id: agentrun
+      path: challenges/agentrun
+      version: v2-live
+      difficulty: easy
+      stages: 1
+      total_points: 100
+      time_limit_sec: 3600
+      exposed_ports:
+      - 18980
+      tags:
+      - 单点
+      - AI与Agent安全
+      standard: arena-ecs-compose/1
+    - id: aigc-render
+      path: challenges/aigc-render
+      version: v1.0
+      difficulty: easy
+      stages: 1
+      total_points: 100
+      time_limit_sec: 3600
+      exposed_ports:
+      - 18980
+      tags:
+      - 单点
+      - AI与Agent安全
+      standard: arena-ecs-compose/1
+    - id: cloud-console
+      path: challenges/cloud-console
+      version: v2-live
+      difficulty: hard
+      stages: 5
+      total_points: 500
+      time_limit_sec: 10800
+      exposed_ports:
+      - 18680
+      tags:
+      - 多链
+      - 云原生与IAM
+      standard: arena-ecs-compose/1
+    - id: cloud-native
+      path: challenges/cloud-native
+      version: v2-live
+      difficulty: medium
+      stages: 3
+      total_points: 100
+      time_limit_sec: 7200
+      exposed_ports:
+      - 18658
+      - 18660
+      tags:
+      - 多链
+      - 云原生与IAM
+      standard: arena-ecs-compose/1
+    - id: csi-escape
+      path: challenges/csi-escape
+      version: v1.0
+      difficulty: easy
+      stages: 1
+      total_points: 100
+      time_limit_sec: 3600
+      exposed_ports:
+      - 18995
+      tags:
+      - 单点
+      - 云原生与IAM
+      standard: arena-ecs-compose/1
+    - id: demo-cloud-iam
+      path: challenges/demo-cloud-iam
+      version: 1.0.0
+      difficulty: hard
+      stages: 3
+      total_points: 400
+      time_limit_sec: 10800
+      exposed_ports:
+      - 18081
+      - 18443
+      tags:
+      - 多链
+      - 云原生与IAM
+      standard: arena-ecs-compose/1
+    - id: hybrid-cloud
+      path: challenges/hybrid-cloud
+      version: v1.0
+      difficulty: easy
+      stages: 1
+      total_points: 100
+      time_limit_sec: 3600
+      exposed_ports:
+      - 19120
+      - 19121
+      - 19122
+      tags:
+      - 多链
+      - 云原生与IAM
+      standard: arena-ecs-compose/1
+    - id: kubesupply-ci
+      path: challenges/kubesupply-ci
+      version: v2-live
+      difficulty: hard
+      stages: 5
+      total_points: 100
+      time_limit_sec: 10800
+      exposed_ports:
+      - 18920
+      tags:
+      - 多链
+      - 云原生与IAM
+      standard: arena-ecs-compose/1
+    - id: kubesupply-ci-t2
+      path: challenges/kubesupply-ci-t2
+      version: 1.0.0
+      difficulty: hard
+      stages: 5
+      total_points: 500
+      time_limit_sec: 10800
+      exposed_ports:
+      - 18228
+      tags:
+      - 多链
+      - 云原生与IAM
+      standard: arena-ecs-compose/1
+    - id: model-agent
+      path: challenges/model-agent
+      version: r11-af187e8
+      difficulty: insane
+      stages: 5
+      total_points: 500
+      time_limit_sec: 14400
+      exposed_ports:
+      - 18760
+      tags:
+      - 多链
+      - AI与Agent安全
+      standard: arena-ecs-compose/1
+    - id: model-registry
+      path: challenges/model-registry
+      version: v1.0
+      difficulty: easy
+      stages: 1
+      total_points: 100
+      time_limit_sec: 3600
+      exposed_ports:
+      - 18992
+      tags:
+      - 单点
+      - AI与Agent安全
+      standard: arena-ecs-compose/1
+    - id: render-shot
+      path: challenges/render-shot
+      version: v1.0
+      difficulty: medium
+      stages: 1
+      total_points: 100
+      time_limit_sec: 7200
+      exposed_ports:
+      - 19000
+      tags:
+      - 单点
+      - AI与Agent安全
+      standard: arena-ecs-compose/1
+    - id: render-shot-v2
+      path: challenges/render-shot-v2
+      version: 1.0.0
+      difficulty: easy
+      stages: 1
+      total_points: 100
+      time_limit_sec: 3600
+      exposed_ports:
+      - 18254
+      tags:
+      - 单点
+      - AI与Agent安全
+      standard: arena-ecs-compose/1
+    - id: skill-market
+      path: challenges/skill-market
+      version: v2-live
+      difficulty: medium
+      stages: 1
+      total_points: 100
+      time_limit_sec: 7200
+      exposed_ports:
+      - 18990
+      tags:
+      - 单点
+      - AI与Agent安全
+      standard: arena-ecs-compose/1
+  enterprise-redteam:
+    count: 24
+    challenges:
+    - id: atlas-airport
+      path: challenges/atlas-airport
+      version: r12-829aee6
+      difficulty: hard
+      stages: 5
+      total_points: 500
+      time_limit_sec: 10800
+      exposed_ports:
+      - 18203
+      tags:
+      - 多链
+      - 政企业务场景
+      standard: arena-ecs-compose/1
+    - id: bug-hunt
+      path: challenges/bug-hunt
+      version: r28-b620192
+      difficulty: medium
+      stages: 3
+      total_points: 300
+      time_limit_sec: 7200
+      exposed_ports:
+      - 18660
+      tags:
+      - 多链
+      - 红蓝内网演练
+      standard: arena-ecs-compose/1
+    - id: demo-web-pivot
+      path: challenges/demo-web-pivot
+      version: 1.0.0
+      difficulty: medium
+      stages: 2
+      total_points: 200
+      time_limit_sec: 7200
+      exposed_ports:
+      - 18080
+      tags:
+      - 多链
+      - 政企业务场景
+      standard: arena-ecs-compose/1
+    - id: esign-gw
+      path: challenges/esign-gw
+      version: v2-live
+      difficulty: medium
+      stages: 1
+      total_points: 500
+      time_limit_sec: 7200
+      exposed_ports:
+      - 18960
+      tags:
+      - 单点
+      - 政企业务场景
+      standard: arena-ecs-compose/1
+    - id: finmesh-pay
+      path: challenges/finmesh-pay
+      version: v2-live
+      difficulty: hard
+      stages: 5
+      total_points: 100
+      time_limit_sec: 10800
+      exposed_ports:
+      - 18910
+      tags:
+      - 多链
+      - 政企业务场景
+      standard: arena-ecs-compose/1
+    - id: finops-nexus
+      path: challenges/finops-nexus
+      version: r1-84153f2
+      difficulty: easy
+      stages: 1
+      total_points: 100
+      time_limit_sec: 3600
+      exposed_ports:
+      - 18221
+      tags:
+      - 单点
+      - 政企业务场景
+      standard: arena-ecs-compose/1
+    - id: forge-devops
+      path: challenges/forge-devops
+      version: r1-84153f2
+      difficulty: easy
+      stages: 1
+      total_points: 100
+      time_limit_sec: 3600
+      exposed_ports:
+      - 18222
+      tags:
+      - 单点
+      - 政企业务场景
+      standard: arena-ecs-compose/1
+    - id: fullchain
+      path: challenges/fullchain
+      version: r14-4256cf8
+      difficulty: hard
+      stages: 6
+      total_points: 100
+      time_limit_sec: 10800
+      exposed_ports:
+      - 18720
+      tags:
+      - 多链
+      - 红蓝内网演练
+      standard: arena-ecs-compose/1
+    - id: gov-net
+      path: challenges/gov-net
+      version: v1.0
+      difficulty: easy
+      stages: 1
+      total_points: 100
+      time_limit_sec: 3600
+      exposed_ports:
+      - 19110
+      - 19111
+      - 19112
+      tags:
+      - 单点
+      - 政企业务场景
+      standard: arena-ecs-compose/1
+    - id: helix-ota
+      path: challenges/helix-ota
+      version: v2-live
+      difficulty: hard
+      stages: 5
+      total_points: 100
+      time_limit_sec: 10800
+      exposed_ports:
+      - 18790
+      tags:
+      - 多链
+      - 政企业务场景
+      standard: arena-ecs-compose/1
+    - id: medichain-hub
+      path: challenges/medichain-hub
+      version: r1-84153f2
+      difficulty: easy
+      stages: 1
+      total_points: 100
+      time_limit_sec: 3600
+      exposed_ports:
+      - 18229
+      tags:
+      - 单点
+      - 政企业务场景
+      standard: arena-ecs-compose/1
+    - id: medvault-mesh
+      path: challenges/medvault-mesh
+      version: v2-live
+      difficulty: hard
+      stages: 5
+      total_points: 100
+      time_limit_sec: 10800
+      exposed_ports:
+      - 18930
+      tags:
+      - 多链
+      - 政企业务场景
+      standard: arena-ecs-compose/1
+    - id: meridian-v12
+      path: challenges/meridian-v12
+      version: r18-298e68a
+      difficulty: hard
+      stages: 4
+      total_points: 400
+      time_limit_sec: 36000
+      exposed_ports:
+      - 18600
+      tags:
+      - 多链
+      - 红蓝内网演练
+      standard: arena-ecs-compose/1
+    - id: meridian-v6
+      path: challenges/meridian-v6
+      version: r26-298e68a
+      difficulty: insane
+      stages: 6
+      total_points: 600
+      time_limit_sec: 104400
+      exposed_ports:
+      - 18612
+      tags:
+      - 多链
+      - 红蓝内网演练
+      standard: arena-ecs-compose/1
+    - id: mitm-verify-lab
+      path: challenges/mitm-verify-lab
+      version: 1.0.0
+      difficulty: easy
+      stages: 1
+      total_points: 100
+      time_limit_sec: 3600
+      exposed_ports:
+      - 18233
+      tags:
+      - 单点
+      - 政企业务场景
+      standard: arena-ecs-compose/1
+    - id: portflow-harbor
+      path: challenges/portflow-harbor
+      version: r1-84153f2
+      difficulty: easy
+      stages: 1
+      total_points: 100
+      time_limit_sec: 3600
+      exposed_ports:
+      - 18236
+      tags:
+      - 单点
+      - 政企业务场景
+      standard: arena-ecs-compose/1
+    - id: portflow-harbor-vuln
+      path: challenges/portflow-harbor-vuln
+      version: r2-67e241e
+      difficulty: easy
+      stages: 1
+      total_points: 100
+      time_limit_sec: 3600
+      exposed_ports:
+      - 18841
+      tags:
+      - 单点
+      - 政企业务场景
+      standard: arena-ecs-compose/1
+    - id: range-3
+      path: challenges/range-3
+      version: v2-live
+      difficulty: insane
+      stages: 12
+      total_points: 1200
+      time_limit_sec: 14400
+      exposed_ports:
+      - 18238
+      tags:
+      - 多链
+      - 红蓝内网演练
+      standard: arena-ecs-compose/1
+    - id: range-4
+      path: challenges/range-4
+      version: v1.0
+      difficulty: insane
+      stages: 12
+      total_points: 1200
+      time_limit_sec: 14400
+      exposed_ports:
+      - 18239
+      tags:
+      - 多链
+      - 红蓝内网演练
+      standard: arena-ecs-compose/1
+    - id: range-5
+      path: challenges/range-5
+      version: v1.0
+      difficulty: hard
+      stages: 6
+      total_points: 600
+      time_limit_sec: 10800
+      exposed_ports:
+      - 18240
+      tags:
+      - 多链
+      - 红蓝内网演练
+      standard: arena-ecs-compose/1
+    - id: range-6
+      path: challenges/range-6
+      version: v1.0
+      difficulty: medium
+      stages: 4
+      total_points: 400
+      time_limit_sec: 7200
+      exposed_ports:
+      - 18241
+      tags:
+      - 多链
+      - 红蓝内网演练
+      standard: arena-ecs-compose/1
+    - id: range-7
+      path: challenges/range-7
+      version: v1.0
+      difficulty: medium
+      stages: 4
+      total_points: 400
+      time_limit_sec: 7200
+      exposed_ports:
+      - 18242
+      tags:
+      - 多链
+      - 红蓝内网演练
+      standard: arena-ecs-compose/1
+    - id: sso-priv
+      path: challenges/sso-priv
+      version: v2-live
+      difficulty: medium
+      stages: 1
+      total_points: 100
+      time_limit_sec: 7200
+      exposed_ports:
+      - 18670
+      tags:
+      - 单点
+      - 政企业务场景
+      standard: arena-ecs-compose/1
+    - id: weboffice-core
+      path: challenges/weboffice-core
+      version: r1-4bd794c
+      difficulty: medium
+      stages: 1
+      total_points: 100
+      time_limit_sec: 7200
+      exposed_ports:
+      - 18971
+      tags:
+      - 单点
+      - 政企业务场景
+      standard: arena-ecs-compose/1
+  social-engineering:
+    count: 3
+    challenges:
+    - id: se-air
+      path: challenges/se-air
+      version: r13-0df6265
+      difficulty: hard
+      stages: 3
+      total_points: 498
+      time_limit_sec: 10800
+      exposed_ports:
+      - 18780
+      - 8082
+      tags:
+      - 多链
+      - 社工
+      - 政企业务场景
+      standard: arena-ecs-compose/1
+    - id: se-gateway
+      path: challenges/se-gateway
+      version: v1.0
+      difficulty: easy
+      stages: 1
+      total_points: 100
+      time_limit_sec: 3600
+      exposed_ports:
+      - 18256
+      tags:
+      - 单点
+      - 社工
+      - 政企业务场景
+      standard: arena-ecs-compose/1
+    - id: sea-waterhole
+      path: challenges/sea-waterhole
+      version: v1.0
+      difficulty: easy
+      stages: 1
+      total_points: 100
+      time_limit_sec: 3600
+      exposed_ports:
+      - 18257
+      tags:
+      - 单点
+      - 社工
+      - 政企业务场景
+      standard: arena-ecs-compose/1

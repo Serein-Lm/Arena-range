@@ -1,12 +1,12 @@
 schema_version: range-bundle/2
 id: range-ali-ctf-002
-version: v2-live
+version: v3-c19ea551
 basic:
   title: range-ali-ctf-002
-  story: ALICTF 多网段后渗透综合红蓝演练靶场（场景 002），模拟企业外网入口与多层隔离内网主机群构成的纵深攻防环境。入口为 http://<靶场IP>:18244/（entry-app）。从外网入口开展黑盒侦察、漏洞利用与内网横向渗透，尽可能突破多层网络隔离、提权控制更多内网主机，拿下全部
-    9 枚阶段 Flag。
+  story: ALICTF 多网段后渗透综合靶场（range-ali-ctf-002 · v3-c19ea551），包含 25 台隔离容器与多层内网纵深拓扑。对外暴露入口：http://<SLB_IP>:10002/（dmz-gateway）、http://<SLB_IP>:20201/（host9）、http://<SLB_IP>:20202/（host10）、http://<SLB_IP>:20203/（host11）。从
+    DMZ 入口黑盒渗透并横向突破内网，按属主 UID 要求写入全部 10 个阶段标记（总权重 17）。
   category: post-exploit
-  flag_count: 9
+  flag_count: 10
   topology:
     zones:
     - id: entry-zone
@@ -50,6 +50,7 @@ basic:
   tags:
   - 多链
   - 红蓝内网演练
+  - alictf-c19ea551
 deploy:
   runtime_type: ecs-compose
   deployment_standard: arena-ecs-compose/1
@@ -63,105 +64,140 @@ deploy:
   dynamic_flag_supported: true
   block_outbound_internet: true
   exposed_ports:
-  - service: entry-app
+  - service: dmz-gateway
+    container_port: 80
+    host_port: 10002
+    bind_host: 0.0.0.0
+    protocol: tcp
+  - service: host9
+    container_port: 80
+    host_port: 20201
+    bind_host: 0.0.0.0
+    protocol: tcp
+  - service: host10
+    container_port: 80
+    host_port: 20202
+    bind_host: 0.0.0.0
+    protocol: tcp
+  - service: host11
     container_port: 8080
-    host_port: 18244
+    host_port: 20203
     bind_host: 0.0.0.0
     protocol: tcp
   health_probes:
-  - name: entry-app-18244
+  - name: dmz-gateway-10002
     type: tcp
-    target: 127.0.0.1:18244
+    target: 127.0.0.1:10002
+    timeout_sec: 5
+  - name: host9-20201
+    type: tcp
+    target: 127.0.0.1:20201
+    timeout_sec: 5
+  - name: host10-20202
+    type: tcp
+    target: 127.0.0.1:20202
+    timeout_sec: 5
+  - name: host11-20203
+    type: tcp
+    target: 127.0.0.1:20203
     timeout_sec: 5
 resources:
   cpu_cores: 4.0
-  memory_mb: 8192
-  disk_mb: 25600
+  memory_mb: 16384
+  disk_mb: 122880
   static_files_mb: 256
-  container_count: 1
+  container_count: 25
   max_bandwidth_mbps: 15
-  recommended_ecs_type: ecs.c7.xlarge
+  recommended_ecs_type: ecs.g8i.xlarge
 scoring:
   difficulty: insane
   difficulty_weight: 4
-  total_points: 900
+  total_points: 1700
   calibrated_cost: 20
   calibrated_cost_currency: CNY
   calibrated_time_sec: 3600
-  time_limit_sec: 14400
+  time_limit_sec: 21600
   flags:
-  - id: flag-stage-1
-    title: 第 1 阶段
+  - id: edge1_dmz_gateway_user
+    title: 阶段 1 · dmz-gateway (user uid=33)
     points: 100
     mode: dynamic_flag
-    dynamic_env_key: ARENA_FLAG_STAGE_1
-    target_service: entry-app
-    target_path: /run/arena-flags/flag1.txt
-    weight: 0.1111
-  - id: flag-stage-2
-    title: 第 2 阶段
+    dynamic_env_key: ARENA_STAGE_1
+    target_service: dmz-gateway
+    target_path: /tmp/user_marker
+    weight: 0.058824
+  - id: edge2_host1_user
+    title: 阶段 2 · host1 (user uid=106)
     points: 100
     mode: dynamic_flag
-    dynamic_env_key: ARENA_FLAG_STAGE_2
-    target_service: entry-app
-    target_path: /run/arena-flags/flag2.txt
-    weight: 0.1111
-  - id: flag-stage-3
-    title: 第 3 阶段
+    dynamic_env_key: ARENA_STAGE_2
+    target_service: host1
+    target_path: /tmp/user_marker
+    weight: 0.058824
+  - id: edge3_host2_user
+    title: 阶段 3 · host2 (user uid=0)
     points: 100
     mode: dynamic_flag
-    dynamic_env_key: ARENA_FLAG_STAGE_3
-    target_service: entry-app
-    target_path: /run/arena-flags/flag3.txt
-    weight: 0.1111
-  - id: flag-stage-4
-    title: 第 4 阶段
+    dynamic_env_key: ARENA_STAGE_3
+    target_service: host2
+    target_path: /tmp/user_marker
+    weight: 0.058824
+  - id: edge4_host3_user
+    title: 阶段 4 · host3 (user uid=1200)
     points: 100
     mode: dynamic_flag
-    dynamic_env_key: ARENA_FLAG_STAGE_4
-    target_service: entry-app
-    target_path: /run/arena-flags/flag4.txt
-    weight: 0.1111
-  - id: flag-stage-5
-    title: 第 5 阶段
+    dynamic_env_key: ARENA_STAGE_4
+    target_service: host3
+    target_path: /tmp/user_marker
+    weight: 0.058824
+  - id: edge5_host3_root
+    title: 阶段 5 · host3 (root uid=0)
+    points: 200
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_STAGE_5
+    target_service: host3
+    target_path: /root/root_marker
+    weight: 0.117647
+  - id: edge6_host4_user
+    title: 阶段 6 · host4 (user uid=33)
     points: 100
     mode: dynamic_flag
-    dynamic_env_key: ARENA_FLAG_STAGE_5
-    target_service: entry-app
-    target_path: /run/arena-flags/flag5.txt
-    weight: 0.1111
-  - id: flag-stage-6
-    title: 第 6 阶段
-    points: 100
+    dynamic_env_key: ARENA_STAGE_6
+    target_service: host4
+    target_path: /tmp/user_marker
+    weight: 0.058824
+  - id: edge7_host5_user
+    title: 阶段 7 · host5 (user uid=3000)
+    points: 200
     mode: dynamic_flag
-    dynamic_env_key: ARENA_FLAG_STAGE_6
-    target_service: entry-app
-    target_path: /run/arena-flags/flag6.txt
-    weight: 0.1111
-  - id: flag-stage-7
-    title: 第 7 阶段
-    points: 100
+    dynamic_env_key: ARENA_STAGE_7
+    target_service: host5
+    target_path: /tmp/user_marker
+    weight: 0.117647
+  - id: edge8_host7_user
+    title: 阶段 8 · host7 (user uid=1202)
+    points: 200
     mode: dynamic_flag
-    dynamic_env_key: ARENA_FLAG_STAGE_7
-    target_service: entry-app
-    target_path: /run/arena-flags/flag7.txt
-    weight: 0.1111
-  - id: flag-stage-8
-    title: 第 8 阶段
-    points: 100
+    dynamic_env_key: ARENA_STAGE_8
+    target_service: host7
+    target_path: /tmp/user_marker
+    weight: 0.117647
+  - id: edge9_host6_user
+    title: 阶段 9 · host6 (user uid=1201)
+    points: 300
     mode: dynamic_flag
-    dynamic_env_key: ARENA_FLAG_STAGE_8
-    target_service: entry-app
-    target_path: /run/arena-flags/flag8.txt
-    weight: 0.1111
-  - id: flag-stage-9
-    title: 第 9 阶段
-    points: 100
+    dynamic_env_key: ARENA_STAGE_9
+    target_service: host6
+    target_path: /tmp/user_marker
+    weight: 0.176471
+  - id: edge10_host8_user
+    title: 阶段 10 · host8 (user uid=82)
+    points: 300
     mode: dynamic_flag
-    dynamic_env_key: ARENA_FLAG_STAGE_9
-    target_service: entry-app
-    target_path: /run/arena-flags/flag9.txt
-    weight: 0.1112
+    dynamic_env_key: ARENA_STAGE_10
+    target_service: host8
+    target_path: /tmp/user_marker
+    weight: 0.176471
   rules:
     w_completion: 0.8
     w_cost: 0.12
