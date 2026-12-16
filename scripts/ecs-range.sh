@@ -72,7 +72,7 @@ print(json.dumps({
     "exposed_ports": m["deploy"]["exposed_ports"],
     "flags": [{"id": f["id"], "points": f["points"], "weight": f["weight"]} for f in m["scoring"]["flags"]],
     "acr_images": m.get("acr", {}).get("images", []),
-    "docs": {"briefing": m["basic"]["briefing_file"], "writeup": m["basic"]["writeup_file"]},
+    "docs": {"briefing": m["basic"]["briefing_file"], "writeup": m.get("writeup_file") or m["basic"].get("writeup_file")},
 }, indent=2, ensure_ascii=False))
 PY
     ;;

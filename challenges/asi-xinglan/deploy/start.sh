@@ -2,11 +2,20 @@
 # Unified ECS Docker Compose start script for asi-xinglan
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# Load defaults from .env ONLY for variables not already provided by caller (preserves ecs-range.sh --acr / dynamic flags)
 if [[ -f "${SCRIPT_DIR}/.env" ]]; then
-  set -a
-  # shellcheck disable=SC1091
-  source "${SCRIPT_DIR}/.env"
-  set +a
+  while IFS= read -r line || [[ -n "${line}" ]]; do
+    line="${line%$'\r'}"
+    [[ -z "${line}" || "${line}" =~ ^[[:space:]]*# ]] && continue
+    [[ "${line}" != *=* ]] && continue
+    k="${line%%=*}"
+    v="${line#*=}"
+    k="${k//[[:space:]]/}"
+    [[ "${k}" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || continue
+    if [[ -z "${!k+x}" ]]; then
+      export "${k}=${v}"
+    fi
+  done < "${SCRIPT_DIR}/.env"
 fi
 export ARENA_ACR_PREFIX="${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}"
 RAW_FLAG_DIR="${ARENA_FLAG_DIR:-${SCRIPT_DIR}/.runtime-flags}"
@@ -25,4 +34,8 @@ fi
 nohup "${SCRIPT_DIR}/supervisor.sh" >/tmp/arena-supervisor-asi-xinglan.log 2>&1 &
 echo $! > "${SCRIPT_DIR}/.supervisor.pid"
 
-"${SCRIPT_DIR}/healthcheck.sh"
+if ! "${SCRIPT_DIR}/healthcheck.sh"; then
+  echo "[start] ERROR: healthcheck failed for asi-xinglan; rolling back containers and supervisor" >&2
+  "${SCRIPT_DIR}/stop.sh" || true
+  exit 1
+fi

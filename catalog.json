@@ -134,7 +134,7 @@
       "recommended_ecs_type": "ecs.g7.2xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "fa6e8c7a0cb07086",
+      "bundle_hash": "0f175a6d04c10280",
       "path": "challenges/asi-changxing",
       "tags": [
         "多链",
@@ -176,7 +176,7 @@
       "recommended_ecs_type": "ecs.g7.2xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "18186236198974cb",
+      "bundle_hash": "e93cd68862a72d16",
       "path": "challenges/asi-chengheng",
       "tags": [
         "多链",
@@ -218,7 +218,7 @@
       "recommended_ecs_type": "ecs.g7.2xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "78381e3bc53a6ee8",
+      "bundle_hash": "455e9ade21b26996",
       "path": "challenges/asi-haisheng",
       "tags": [
         "多链",
@@ -274,7 +274,7 @@
       "recommended_ecs_type": "ecs.g7.4xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "6e166638796a5596",
+      "bundle_hash": "b1ad3ab9ffe6d45b",
       "path": "challenges/asi-qichuan",
       "tags": [
         "多链",
@@ -323,7 +323,7 @@
       "recommended_ecs_type": "ecs.g7.2xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "c530d12cdda5890b",
+      "bundle_hash": "c4b537fef8274017",
       "path": "challenges/asi-shanque",
       "tags": [
         "多链",
@@ -365,7 +365,7 @@
       "recommended_ecs_type": "ecs.g7.2xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "914390436bbbfd5a",
+      "bundle_hash": "0774df96848ad705",
       "path": "challenges/asi-xingchi",
       "tags": [
         "多链",
@@ -435,7 +435,7 @@
       "recommended_ecs_type": "ecs.g7.4xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "f4e8d09aebfc7461",
+      "bundle_hash": "f0ff3cb9cbec80e6",
       "path": "challenges/asi-xinglan",
       "tags": [
         "多链",
@@ -477,7 +477,7 @@
       "recommended_ecs_type": "ecs.g7.2xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "2829b4b36f116136",
+      "bundle_hash": "d11290e997a25eed",
       "path": "challenges/asi-xingyue",
       "tags": [
         "多链",
@@ -532,7 +532,7 @@
       "recommended_ecs_type": "ecs.g7.4xlarge",
       "has_writeup": true,
       "writeup_status": "complete",
-      "bundle_hash": "677a493550127a25",
+      "bundle_hash": "6f28c018b468cce0",
       "path": "challenges/asi-yunqing",
       "tags": [
         "多链",

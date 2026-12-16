@@ -56,8 +56,8 @@
 ### 2.4 Fail-Closed 健康检查与只读运行态内省（对标 `--ro nft|routes`）
 
 **本次已率先在 9 套 `asi-*` 落地的改进**（建议推广至全库其余 63 套靶场）：
-- 废弃 `ps --status running --quiet | grep -q .`（只要 1 个容器活着就误报成功），改为**精确校验运行容器数等于服务总数**（`RUNNING_COUNT >= EXPECTED_SERVICES`）；
-- 废弃「容器 `exec` 失败或缺少 `curl`/`wget` 时静默判出站阻断成功」的弱检查，改为 **fail-closed 探针**（显式区分 `42`=出站泄露、`43`=缺少探针、`!=0`=执行异常、`0`=实测阻断，且遍历**全部**对外暴露容器）；
+- 废弃 `ps --status running --quiet | grep -q .`（只要 1 个容器活着就误报成功），改为**校验运行容器数达到服务总数**（`RUNNING_COUNT == EXPECTED_SERVICES`，且在 `supervisor.sh` 中对 `docker compose ps` 异常容错避免守护进程提前退出）；
+- 废弃「容器 `exec` 失败或缺少 `curl`/`wget` 时静默判出站阻断成功」的弱检查，改为通过 `stdin` 传递探针脚本的 **fail-closed 校验**（精确区分 `42`=出站泄露、`43`=缺少探针、`44`/非零=执行或语法异常、仅真实网络不可达/超时错误码判 `0`=已阻断，遍历**全部**对外暴露容器，并在 `start.sh` 体检失败时自动执行 `stop.sh` 回滚）；
 - 后续在 `scripts/ecs-range.sh` 中增加 `inspect-net <cid>` 只读子命令，利用 `docker network inspect` 输出各网桥 `Internal` 状态与成员列表供审计留痕。
 
 ### 2.5 底座世界与赛题/漏洞 Overlay 解耦

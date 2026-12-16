@@ -50,6 +50,8 @@ challenges/asi-<slug>/
     ├── architecture/cross-business-paths.md
     ├── network/{zones.jsonl,policies.jsonl,dns.yaml,topology.md}
     ├── data-layer/{apis.jsonl,tables.jsonl,events.jsonl,shared_params.yaml,relationships.md}
+    ├── data-layer/seeds/manifest.jsonl
+    ├── data-layer/traffic/manifest.jsonl
     ├── build/{architecture.md,dependencies.lock,restore.md}
     └── raw/version_topology.json   # ASI 平台原样拓扑回执
 ```
