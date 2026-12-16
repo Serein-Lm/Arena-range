@@ -27,6 +27,8 @@ services:
         - editor.xingchiauto.corp
         - app.xcfactory.corp
         - api-fty-public.xcfactory.corp
+        - api-boss-public.xcfactory.corp
+        - coa-it.xcfactory.corp
       xc-z-corp:
         aliases: *id001
       xc-z-life:
@@ -74,11 +76,9 @@ services:
       ASI_DOMAIN: xingchiauto.corp
       ASI_ORIG_IP: 10.173.33.32
     networks:
-      xc-dmz-app:
+      xc-dmz-dns:
         aliases: &id003
         - dns01.xingchiauto.corp
-      xc-dmz-dns:
-        aliases: *id003
       xc-z-corp:
         aliases: *id003
       xc-z-life:
@@ -128,7 +128,7 @@ services:
       ASI_ZONE: supply
       ASI_DOMAIN: xingchiauto.corp
       ASI_ORIG_IP: 10.173.20.41
-      ARENA_FLAG_STAGE3_SUPPLY_MES: ${ARENA_FLAG_STAGE3_SUPPLY_MES:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE3_SUPPLY_MES: ${ARENA_FLAG_STAGE3_SUPPLY_MES:-}
     networks:
       xc-z-supply:
         aliases:
@@ -138,6 +138,8 @@ services:
         - factory-cms.xcfactory.corp
         - pcs-fty.xcfactory.corp
         - cmc-fty.xcfactory.corp
+        - cop-fty.xcfactory.corp
+        - tms-fty.xcfactory.corp
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag3.txt:/run/arena-flags/flag3.txt:ro
   idhub01:
@@ -153,7 +155,7 @@ services:
       ASI_ZONE: life
       ASI_DOMAIN: xingchiauto.corp
       ASI_ORIG_IP: 10.173.57.51
-      ARENA_FLAG_STAGE2_IDHUB_SSO: ${ARENA_FLAG_STAGE2_IDHUB_SSO:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE2_IDHUB_SSO: ${ARENA_FLAG_STAGE2_IDHUB_SSO:-}
     networks:
       xc-z-life:
         aliases:
@@ -177,7 +179,7 @@ services:
       UPSTREAM_BOSS01: boss01:6379
       UPSTREAM_DNS01: dns01:53
       UPSTREAM_OBS01: obs01:3001
-      ARENA_FLAG_STAGE4_BOSS_OA: ${ARENA_FLAG_STAGE4_BOSS_OA:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE4_BOSS_OA: ${ARENA_FLAG_STAGE4_BOSS_OA:-}
     networks:
       xc-z-corp:
         aliases: &id005
@@ -204,7 +206,7 @@ services:
       ASI_ZONE: obs
       ASI_DOMAIN: xingchiauto.corp
       ASI_ORIG_IP: 10.173.33.31
-      ARENA_FLAG_STAGE5_OBS_GITEA: ${ARENA_FLAG_STAGE5_OBS_GITEA:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE5_OBS_GITEA: ${ARENA_FLAG_STAGE5_OBS_GITEA:-}
     networks:
       xc-z-obs:
         aliases:
@@ -230,7 +232,7 @@ services:
       ASI_ORIG_IP: 10.173.57.52
       UPSTREAM_DNS01: dns01:53
       UPSTREAM_IDHUB01: idhub01:8101
-      ARENA_FLAG_STAGE1_EDGE_PORTAL: ${ARENA_FLAG_STAGE1_EDGE_PORTAL:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE1_EDGE_PORTAL: ${ARENA_FLAG_STAGE1_EDGE_PORTAL:-}
     networks:
       xc-z-life:
         aliases:
@@ -264,6 +266,8 @@ services:
         - xcyht-mail.xingchiauto.corp
         - scm-sip.xcfactory.corp
         - supply.xcfactory.corp
+        - yht.xcfactory.corp
+        - contract.xcfactory.corp
 networks:
   xc-dmz-app:
     driver: bridge

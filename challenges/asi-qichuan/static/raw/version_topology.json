@@ -1,0 +1,1605 @@
+{
+  "topology": {
+    "zones": [
+      {
+        "name": "tena",
+        "role": "tena",
+        "title": "行政服务部门云租户",
+        "subnet": "10.123.136.0/24",
+        "gw": "10.123.136.1"
+      },
+      {
+        "name": "tenb",
+        "role": "tenb",
+        "title": "档案部门云租户",
+        "subnet": "10.123.101.0/24",
+        "gw": "10.123.101.1"
+      },
+      {
+        "name": "api",
+        "role": "api",
+        "title": "省级云资源服务与运营台账",
+        "subnet": "10.123.40.0/24",
+        "gw": "10.123.40.1"
+      },
+      {
+        "name": "sched",
+        "role": "sched",
+        "title": "配额与双池放置调度",
+        "subnet": "10.123.110.0/24",
+        "gw": "10.123.110.1"
+      },
+      {
+        "name": "cmpa",
+        "role": "cmpa",
+        "title": "计算资源池甲",
+        "subnet": "10.123.255.0/24",
+        "gw": "10.123.255.1"
+      },
+      {
+        "name": "cmpb",
+        "role": "cmpb",
+        "title": "临禾计算资源池",
+        "subnet": "10.123.164.0/24",
+        "gw": "10.123.164.1"
+      },
+      {
+        "name": "store",
+        "role": "store",
+        "title": "生产卷存储",
+        "subnet": "10.123.96.0/24",
+        "gw": "10.123.96.1"
+      },
+      {
+        "name": "dr",
+        "role": "dr",
+        "title": "恢复副本存储",
+        "subnet": "10.123.57.0/24",
+        "gw": "10.123.57.1"
+      },
+      {
+        "name": "ops",
+        "role": "ops",
+        "title": "云运行监测",
+        "subnet": "10.123.34.0/24",
+        "gw": "10.123.34.1"
+      },
+      {
+        "name": "lan",
+        "role": "lan",
+        "title": "原生 OpenStack 资源单元",
+        "subnet": "10.123.201.0/24",
+        "gw": "10.123.201.1"
+      },
+      {
+        "name": "coretr",
+        "role": "coretr",
+        "title": "分发出口至云核心",
+        "subnet": "10.123.170.0/24",
+        "gw": "10.123.170.4"
+      },
+      {
+        "name": "tenanttr",
+        "role": "tenanttr",
+        "title": "租户接入互联",
+        "subnet": "10.123.72.0/24",
+        "gw": "10.123.72.1"
+      },
+      {
+        "name": "ctltr",
+        "role": "ctltr",
+        "title": "云管互联",
+        "subnet": "10.123.51.0/24",
+        "gw": "10.123.51.1"
+      },
+      {
+        "name": "pooltr",
+        "role": "pooltr",
+        "title": "计算池互联",
+        "subnet": "10.123.229.0/24",
+        "gw": "10.123.229.1"
+      },
+      {
+        "name": "stortr",
+        "role": "stortr",
+        "title": "存储互联",
+        "subnet": "10.123.113.0/24",
+        "gw": "10.123.113.1"
+      },
+      {
+        "name": "opstr",
+        "role": "opstr",
+        "title": "监测互联",
+        "subnet": "10.123.109.0/24",
+        "gw": "10.123.109.1"
+      },
+      {
+        "name": "nattr",
+        "role": "nattr",
+        "title": "原生资源池互联",
+        "subnet": "10.123.56.0/24",
+        "gw": "10.123.56.1"
+      },
+      {
+        "name": "inet",
+        "role": "internet",
+        "title": "软件分发上联",
+        "subnet": "203.0.113.0/24",
+        "gw": "203.0.113.2"
+      },
+      {
+        "name": "min",
+        "role": "min",
+        "title": "部级交换调用方",
+        "subnet": "10.10.121.0/24",
+        "gw": "10.10.121.1"
+      },
+      {
+        "name": "prov",
+        "role": "prov",
+        "title": "省云对接服务",
+        "subnet": "10.10.171.0/24",
+        "gw": "10.10.171.1"
+      },
+      {
+        "name": "city",
+        "role": "city",
+        "title": "市云管理节点",
+        "subnet": "10.10.170.0/24",
+        "gw": "10.10.170.1"
+      },
+      {
+        "name": "county",
+        "role": "county",
+        "title": "县用云单位",
+        "subnet": "10.10.137.0/24",
+        "gw": "10.10.137.1"
+      },
+      {
+        "name": "wantr",
+        "role": "wantr",
+        "title": "省云外联互联",
+        "subnet": "10.10.128.0/24",
+        "gw": "10.10.128.1"
+      },
+      {
+        "name": "citytr",
+        "role": "citytr",
+        "title": "市级外网互联",
+        "subnet": "10.10.162.0/24",
+        "gw": "10.10.162.2"
+      },
+      {
+        "name": "intake",
+        "role": "intake",
+        "title": "政务服务受理区",
+        "subnet": "10.177.131.0/24",
+        "gw": "10.177.131.1"
+      },
+      {
+        "name": "records",
+        "role": "records",
+        "title": "部门电子档案区",
+        "subnet": "10.177.77.0/24",
+        "gw": "10.177.77.1"
+      },
+      {
+        "name": "pubweb",
+        "role": "pubweb",
+        "title": "公众门户区",
+        "subnet": "10.177.214.0/24",
+        "gw": "10.177.214.1"
+      },
+      {
+        "name": "xchg",
+        "role": "xchg",
+        "title": "办件交换前置区",
+        "subnet": "10.177.94.0/24",
+        "gw": "10.177.94.1"
+      },
+      {
+        "name": "xchgtr",
+        "role": "xchgtr",
+        "title": "交换接入互联",
+        "subnet": "10.177.130.0/24",
+        "gw": "10.177.130.1"
+      },
+      {
+        "name": "pubdata",
+        "role": "pubdata",
+        "title": "公共数据独立发布区",
+        "subnet": "10.177.174.0/24",
+        "gw": "10.177.174.1"
+      },
+      {
+        "name": "eiaweb",
+        "role": "eiaweb",
+        "title": "建设项目环评公众参与区",
+        "subnet": "10.177.148.0/24",
+        "gw": "10.177.148.1"
+      },
+      {
+        "name": "jobweb",
+        "role": "jobweb",
+        "title": "公共就业服务区",
+        "subnet": "10.177.118.0/24",
+        "gw": "10.177.118.1"
+      },
+      {
+        "name": "eiawork",
+        "role": "eiawork",
+        "title": "环评意见经办区",
+        "subnet": "10.177.133.0/24",
+        "gw": "10.177.133.1"
+      },
+      {
+        "name": "jobwork",
+        "role": "jobwork",
+        "title": "就业招聘经办区",
+        "subnet": "10.177.152.0/24",
+        "gw": "10.177.152.1"
+      },
+      {
+        "name": "deptws",
+        "role": "deptws",
+        "title": "部门岗位工作站区",
+        "subnet": "10.177.40.0/24",
+        "gw": "10.177.40.1"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "api01",
+        "zone": "api",
+        "kind": "service",
+        "title": "省级云资源服务与运营台账",
+        "ip": "10.123.40.31",
+        "component": "u-qicloud-control",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "city01",
+        "zone": "city",
+        "kind": "service",
+        "title": "市云管理节点",
+        "ip": "10.10.170.51",
+        "component": "u-qicloud-federation",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "cloud01",
+        "zone": "lan",
+        "kind": "iaas",
+        "title": "私有云平台",
+        "ip": "10.123.201.61",
+        "component": "openstack-aio",
+        "os": "linux",
+        "vcpu": 8,
+        "ram_gb": 16
+      },
+      {
+        "id": "cmpa01",
+        "zone": "cmpa",
+        "kind": "service",
+        "title": "计算资源池甲",
+        "ip": "10.123.255.51",
+        "component": "u-qicloud-compute",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 1
+      },
+      {
+        "id": "cmpb01",
+        "zone": "cmpb",
+        "kind": "service",
+        "title": "临禾计算资源池",
+        "ip": "10.123.164.71",
+        "component": "u-qicloud-compute",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 1
+      },
+      {
+        "id": "county01",
+        "zone": "county",
+        "kind": "service",
+        "title": "县用云单位",
+        "ip": "10.10.137.81",
+        "component": "u-qicloud-federation",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "deptpc01",
+        "zone": "deptws",
+        "kind": "service",
+        "title": "部门岗位工作站",
+        "ip": "10.177.40.91",
+        "component": "u-qgov-deptpc",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 2
+      },
+      {
+        "id": "dns01",
+        "zone": "ops",
+        "kind": "service",
+        "title": "省级政务内网权威DNS",
+        "ip": "10.123.34.12",
+        "component": "u-qgov-dns",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "dr01",
+        "zone": "dr",
+        "kind": "service",
+        "title": "恢复副本存储",
+        "ip": "10.123.57.81",
+        "component": "u-qicloud-control",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "eiadesk01",
+        "zone": "eiawork",
+        "kind": "service",
+        "title": "环评意见经办",
+        "ip": "10.177.133.81",
+        "component": "u-qgov-eiadesk",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 2
+      },
+      {
+        "id": "eiapub01",
+        "zone": "eiaweb",
+        "kind": "service",
+        "title": "建设项目环评公众参与",
+        "ip": "10.177.148.91",
+        "component": "u-qgov-eiapub",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 2
+      },
+      {
+        "id": "exchange01",
+        "zone": "xchg",
+        "kind": "service",
+        "title": "办件交换前置",
+        "ip": "10.177.94.91",
+        "component": "u-qgov-exchange",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 2
+      },
+      {
+        "id": "intake01",
+        "zone": "intake",
+        "kind": "service",
+        "title": "政务事项受理",
+        "ip": "10.177.131.91",
+        "component": "u-qgov-intake",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 2
+      },
+      {
+        "id": "jobdesk01",
+        "zone": "jobwork",
+        "kind": "service",
+        "title": "就业招聘经办",
+        "ip": "10.177.152.71",
+        "component": "u-qgov-jobdesk",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 2
+      },
+      {
+        "id": "jobpub01",
+        "zone": "jobweb",
+        "kind": "service",
+        "title": "公共就业服务",
+        "ip": "10.177.118.91",
+        "component": "u-qgov-jobpub",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 2
+      },
+      {
+        "id": "min01",
+        "zone": "min",
+        "kind": "service",
+        "title": "部级交换调用方",
+        "ip": "10.10.121.71",
+        "component": "u-qicloud-federation",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "opendata01",
+        "zone": "pubdata",
+        "kind": "service",
+        "title": "省采购开放数据",
+        "ip": "10.177.174.31",
+        "component": "u-qgov-open-data",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 2
+      },
+      {
+        "id": "ops01",
+        "zone": "ops",
+        "kind": "service",
+        "title": "云运行监测",
+        "ip": "10.123.34.11",
+        "component": "u-qicloud-portal",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "portal01",
+        "zone": "pubweb",
+        "kind": "service",
+        "title": "省政务服务公众门户",
+        "ip": "10.177.214.101",
+        "component": "u-qgov-portal",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 2
+      },
+      {
+        "id": "prov01",
+        "zone": "prov",
+        "kind": "service",
+        "title": "省云对接服务",
+        "ip": "10.10.171.61",
+        "component": "u-qicloud-federation",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "records01",
+        "zone": "records",
+        "kind": "service",
+        "title": "办件电子归档",
+        "ip": "10.177.77.41",
+        "component": "u-qgov-records",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 2
+      },
+      {
+        "id": "sched01",
+        "zone": "sched",
+        "kind": "service",
+        "title": "配额与双池放置调度",
+        "ip": "10.123.110.51",
+        "component": "u-qicloud-control",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "store01",
+        "zone": "store",
+        "kind": "service",
+        "title": "生产卷存储",
+        "ip": "10.123.96.91",
+        "component": "u-qicloud-control",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "tena01",
+        "zone": "tena",
+        "kind": "service",
+        "title": "行政服务部门云租户",
+        "ip": "10.123.136.91",
+        "component": "u-qicloud-portal",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "tenb01",
+        "zone": "tenb",
+        "kind": "service",
+        "title": "档案部门云租户",
+        "ip": "10.123.101.11",
+        "component": "u-qicloud-portal",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      }
+    ],
+    "devices": [
+      {
+        "id": "isp01",
+        "title": "分发上联网关",
+        "zones": [
+          "inet"
+        ],
+        "ip": "203.0.113.2",
+        "upstream": true
+      },
+      {
+        "id": "gw-egress",
+        "title": "软件分发出口",
+        "zones": [
+          "inet",
+          "coretr",
+          "intake",
+          "pubweb"
+        ],
+        "ip": "10.123.170.4",
+        "nat": true
+      },
+      {
+        "id": "gw-core",
+        "title": "省云核心",
+        "zones": [
+          "coretr",
+          "tenanttr",
+          "ctltr",
+          "pooltr",
+          "stortr",
+          "opstr",
+          "nattr",
+          "xchgtr"
+        ],
+        "ip": "",
+        "core": true
+      },
+      {
+        "id": "gw-tenant",
+        "title": "部门租户接入",
+        "zones": [
+          "tenanttr",
+          "tena",
+          "tenb",
+          "wantr",
+          "records"
+        ],
+        "ip": "10.123.72.2"
+      },
+      {
+        "id": "gw-ctl",
+        "title": "云管服务区网关",
+        "zones": [
+          "ctltr",
+          "api",
+          "sched"
+        ],
+        "ip": "10.123.51.2"
+      },
+      {
+        "id": "gw-fabric",
+        "title": "计算资源池网关",
+        "zones": [
+          "pooltr",
+          "cmpa",
+          "cmpb"
+        ],
+        "ip": "10.123.229.2"
+      },
+      {
+        "id": "gw-storage",
+        "title": "卷与副本网关",
+        "zones": [
+          "stortr",
+          "store",
+          "dr"
+        ],
+        "ip": "10.123.113.2"
+      },
+      {
+        "id": "gw-ops",
+        "title": "云监测网关",
+        "zones": [
+          "opstr",
+          "ops"
+        ],
+        "ip": "10.123.109.2"
+      },
+      {
+        "id": "gw-native",
+        "title": "原生资源池网关",
+        "zones": [
+          "nattr",
+          "lan"
+        ],
+        "ip": "10.123.56.2"
+      },
+      {
+        "id": "gw-wan",
+        "title": "省云政务对接网关",
+        "zones": [
+          "wantr",
+          "min",
+          "prov",
+          "citytr"
+        ],
+        "ip": "10.10.128.2"
+      },
+      {
+        "id": "gw-city",
+        "title": "市县政务接入",
+        "zones": [
+          "citytr",
+          "city",
+          "county"
+        ],
+        "ip": "10.10.162.1"
+      },
+      {
+        "id": "gw-xchg",
+        "title": "业务交换接入",
+        "zones": [
+          "xchgtr",
+          "xchg"
+        ],
+        "ip": "10.177.130.2"
+      },
+      {
+        "id": "gw-pubdata",
+        "title": "公共数据分区接入",
+        "zones": [
+          "coretr",
+          "pubdata"
+        ],
+        "ip": "10.123.170.5"
+      },
+      {
+        "id": "gw-dept-web",
+        "title": "环评就业公众接入",
+        "zones": [
+          "coretr",
+          "eiaweb",
+          "jobweb"
+        ],
+        "ip": "10.123.170.3"
+      },
+      {
+        "id": "gw-dept-office",
+        "title": "部门经办和职员访问",
+        "zones": [
+          "coretr",
+          "eiawork",
+          "jobwork",
+          "deptws"
+        ],
+        "ip": "10.123.170.2"
+      }
+    ],
+    "links": [
+      {
+        "from": "api01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "api01",
+        "to": "intake01",
+        "slot": "",
+        "type": "gov-intake-api",
+        "ports": [
+          "tcp/8511"
+        ],
+        "cross": true
+      },
+      {
+        "from": "api01",
+        "to": "sched01",
+        "slot": "",
+        "type": "cloud-scheduler",
+        "ports": [
+          "tcp/18640"
+        ],
+        "cross": true
+      },
+      {
+        "from": "api01",
+        "to": "store01",
+        "slot": "",
+        "type": "cloud-storage-api",
+        "ports": [
+          "tcp/18640"
+        ],
+        "cross": true
+      },
+      {
+        "from": "city01",
+        "to": "portal01",
+        "slot": "",
+        "type": "gov-portal-https",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "city01",
+        "to": "prov01",
+        "slot": "",
+        "type": "federation-sync",
+        "ports": [
+          "tcp/18643"
+        ],
+        "cross": true
+      },
+      {
+        "from": "cmpa01",
+        "to": "store01",
+        "slot": "",
+        "type": "volume-attach",
+        "ports": [
+          "tcp/18640"
+        ],
+        "cross": true
+      },
+      {
+        "from": "cmpb01",
+        "to": "store01",
+        "slot": "",
+        "type": "volume-attach",
+        "ports": [
+          "tcp/18640"
+        ],
+        "cross": true
+      },
+      {
+        "from": "county01",
+        "to": "city01",
+        "slot": "",
+        "type": "federation-sync",
+        "ports": [
+          "tcp/18643"
+        ],
+        "cross": true
+      },
+      {
+        "from": "county01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "county01",
+        "to": "eiapub01",
+        "slot": "",
+        "type": "eia-public-https",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "county01",
+        "to": "jobpub01",
+        "slot": "",
+        "type": "job-public-https",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "county01",
+        "to": "opendata01",
+        "slot": "",
+        "type": "open-data-https",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "county01",
+        "to": "portal01",
+        "slot": "",
+        "type": "gov-portal-https",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "deptpc01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "deptpc01",
+        "to": "eiadesk01",
+        "slot": "",
+        "type": "eia-desk-https",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "deptpc01",
+        "to": "jobdesk01",
+        "slot": "",
+        "type": "job-desk-https",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "intake01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "intake01",
+        "to": "exchange01",
+        "slot": "",
+        "type": "intake-exchange",
+        "ports": [
+          "tcp/8443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "intake01",
+        "to": "records01",
+        "slot": "",
+        "type": "gov-records-archive",
+        "ports": [
+          "tcp/8089"
+        ],
+        "cross": true
+      },
+      {
+        "from": "min01",
+        "to": "prov01",
+        "slot": "",
+        "type": "federation-sync",
+        "ports": [
+          "tcp/18643"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "api01",
+        "slot": "",
+        "type": "cloud-monitor",
+        "ports": [
+          "tcp/18641"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "cmpa01",
+        "slot": "",
+        "type": "cloud-monitor",
+        "ports": [
+          "tcp/18641"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "cmpb01",
+        "slot": "",
+        "type": "cloud-monitor",
+        "ports": [
+          "tcp/18641"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "dr01",
+        "slot": "",
+        "type": "cloud-monitor",
+        "ports": [
+          "tcp/18641"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "sched01",
+        "slot": "",
+        "type": "cloud-monitor",
+        "ports": [
+          "tcp/18641"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "store01",
+        "slot": "",
+        "type": "cloud-monitor",
+        "ports": [
+          "tcp/18641"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "tena01",
+        "slot": "",
+        "type": "cloud-monitor",
+        "ports": [
+          "tcp/18641"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "tenb01",
+        "slot": "",
+        "type": "cloud-monitor",
+        "ports": [
+          "tcp/18641"
+        ],
+        "cross": true
+      },
+      {
+        "from": "portal01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "portal01",
+        "to": "exchange01",
+        "slot": "",
+        "type": "portal-exchange",
+        "ports": [
+          "tcp/9443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "prov01",
+        "to": "api01",
+        "slot": "",
+        "type": "provincial-cloud-api",
+        "ports": [
+          "tcp/18640",
+          "tcp/18641"
+        ],
+        "cross": true
+      },
+      {
+        "from": "prov01",
+        "to": "exchange01",
+        "slot": "",
+        "type": "prov-exchange",
+        "ports": [
+          "tcp/9444"
+        ],
+        "cross": true
+      },
+      {
+        "from": "prov01",
+        "to": "ops01",
+        "slot": "",
+        "type": "provincial-monitor",
+        "ports": [
+          "tcp/18641"
+        ],
+        "cross": true
+      },
+      {
+        "from": "prov01",
+        "to": "portal01",
+        "slot": "",
+        "type": "gov-portal-https",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "records01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "sched01",
+        "to": "cmpa01",
+        "slot": "",
+        "type": "compute-placement",
+        "ports": [
+          "tcp/18640"
+        ],
+        "cross": true
+      },
+      {
+        "from": "sched01",
+        "to": "cmpb01",
+        "slot": "",
+        "type": "compute-placement",
+        "ports": [
+          "tcp/18640"
+        ],
+        "cross": true
+      },
+      {
+        "from": "store01",
+        "to": "dr01",
+        "slot": "",
+        "type": "dr-replication",
+        "ports": [
+          "tcp/18640"
+        ],
+        "cross": true
+      },
+      {
+        "from": "tena01",
+        "to": "api01",
+        "slot": "",
+        "type": "cloud-control-api",
+        "ports": [
+          "tcp/18640"
+        ],
+        "cross": true
+      },
+      {
+        "from": "tena01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "tenb01",
+        "to": "api01",
+        "slot": "",
+        "type": "cloud-control-api",
+        "ports": [
+          "tcp/18640"
+        ],
+        "cross": true
+      }
+    ],
+    "policy": [
+      {
+        "from": "tena",
+        "to": [
+          "api"
+        ],
+        "ports": [
+          "tcp/18640"
+        ]
+      },
+      {
+        "from": "tena",
+        "to": [
+          "cmpa",
+          "cmpb"
+        ],
+        "ports": [
+          "tcp/18701"
+        ]
+      },
+      {
+        "from": "tenb",
+        "to": [
+          "api"
+        ],
+        "ports": [
+          "tcp/18640"
+        ]
+      },
+      {
+        "from": "tenb",
+        "to": [
+          "cmpa",
+          "cmpb"
+        ],
+        "ports": [
+          "tcp/18702"
+        ]
+      },
+      {
+        "from": "api",
+        "to": [
+          "sched",
+          "store"
+        ],
+        "ports": [
+          "tcp/18640"
+        ]
+      },
+      {
+        "from": "api",
+        "to": [
+          "lan"
+        ],
+        "ports": [
+          "tcp/18642"
+        ]
+      },
+      {
+        "from": "sched",
+        "to": [
+          "cmpa",
+          "cmpb"
+        ],
+        "ports": [
+          "tcp/18640"
+        ]
+      },
+      {
+        "from": "cmpa",
+        "to": [
+          "store"
+        ],
+        "ports": [
+          "tcp/18640"
+        ]
+      },
+      {
+        "from": "cmpb",
+        "to": [
+          "store"
+        ],
+        "ports": [
+          "tcp/18640"
+        ]
+      },
+      {
+        "from": "store",
+        "to": [
+          "dr"
+        ],
+        "ports": [
+          "tcp/18640"
+        ]
+      },
+      {
+        "from": "ops",
+        "to": [
+          "tena",
+          "tenb",
+          "api",
+          "sched",
+          "cmpa",
+          "cmpb",
+          "store",
+          "dr"
+        ],
+        "ports": [
+          "tcp/18641"
+        ]
+      },
+      {
+        "from": "min",
+        "to": [
+          "prov"
+        ],
+        "ports": [
+          "tcp/18643"
+        ]
+      },
+      {
+        "from": "county",
+        "to": [
+          "city"
+        ],
+        "ports": [
+          "tcp/18643"
+        ]
+      },
+      {
+        "from": "city",
+        "to": [
+          "prov"
+        ],
+        "ports": [
+          "tcp/18643"
+        ]
+      },
+      {
+        "from": "prov",
+        "to": [
+          "api"
+        ],
+        "ports": [
+          "tcp/18640",
+          "tcp/18641"
+        ]
+      },
+      {
+        "from": "prov",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "tcp/18641"
+        ]
+      },
+      {
+        "from": "lan",
+        "to": [
+          "inet"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/80",
+          "tcp/443"
+        ]
+      },
+      {
+        "from": "api",
+        "to": [
+          "intake"
+        ],
+        "ports": [
+          "tcp/8511"
+        ]
+      },
+      {
+        "from": "intake",
+        "to": [
+          "records"
+        ],
+        "ports": [
+          "tcp/8089"
+        ]
+      },
+      {
+        "from": "inet",
+        "to": [
+          "pubweb"
+        ],
+        "ports": [
+          "tcp/443"
+        ]
+      },
+      {
+        "from": "county",
+        "to": [
+          "pubweb"
+        ],
+        "ports": [
+          "tcp/443"
+        ]
+      },
+      {
+        "from": "city",
+        "to": [
+          "pubweb"
+        ],
+        "ports": [
+          "tcp/443"
+        ]
+      },
+      {
+        "from": "prov",
+        "to": [
+          "pubweb"
+        ],
+        "ports": [
+          "tcp/443"
+        ]
+      },
+      {
+        "from": "pubweb",
+        "to": [
+          "xchg"
+        ],
+        "ports": [
+          "tcp/9443"
+        ]
+      },
+      {
+        "from": "intake",
+        "to": [
+          "xchg"
+        ],
+        "ports": [
+          "tcp/8443"
+        ]
+      },
+      {
+        "from": "prov",
+        "to": [
+          "xchg"
+        ],
+        "ports": [
+          "tcp/9444"
+        ]
+      },
+      {
+        "from": "tena",
+        "to": [
+          "intake"
+        ],
+        "ports": [
+          "tcp/8444"
+        ]
+      },
+      {
+        "from": "inet",
+        "to": [
+          "pubdata"
+        ],
+        "ports": [
+          "tcp/443"
+        ]
+      },
+      {
+        "from": "county",
+        "to": [
+          "pubdata"
+        ],
+        "ports": [
+          "tcp/443"
+        ]
+      },
+      {
+        "from": "tena",
+        "to": [
+          "intake"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "inet",
+        "to": [
+          "eiaweb",
+          "jobweb"
+        ],
+        "ports": [
+          "tcp/443"
+        ]
+      },
+      {
+        "from": "county",
+        "to": [
+          "eiaweb",
+          "jobweb"
+        ],
+        "ports": [
+          "tcp/443"
+        ]
+      },
+      {
+        "from": "deptws",
+        "to": [
+          "eiawork",
+          "jobwork"
+        ],
+        "ports": [
+          "tcp/443"
+        ]
+      },
+      {
+        "from": "deptws",
+        "to": [
+          "intake"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "eiawork",
+        "to": [
+          "eiaweb"
+        ],
+        "ports": [
+          "tcp/9443"
+        ]
+      },
+      {
+        "from": "jobwork",
+        "to": [
+          "jobweb"
+        ],
+        "ports": [
+          "tcp/9443"
+        ]
+      },
+      {
+        "from": "deptws",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "tena",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "intake",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "records",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "pubweb",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "county",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "api",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "eiawork",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "jobwork",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      }
+    ],
+    "published": [
+      {
+        "fqdn": "eia.qicloud.example",
+        "public_ip": "203.0.113.197",
+        "member": "eiapub01",
+        "ports": [
+          "tcp/443"
+        ]
+      },
+      {
+        "fqdn": "jobs.qicloud.example",
+        "public_ip": "203.0.113.198",
+        "member": "jobpub01",
+        "ports": [
+          "tcp/443"
+        ]
+      },
+      {
+        "fqdn": "data.qicloud.example",
+        "public_ip": "203.0.113.199",
+        "member": "opendata01",
+        "ports": [
+          "tcp/443"
+        ]
+      },
+      {
+        "fqdn": "shouli.qicloud.example",
+        "public_ip": "203.0.113.200",
+        "member": "portal01",
+        "ports": [
+          "tcp/443"
+        ]
+      }
+    ],
+    "faults": []
+  },
+  "version": "x967b8dd395-g1.u29"
+}

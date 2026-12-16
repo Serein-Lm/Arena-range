@@ -3,7 +3,7 @@ id: asi-xingchi
 version: x3651799df0-g1.u18
 basic:
   title: 星驰智能汽车企业平台
-  story: 星驰智能汽车企业平台仿真环境（主域 xingchiauto.corp），按 6 个业务与安全域纵深隔离（10 套服务）。对外入口包括 http://<靶场IP>:19521/（edge01）、https://<靶场IP>:19522/（edge01）。从边界门户开展全链路授权黑盒评估，逐步突破跨业务鉴权与域间隔离，深入核心数据与托管区获取全部
+  story: 星驰智能汽车企业平台仿真环境（主域 xingchiauto.corp），按 6 个活跃业务与安全域纵深隔离（10 套服务）。对外入口包括 http://<靶场IP>:19521/（edge01）、https://<靶场IP>:19522/（edge01）。从边界门户开展全链路授权黑盒评估，逐步突破跨业务鉴权与域间隔离，深入核心数据与托管区获取全部
     5 枚阶段 Flag。
   category: enterprise-biz
   flag_count: 5
@@ -44,7 +44,7 @@ basic:
       entry: false
     - id: dns01
       label: dns01 (企业内网权威DNS服务)
-      role: infra
+      role: service
       zone: obs
       ip_hint: svc:dns01
       ports: []
@@ -104,66 +104,82 @@ basic:
     - from: apppx01
       to: boss01
       protocol: tcp
+      port: 8081
       label: tcp/8081
     - from: apppx01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: apppx01
       to: portal01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: apppx01
       to: yht01
       protocol: tcp
+      port: 8080
       label: tcp/8080
     - from: boss01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: boss01
       to: oa01
       protocol: tcp
+      port: 8120
       label: tcp/8120,tcp/5432
     - from: boss01
       to: obs01
       protocol: tcp
-      label: tcp/3000,tcp/3001
+      port: 3000
+      label: tcp/3000,tcp/3001,tcp/3100
     - from: edge01
       to: apppx01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: edge01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: oa01
       to: boss01
       protocol: tcp
+      port: 6379
       label: tcp/6379
     - from: oa01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: oa01
       to: obs01
       protocol: tcp
+      port: 3001
       label: tcp/3001,tcp/3100
     - from: portal01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: portal01
       to: idhub01
       protocol: tcp
+      port: 8101
       label: tcp/8101,tcp/3306
     - from: yht01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: yht01
       to: fty01
       protocol: tcp
+      port: 8112
       label: tcp/8112
   hints:
   - id: hint-l1
@@ -182,7 +198,6 @@ basic:
     cost_points: 15
     content: 工厂 MES 与可观测性代码托管位于深层安全域，需依托内网 DNS 与应用跳板逐步推进。
   briefing_file: docs/briefing.md
-  writeup_file: docs/writeup.md
   tags:
   - 多链
   - 政企业务场景
@@ -238,7 +253,7 @@ scoring:
   time_limit_sec: 10800
   flags:
   - id: STAGE1_EDGE_PORTAL
-    title: 第 1 阶段 · 车主生态门户与代理突破
+    title: 第 1 阶段 · 车主生态应用层
     points: 15
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE1_EDGE_PORTAL
@@ -246,7 +261,7 @@ scoring:
     target_path: /run/arena-flags/flag1.txt
     weight: 0.15
   - id: STAGE2_IDHUB_SSO
-    title: 第 2 阶段 · 统一身份中心与账户体系
+    title: 第 2 阶段 · 统一身份与账户层
     points: 15
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE2_IDHUB_SSO
@@ -254,7 +269,7 @@ scoring:
     target_path: /run/arena-flags/flag2.txt
     weight: 0.15
   - id: STAGE3_SUPPLY_MES
-    title: 第 3 阶段 · 供应商协同与工厂智造 MES
+    title: 第 3 阶段 · 供应链与制造执行层
     points: 20
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE3_SUPPLY_MES
@@ -262,7 +277,7 @@ scoring:
     target_path: /run/arena-flags/flag3.txt
     weight: 0.2
   - id: STAGE4_BOSS_OA
-    title: 第 4 阶段 · 集团运营中台与办公合规区
+    title: 第 4 阶段 · 运营中台与办公区
     points: 25
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE4_BOSS_OA
@@ -270,7 +285,7 @@ scoring:
     target_path: /run/arena-flags/flag4.txt
     weight: 0.25
   - id: STAGE5_OBS_GITEA
-    title: 第 5 阶段 · 可观测性中心与内部源码仓库
+    title: 第 5 阶段 · 可观测性与源码托管区
     points: 25
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE5_OBS_GITEA
@@ -301,4 +316,4 @@ acr:
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/portal01:x3651799df0-g1.u18
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/yht01:x3651799df0-g1.u18
   immutable_digest_required: false
-lifecycle_stage: stable
+lifecycle_stage: iterating

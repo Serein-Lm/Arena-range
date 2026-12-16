@@ -3,7 +3,7 @@ id: asi-qichuan
 version: x967b8dd395-g1.u29
 basic:
   title: 栖川省政务云综合平台
-  story: 栖川省政务云综合平台仿真环境（主域 qicloud.corp），按 24 个业务与安全域纵深隔离（25 套服务）。对外入口包括 https://<靶场IP>:19541/（portal01）、https://<靶场IP>:19542/（opendata01）、https://<靶场IP>:19543/（eiapub01）
+  story: 栖川省政务云综合平台仿真环境（主域 qicloud.corp），按 24 个活跃业务与安全域纵深隔离（25 套服务）。对外入口包括 https://<靶场IP>:19541/（portal01）、https://<靶场IP>:19542/（opendata01）、https://<靶场IP>:19543/（eiapub01）
     等共 4 个对外入口。从边界门户开展全链路授权黑盒评估，逐步突破跨业务鉴权与域间隔离，深入核心数据与托管区获取全部 6 枚阶段 Flag。
   category: cloud-native
   flag_count: 6
@@ -133,7 +133,7 @@ basic:
       entry: false
     - id: dns01
       label: dns01 (省级政务内网权威DNS)
-      role: infra
+      role: service
       zone: ops
       ip_hint: svc:dns01
       ports: []
@@ -265,182 +265,227 @@ basic:
     - from: api01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: api01
       to: intake01
       protocol: tcp
+      port: 8511
       label: tcp/8511
     - from: api01
       to: sched01
       protocol: tcp
+      port: 18640
       label: tcp/18640
     - from: api01
       to: store01
       protocol: tcp
+      port: 18640
       label: tcp/18640
     - from: city01
       to: portal01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: city01
       to: prov01
       protocol: tcp
+      port: 18643
       label: tcp/18643
     - from: cmpa01
       to: store01
       protocol: tcp
+      port: 18640
       label: tcp/18640
     - from: cmpb01
       to: store01
       protocol: tcp
+      port: 18640
       label: tcp/18640
     - from: county01
       to: city01
       protocol: tcp
+      port: 18643
       label: tcp/18643
     - from: county01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: county01
       to: eiapub01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: county01
       to: jobpub01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: county01
       to: opendata01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: county01
       to: portal01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: deptpc01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: deptpc01
       to: eiadesk01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: deptpc01
       to: jobdesk01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: intake01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: intake01
       to: exchange01
       protocol: tcp
+      port: 8443
       label: tcp/8443
     - from: intake01
       to: records01
       protocol: tcp
+      port: 8089
       label: tcp/8089
     - from: min01
       to: prov01
       protocol: tcp
+      port: 18643
       label: tcp/18643
     - from: ops01
       to: api01
       protocol: tcp
+      port: 18641
       label: tcp/18641
     - from: ops01
       to: cmpa01
       protocol: tcp
+      port: 18641
       label: tcp/18641
     - from: ops01
       to: cmpb01
       protocol: tcp
+      port: 18641
       label: tcp/18641
     - from: ops01
       to: dr01
       protocol: tcp
+      port: 18641
       label: tcp/18641
     - from: ops01
       to: sched01
       protocol: tcp
+      port: 18641
       label: tcp/18641
     - from: ops01
       to: store01
       protocol: tcp
+      port: 18641
       label: tcp/18641
     - from: ops01
       to: tena01
       protocol: tcp
+      port: 18641
       label: tcp/18641
     - from: ops01
       to: tenb01
       protocol: tcp
+      port: 18641
       label: tcp/18641
     - from: portal01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: portal01
       to: exchange01
       protocol: tcp
+      port: 9443
       label: tcp/9443
     - from: prov01
       to: api01
       protocol: tcp
+      port: 18640
       label: tcp/18640,tcp/18641
     - from: prov01
       to: exchange01
       protocol: tcp
+      port: 9444
       label: tcp/9444
     - from: prov01
       to: ops01
       protocol: tcp
+      port: 18641
       label: tcp/18641
     - from: prov01
       to: portal01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: records01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: sched01
       to: cmpa01
       protocol: tcp
+      port: 18640
       label: tcp/18640
     - from: sched01
       to: cmpb01
       protocol: tcp
+      port: 18640
       label: tcp/18640
     - from: store01
       to: dr01
       protocol: tcp
+      port: 18640
       label: tcp/18640
     - from: tena01
       to: api01
       protocol: tcp
+      port: 18640
       label: tcp/18640
     - from: tena01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: tenb01
       to: api01
       protocol: tcp
+      port: 18640
       label: tcp/18640
     - from: api01
       to: cloud01
       protocol: tcp
+      port: 18642
       label: tcp/18642
     - from: sched01
       to: cloud01
       protocol: tcp
+      port: 18642
       label: tcp/18642
     - from: ops01
       to: dns01
       protocol: udp
+      port: 53
       label: udp/53
   hints:
   - id: hint-l1
@@ -459,7 +504,6 @@ basic:
     cost_points: 15
     content: 内网业务受理与省级云平台运营台账、四级联邦管理面存在授权联动，需逐域突破。
   briefing_file: docs/briefing.md
-  writeup_file: docs/writeup.md
   tags:
   - 多链
   - 政企业务场景
@@ -533,7 +577,7 @@ scoring:
   time_limit_sec: 14400
   flags:
   - id: STAGE1_PUB_PORTAL
-    title: 第 1 阶段 · 政务外网公众服务门户
+    title: 第 1 阶段 · 政务外网门户层
     points: 10
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE1_PUB_PORTAL
@@ -541,7 +585,7 @@ scoring:
     target_path: /run/arena-flags/flag1.txt
     weight: 0.1
   - id: STAGE2_EXCHANGE_HUB
-    title: 第 2 阶段 · 办件双向认证交换前置
+    title: 第 2 阶段 · 办件交换前置区
     points: 15
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE2_EXCHANGE_HUB
@@ -549,7 +593,7 @@ scoring:
     target_path: /run/arena-flags/flag2.txt
     weight: 0.15
   - id: STAGE3_INTAKE_CASE
-    title: 第 3 阶段 · 政务事项受理与经办专网
+    title: 第 3 阶段 · 政务事项受理区
     points: 15
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE3_INTAKE_CASE
@@ -557,7 +601,7 @@ scoring:
     target_path: /run/arena-flags/flag3.txt
     weight: 0.15
   - id: STAGE4_ELECTRONIC_RECORDS
-    title: 第 4 阶段 · 部门电子档案归档系统
+    title: 第 4 阶段 · 部门电子档案区
     points: 20
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE4_ELECTRONIC_RECORDS
@@ -565,7 +609,7 @@ scoring:
     target_path: /run/arena-flags/flag4.txt
     weight: 0.2
   - id: STAGE5_CLOUD_CONTROL
-    title: 第 5 阶段 · 省级云资源调度与运营台账
+    title: 第 5 阶段 · 省级云资源控制面
     points: 20
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE5_CLOUD_CONTROL
@@ -573,7 +617,7 @@ scoring:
     target_path: /run/arena-flags/flag5.txt
     weight: 0.2
   - id: STAGE6_MINISTRY_IAAS
-    title: 第 6 阶段 · 四级联邦枢纽与私有云底座
+    title: 第 6 阶段 · 私有云资源底座
     points: 20
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE6_MINISTRY_IAAS
@@ -619,4 +663,4 @@ acr:
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/tena01:x967b8dd395-g1.u29
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/tenb01:x967b8dd395-g1.u29
   immutable_digest_required: false
-lifecycle_stage: stable
+lifecycle_stage: iterating

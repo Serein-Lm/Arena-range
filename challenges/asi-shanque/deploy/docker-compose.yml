@@ -49,7 +49,7 @@ services:
       UPSTREAM_DNS01: dns01:53
       UPSTREAM_EAST01: east01:443
       UPSTREAM_TUNNEL01: tunnel01:443
-      ARENA_FLAG_STAGE4_PRIVATE_TUNNEL: ${ARENA_FLAG_STAGE4_PRIVATE_TUNNEL:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE4_PRIVATE_TUNNEL: ${ARENA_FLAG_STAGE4_PRIVATE_TUNNEL:-}
     networks:
     - sq-z-east
     - sq-z-private
@@ -93,7 +93,7 @@ services:
       ASI_ORIG_IP: 10.40.188.21
       UPSTREAM_DNS01: dns01:53
       UPSTREAM_VPNEAST01: vpneast01:443
-      ARENA_FLAG_STAGE1_COMMUNITY_EDGE: ${ARENA_FLAG_STAGE1_COMMUNITY_EDGE:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE1_COMMUNITY_EDGE: ${ARENA_FLAG_STAGE1_COMMUNITY_EDGE:-}
     networks:
     - sq-dmz-east
     - sq-z-east
@@ -185,7 +185,7 @@ services:
       ASI_ZONE: datadb
       ASI_DOMAIN: shanque.corp
       ASI_ORIG_IP: 10.40.8.41
-      ARENA_FLAG_STAGE5_COMMERCIAL_PG: ${ARENA_FLAG_STAGE5_COMMERCIAL_PG:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE5_COMMERCIAL_PG: ${ARENA_FLAG_STAGE5_COMMERCIAL_PG:-}
     networks:
     - sq-dmz-datadb
     volumes:
@@ -207,7 +207,7 @@ services:
       UPSTREAM_CORE01: core01:443
       UPSTREAM_EDGE01: edge01:443
       UPSTREAM_SHOP01: shop01:443
-      ARENA_FLAG_STAGE3_OFFICE_REVIEW: ${ARENA_FLAG_STAGE3_OFFICE_REVIEW:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE3_OFFICE_REVIEW: ${ARENA_FLAG_STAGE3_OFFICE_REVIEW:-}
     networks:
     - sq-dmz-revnet
     - sq-z-private
@@ -229,7 +229,7 @@ services:
       UPSTREAM_DNS01: dns01:53
       UPSTREAM_EDGE01: edge01:443
       UPSTREAM_PG01: pg01:5432
-      ARENA_FLAG_STAGE2_SHOP_ESCROW: ${ARENA_FLAG_STAGE2_SHOP_ESCROW:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE2_SHOP_ESCROW: ${ARENA_FLAG_STAGE2_SHOP_ESCROW:-}
     networks:
       sq-dmz-access:
         aliases: &id004

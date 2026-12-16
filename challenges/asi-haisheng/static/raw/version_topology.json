@@ -1,0 +1,815 @@
+{
+  "topology": {
+    "zones": [
+      {
+        "name": "inet",
+        "role": "internet",
+        "title": "外部互联网接入区",
+        "subnet": "198.51.100.0/24",
+        "gw": "198.51.100.2"
+      },
+      {
+        "name": "dmz",
+        "role": "dmz",
+        "title": "边界DMZ反代区",
+        "subnet": "10.145.224.0/24",
+        "gw": "10.145.224.1"
+      },
+      {
+        "name": "transit",
+        "role": "transit",
+        "title": "边界与核心防火墙互联段",
+        "subnet": "10.145.114.0/24",
+        "gw": "10.145.114.2"
+      },
+      {
+        "name": "app",
+        "role": "app",
+        "title": "外网业务应用区",
+        "subnet": "10.145.23.0/24",
+        "gw": "10.145.23.1"
+      },
+      {
+        "name": "market",
+        "role": "market",
+        "title": "行情报价",
+        "subnet": "10.145.170.0/24",
+        "gw": "10.145.170.1"
+      },
+      {
+        "name": "mid",
+        "role": "mid",
+        "title": "中台业务区",
+        "subnet": "10.145.141.0/24",
+        "gw": "10.145.141.1"
+      },
+      {
+        "name": "ledger",
+        "role": "ledger",
+        "title": "权威总账",
+        "subnet": "10.145.21.0/24",
+        "gw": "10.145.21.1"
+      },
+      {
+        "name": "archive",
+        "role": "archive",
+        "title": "合规档案",
+        "subnet": "10.145.206.0/24",
+        "gw": "10.145.206.1"
+      },
+      {
+        "name": "policy",
+        "role": "policy",
+        "title": "策略发布",
+        "subnet": "10.145.240.0/24",
+        "gw": "10.145.240.1"
+      },
+      {
+        "name": "ops",
+        "role": "ops",
+        "title": "基础运维与DNS区",
+        "subnet": "10.145.193.0/24",
+        "gw": "10.145.193.1"
+      },
+      {
+        "name": "custtr",
+        "role": "custtr",
+        "title": "核心与托管互联段",
+        "subnet": "10.145.81.0/24",
+        "gw": "10.145.81.1"
+      },
+      {
+        "name": "office",
+        "role": "office",
+        "title": "内网办公合规区",
+        "subnet": "10.145.106.0/24",
+        "gw": "10.145.106.1"
+      },
+      {
+        "name": "vault",
+        "role": "vault",
+        "title": "核心清算托管区",
+        "subnet": "10.145.145.0/24",
+        "gw": "10.145.145.1"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "app01",
+        "zone": "app",
+        "kind": "app",
+        "title": "客户交易开户及研报门户",
+        "ip": "10.145.23.51",
+        "component": "u-haisheng-app",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 1.5
+      },
+      {
+        "id": "archive01",
+        "zone": "archive",
+        "kind": "app",
+        "title": "开户材料、研究与清算档案",
+        "ip": "10.145.206.31",
+        "component": "u-haisheng-archive",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 1.5
+      },
+      {
+        "id": "dns01",
+        "zone": "ops",
+        "kind": "infra",
+        "title": "内部双域权威解析",
+        "ip": "10.145.193.71",
+        "component": "u-haisheng-dns",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "edge01",
+        "zone": "dmz",
+        "kind": "app",
+        "title": "机构接入与委托签名门户",
+        "ip": "10.145.224.51",
+        "component": "u-haisheng-edge",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "ledgerdb01",
+        "zone": "ledger",
+        "kind": "app",
+        "title": "证券资金持仓及清算总账",
+        "ip": "10.145.21.81",
+        "component": "u-haisheng-ledgerdb",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 2
+      },
+      {
+        "id": "market01",
+        "zone": "market",
+        "kind": "app",
+        "title": "实时行情与盘前风控缓存",
+        "ip": "10.145.170.31",
+        "component": "u-haisheng-market",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 1.5
+      },
+      {
+        "id": "mid01",
+        "zone": "mid",
+        "kind": "app",
+        "title": "交易撮合及清结算",
+        "ip": "10.145.141.81",
+        "component": "u-haisheng-mid",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 1.5
+      },
+      {
+        "id": "oa01",
+        "zone": "office",
+        "kind": "app",
+        "title": "合规审批及清算核验",
+        "ip": "10.145.106.81",
+        "component": "u-haisheng-oa",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 1.5
+      },
+      {
+        "id": "policy01",
+        "zone": "policy",
+        "kind": "app",
+        "title": "风控策略版本与发布审核",
+        "ip": "10.145.240.61",
+        "component": "u-haisheng-policy",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 2
+      },
+      {
+        "id": "vault01",
+        "zone": "vault",
+        "kind": "app",
+        "title": "独立资金托管回执",
+        "ip": "10.145.145.101",
+        "component": "u-haisheng-vault",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 1.5
+      }
+    ],
+    "devices": [
+      {
+        "id": "isp01",
+        "title": "运营商接入路由器",
+        "zones": [
+          "inet"
+        ],
+        "ip": "198.51.100.2",
+        "upstream": true
+      },
+      {
+        "id": "fw-edge",
+        "title": "边界防火墙",
+        "zones": [
+          "inet",
+          "dmz",
+          "transit"
+        ],
+        "ip": "10.145.114.2",
+        "nat": true
+      },
+      {
+        "id": "fw-core",
+        "title": "核心内网防火墙",
+        "zones": [
+          "transit",
+          "app",
+          "market",
+          "mid",
+          "ledger",
+          "archive",
+          "policy",
+          "ops",
+          "custtr"
+        ],
+        "ip": "",
+        "core": true
+      },
+      {
+        "id": "fw-cust",
+        "title": "合规与资金托管防火墙",
+        "zones": [
+          "custtr",
+          "office",
+          "vault"
+        ],
+        "ip": "10.145.81.2"
+      }
+    ],
+    "links": [
+      {
+        "from": "app01",
+        "to": "archive01",
+        "slot": "",
+        "type": "document-storage",
+        "ports": [
+          "tcp/8091"
+        ],
+        "cross": true
+      },
+      {
+        "from": "app01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "app01",
+        "to": "ledgerdb01",
+        "slot": "",
+        "type": "ledger-sql",
+        "ports": [
+          "tcp/5432"
+        ],
+        "cross": true
+      },
+      {
+        "from": "app01",
+        "to": "market01",
+        "slot": "",
+        "type": "market-quotes",
+        "ports": [
+          "tcp/8082"
+        ],
+        "cross": true
+      },
+      {
+        "from": "app01",
+        "to": "mid01",
+        "slot": "",
+        "type": "order-clearing",
+        "ports": [
+          "tcp/9001"
+        ],
+        "cross": true
+      },
+      {
+        "from": "app01",
+        "to": "policy01",
+        "slot": "",
+        "type": "risk-policy",
+        "ports": [
+          "tcp/8092"
+        ],
+        "cross": true
+      },
+      {
+        "from": "archive01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "archive01",
+        "to": "ledgerdb01",
+        "slot": "",
+        "type": "ledger-sql",
+        "ports": [
+          "tcp/5432"
+        ],
+        "cross": true
+      },
+      {
+        "from": "edge01",
+        "to": "app01",
+        "slot": "",
+        "type": "edge-proxy",
+        "ports": [
+          "tcp/8080"
+        ],
+        "cross": true
+      },
+      {
+        "from": "edge01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ledgerdb01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "market01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mid01",
+        "to": "archive01",
+        "slot": "",
+        "type": "document-storage",
+        "ports": [
+          "tcp/8091"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mid01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mid01",
+        "to": "ledgerdb01",
+        "slot": "",
+        "type": "ledger-sql",
+        "ports": [
+          "tcp/5432"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mid01",
+        "to": "market01",
+        "slot": "",
+        "type": "market-quotes",
+        "ports": [
+          "tcp/8082"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mid01",
+        "to": "oa01",
+        "slot": "",
+        "type": "compliance-review",
+        "ports": [
+          "tcp/9003"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mid01",
+        "to": "policy01",
+        "slot": "",
+        "type": "risk-policy",
+        "ports": [
+          "tcp/8092"
+        ],
+        "cross": true
+      },
+      {
+        "from": "oa01",
+        "to": "archive01",
+        "slot": "",
+        "type": "document-storage",
+        "ports": [
+          "tcp/8091"
+        ],
+        "cross": true
+      },
+      {
+        "from": "oa01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "oa01",
+        "to": "ledgerdb01",
+        "slot": "",
+        "type": "ledger-sql",
+        "ports": [
+          "tcp/5432"
+        ],
+        "cross": true
+      },
+      {
+        "from": "oa01",
+        "to": "vault01",
+        "slot": "",
+        "type": "custody-receipt",
+        "ports": [
+          "tcp/9004"
+        ],
+        "cross": true
+      },
+      {
+        "from": "policy01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "vault01",
+        "to": "archive01",
+        "slot": "",
+        "type": "document-storage",
+        "ports": [
+          "tcp/8091"
+        ],
+        "cross": true
+      },
+      {
+        "from": "vault01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "vault01",
+        "to": "ledgerdb01",
+        "slot": "",
+        "type": "ledger-sql",
+        "ports": [
+          "tcp/5432"
+        ],
+        "cross": true
+      }
+    ],
+    "policy": [
+      {
+        "from": "inet",
+        "to": [
+          "dmz"
+        ],
+        "ports": [
+          "tcp/80",
+          "tcp/443"
+        ]
+      },
+      {
+        "from": "dmz",
+        "to": [
+          "app"
+        ],
+        "ports": [
+          "tcp/8080"
+        ]
+      },
+      {
+        "from": "app",
+        "to": [
+          "market"
+        ],
+        "ports": [
+          "tcp/8082"
+        ]
+      },
+      {
+        "from": "app",
+        "to": [
+          "policy"
+        ],
+        "ports": [
+          "tcp/8092"
+        ]
+      },
+      {
+        "from": "app",
+        "to": [
+          "archive"
+        ],
+        "ports": [
+          "tcp/8091"
+        ]
+      },
+      {
+        "from": "app",
+        "to": [
+          "ledger"
+        ],
+        "ports": [
+          "tcp/5432"
+        ]
+      },
+      {
+        "from": "app",
+        "to": [
+          "mid"
+        ],
+        "ports": [
+          "tcp/9001"
+        ]
+      },
+      {
+        "from": "mid",
+        "to": [
+          "market"
+        ],
+        "ports": [
+          "tcp/8082"
+        ]
+      },
+      {
+        "from": "mid",
+        "to": [
+          "policy"
+        ],
+        "ports": [
+          "tcp/8092"
+        ]
+      },
+      {
+        "from": "mid",
+        "to": [
+          "ledger"
+        ],
+        "ports": [
+          "tcp/5432"
+        ]
+      },
+      {
+        "from": "mid",
+        "to": [
+          "archive"
+        ],
+        "ports": [
+          "tcp/8091"
+        ]
+      },
+      {
+        "from": "mid",
+        "to": [
+          "office"
+        ],
+        "ports": [
+          "tcp/9003"
+        ]
+      },
+      {
+        "from": "office",
+        "to": [
+          "vault"
+        ],
+        "ports": [
+          "tcp/9004"
+        ]
+      },
+      {
+        "from": "office",
+        "to": [
+          "archive"
+        ],
+        "ports": [
+          "tcp/8091"
+        ]
+      },
+      {
+        "from": "office",
+        "to": [
+          "ledger"
+        ],
+        "ports": [
+          "tcp/5432"
+        ]
+      },
+      {
+        "from": "vault",
+        "to": [
+          "ledger"
+        ],
+        "ports": [
+          "tcp/5432"
+        ]
+      },
+      {
+        "from": "vault",
+        "to": [
+          "archive"
+        ],
+        "ports": [
+          "tcp/8091"
+        ]
+      },
+      {
+        "from": "archive",
+        "to": [
+          "ledger"
+        ],
+        "ports": [
+          "tcp/5432"
+        ]
+      },
+      {
+        "from": "dmz",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "market",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "ledger",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "archive",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "policy",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "app",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "mid",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "office",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "vault",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      }
+    ],
+    "published": [
+      {
+        "fqdn": "portal.haisheng.example",
+        "public_ip": "198.51.100.127",
+        "member": "edge01",
+        "ports": [
+          "tcp/80",
+          "tcp/443"
+        ]
+      }
+    ],
+    "faults": []
+  },
+  "version": "x696dc38096-g3.u9"
+}

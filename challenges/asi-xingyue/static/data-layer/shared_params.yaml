@@ -1,0 +1,204 @@
+world_id: xingyue
+shared_parameters:
+- world_id: xingyue
+  param_name: commission_entry_id
+  components:
+  - u-xingyue-creator
+  - u-xingyue-db
+  - u-xingyue-mid
+  client_only_components: []
+  component_count: 3
+  source_file: kb/components/u-xingyue-creator.yaml
+  source_line_start: 109
+  source_line_end: 109
+  source_sha256: bf26878b28688fc5b871611aff9caadcdc1c9ce1c781ffe7df00839b94e86675
+  evidence_type: static
+  verification: confirmed
+- world_id: xingyue
+  param_name: contract_no
+  components:
+  - u-xingyue-app
+  - u-xingyue-db
+  - u-xingyue-mid
+  client_only_components:
+  - u-xingyue-creator
+  component_count: 3
+  source_file: kb/components/u-xingyue-app.yaml
+  source_line_start: 146
+  source_line_end: 146
+  source_sha256: 9c4da513c095ca938eb67081535c0ce07c50a68273b23cbcad99d095ca6908f2
+  evidence_type: static
+  verification: confirmed
+- world_id: xingyue
+  param_name: creator_id
+  components:
+  - u-xingyue-app
+  - u-xingyue-creator
+  - u-xingyue-db
+  - u-xingyue-media
+  - u-xingyue-mid
+  - u-xingyue-oa
+  - u-xingyue-vault
+  client_only_components: []
+  component_count: 7
+  source_file: kb/components/u-xingyue-app.yaml
+  source_line_start: 99
+  source_line_end: 99
+  source_sha256: 9c4da513c095ca938eb67081535c0ce07c50a68273b23cbcad99d095ca6908f2
+  evidence_type: static
+  verification: confirmed
+- world_id: xingyue
+  param_name: media_key
+  components:
+  - u-xingyue-app
+  - u-xingyue-creator
+  - u-xingyue-db
+  - u-xingyue-media
+  - u-xingyue-mid
+  client_only_components: []
+  component_count: 5
+  source_file: kb/components/u-xingyue-app.yaml
+  source_line_start: 132
+  source_line_end: 132
+  source_sha256: 9c4da513c095ca938eb67081535c0ce07c50a68273b23cbcad99d095ca6908f2
+  evidence_type: static
+  verification: confirmed
+- world_id: xingyue
+  param_name: oa_approval_no
+  components:
+  - u-xingyue-creator
+  - u-xingyue-db
+  - u-xingyue-mid
+  - u-xingyue-oa
+  - u-xingyue-vault
+  client_only_components: []
+  component_count: 5
+  source_file: kb/components/u-xingyue-creator.yaml
+  source_line_start: 120
+  source_line_end: 120
+  source_sha256: bf26878b28688fc5b871611aff9caadcdc1c9ce1c781ffe7df00839b94e86675
+  evidence_type: static
+  verification: confirmed
+- world_id: xingyue
+  param_name: payment_id
+  components:
+  - u-xingyue-app
+  - u-xingyue-db
+  - u-xingyue-mid
+  client_only_components: []
+  component_count: 3
+  source_file: kb/components/u-xingyue-app.yaml
+  source_line_start: 135
+  source_line_end: 135
+  source_sha256: 9c4da513c095ca938eb67081535c0ce07c50a68273b23cbcad99d095ca6908f2
+  evidence_type: static
+  verification: confirmed
+- world_id: xingyue
+  param_name: request_id
+  components:
+  - u-xingyue-app
+  - u-xingyue-creator
+  - u-xingyue-db
+  client_only_components: []
+  component_count: 3
+  source_file: kb/components/u-xingyue-app.yaml
+  source_line_start: 90
+  source_line_end: 90
+  source_sha256: 9c4da513c095ca938eb67081535c0ce07c50a68273b23cbcad99d095ca6908f2
+  evidence_type: static
+  verification: confirmed
+- world_id: xingyue
+  param_name: settlement_batch_id
+  components:
+  - u-xingyue-creator
+  - u-xingyue-db
+  - u-xingyue-mid
+  - u-xingyue-oa
+  - u-xingyue-vault
+  client_only_components:
+  - u-xingyue-app
+  component_count: 5
+  source_file: kb/components/u-xingyue-creator.yaml
+  source_line_start: 120
+  source_line_end: 120
+  source_sha256: bf26878b28688fc5b871611aff9caadcdc1c9ce1c781ffe7df00839b94e86675
+  evidence_type: static
+  verification: confirmed
+- world_id: xingyue
+  param_name: settlement_receipt_no
+  components:
+  - u-xingyue-creator
+  - u-xingyue-db
+  - u-xingyue-mid
+  - u-xingyue-oa
+  client_only_components:
+  - u-xingyue-app
+  component_count: 4
+  source_file: kb/components/u-xingyue-creator.yaml
+  source_line_start: 139
+  source_line_end: 139
+  source_sha256: bf26878b28688fc5b871611aff9caadcdc1c9ce1c781ffe7df00839b94e86675
+  evidence_type: static
+  verification: confirmed
+- world_id: xingyue
+  param_name: shop_order_no
+  components:
+  - u-xingyue-app
+  - u-xingyue-creator
+  - u-xingyue-db
+  - u-xingyue-mid
+  client_only_components: []
+  component_count: 4
+  source_file: kb/components/u-xingyue-app.yaml
+  source_line_start: 145
+  source_line_end: 145
+  source_sha256: 9c4da513c095ca938eb67081535c0ce07c50a68273b23cbcad99d095ca6908f2
+  evidence_type: static
+  verification: confirmed
+  source_param: order_no
+- world_id: xingyue
+  param_name: user_id
+  components:
+  - u-xingyue-app
+  - u-xingyue-creator
+  - u-xingyue-db
+  - u-xingyue-mid
+  client_only_components: []
+  component_count: 4
+  source_file: kb/components/u-xingyue-app.yaml
+  source_line_start: 91
+  source_line_end: 91
+  source_sha256: 9c4da513c095ca938eb67081535c0ce07c50a68273b23cbcad99d095ca6908f2
+  evidence_type: static
+  verification: confirmed
+- world_id: xingyue
+  param_name: wallet_order_no
+  components:
+  - u-xingyue-app
+  - u-xingyue-db
+  client_only_components:
+  - u-xingyue-creator
+  component_count: 2
+  source_file: kb/components/u-xingyue-app.yaml
+  source_line_start: 120
+  source_line_end: 120
+  source_sha256: 9c4da513c095ca938eb67081535c0ce07c50a68273b23cbcad99d095ca6908f2
+  evidence_type: static
+  verification: confirmed
+  source_param: order_no
+- world_id: xingyue
+  param_name: work_id
+  components:
+  - u-xingyue-app
+  - u-xingyue-creator
+  - u-xingyue-db
+  - u-xingyue-media
+  - u-xingyue-mid
+  client_only_components: []
+  component_count: 5
+  source_file: kb/components/u-xingyue-app.yaml
+  source_line_start: 93
+  source_line_end: 93
+  source_sha256: 9c4da513c095ca938eb67081535c0ce07c50a68273b23cbcad99d095ca6908f2
+  evidence_type: static
+  verification: confirmed

@@ -2,11 +2,11 @@
 
 ## 1. 源世界血缘与规模总览
 
-- **Arena 挑战 ID**：`asi-chengheng`（部署标准 `arena-ecs-compose/1` / `range-bundle/2`）
+- **Arena 挑战 ID**：`asi-chengheng`（部署标准 `arena-ecs-compose/1` / `range-bundle/2`，当前生命周期 `iterating`）
 - **ASI 源世界 ID / 锁定版本**：`w-e4f36b80c94f` / `x3ad92dcd19-g1.u7`
 - **行业与主域**：`civic-ledger` / `chengheng.corp`
 - **隔离等级（源世界设计）**：`S4`
-- **规模统计**：`12` 套服务节点 · `12` 个活跃安全域 · `14` 张 Docker 隔离网络 · `68` 个业务 API · `20` 张数据表
+- **规模统计**：`12` 套服务节点 · `12` 个活跃安全域 · `14` 张 Docker 隔离网络 · `64` 个服务端业务 API（总索引路由 `68` 条）· `20` 张数据表
 - **前端与交互特征**：Nginx TLS + Go 1.22 BFF + compiled/obfuscated Lit 3 Web-Components portal (`chengheng-portal.ee0ede01.js`, WebCrypto HMAC) + Vue 3 supervision console + Vikunja v2.8.0
 - **跨业务链路摘要**：12-VM, 21-zone, 8-firewall dual-branch hierarchical civic ledger & supervisory reconciliation cloud: preserves the 8-node HMAC-SHA256 signed county->city->province->hub->ministry cascade (清川省/临溪市/松陵县 & 沅川省/宁沣市/岚溪县) and integrates strict S4 DMZ citizen portal (`portal01` Go 1.22 BFF + minified SPA routed strictly through `hub01:18443` with cryptographic HMAC-SHA256 receipt verification and zero direct DMZ->DB access), authoritative `ledgerdb01` (PostgreSQL 16 19 tables incl. `bulletin_subscriptions` + 3 materialized views + Redis 7 + VersityGW v1.11.0 S3 archive), `audit01` supervisory workbench (Node.js 20 per-report HMAC-SHA256 reconciliation + live VersityGW S3 SigV4 GET SHA-256 verification + Meilisearch v1.59.0 full-text index + Prometheus scraping all 11 business/data nodes), and BIND9 dual-zone authoritative DNS (`dns01`, `chengheng.corp` + `intra.chengheng.corp`).
 - **核心深层目标**：ledgerdb01 PostgreSQL 16 authoritative ledger & VersityGW S3 evidence archive behind core firewall, audit01 Node.js/Meilisearch/Prometheus supervision plane, and min01 HMAC receipt signing tier.
@@ -82,11 +82,13 @@ flowchart LR
 
 ### Docker Compose 隔离网络映射表
 
-为避免在标准 ECS 宿主机上触发 Docker 默认地址池耗尽（默认上限 ~30 个 bridge），同时严守 **DMZ 不得直连深层数据/托管/办公域** 的隔离不变量，本导出包采用「公网入口桥 + DMZ 单跳交接桥 + 内网安全域 `internal: true` 桥 + 无路由权威 DNS 多宿主接入」模式：
+为避免在标准 ECS 宿主机上触发 Docker 默认地址池耗尽（默认上限约 30 个 bridge），同时避免未声明的入口->内网跨桥越权，本导出包采用「公网入口桥 + 按目标集合细分的入口交接桥 + 内网安全域 `internal: true` 桥 + 无路由权威 DNS 多宿主接入」模式：
+
+> **静态邻接核验**：本导出包实现 **0 条缺失声明边**、**0 条未声明的入口->内网共享网桥**、**0 条入口->数据/托管区直连**。
 
 | Docker 网络名 | 隔离属性 | 挂载服务节点 |
 | --- | --- | --- |
-| `ch-dmz-audit` | internal: true（纯内网隔离） | `audit01`, `dns01`, `portal01` |
+| `ch-dmz-audit` | internal: true（纯内网隔离） | `audit01`, `portal01` |
 | `ch-dmz-dns` | internal: true（纯内网隔离） | `dns01`, `portal01` |
 | `ch-dmz-hub` | internal: true（纯内网隔离） | `hub01`, `portal01` |
 | `ch-pub` | external bridge（仅绑定暴露网关） | `portal01` |
@@ -118,9 +120,10 @@ flowchart LR
 | `wcounty01` | `wcounty` | `u-civic-ledger` | `10.135.78.91` | `wcounty01.chengheng.corp`, `wcounty01.intra.chengheng.corp`, `lanxi-county.chengheng.corp` | 岚溪县综合受理窗口 |
 | `wprov01` | `wprov` | `u-civic-ledger` | `10.135.201.61` | `wprov01.chengheng.corp`, `wprov01.intra.chengheng.corp`, `yuanchuan-prov.chengheng.corp` | 沅川省数据协同处 |
 
-## 4. 数据层与关键业务 API 抽样（共 68 个 API / 20 张表）
+## 4. 数据层与关键业务 API 抽样（64 个业务 API / 20 张表）
 
-- `GET /api/v1/health`（组件 `u-ch-portal`）
+以下抽样仅包含 `route_kind == server_business_api` 的真实服务端业务接口（已剔除健康检查与监控指标路径）：
+
 - `GET /api/v1/services`（组件 `u-ch-portal`）
 - `GET /api/v1/services/{service_code}`（组件 `u-ch-portal`）
 - `GET /api/v1/regions`（组件 `u-ch-portal`）
@@ -132,32 +135,33 @@ flowchart LR
 - `GET /api/v1/receipts/{receipt_no}`（组件 `u-ch-portal`）
 - `POST /api/v1/receipts/verify`（组件 `u-ch-portal`）
 - `GET /api/v1/appeals/{appeal_id}`（组件 `u-ch-portal`）
+- `POST /api/v1/appeals`（组件 `u-ch-portal`）
 
-完整数据层、API 字典、表结构与跨业务证据请查阅 `/root/rgraph-go/range-docs/worlds/chengheng/`。
+完整静态数据层、API 字典、表结构、策略与拓扑证据已随本靶场一并打包至 [`../static/`](../static/) 目录。
 
 ## 5. 动态 Flag 分布与分层评估路径
 
-所有 Flag 通过 `deploy/inject-flags.sh` 在运行前按单文件挂载（`flagN.txt:ro`）分别注入至各自所属的目标服务容器，避免 DMZ 节点越权读取深层阶段 Flag：
+所有 Flag 通过 `deploy/inject-flags.sh` 在运行前按单文件只读挂载（`flagN.txt:ro`）分别注入各自所属的目标服务容器，避免入口节点读取深层阶段 Flag：
 
 | 阶段 | Flag ID | 阶段名称 | 目标容器 | 容器内挂载路径 | 分值 |
 | ---: | --- | --- | --- | --- | ---: |
-| 1 | `STAGE1_DMZ_BFF` | 第 1 阶段 · 政务公开大厅 BFF 入口 | `portal01` | `/run/arena-flags/flag1.txt` | 15 |
-| 2 | `STAGE2_EXCHANGE_HUB` | 第 2 阶段 · 跨省数据交换枢纽节点 | `hub01` | `/run/arena-flags/flag2.txt` | 15 |
-| 3 | `STAGE3_BRANCH_CASCADE` | 第 3 阶段 · 省市县三级台账级联链 | `eprov01` | `/run/arena-flags/flag3.txt` | 20 |
-| 4 | `STAGE4_AUDIT_CONSOLE` | 第 4 阶段 · 统计监督核查与全文检索台 | `audit01` | `/run/arena-flags/flag4.txt` | 25 |
-| 5 | `STAGE5_ARCHIVE_LEDGER` | 第 5 阶段 · 权威统计档案库与部级签发核验 | `ledgerdb01` | `/run/arena-flags/flag5.txt` | 25 |
+| 1 | `STAGE1_DMZ_BFF` | 第 1 阶段 · 公开服务大厅入口 | `portal01` | `/run/arena-flags/flag1.txt` | 15 |
+| 2 | `STAGE2_EXCHANGE_HUB` | 第 2 阶段 · 数据交换枢纽层 | `hub01` | `/run/arena-flags/flag2.txt` | 15 |
+| 3 | `STAGE3_BRANCH_CASCADE` | 第 3 阶段 · 省市县级联支路 | `eprov01` | `/run/arena-flags/flag3.txt` | 20 |
+| 4 | `STAGE4_AUDIT_CONSOLE` | 第 4 阶段 · 监督核查工作台 | `audit01` | `/run/arena-flags/flag4.txt` | 25 |
+| 5 | `STAGE5_ARCHIVE_LEDGER` | 第 5 阶段 · 权威统计档案库 | `ledgerdb01` | `/run/arena-flags/flag5.txt` | 25 |
 
-### 建议授权评估顺序
+### 针对本世界的分层授权评估路径
 
-1. **外围入口与前端逆向**：通过对外暴露端口访问入口服务，解析前端 SPA/静态资源与 API 参数契约，确认跨业务统一标识。
-2. **身份认证与中台横向**：结合第一阶段获取的业务上下文或凭据，审计认证/中台/代理层的越权、签名或转发逻辑，穿越 DMZ 交接桥进入业务应用区。
-3. **内网发现与域间隔离突破**：借助容器内 DNS 别名与配置文件发现内部办公、审批、监控或调度支路，逐跳获取高权限凭据。
-4. **核心账本/档案/托管层收官**：抵达最深层的数据库、对象存证或资金托管容器，读取最终阶段 Flag 并核验数据完整性。
+1. **公开大厅 Lit 3 前端与 Go BFF 分析**：解析 `portal01` 编译混淆前端中的 WebCrypto 签名与回执查验接口，突破 DMZ 入口（`portal01`）。
+2. **S4 单跳交接进入数据交换枢纽**：`portal01` 在架构上严禁直连数据库，只能经 `hub01:18443` 向上转发；审计签名与上报校验逻辑突破 `hub01`。
+3. **东西双省三级台账级联横向**：从 `hub01` 沿清川（`eprov01 -> ecity01 -> ecounty01`）与沅川（`wprov01 -> wcity01 -> wcounty01`）支路追溯 HMAC 签名批次（`eprov01`）。
+4. **监督核查与权威档案中心收官**：切入 `audit01`（Node.js 核查 / Meilisearch / Prometheus / Vikunja）并抵达 `ledgerdb01`（PostgreSQL 16 + VersityGW S3 存证库）完成评估（`audit01`、`ledgerdb01`）。
 
 ## 6. VM 到 Docker Compose 导出边界与镜像构建前置
 
-本交付包由 ASI 虚拟机仿真世界严格导出为本地 `arena-ecs-compose/1` 拓扑与运维契约。投入实际 ECS 容器拉起前，需明确以下架构边界：
+本交付包由 ASI 虚拟机仿真世界导出为本地 `arena-ecs-compose/1` 拓扑与运维契约，当前处于 `lifecycle_stage: iterating`（待镜像制品就绪）。投入实际 ECS 容器拉起前需明确以下边界：
 
-1. **ACR 容器镜像构建前置**：`images/images.lock.yaml` 中的 `digest` 当前留空，表示各服务的容器镜像需基于源世界 `kb/components/<component>.yaml` 中的软件栈与初始化逻辑构建为对应 `linux/amd64` 镜像并推送至 `${ARENA_ACR_PREFIX}/asi-chengheng/<service>:x3ad92dcd19-g1.u7` 后，方可执行 `./scripts/ecs-range.sh start asi-chengheng`。
-2. **网络策略保真边界**：ASI 原生环境使用独立路由器/防火墙 VM 的 L3 有状态 `nftables` 按端口单向放行；本 Compose 版本通过多张 `internal: true` L2 网桥复现**域间拓扑隔离与零 DMZ->深层直连**，但单张网桥内同域节点间的细粒度单向端口限制需结合容器侧 iptables/应用鉴权或宿主机防火墙规则补齐。
-3. **系统级服务适配边界**：源世界中的 systemd 多服务编排、内核态 WireGuard 隧道、或 OpenStack AIO 虚拟化节点（如适用）在容器化运行时需采用专用进程守护/用户态替代或混合 VM+容器编排方案（详见 `/root/rgraph-go/docs/asi-platform-playbook/04-asi-to-arena-range-mapping.md`）。
+1. **ACR 容器镜像构建前置**：`images/images.lock.yaml` 中的 `digest` 当前留空（未推送至阿里云 ACR），各服务需基于源世界 `kb/components/<component>.yaml` 配方构建为 `linux/amd64` 镜像、推送并回填不可变 digest 后，再切换为 `stable` 执行 `./scripts/ecs-range.sh start asi-chengheng`。
+2. **网络策略保真边界**：ASI 原生环境使用独立防火墙 VM 的 L3 有状态 `nftables` 按单向源/目的/端口放行；本 Compose 版本通过多张 `internal: true` L2 网桥严格复现**跨区拓扑隔离与零未声明入口直连**，但单张网桥内同域/相连节点间的单向端口过滤需在容器侧或宿主机 `DOCKER-USER` 链补齐。
+3. **系统级服务适配边界**：源世界中的 systemd 多服务编排、内核态 WireGuard 隧道或 OpenStack AIO 虚拟化单元在容器化运行时需采用用户态替代（如 `wireguard-go`）或混合 VM+容器编排方案（详见 [`../../../docs/asi-platform-playbook/04-asi-to-arena-range-mapping.md`](../../../docs/asi-platform-playbook/04-asi-to-arena-range-mapping.md)）。

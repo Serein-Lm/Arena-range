@@ -1,5 +1,5 @@
 # Standardized Arena ECS Docker Compose (asi-yunqing)
-# Exported from ASI World w-8b8e4d986fd8 @ x2602cecf42-g1.u18 (25 services, 26 isolated networks)
+# Exported from ASI World w-8b8e4d986fd8 @ x2602cecf42-g1.u18 (25 services, 25 isolated networks)
 services:
   billing01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/billing01:x2602cecf42-g1.u18
@@ -17,16 +17,20 @@ services:
       UPSTREAM_DATASETS01: datasets01:80
       UPSTREAM_MODELS01: models01:80
       UPSTREAM_SSO01: sso01:80
-      ARENA_FLAG_STAGE5_BILLING_LEDGER: ${ARENA_FLAG_STAGE5_BILLING_LEDGER:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE5_BILLING_LEDGER: ${ARENA_FLAG_STAGE5_BILLING_LEDGER:-}
     networks:
-      yq-dmz-biz:
+      yq-dmz-biz-1:
         aliases: &id001
         - billing.yunqing.internal
         - billing.yunqing.corp
         - billing01.yunqing.corp
-      yq-e-biz-hub:
+      yq-dmz-biz-2:
+        aliases: *id001
+      yq-dmz-biz-3:
         aliases: *id001
       yq-z-biz:
+        aliases: *id001
+      yq-z-hub:
         aliases: *id001
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag5.txt:/run/arena-flags/flag5.txt:ro
@@ -50,16 +54,18 @@ services:
       UPSTREAM_MODELS01: models01:80
       UPSTREAM_SSO01: sso01:80
     networks:
-      yq-dmz-ai:
+      yq-dmz-ai-1:
         aliases: &id002
         - chat.yunqing.internal
         - chat.yunqing.corp
         - chat01.yunqing.corp
-      yq-e-ai-hub:
+      yq-dmz-ai-2:
         aliases: *id002
       yq-z-ai:
         aliases: *id002
       yq-z-biz:
+        aliases: *id002
+      yq-z-hub:
         aliases: *id002
       yq-z-runtime:
         aliases: *id002
@@ -80,7 +86,7 @@ services:
       UPSTREAM_NS01: ns01:53
       UPSTREAM_SSO01: sso01:80
     networks:
-      yq-dmz-biz:
+      yq-dmz-biz-3:
         aliases: &id003
         - community.yunqing.internal
         - comm.yunqing.corp
@@ -106,18 +112,12 @@ services:
       UPSTREAM_SSO01: sso01:80
       UPSTREAM_STORAGE01: storage01:80
     networks:
-      yq-dmz-hub:
+      yq-dmz-hub-1:
         aliases: &id004
         - datasets.yunqing.internal
         - datasets.yunqing.corp
         - datasets01.yunqing.corp
-      yq-e-ai-hub:
-        aliases: *id004
-      yq-e-biz-hub:
-        aliases: *id004
-      yq-e-ops-hub:
-        aliases: *id004
-      yq-e-runtime-hub:
+      yq-dmz-hub-2:
         aliases: *id004
       yq-z-data:
         aliases: *id004
@@ -138,7 +138,7 @@ services:
       ASI_ORIG_IP: 10.111.151.13
       UPSTREAM_SSO01: sso01:80
     networks:
-      yq-dmz-biz:
+      yq-dmz-biz-3:
         aliases: &id005
         - docs.yunqing.internal
         - docs.yunqing.corp
@@ -165,14 +165,16 @@ services:
       UPSTREAM_SKILLS01: skills01:80
       UPSTREAM_SSO01: sso01:80
     networks:
-      yq-dmz-runtime:
+      yq-dmz-runtime-2:
         aliases: &id006
         - flow.yunqing.internal
         - flow.yunqing.corp
         - flow01.yunqing.corp
-      yq-e-runtime-hub:
+      yq-dmz-runtime-3:
         aliases: *id006
       yq-z-biz:
+        aliases: *id006
+      yq-z-hub:
         aliases: *id006
       yq-z-runtime:
         aliases: *id006
@@ -195,10 +197,6 @@ services:
         - idp.yunqing.internal
         - idp.yunqing.corp
         - idp01.yunqing.corp
-      yq-e-biz-auth:
-        aliases: *id007
-      yq-e-ops-auth:
-        aliases: *id007
       yq-z-auth:
         aliases: *id007
   infer01:
@@ -219,25 +217,23 @@ services:
       UPSTREAM_SSO01: sso01:80
       UPSTREAM_STORAGE01: storage01:80
     networks:
-      yq-dmz-ai:
+      yq-dmz-ai-2:
         aliases: &id008
         - inference.yunqing.internal
         - infer.yunqing.corp
         - inference.yunqing.corp
         - infer01.yunqing.corp
-      yq-dmz-biz:
+      yq-dmz-biz-1:
         aliases: *id008
-      yq-dmz-data:
+      yq-dmz-data-1:
         aliases: *id008
       yq-dmz-dns:
         aliases: *id008
       yq-dmz-ops:
         aliases: *id008
-      yq-dmz-runtime:
+      yq-dmz-runtime-2:
         aliases: *id008
       yq-pub: {}
-      yq-z-ai:
-        aliases: *id008
     ports:
     - 0.0.0.0:19514:80
   jobs01:
@@ -258,18 +254,16 @@ services:
       UPSTREAM_SSO01: sso01:80
       UPSTREAM_STORAGE01: storage01:80
     networks:
-      yq-dmz-ai:
+      yq-dmz-ai-2:
         aliases: &id009
         - jobs.yunqing.internal
         - jobs.yunqing.corp
         - jobs01.yunqing.corp
-      yq-e-ai-hub:
-        aliases: *id009
-      yq-e-ops-ai:
-        aliases: *id009
       yq-z-ai:
         aliases: *id009
       yq-z-data:
+        aliases: *id009
+      yq-z-hub:
         aliases: *id009
   models01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/models01:x2602cecf42-g1.u18
@@ -290,24 +284,22 @@ services:
       UPSTREAM_STORAGE01: storage01:80
       UPSTREAM_WEBHOOK01: webhook01:80
     networks:
-      yq-dmz-ai:
+      yq-dmz-ai-1:
         aliases: &id010
         - models.yunqing.internal
         - models.yunqing.corp
         - models01.yunqing.corp
-      yq-dmz-biz:
+      yq-dmz-biz-2:
         aliases: *id010
-      yq-dmz-data:
+      yq-dmz-data-2:
         aliases: *id010
       yq-dmz-dns:
         aliases: *id010
       yq-dmz-ops:
         aliases: *id010
-      yq-dmz-runtime:
+      yq-dmz-runtime-2:
         aliases: *id010
       yq-pub: {}
-      yq-z-hub:
-        aliases: *id010
     ports:
     - 0.0.0.0:19513:80
   notebook01:
@@ -329,14 +321,16 @@ services:
       UPSTREAM_MODELS01: models01:80
       UPSTREAM_SSO01: sso01:80
     networks:
-      yq-dmz-runtime:
+      yq-dmz-runtime-2:
         aliases: &id011
         - notebook.yunqing.internal
         - notebook.yunqing.corp
         - notebook01.yunqing.corp
-      yq-e-runtime-hub:
+      yq-dmz-runtime-3:
         aliases: *id011
       yq-z-biz:
+        aliases: *id011
+      yq-z-hub:
         aliases: *id011
       yq-z-runtime:
         aliases: *id011
@@ -356,12 +350,12 @@ services:
       UPSTREAM_IDP01: idp01:80
       UPSTREAM_SSO01: sso01:80
     networks:
-      yq-dmz-biz:
+      yq-dmz-biz-3:
         aliases: &id012
         - notify.yunqing.internal
         - notify.yunqing.corp
         - notify01.yunqing.corp
-      yq-e-biz-auth:
+      yq-z-auth:
         aliases: *id012
       yq-z-biz:
         aliases: *id012
@@ -433,21 +427,21 @@ services:
       UPSTREAM_FLOW01: flow01:80
       UPSTREAM_IDP01: idp01:80
       UPSTREAM_INFER01: infer01:80
-      ARENA_FLAG_STAGE6_CORP_INTERNAL: ${ARENA_FLAG_STAGE6_CORP_INTERNAL:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE6_CORP_INTERNAL: ${ARENA_FLAG_STAGE6_CORP_INTERNAL:-}
     networks:
       yq-dmz-ops:
         aliases: &id014
         - ops.yunqing.corp
         - ops01.yunqing.corp
-      yq-e-ops-ai:
+      yq-z-ai:
         aliases: *id014
-      yq-e-ops-auth:
-        aliases: *id014
-      yq-e-ops-hub:
+      yq-z-auth:
         aliases: *id014
       yq-z-biz:
         aliases: *id014
       yq-z-data:
+        aliases: *id014
+      yq-z-hub:
         aliases: *id014
       yq-z-office:
         aliases: *id014
@@ -475,7 +469,7 @@ services:
       UPSTREAM_NS01: ns01:53
       UPSTREAM_SPACES01: spaces01:80
       UPSTREAM_SSO01: sso01:80
-      ARENA_FLAG_STAGE1_COMMUNITY_ENTRY: ${ARENA_FLAG_STAGE1_COMMUNITY_ENTRY:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE1_COMMUNITY_ENTRY: ${ARENA_FLAG_STAGE1_COMMUNITY_ENTRY:-}
     networks:
       yq-dmz-dns:
         aliases: &id015
@@ -483,13 +477,13 @@ services:
         - www.yunqing.corp
         - portal.yunqing.corp
         - portal01.yunqing.corp
-      yq-dmz-hub:
+      yq-dmz-hub-1:
         aliases: *id015
       yq-dmz-office:
         aliases: *id015
       yq-dmz-ops:
         aliases: *id015
-      yq-dmz-runtime:
+      yq-dmz-runtime-1:
         aliases: *id015
       yq-pub: {}
     ports:
@@ -515,20 +509,18 @@ services:
       UPSTREAM_STORAGE01: storage01:80
       UPSTREAM_WEBHOOK01: webhook01:80
     networks:
-      yq-dmz-ai:
+      yq-dmz-ai-2:
         aliases: &id016
         - rank.yunqing.internal
         - rank.yunqing.corp
         - rank01.yunqing.corp
-      yq-e-ai-hub:
-        aliases: *id016
-      yq-e-ops-ai:
-        aliases: *id016
       yq-z-ai:
         aliases: *id016
       yq-z-biz:
         aliases: *id016
       yq-z-data:
+        aliases: *id016
+      yq-z-hub:
         aliases: *id016
   search01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/search01:x2602cecf42-g1.u18
@@ -552,16 +544,16 @@ services:
       UPSTREAM_SPACES01: spaces01:80
       UPSTREAM_SSO01: sso01:80
     networks:
-      yq-dmz-data:
+      yq-dmz-data-2:
         aliases: &id017
         - search.yunqing.internal
         - search.yunqing.corp
         - search01.yunqing.corp
-      yq-e-data-hub:
-        aliases: *id017
       yq-z-biz:
         aliases: *id017
       yq-z-data:
+        aliases: *id017
+      yq-z-hub:
         aliases: *id017
       yq-z-runtime:
         aliases: *id017
@@ -580,7 +572,7 @@ services:
       ASI_ORIG_IP: 10.111.43.83
       UPSTREAM_SSO01: sso01:80
     networks:
-      yq-dmz-runtime:
+      yq-dmz-runtime-3:
         aliases: &id018
         - share.yunqing.internal
         - share.yunqing.corp
@@ -602,17 +594,11 @@ services:
       ASI_ORIG_IP: 10.111.133.23
       UPSTREAM_SSO01: sso01:80
     networks:
-      yq-dmz-hub:
+      yq-dmz-hub-2:
         aliases: &id019
         - skills.yunqing.internal
         - skills.yunqing.corp
         - skills01.yunqing.corp
-      yq-e-data-hub:
-        aliases: *id019
-      yq-e-ops-hub:
-        aliases: *id019
-      yq-e-runtime-hub:
-        aliases: *id019
       yq-z-hub:
         aliases: *id019
   spaces01:
@@ -635,16 +621,20 @@ services:
       UPSTREAM_NS01: ns01:53
       UPSTREAM_SSO01: sso01:80
       UPSTREAM_WEBHOOK01: webhook01:80
-      ARENA_FLAG_STAGE3_SPACES_RUNTIME: ${ARENA_FLAG_STAGE3_SPACES_RUNTIME:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE3_SPACES_RUNTIME: ${ARENA_FLAG_STAGE3_SPACES_RUNTIME:-}
     networks:
-      yq-dmz-runtime:
+      yq-dmz-runtime-1:
         aliases: &id020
         - spaces.yunqing.internal
         - spaces.yunqing.corp
         - spaces01.yunqing.corp
-      yq-e-runtime-hub:
+      yq-dmz-runtime-2:
+        aliases: *id020
+      yq-dmz-runtime-3:
         aliases: *id020
       yq-z-biz:
+        aliases: *id020
+      yq-z-hub:
         aliases: *id020
       yq-z-runtime:
         aliases: *id020
@@ -671,32 +661,30 @@ services:
       UPSTREAM_FLOW01: flow01:80
       UPSTREAM_IDP01: idp01:80
       UPSTREAM_INFER01: infer01:80
-      ARENA_FLAG_STAGE2_OIDC_IDENTITY: ${ARENA_FLAG_STAGE2_OIDC_IDENTITY:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE2_OIDC_IDENTITY: ${ARENA_FLAG_STAGE2_OIDC_IDENTITY:-}
     networks:
-      yq-dmz-ai:
+      yq-dmz-ai-2:
         aliases: &id021
         - sso.yunqing.internal
         - sso.yunqing.corp
         - sso01.yunqing.corp
       yq-dmz-auth:
         aliases: *id021
-      yq-dmz-biz:
+      yq-dmz-biz-3:
         aliases: *id021
-      yq-dmz-data:
+      yq-dmz-data-2:
         aliases: *id021
       yq-dmz-dns:
         aliases: *id021
-      yq-dmz-hub:
+      yq-dmz-hub-2:
         aliases: *id021
       yq-dmz-office:
         aliases: *id021
       yq-dmz-ops:
         aliases: *id021
-      yq-dmz-runtime:
+      yq-dmz-runtime-3:
         aliases: *id021
       yq-pub: {}
-      yq-z-auth:
-        aliases: *id021
     ports:
     - 0.0.0.0:19512:80
     volumes:
@@ -716,13 +704,15 @@ services:
       ASI_ORIG_IP: 10.111.161.42
       UPSTREAM_NS01: ns01:53
       UPSTREAM_SSO01: sso01:80
-      ARENA_FLAG_STAGE4_MODEL_STORAGE: ${ARENA_FLAG_STAGE4_MODEL_STORAGE:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE4_MODEL_STORAGE: ${ARENA_FLAG_STAGE4_MODEL_STORAGE:-}
     networks:
-      yq-dmz-data:
+      yq-dmz-data-1:
         aliases: &id022
         - storage.yunqing.internal
         - storage.yunqing.corp
         - storage01.yunqing.corp
+      yq-dmz-data-2:
+        aliases: *id022
       yq-z-data:
         aliases: *id022
     volumes:
@@ -743,11 +733,13 @@ services:
       UPSTREAM_SEARCH01: search01:80
       UPSTREAM_SSO01: sso01:80
     networks:
-      yq-dmz-biz:
+      yq-dmz-biz-2:
         aliases: &id023
         - webhook.yunqing.internal
         - webhook.yunqing.corp
         - webhook01.yunqing.corp
+      yq-dmz-biz-3:
+        aliases: *id023
       yq-z-biz:
         aliases: *id023
   wiki01:
@@ -773,22 +765,37 @@ services:
       yq-z-office:
         aliases: *id024
 networks:
-  yq-dmz-ai:
+  yq-dmz-ai-1:
+    driver: bridge
+    internal: true
+  yq-dmz-ai-2:
     driver: bridge
     internal: true
   yq-dmz-auth:
     driver: bridge
     internal: true
-  yq-dmz-biz:
+  yq-dmz-biz-1:
     driver: bridge
     internal: true
-  yq-dmz-data:
+  yq-dmz-biz-2:
+    driver: bridge
+    internal: true
+  yq-dmz-biz-3:
+    driver: bridge
+    internal: true
+  yq-dmz-data-1:
+    driver: bridge
+    internal: true
+  yq-dmz-data-2:
     driver: bridge
     internal: true
   yq-dmz-dns:
     driver: bridge
     internal: true
-  yq-dmz-hub:
+  yq-dmz-hub-1:
+    driver: bridge
+    internal: true
+  yq-dmz-hub-2:
     driver: bridge
     internal: true
   yq-dmz-office:
@@ -797,31 +804,13 @@ networks:
   yq-dmz-ops:
     driver: bridge
     internal: true
-  yq-dmz-runtime:
+  yq-dmz-runtime-1:
     driver: bridge
     internal: true
-  yq-e-ai-hub:
+  yq-dmz-runtime-2:
     driver: bridge
     internal: true
-  yq-e-biz-auth:
-    driver: bridge
-    internal: true
-  yq-e-biz-hub:
-    driver: bridge
-    internal: true
-  yq-e-data-hub:
-    driver: bridge
-    internal: true
-  yq-e-ops-ai:
-    driver: bridge
-    internal: true
-  yq-e-ops-auth:
-    driver: bridge
-    internal: true
-  yq-e-ops-hub:
-    driver: bridge
-    internal: true
-  yq-e-runtime-hub:
+  yq-dmz-runtime-3:
     driver: bridge
     internal: true
   yq-pub:

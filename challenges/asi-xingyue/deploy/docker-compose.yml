@@ -18,7 +18,7 @@ services:
       UPSTREAM_DNS01: dns01:53
       UPSTREAM_MEDIA01: media01:8090
       UPSTREAM_MID01: mid01:7001
-      ARENA_FLAG_STAGE1_SOCIAL_SHOP: ${ARENA_FLAG_STAGE1_SOCIAL_SHOP:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE1_SOCIAL_SHOP: ${ARENA_FLAG_STAGE1_SOCIAL_SHOP:-}
     networks:
       xy-dmz-app:
         aliases: &id001
@@ -96,14 +96,10 @@ services:
       ASI_DOMAIN: xingyue.corp
       ASI_ORIG_IP: 10.134.194.81
     networks:
-      xy-dmz-app:
+      xy-dmz-dns:
         aliases: &id003
         - dns01.int.xingyue.corp
         - dns01.xingyue.corp
-      xy-dmz-creator:
-        aliases: *id003
-      xy-dmz-dns:
-        aliases: *id003
       xy-z-data:
         aliases: *id003
       xy-z-media:
@@ -141,6 +137,8 @@ services:
         - social.xingyue.corp
         - social.int.xingyue.corp
         - shop.xingyue.corp
+        - shop.int.xingyue.corp
+        - creator.xingyue.corp
       xy-dmz-creator:
         aliases: *id004
       xy-dmz-dns:
@@ -163,7 +161,7 @@ services:
       ASI_DOMAIN: xingyue.corp
       ASI_ORIG_IP: 10.134.162.81
       UPSTREAM_DNS01: dns01:53
-      ARENA_FLAG_STAGE2_CREATOR_MEDIA: ${ARENA_FLAG_STAGE2_CREATOR_MEDIA:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE2_CREATOR_MEDIA: ${ARENA_FLAG_STAGE2_CREATOR_MEDIA:-}
     networks:
       xy-z-media:
         aliases:
@@ -190,7 +188,7 @@ services:
       UPSTREAM_DNS01: dns01:53
       UPSTREAM_OA01: oa01:7003
       UPSTREAM_VAULT01: vault01:7004
-      ARENA_FLAG_STAGE3_OMS_COMMISSION: ${ARENA_FLAG_STAGE3_OMS_COMMISSION:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE3_OMS_COMMISSION: ${ARENA_FLAG_STAGE3_OMS_COMMISSION:-}
     networks:
       xy-z-data:
         aliases: &id005
@@ -222,7 +220,7 @@ services:
       UPSTREAM_DB01: db01:5432
       UPSTREAM_DNS01: dns01:53
       UPSTREAM_VAULT01: vault01:7004
-      ARENA_FLAG_STAGE4_OPS_APPROVAL: ${ARENA_FLAG_STAGE4_OPS_APPROVAL:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE4_OPS_APPROVAL: ${ARENA_FLAG_STAGE4_OPS_APPROVAL:-}
     networks:
       xy-z-data:
         aliases: &id006
@@ -251,7 +249,7 @@ services:
       ASI_ORIG_IP: 10.134.217.61
       UPSTREAM_DB01: db01:5432
       UPSTREAM_DNS01: dns01:53
-      ARENA_FLAG_STAGE5_LEDGER_VAULT: ${ARENA_FLAG_STAGE5_LEDGER_VAULT:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE5_LEDGER_VAULT: ${ARENA_FLAG_STAGE5_LEDGER_VAULT:-}
     networks:
       xy-z-data:
         aliases: &id007

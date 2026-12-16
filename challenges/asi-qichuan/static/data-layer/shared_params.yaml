@@ -1,0 +1,78 @@
+world_id: qichuan
+shared_parameters:
+- world_id: qichuan
+  param_name: case_id
+  components:
+  - u-qgov-eiadesk
+  - u-qgov-eiapub
+  - u-qgov-exchange
+  - u-qgov-intake
+  - u-qgov-jobdesk
+  - u-qgov-jobpub
+  - u-qgov-portal
+  - u-qgov-records
+  - u-qicloud-federation
+  client_only_components: []
+  component_count: 9
+  source_file: kb/components/u-qgov-eiadesk.yaml
+  source_line_start: 396
+  source_line_end: 396
+  source_sha256: 05c23552603dfddd0b9d3c88a0bb6aee440bab867809002f592a384a06671f35
+  evidence_type: static
+  verification: confirmed
+- world_id: qichuan
+  param_name: region_code
+  components:
+  - u-qgov-exchange
+  - u-qgov-intake
+  - u-qgov-portal
+  - u-qgov-records
+  client_only_components: []
+  component_count: 4
+  source_file: kb/components/u-qgov-exchange.yaml
+  source_line_start: 94
+  source_line_end: 94
+  source_sha256: 5e738afa2ed0e873933f0d14aca414b6718ee24d4281861d037dee8159065ee1
+  evidence_type: static
+  verification: confirmed
+- world_id: qichuan
+  param_name: request_id
+  components:
+  - u-qgov-exchange
+  - u-qgov-intake
+  - u-qgov-portal
+  client_only_components: []
+  component_count: 3
+  source_file: kb/components/u-qgov-exchange.yaml
+  source_line_start: 96
+  source_line_end: 96
+  source_sha256: 5e738afa2ed0e873933f0d14aca414b6718ee24d4281861d037dee8159065ee1
+  evidence_type: static
+  verification: confirmed
+- world_id: qichuan
+  param_name: service_code
+  components:
+  - u-qgov-exchange
+  - u-qgov-intake
+  - u-qgov-records
+  client_only_components: []
+  component_count: 3
+  source_file: kb/components/u-qgov-exchange.yaml
+  source_line_start: 94
+  source_line_end: 94
+  source_sha256: 5e738afa2ed0e873933f0d14aca414b6718ee24d4281861d037dee8159065ee1
+  evidence_type: static
+  verification: confirmed
+- world_id: qichuan
+  param_name: user_id
+  components:
+  - u-qgov-intake
+  - u-qgov-records
+  client_only_components: []
+  component_count: 2
+  source_file: kb/components/u-qgov-intake.yaml
+  source_line_start: 157
+  source_line_end: 157
+  source_sha256: 379d72fadd2344b9bfcadb7c408bd62c2830c806180dcd67535e307139ca0f2a
+  evidence_type: static
+  verification: confirmed

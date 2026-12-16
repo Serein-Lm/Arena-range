@@ -1,0 +1,71 @@
+# Dependencies & Component SHA-256 Lock — xinglan (2026-12-16T09:17:00Z)
+component	u-xl-apigw	kb/components/u-xl-apigw.yaml	sha256:64f2a05e84e1ad9d36ca4fa75045f0aef93e62be6c2396a241add12b665191cb
+component	u-xl-b2bgw	kb/components/u-xl-b2bgw.yaml	sha256:160a95ccda091c75cd125a46ae8e84cd223023ccd214f6c18ed740d2005ef5cd
+component	u-xl-bastion	kb/components/u-xl-bastion.yaml	sha256:c4790e43eba6123beee10f6bd70fe65aeb12069befaf6932d7d20051c1743365
+component	u-xl-cdn	kb/components/u-xl-cdn.yaml	sha256:387b4ccceefbdd337e7b7213af53924777961b8f97fbbda2616278b174f1cb82
+component	u-xl-cloudapp	kb/components/u-xl-cloudapp.yaml	sha256:d5b13e932032baeb96ef2632df7cd48f33180c5688c203b7399354a17892c97a
+component	u-xl-cloudctl	kb/components/u-xl-cloudctl.yaml	sha256:71db233d235e0ef624b368279237d8a9637b401765d5b32655ac7294efbe4665
+component	u-xl-cloudgw	kb/components/u-xl-cloudgw.yaml	sha256:12b268a30ad8483663e2b2fd29da0feac9bb135b6eab62e46542899f6bbb704b
+component	u-xl-cloudmq	kb/components/u-xl-cloudmq.yaml	sha256:1d00676682a320e10af80515dc21725fdb3dd382e9d52282f6c64ce3a87f6749
+component	u-xl-dns	kb/components/u-xl-dns.yaml	sha256:53978a1a7e92399604fc931026ed2148b8557c38fc2cabf19d7f19606809622f
+component	u-xl-drdb	kb/components/u-xl-drdb.yaml	sha256:7920b7923d6239cc14b8806d9be6a6a0e117c23ccf84d2298b750ee47518d34f
+component	u-xl-hqoa	kb/components/u-xl-hqoa.yaml	sha256:2cce5ac35e5274fcae164f59370c2b27b69bc6339d39251b40cd574c2c2740e8
+component	u-xl-kiosk	kb/components/u-xl-kiosk.yaml	sha256:8c3bc41c8f278b5d9bdc2a7477c2db3cf8a377e7cd95f1dcdf46d58b128a551c
+component	u-xl-logigw	kb/components/u-xl-logigw.yaml	sha256:5d9e9afa5d1869a8268be1b5b1bd4578a3b1ce12f99139cb3f63864171897a4f
+component	u-xl-mailgw	kb/components/u-xl-mailgw.yaml	sha256:356826636b6bddf0b6ae714963234440ba675e1003c7d03fdc915f011cf41613
+component	u-xl-mon	kb/components/u-xl-mon.yaml	sha256:7772cc1bae0258564ab8e17f2724bc1abadf07d2db2155bf8d13443affc1fab1
+component	u-xl-oms	kb/components/u-xl-oms.yaml	sha256:324ffb12a3603d1afdfabe9c202e01c2376b6efc99ccc0324ca68b4c8d4e28a8
+component	u-xl-partner	kb/components/u-xl-partner.yaml	sha256:f4c217cafe4a64f07b3175b226f1260f0774e65a4c77baf51cbf52b52273c9f6
+component	u-xl-pos	kb/components/u-xl-pos.yaml	sha256:2e971d50b86fcbb389d85efb6e77a28784621e94488fa0419edf0099b45f721e
+component	u-xl-rdcdb	kb/components/u-xl-rdcdb.yaml	sha256:b6067daeb98aca14e1b5b4e73b3a2b25edaa055327fa98387e3ebfcf7f778f71
+component	u-xl-tradedb	kb/components/u-xl-tradedb.yaml	sha256:ab443fc82585b1178f2538c440c599f37c365913aff87cd82f3dc357d9d5a13e
+component	u-xl-waf	kb/components/u-xl-waf.yaml	sha256:a0c67ecb79915ce868a1d91bbf41c06b3fbfc40ea909ec4d105d843c8f693c31
+component	u-xl-wcs	kb/components/u-xl-wcs.yaml	sha256:f7774df02a6fdff73fbde57fe4386852a5604a4e1356eaa8dc09d95a5a877d6b
+component	u-xlepay	kb/components/u-xlepay.yaml	sha256:0562d6859d4aaa47d6af7a3606af26a5bf9c8b5195b7492f457b949406709aaa
+component	u-xlerp	kb/components/u-xlerp.yaml	sha256:ce0e4b5a099cdeee8c3fa95aefb102ae081075763253e122687a094ee0f4cb48
+component	u-xlmall	kb/components/u-xlmall.yaml	sha256:6ebf4d33b96b0a4a1df3e8d4f5c5f07498a32e8a42c4cb0a1e843eb795946690
+component	u-xlwms	kb/components/u-xlwms.yaml	sha256:342e8711f78e192bd4a0c1faa6f8e6afe6c0a8ae59a8dc1613382d352149f74f
+oss	HAProxy	apt/pkg	u-xl-apigw	L3
+oss	Nginx	apt/pkg	u-xl-b2bgw	L3
+oss	Nginx	apt/pkg	u-xl-bastion	L3
+oss	Nginx	apt/pkg	u-xl-cdn	L3
+oss	RabbitMQ	apt/pkg	u-xl-cloudapp	L2
+oss	Nginx	apt/pkg	u-xl-cloudgw	L3
+oss	RabbitMQ	apt/pkg	u-xl-cloudmq	L3
+oss	BIND9	apt/pkg	u-xl-dns	L3
+oss	PostgreSQL	apt/pkg	u-xl-drdb	L3
+oss	MySQL	apt/pkg	u-xl-drdb	L3
+oss	Samba/OpenLDAP	apt/pkg	u-xl-hqoa	L3
+oss	Nginx	apt/pkg	u-xl-logigw	L3
+oss	Nginx	apt/pkg	u-xl-mailgw	L3
+oss	Postfix	apt/pkg	u-xl-mailgw	L2
+oss	Prometheus	apt/pkg	u-xl-mon	L3
+oss	MySQL	apt/pkg	u-xl-oms	L3
+oss	Redis	apt/pkg	u-xl-oms	L2
+oss	RabbitMQ	apt/pkg	u-xl-oms	L2
+oss	MySQL	apt/pkg	u-xl-rdcdb	L4
+oss	Redis	apt/pkg	u-xl-rdcdb	L2
+oss	MySQL	apt/pkg	u-xl-tradedb	L4
+oss	Redis	apt/pkg	u-xl-tradedb	L2
+oss	Nginx	apt/pkg	u-xl-waf	L3
+oss	Redis	apt/pkg	u-xl-wcs	L2
+oss	epay-go	apt/pkg	u-xlepay	L4
+oss	PostgreSQL	16	u-xlepay	L4
+oss	MySQL	apt/pkg	u-xlepay	L3
+oss	Redis	7.2	u-xlepay	L2
+oss	Nginx	1.27	u-xlepay	L3
+oss	jianzao-erp-community	apt/pkg	u-xlerp	L4
+oss	MySQL	8.0	u-xlerp	L3
+oss	Redis	7.2	u-xlerp	L2
+oss	Nginx	1.27	u-xlerp	L3
+oss	macrozheng/mall	apt/pkg	u-xlmall	L4
+oss	MySQL	5.7	u-xlmall	L3
+oss	Redis	7.2	u-xlmall	L2
+oss	RabbitMQ	3.13	u-xlmall	L3
+oss	Nginx	1.27	u-xlmall	L3
+oss	wms-ruoyi	apt/pkg	u-xlwms	L4
+oss	Prometheus Node Exporter	apt/pkg	u-xlwms	L2
+oss	MySQL	apt/pkg	u-xlwms	L3
+oss	Redis	apt/pkg	u-xlwms	L2
+oss	RabbitMQ	apt/pkg	u-xlwms	L2
+oss	Nginx	apt/pkg	u-xlwms	L3

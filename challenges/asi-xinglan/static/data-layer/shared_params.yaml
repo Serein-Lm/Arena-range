@@ -1,0 +1,74 @@
+world_id: xinglan
+shared_parameters:
+- world_id: xinglan
+  param_name: member_id
+  components:
+  - u-xl-oms
+  - u-xl-pos
+  - u-xl-tradedb
+  - u-xlmall
+  client_only_components: []
+  component_count: 4
+  source_file: kb/components/u-xl-oms.yaml
+  source_line_start: 188
+  source_line_end: 188
+  source_sha256: 324ffb12a3603d1afdfabe9c202e01c2376b6efc99ccc0324ca68b4c8d4e28a8
+  evidence_type: static
+  verification: confirmed
+- world_id: xinglan
+  param_name: order_no
+  components:
+  - u-xl-b2bgw
+  - u-xl-cloudapp
+  - u-xl-kiosk
+  - u-xl-logigw
+  - u-xl-oms
+  - u-xl-partner
+  - u-xl-pos
+  - u-xl-rdcdb
+  - u-xl-tradedb
+  - u-xl-wcs
+  - u-xlepay
+  - u-xlwms
+  client_only_components: []
+  component_count: 12
+  source_file: kb/components/u-xl-b2bgw.yaml
+  source_line_start: 415
+  source_line_end: 415
+  source_sha256: 160a95ccda091c75cd125a46ae8e84cd223023ccd214f6c18ed740d2005ef5cd
+  evidence_type: static
+  verification: confirmed
+- world_id: xinglan
+  param_name: receipt_no
+  components:
+  - u-xl-b2bgw
+  - u-xl-oms
+  - u-xl-pos
+  - u-xl-tradedb
+  client_only_components: []
+  component_count: 4
+  source_file: kb/components/u-xl-b2bgw.yaml
+  source_line_start: 415
+  source_line_end: 415
+  source_sha256: 160a95ccda091c75cd125a46ae8e84cd223023ccd214f6c18ed740d2005ef5cd
+  evidence_type: static
+  verification: confirmed
+- world_id: xinglan
+  param_name: waybill_no
+  components:
+  - u-xl-cloudapp
+  - u-xl-kiosk
+  - u-xl-logigw
+  - u-xl-oms
+  - u-xl-rdcdb
+  - u-xl-tradedb
+  - u-xl-wcs
+  - u-xlwms
+  client_only_components: []
+  component_count: 8
+  source_file: kb/components/u-xl-cloudapp.yaml
+  source_line_start: 157
+  source_line_end: 157
+  source_sha256: d5b13e932032baeb96ef2632df7cd48f33180c5688c203b7399354a17892c97a
+  evidence_type: static
+  verification: confirmed

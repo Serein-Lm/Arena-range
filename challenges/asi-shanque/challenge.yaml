@@ -3,7 +3,7 @@ id: asi-shanque
 version: x6ea6820ed2-g2.u12
 basic:
   title: 山雀生活社区平台
-  story: 山雀生活社区平台仿真环境（主域 shanque.corp），按 12 个业务与安全域纵深隔离（14 套服务）。对外入口包括 https://<靶场IP>:19531/（edge01）、https://<靶场IP>:19532/（shop01）、https://<靶场IP>:19533/（ads01）。从边界门户开展全链路授权黑盒评估，逐步突破跨业务鉴权与域间隔离，深入核心数据与托管区获取全部
+  story: 山雀生活社区平台仿真环境（主域 shanque.corp），按 12 个活跃业务与安全域纵深隔离（14 套服务）。对外入口包括 https://<靶场IP>:19531/（edge01）、https://<靶场IP>:19532/（shop01）、https://<靶场IP>:19533/（ads01）。从边界门户开展全链路授权黑盒评估，逐步突破跨业务鉴权与域间隔离，深入核心数据与托管区获取全部
     5 枚阶段 Flag。
   category: comprehensive
   flag_count: 5
@@ -63,7 +63,7 @@ basic:
       entry: false
     - id: dns01
       label: dns01 (企业权威名称服务)
-      role: infra
+      role: service
       zone: names
       ip_hint: svc:dns01
       ports: []
@@ -151,122 +151,152 @@ basic:
     - from: ads01
       to: edge01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: ads01
       to: pg01
       protocol: tcp
+      port: 5432
       label: tcp/5432
     - from: ads01
       to: shop01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: core01
       to: east01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: edge01
       to: east01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: edge01
       to: west01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: edit01
       to: ads01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: edit01
       to: core01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: edit01
       to: edge01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: edit01
       to: shop01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: partner01
       to: ads01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: partner01
       to: core01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: partner01
       to: edge01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: partner01
       to: shop01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: review01
       to: ads01
       protocol: tcp
-      label: tcp/8443
+      port: 8443
+      label: tcp/8443,tcp/443
     - from: review01
       to: core01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: review01
       to: edge01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: review01
       to: shop01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: shop01
       to: edge01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: shop01
       to: pg01
       protocol: tcp
+      port: 5432
       label: tcp/5432
     - from: visitor01
       to: ads01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: visitor01
       to: edge01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: visitor01
       to: shop01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: west01
       to: east01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: vpneast01
       to: tunnel01
       protocol: udp
+      port: 51820
       label: udp/51820
     - from: east01
       to: vpneast01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: core01
       to: tunnel01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: east01
       to: dns01
       protocol: udp
+      port: 53
       label: udp/53
     - from: core01
       to: dns01
       protocol: udp
+      port: 53
       label: udp/53
     - from: shop01
       to: dns01
       protocol: udp
+      port: 53
       label: udp/53
   hints:
   - id: hint-l1
@@ -285,7 +315,6 @@ basic:
     cost_points: 15
     content: 私有云核心协作节点与商业数据库位于深层隔离区，仅允许受控通道访问。
   briefing_file: docs/briefing.md
-  writeup_file: docs/writeup.md
   tags:
   - 多链
   - 红蓝内网演练
@@ -350,7 +379,7 @@ scoring:
   time_limit_sec: 14400
   flags:
   - id: STAGE1_COMMUNITY_EDGE
-    title: 第 1 阶段 · 社区公有云内容站突破
+    title: 第 1 阶段 · 社区内容主站层
     points: 15
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE1_COMMUNITY_EDGE
@@ -358,7 +387,7 @@ scoring:
     target_path: /run/arena-flags/flag1.txt
     weight: 0.15
   - id: STAGE2_SHOP_ESCROW
-    title: 第 2 阶段 · 市集担保交易与推广系统
+    title: 第 2 阶段 · 市集担保交易层
     points: 15
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE2_SHOP_ESCROW
@@ -366,7 +395,7 @@ scoring:
     target_path: /run/arena-flags/flag2.txt
     weight: 0.15
   - id: STAGE3_OFFICE_REVIEW
-    title: 第 3 阶段 · 跨城内容审核与编辑办公席
+    title: 第 3 阶段 · 办公审核协作区
     points: 20
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE3_OFFICE_REVIEW
@@ -374,7 +403,7 @@ scoring:
     target_path: /run/arena-flags/flag3.txt
     weight: 0.2
   - id: STAGE4_PRIVATE_TUNNEL
-    title: 第 4 阶段 · 混合云加密隧道与私有云核心
+    title: 第 4 阶段 · 私有云核心协作区
     points: 25
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE4_PRIVATE_TUNNEL
@@ -382,7 +411,7 @@ scoring:
     target_path: /run/arena-flags/flag4.txt
     weight: 0.25
   - id: STAGE5_COMMERCIAL_PG
-    title: 第 5 阶段 · 商业交易权威数据库集群
+    title: 第 5 阶段 · 商业交易数据专网
     points: 25
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE5_COMMERCIAL_PG
@@ -417,4 +446,4 @@ acr:
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/vpneast01:x6ea6820ed2-g2.u12
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/west01:x6ea6820ed2-g2.u12
   immutable_digest_required: false
-lifecycle_stage: stable
+lifecycle_stage: iterating

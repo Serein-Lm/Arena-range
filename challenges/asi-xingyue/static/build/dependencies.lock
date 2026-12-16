@@ -1,0 +1,23 @@
+# Dependencies & Component SHA-256 Lock — xingyue (2026-12-16T09:17:00Z)
+component	u-xingyue-app	kb/components/u-xingyue-app.yaml	sha256:9c4da513c095ca938eb67081535c0ce07c50a68273b23cbcad99d095ca6908f2
+component	u-xingyue-creator	kb/components/u-xingyue-creator.yaml	sha256:bf26878b28688fc5b871611aff9caadcdc1c9ce1c781ffe7df00839b94e86675
+component	u-xingyue-db	kb/components/u-xingyue-db.yaml	sha256:f8fd7aee369696798633e8539f558d32ad42821e8328f9306bb2fb9eefdf9d57
+component	u-xingyue-dns	kb/components/u-xingyue-dns.yaml	sha256:ca82b45ad7284bb88909a541a27842887beae3c887951a76895c09daaa4c387b
+component	u-xingyue-edge	kb/components/u-xingyue-edge.yaml	sha256:7ec064da9dfefc361d6595fcfc1429e67efd6726491c7b7bc5006b497f56b1f0
+component	u-xingyue-media	kb/components/u-xingyue-media.yaml	sha256:82621b4a4e0da3d79dda0832930b1b12f008894f07f5cfdaab8544a90cc2588e
+component	u-xingyue-mid	kb/components/u-xingyue-mid.yaml	sha256:a6d56270dc15844c9ad3d4063f86cd1881a0bc541b3e9c47f5194b9d6a602e98
+component	u-xingyue-oa	kb/components/u-xingyue-oa.yaml	sha256:9d7e44f1a89c4e1032e7313d692964d5395f33af39d73bde33bc3ddf62f6bbe6
+component	u-xingyue-vault	kb/components/u-xingyue-vault.yaml	sha256:3be622a38cd4fcb60f6eead60defca8c80e7256218eaa552abdda43dc28315b1
+oss	PostgreSQL	apt/pkg	u-xingyue-app	L3
+oss	Redis	apt/pkg	u-xingyue-app	L2
+oss	PostgreSQL	apt/pkg	u-xingyue-creator	L3
+oss	Redis	apt/pkg	u-xingyue-creator	L2
+oss	PostgreSQL	16	u-xingyue-db	L4
+oss	Redis	apt/pkg	u-xingyue-db	L2
+oss	BIND9	apt/pkg	u-xingyue-dns	L3
+oss	Nginx	apt/pkg	u-xingyue-edge	L3
+oss	Meilisearch	1.59.0	u-xingyue-media	L3
+oss	VersityGW	1.11.0	u-xingyue-media	L3
+oss	PostgreSQL	apt/pkg	u-xingyue-mid	L3
+oss	PostgreSQL	apt/pkg	u-xingyue-oa	L3
+oss	PostgreSQL	apt/pkg	u-xingyue-vault	L3

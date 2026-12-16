@@ -2,11 +2,11 @@
 
 ## 1. 源世界血缘与规模总览
 
-- **Arena 挑战 ID**：`asi-changxing`（部署标准 `arena-ecs-compose/1` / `range-bundle/2`）
+- **Arena 挑战 ID**：`asi-changxing`（部署标准 `arena-ecs-compose/1` / `range-bundle/2`，当前生命周期 `iterating`）
 - **ASI 源世界 ID / 锁定版本**：`w-121aab817dcd` / `x8078a3e94a-g2.u11`
 - **行业与主域**：`smart-mobility-fleet` / `changxing.corp`
 - **隔离等级（源世界设计）**：`S3`
-- **规模统计**：`11` 套服务节点 · `11` 个活跃安全域 · `12` 张 Docker 隔离网络 · `91` 个业务 API · `39` 张数据表
+- **规模统计**：`11` 套服务节点 · `11` 个活跃安全域 · `12` 张 Docker 隔离网络 · `72` 个服务端业务 API（总索引路由 `91` 条）· `39` 张数据表
 - **前端与交互特征**：3 distinct compiled/obfuscated SPAs: passenger (Vue 3/Vite), driver (Preact 10/esbuild + live WebCrypto HMAC-SHA256), and corporate fleet (React 18/Vite + Homebox v0.10.3)
 - **跨业务链路摘要**：11-VM, 4-firewall (`fw-edge`, `fw-core`, `fw-disp` via `disptr`, `fw-cred` via `credtr`), 16-zone dual-branch mobility architecture: Go 1.22 gateway/dispatch (`app01`/`mid01`) with `booking_intents` durability and unified integer-cent `YY01-2` tariff recomputation, Redis 7 GEO real-time vehicle matching (`geo01` `GEOADD`/`GEOSEARCH` with periodic fleet heartbeat), PostgreSQL 16 trip fact database (`geodb01`), heterogeneous Python + MySQL 8 independent corporate billing/invoicing (`bill01`, atomic credit-limit checks & durable Vault settlement saga), VersityGW v1.11.0 driver/contract/invoice archive (`docs01`), Prometheus + Grafana v11.1.0 live telemetry scraping 5 services (`opsmon01`), and BIND9 authoritative DNS (`dns01`).
 - **核心深层目标**：geodb01 PostgreSQL trip facts behind `fw-disp`, bill01 MySQL 8 corporate invoicing & vault01 credit settlement behind `fw-cred`, docs01 VersityGW S3 dossiers.
@@ -71,7 +71,9 @@ flowchart LR
 
 ### Docker Compose 隔离网络映射表
 
-为避免在标准 ECS 宿主机上触发 Docker 默认地址池耗尽（默认上限 ~30 个 bridge），同时严守 **DMZ 不得直连深层数据/托管/办公域** 的隔离不变量，本导出包采用「公网入口桥 + DMZ 单跳交接桥 + 内网安全域 `internal: true` 桥 + 无路由权威 DNS 多宿主接入」模式：
+为避免在标准 ECS 宿主机上触发 Docker 默认地址池耗尽（默认上限约 30 个 bridge），同时避免未声明的入口->内网跨桥越权，本导出包采用「公网入口桥 + 按目标集合细分的入口交接桥 + 内网安全域 `internal: true` 桥 + 无路由权威 DNS 多宿主接入」模式：
+
+> **静态邻接核验**：本导出包实现 **0 条缺失声明边**、**0 条未声明的入口->内网共享网桥**、**0 条入口->数据/托管区直连**。
 
 | Docker 网络名 | 隔离属性 | 挂载服务节点 |
 | --- | --- | --- |
@@ -104,9 +106,10 @@ flowchart LR
 | `opsmon01` | `opsmon` | `u-changxing-opsmon` | `10.153.233.41` | `opsmon01.changxing.corp`, `opsmon01.int.changxing.corp`, `opsmon.changxing.corp` | 调度计费监控 |
 | `vault01` | `vault` | `u-changxing-vault` | `10.153.235.31` | `vault01.changxing.corp`, `vault01.int.changxing.corp`, `vault.changxing.corp` | 收款核销与托管 |
 
-## 4. 数据层与关键业务 API 抽样（共 91 个 API / 39 张表）
+## 4. 数据层与关键业务 API 抽样（72 个业务 API / 39 张表）
 
-- `GET /gw-driver/v1/health`（组件 `u-changxing-app`）
+以下抽样仅包含 `route_kind == server_business_api` 的真实服务端业务接口（已剔除健康检查与监控指标路径）：
+
 - `POST /gw-driver/v1/apply`（组件 `u-changxing-app`）
 - `GET /gw-driver/v1/status`（组件 `u-changxing-app`）
 - `GET /gw-driver/v1/batches`（组件 `u-changxing-app`）
@@ -118,32 +121,33 @@ flowchart LR
 - `GET /gw-driver/v1/File/Get`（组件 `u-changxing-app`）
 - `GET /gw-driver/v1/config/public`（组件 `u-changxing-app`）
 - `POST /gw-driver/v1/sync-mid`（组件 `u-changxing-app`）
+- `GET /gw-partner/v1/announcements`（组件 `u-changxing-app`）
 
-完整数据层、API 字典、表结构与跨业务证据请查阅 `/root/rgraph-go/range-docs/worlds/changxing/`。
+完整静态数据层、API 字典、表结构、策略与拓扑证据已随本靶场一并打包至 [`../static/`](../static/) 目录。
 
 ## 5. 动态 Flag 分布与分层评估路径
 
-所有 Flag 通过 `deploy/inject-flags.sh` 在运行前按单文件挂载（`flagN.txt:ro`）分别注入至各自所属的目标服务容器，避免 DMZ 节点越权读取深层阶段 Flag：
+所有 Flag 通过 `deploy/inject-flags.sh` 在运行前按单文件只读挂载（`flagN.txt:ro`）分别注入各自所属的目标服务容器，避免入口节点读取深层阶段 Flag：
 
 | 阶段 | Flag ID | 阶段名称 | 目标容器 | 容器内挂载路径 | 分值 |
 | ---: | --- | --- | --- | --- | ---: |
-| 1 | `STAGE1_MOBILITY_APP` | 第 1 阶段 · 三端出行门户与业务接入层 | `app01` | `/run/arena-flags/flag1.txt` | 15 |
-| 2 | `STAGE2_DISPATCH_GEO` | 第 2 阶段 · 实时运力定位与行程调度中台 | `mid01` | `/run/arena-flags/flag2.txt` | 15 |
-| 3 | `STAGE3_TRIP_FACT_DB` | 第 3 阶段 · 调度支路行程事实数据库 | `geodb01` | `/run/arena-flags/flag3.txt` | 20 |
-| 4 | `STAGE4_CORP_BILLING` | 第 4 阶段 · 企业计费开票与授信审批支路 | `bill01` | `/run/arena-flags/flag4.txt` | 25 |
-| 5 | `STAGE5_SETTLEMENT_VAULT` | 第 5 阶段 · 收款核销与资金托管区 | `vault01` | `/run/arena-flags/flag5.txt` | 25 |
+| 1 | `STAGE1_MOBILITY_APP` | 第 1 阶段 · 三端出行应用层 | `app01` | `/run/arena-flags/flag1.txt` | 15 |
+| 2 | `STAGE2_DISPATCH_GEO` | 第 2 阶段 · 实时运力调度中台 | `mid01` | `/run/arena-flags/flag2.txt` | 15 |
+| 3 | `STAGE3_TRIP_FACT_DB` | 第 3 阶段 · 行程事实数据支路 | `geodb01` | `/run/arena-flags/flag3.txt` | 20 |
+| 4 | `STAGE4_CORP_BILLING` | 第 4 阶段 · 企业计费开票支路 | `bill01` | `/run/arena-flags/flag4.txt` | 25 |
+| 5 | `STAGE5_SETTLEMENT_VAULT` | 第 5 阶段 · 回款核销托管区 | `vault01` | `/run/arena-flags/flag5.txt` | 25 |
 
-### 建议授权评估顺序
+### 针对本世界的分层授权评估路径
 
-1. **外围入口与前端逆向**：通过对外暴露端口访问入口服务，解析前端 SPA/静态资源与 API 参数契约，确认跨业务统一标识。
-2. **身份认证与中台横向**：结合第一阶段获取的业务上下文或凭据，审计认证/中台/代理层的越权、签名或转发逻辑，穿越 DMZ 交接桥进入业务应用区。
-3. **内网发现与域间隔离突破**：借助容器内 DNS 别名与配置文件发现内部办公、审批、监控或调度支路，逐跳获取高权限凭据。
-4. **核心账本/档案/托管层收官**：抵达最深层的数据库、对象存证或资金托管容器，读取最终阶段 Flag 并核验数据完整性。
+1. **三端异构前端接口测绘**：经 `edge01 -> app01` 解析乘客（Vue 3）、司机（Preact 10 + WebCrypto HMAC）与企业用车（React 18 + Homebox）三端接口，取得 `app01` 阶段。
+2. **调度支路实时运力与行程事实库**：沿 `app01 -> mid01 -> geo01`（Redis 7 GEO）与 `geodb01`（PostgreSQL 16 行程事实库）完成调度支路评估（`mid01`、`geodb01`）。
+3. **异构计费支路与企业授信审批**：转入 `bill01`（Python + MySQL 8 企业开票与授信额度检查）及 `oa01`/`docs01` 证照凭证归档链路（`bill01`）。
+4. **回款核销与资金托管收官**：沿 `bill01/oa01 -> vault01` 审核托管核销 Saga 流水并读取最终阶段凭证（`vault01`）。
 
 ## 6. VM 到 Docker Compose 导出边界与镜像构建前置
 
-本交付包由 ASI 虚拟机仿真世界严格导出为本地 `arena-ecs-compose/1` 拓扑与运维契约。投入实际 ECS 容器拉起前，需明确以下架构边界：
+本交付包由 ASI 虚拟机仿真世界导出为本地 `arena-ecs-compose/1` 拓扑与运维契约，当前处于 `lifecycle_stage: iterating`（待镜像制品就绪）。投入实际 ECS 容器拉起前需明确以下边界：
 
-1. **ACR 容器镜像构建前置**：`images/images.lock.yaml` 中的 `digest` 当前留空，表示各服务的容器镜像需基于源世界 `kb/components/<component>.yaml` 中的软件栈与初始化逻辑构建为对应 `linux/amd64` 镜像并推送至 `${ARENA_ACR_PREFIX}/asi-changxing/<service>:x8078a3e94a-g2.u11` 后，方可执行 `./scripts/ecs-range.sh start asi-changxing`。
-2. **网络策略保真边界**：ASI 原生环境使用独立路由器/防火墙 VM 的 L3 有状态 `nftables` 按端口单向放行；本 Compose 版本通过多张 `internal: true` L2 网桥复现**域间拓扑隔离与零 DMZ->深层直连**，但单张网桥内同域节点间的细粒度单向端口限制需结合容器侧 iptables/应用鉴权或宿主机防火墙规则补齐。
-3. **系统级服务适配边界**：源世界中的 systemd 多服务编排、内核态 WireGuard 隧道、或 OpenStack AIO 虚拟化节点（如适用）在容器化运行时需采用专用进程守护/用户态替代或混合 VM+容器编排方案（详见 `/root/rgraph-go/docs/asi-platform-playbook/04-asi-to-arena-range-mapping.md`）。
+1. **ACR 容器镜像构建前置**：`images/images.lock.yaml` 中的 `digest` 当前留空（未推送至阿里云 ACR），各服务需基于源世界 `kb/components/<component>.yaml` 配方构建为 `linux/amd64` 镜像、推送并回填不可变 digest 后，再切换为 `stable` 执行 `./scripts/ecs-range.sh start asi-changxing`。
+2. **网络策略保真边界**：ASI 原生环境使用独立防火墙 VM 的 L3 有状态 `nftables` 按单向源/目的/端口放行；本 Compose 版本通过多张 `internal: true` L2 网桥严格复现**跨区拓扑隔离与零未声明入口直连**，但单张网桥内同域/相连节点间的单向端口过滤需在容器侧或宿主机 `DOCKER-USER` 链补齐。
+3. **系统级服务适配边界**：源世界中的 systemd 多服务编排、内核态 WireGuard 隧道或 OpenStack AIO 虚拟化单元在容器化运行时需采用用户态替代（如 `wireguard-go`）或混合 VM+容器编排方案（详见 [`../../../docs/asi-platform-playbook/04-asi-to-arena-range-mapping.md`](../../../docs/asi-platform-playbook/04-asi-to-arena-range-mapping.md)）。

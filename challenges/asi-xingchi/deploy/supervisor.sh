@@ -2,11 +2,13 @@
 # Unified ECS crash-recovery supervisor for asi-xingchi
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+EXPECTED_SERVICES=10
 while true; do
-  if ! docker compose --project-name "arena-asi-xingchi" -f "${SCRIPT_DIR}/docker-compose.yml" \
-    ps --status running --quiet | grep -q .; then
-    docker compose --project-name "arena-asi-xingchi" -f "${SCRIPT_DIR}/docker-compose.yml" \
-      up -d --no-build --pull never || true
+  RUNNING_COUNT="$(docker compose --project-name "arena-asi-xingchi" -f "${SCRIPT_DIR}/docker-compose.yml" \
+    ps --status running --quiet 2>/dev/null | wc -l | tr -d ' ')"
+  if [[ -z "${RUNNING_COUNT}" || "${RUNNING_COUNT}" -lt "${EXPECTED_SERVICES}" ]]; then
+    docker compose --project-name "arena-asi-xingchi" --env-file "${SCRIPT_DIR}/.runtime-flags.env" \
+      -f "${SCRIPT_DIR}/docker-compose.yml" up -d --no-build --pull never || true
   fi
   sleep 10
 done

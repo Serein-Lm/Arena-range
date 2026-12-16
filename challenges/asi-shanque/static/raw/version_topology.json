@@ -1,0 +1,1000 @@
+{
+  "topology": {
+    "zones": [
+      {
+        "name": "inet",
+        "role": "internet",
+        "title": "互联网",
+        "subnet": "198.51.100.0/24",
+        "gw": "198.51.100.2"
+      },
+      {
+        "name": "edge",
+        "role": "edge",
+        "title": "公众边缘接入区",
+        "subnet": "10.40.169.0/24",
+        "gw": "10.40.169.1"
+      },
+      {
+        "name": "east",
+        "role": "east",
+        "title": "澜海区公有云临澜地域",
+        "subnet": "10.40.188.0/24",
+        "gw": "10.40.188.1"
+      },
+      {
+        "name": "west",
+        "role": "west",
+        "title": "碧湾区公有云读副本站点",
+        "subnet": "10.40.13.0/24",
+        "gw": "10.40.13.1"
+      },
+      {
+        "name": "private",
+        "role": "private",
+        "title": "临澜自建私有云",
+        "subnet": "10.40.235.0/24",
+        "gw": "10.40.235.1"
+      },
+      {
+        "name": "names",
+        "role": "names",
+        "title": "企业基础服务区",
+        "subnet": "10.40.68.0/24",
+        "gw": "10.40.68.1"
+      },
+      {
+        "name": "revnet",
+        "role": "revnet",
+        "title": "临澜办公网",
+        "subnet": "10.40.108.0/24",
+        "gw": "10.40.108.1"
+      },
+      {
+        "name": "editnet",
+        "role": "editnet",
+        "title": "云原办公网",
+        "subnet": "10.40.76.0/24",
+        "gw": "10.40.76.1"
+      },
+      {
+        "name": "partnet",
+        "role": "partnet",
+        "title": "星川办公网",
+        "subnet": "10.40.167.0/24",
+        "gw": "10.40.167.1"
+      },
+      {
+        "name": "access",
+        "role": "access",
+        "title": "公众用户接入网",
+        "subnet": "10.40.247.0/24",
+        "gw": "10.40.247.1"
+      },
+      {
+        "name": "uplink",
+        "role": "uplink",
+        "title": "边缘出口至企业核心",
+        "subnet": "10.40.101.0/24",
+        "gw": "10.40.101.2"
+      },
+      {
+        "name": "eastlink",
+        "role": "eastlink",
+        "title": "临澜公有云互联",
+        "subnet": "10.40.226.0/24",
+        "gw": "10.40.226.1"
+      },
+      {
+        "name": "westlink",
+        "role": "westlink",
+        "title": "碧湾公有云互联",
+        "subnet": "10.40.155.0/24",
+        "gw": "10.40.155.1"
+      },
+      {
+        "name": "privlink",
+        "role": "privlink",
+        "title": "临澜私有云互联",
+        "subnet": "10.40.211.0/24",
+        "gw": "10.40.211.1"
+      },
+      {
+        "name": "revlink",
+        "role": "revlink",
+        "title": "临澜办公专网接入",
+        "subnet": "10.40.71.0/24",
+        "gw": "10.40.71.1"
+      },
+      {
+        "name": "editlink",
+        "role": "editlink",
+        "title": "云原办公专网接入",
+        "subnet": "10.40.21.0/24",
+        "gw": "10.40.21.1"
+      },
+      {
+        "name": "partlink",
+        "role": "partlink",
+        "title": "星川办公专网接入",
+        "subnet": "10.40.47.0/24",
+        "gw": "10.40.47.1"
+      },
+      {
+        "name": "shop",
+        "role": "shop",
+        "title": "澜海区市集业务区",
+        "subnet": "10.40.119.0/24",
+        "gw": "10.40.119.1"
+      },
+      {
+        "name": "ads",
+        "role": "ads",
+        "title": "澜海区投放业务区",
+        "subnet": "10.40.92.0/24",
+        "gw": "10.40.92.1"
+      },
+      {
+        "name": "datadb",
+        "role": "datadb",
+        "title": "商业数据专网",
+        "subnet": "10.40.8.0/24",
+        "gw": "10.40.8.1"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "ads01",
+        "zone": "ads",
+        "kind": "service",
+        "title": "商业推广与投放",
+        "ip": "10.40.92.71",
+        "component": "u-shanque-ads",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 2
+      },
+      {
+        "id": "core01",
+        "zone": "private",
+        "kind": "service",
+        "title": "临澜自建云协作与审核",
+        "ip": "10.40.235.61",
+        "component": "u-shanque-core",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "dns01",
+        "zone": "names",
+        "kind": "service",
+        "title": "企业权威名称服务",
+        "ip": "10.40.68.21",
+        "component": "u-shanque-dns",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "east01",
+        "zone": "east",
+        "kind": "service",
+        "title": "临澜公有云内容主站",
+        "ip": "10.40.188.21",
+        "component": "u-shanque-east",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "edge01",
+        "zone": "edge",
+        "kind": "service",
+        "title": "社区公众接入",
+        "ip": "10.40.169.71",
+        "component": "u-shanque-edge",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "edit01",
+        "zone": "editnet",
+        "kind": "service",
+        "title": "云原选题编辑席",
+        "ip": "10.40.76.81",
+        "component": "u-shanque-edit",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "partner01",
+        "zone": "partnet",
+        "kind": "service",
+        "title": "星川城市合作席",
+        "ip": "10.40.167.31",
+        "component": "u-shanque-partner",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "pg01",
+        "zone": "datadb",
+        "kind": "service",
+        "title": "商业业务 PostgreSQL",
+        "ip": "10.40.8.41",
+        "component": "u-shanque-pg",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 2
+      },
+      {
+        "id": "review01",
+        "zone": "revnet",
+        "kind": "service",
+        "title": "临澜内容审核席",
+        "ip": "10.40.108.81",
+        "component": "u-shanque-review",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "shop01",
+        "zone": "shop",
+        "kind": "service",
+        "title": "山雀市集商家与交易",
+        "ip": "10.40.119.21",
+        "component": "u-shanque-shop",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 2
+      },
+      {
+        "id": "tunnel01",
+        "zone": "private",
+        "kind": "service",
+        "title": "私有云 WireGuard 对端",
+        "ip": "10.40.235.62",
+        "component": "u-shanque-tunnel",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "visitor01",
+        "zone": "access",
+        "kind": "service",
+        "title": "社区创作者与读者终端",
+        "ip": "10.40.247.51",
+        "component": "u-shanque-visitor",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "vpneast01",
+        "zone": "east",
+        "kind": "service",
+        "title": "澜海区公有云 WireGuard 对端",
+        "ip": "10.40.188.22",
+        "component": "u-shanque-vpneast",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "west01",
+        "zone": "west",
+        "kind": "service",
+        "title": "碧湾公有云读副本",
+        "ip": "10.40.13.61",
+        "component": "u-shanque-west",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      }
+    ],
+    "devices": [
+      {
+        "id": "isp01",
+        "title": "运营商网络",
+        "zones": [
+          "inet"
+        ],
+        "ip": "198.51.100.2",
+        "upstream": true
+      },
+      {
+        "id": "gw-edge",
+        "title": "互联网接入网关",
+        "zones": [
+          "inet",
+          "access",
+          "edge",
+          "uplink"
+        ],
+        "ip": "10.40.101.2",
+        "nat": true
+      },
+      {
+        "id": "gw-core",
+        "title": "企业互联核心",
+        "zones": [
+          "uplink",
+          "eastlink",
+          "westlink",
+          "privlink",
+          "revlink",
+          "editlink",
+          "partlink"
+        ],
+        "ip": "",
+        "core": true
+      },
+      {
+        "id": "gw-east",
+        "title": "澜海区公有云接入",
+        "zones": [
+          "eastlink",
+          "east",
+          "shop",
+          "ads",
+          "datadb"
+        ],
+        "ip": "10.40.226.2"
+      },
+      {
+        "id": "gw-west",
+        "title": "碧湾区公有云接入",
+        "zones": [
+          "westlink",
+          "west"
+        ],
+        "ip": "10.40.155.2"
+      },
+      {
+        "id": "gw-priv",
+        "title": "临澜自建云边界",
+        "zones": [
+          "privlink",
+          "private",
+          "names"
+        ],
+        "ip": "10.40.211.2"
+      },
+      {
+        "id": "gw-rev",
+        "title": "临澜办公室接入",
+        "zones": [
+          "revlink",
+          "revnet"
+        ],
+        "ip": "10.40.71.2"
+      },
+      {
+        "id": "gw-edit",
+        "title": "云原办公室接入",
+        "zones": [
+          "editlink",
+          "editnet"
+        ],
+        "ip": "10.40.21.2"
+      },
+      {
+        "id": "gw-part",
+        "title": "星川办公室接入",
+        "zones": [
+          "partlink",
+          "partnet"
+        ],
+        "ip": "10.40.47.2"
+      }
+    ],
+    "links": [
+      {
+        "from": "ads01",
+        "to": "edge01",
+        "slot": "",
+        "type": "promotion-note-verification",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ads01",
+        "to": "pg01",
+        "slot": "",
+        "type": "advertising-storage",
+        "ports": [
+          "tcp/5432"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ads01",
+        "to": "shop01",
+        "slot": "",
+        "type": "product-verification-and-attribution",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "core01",
+        "to": "east01",
+        "slot": "",
+        "type": "review-exchange",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "edge01",
+        "to": "east01",
+        "slot": "",
+        "type": "active-content-origin",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "edge01",
+        "to": "west01",
+        "slot": "",
+        "type": "standby-read-origin",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "edit01",
+        "to": "ads01",
+        "slot": "",
+        "type": "promotion-access",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "edit01",
+        "to": "core01",
+        "slot": "",
+        "type": "topic-editing",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "edit01",
+        "to": "edge01",
+        "slot": "",
+        "type": "published-content",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "edit01",
+        "to": "shop01",
+        "slot": "",
+        "type": "market-access",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "partner01",
+        "to": "ads01",
+        "slot": "",
+        "type": "promotion-access",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "partner01",
+        "to": "core01",
+        "slot": "",
+        "type": "city-partnership",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "partner01",
+        "to": "edge01",
+        "slot": "",
+        "type": "published-content",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "partner01",
+        "to": "shop01",
+        "slot": "",
+        "type": "market-access",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "review01",
+        "to": "ads01",
+        "slot": "",
+        "type": "promotion-moderation",
+        "ports": [
+          "tcp/8443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "review01",
+        "to": "ads01",
+        "slot": "",
+        "type": "promotion-access",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "review01",
+        "to": "core01",
+        "slot": "",
+        "type": "content-moderation",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "review01",
+        "to": "edge01",
+        "slot": "",
+        "type": "published-content",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "review01",
+        "to": "shop01",
+        "slot": "",
+        "type": "market-access",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "shop01",
+        "to": "edge01",
+        "slot": "",
+        "type": "merchandise-editorial-source",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "shop01",
+        "to": "pg01",
+        "slot": "",
+        "type": "commerce-storage",
+        "ports": [
+          "tcp/5432"
+        ],
+        "cross": true
+      },
+      {
+        "from": "visitor01",
+        "to": "ads01",
+        "slot": "",
+        "type": "public-promotion",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "visitor01",
+        "to": "edge01",
+        "slot": "",
+        "type": "community-public",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "visitor01",
+        "to": "shop01",
+        "slot": "",
+        "type": "public-market",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "west01",
+        "to": "east01",
+        "slot": "",
+        "type": "publication-replication",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      }
+    ],
+    "policy": [
+      {
+        "from": "inet",
+        "to": [
+          "edge"
+        ],
+        "ports": [
+          "tcp/443"
+        ]
+      },
+      {
+        "from": "access",
+        "to": [
+          "edge"
+        ],
+        "ports": [
+          "tcp/443",
+          "tcp/53",
+          "udp/53"
+        ]
+      },
+      {
+        "from": "edge",
+        "to": [
+          "east",
+          "west"
+        ],
+        "ports": [
+          "tcp/443"
+        ]
+      },
+      {
+        "from": "private",
+        "to": [
+          "east"
+        ],
+        "ports": [
+          "udp/51820",
+          "tcp/443"
+        ]
+      },
+      {
+        "from": "east",
+        "to": [
+          "private"
+        ],
+        "ports": [
+          "udp/51820"
+        ]
+      },
+      {
+        "from": "west",
+        "to": [
+          "east"
+        ],
+        "ports": [
+          "tcp/443"
+        ]
+      },
+      {
+        "from": "revnet",
+        "to": [
+          "private",
+          "edge",
+          "shop",
+          "ads"
+        ],
+        "ports": [
+          "tcp/443"
+        ]
+      },
+      {
+        "from": "editnet",
+        "to": [
+          "private",
+          "edge",
+          "shop",
+          "ads"
+        ],
+        "ports": [
+          "tcp/443"
+        ]
+      },
+      {
+        "from": "partnet",
+        "to": [
+          "private",
+          "edge",
+          "shop",
+          "ads"
+        ],
+        "ports": [
+          "tcp/443"
+        ]
+      },
+      {
+        "from": "inet",
+        "to": [
+          "shop",
+          "ads"
+        ],
+        "ports": [
+          "tcp/443"
+        ]
+      },
+      {
+        "from": "access",
+        "to": [
+          "shop",
+          "ads"
+        ],
+        "ports": [
+          "tcp/443"
+        ]
+      },
+      {
+        "from": "revnet",
+        "to": [
+          "ads"
+        ],
+        "ports": [
+          "tcp/8443"
+        ]
+      },
+      {
+        "from": "shop",
+        "to": [
+          "edge"
+        ],
+        "ports": [
+          "tcp/443"
+        ]
+      },
+      {
+        "from": "ads",
+        "to": [
+          "edge",
+          "shop"
+        ],
+        "ports": [
+          "tcp/443"
+        ]
+      },
+      {
+        "from": "shop",
+        "to": [
+          "datadb"
+        ],
+        "ports": [
+          "tcp/5432"
+        ]
+      },
+      {
+        "from": "ads",
+        "to": [
+          "datadb"
+        ],
+        "ports": [
+          "tcp/5432"
+        ]
+      },
+      {
+        "from": "shop",
+        "to": [
+          "inet"
+        ],
+        "ports": [
+          "tcp/80",
+          "tcp/443",
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "ads",
+        "to": [
+          "inet"
+        ],
+        "ports": [
+          "tcp/80",
+          "tcp/443",
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "datadb",
+        "to": [
+          "inet"
+        ],
+        "ports": [
+          "tcp/80",
+          "tcp/443",
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "private",
+        "to": [
+          "inet"
+        ],
+        "ports": [
+          "tcp/80",
+          "tcp/443",
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "east",
+        "to": [
+          "inet"
+        ],
+        "ports": [
+          "tcp/80",
+          "tcp/443",
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "edge",
+        "to": [
+          "names"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "east",
+        "to": [
+          "names"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "west",
+        "to": [
+          "names"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "private",
+        "to": [
+          "names"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "revnet",
+        "to": [
+          "names"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "editnet",
+        "to": [
+          "names"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "partnet",
+        "to": [
+          "names"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "shop",
+        "to": [
+          "names"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "ads",
+        "to": [
+          "names"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "datadb",
+        "to": [
+          "names"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53"
+        ]
+      }
+    ],
+    "published": [
+      {
+        "fqdn": "ads.shanque.example",
+        "public_ip": "198.51.100.127",
+        "member": "ads01",
+        "ports": [
+          "tcp/443"
+        ]
+      },
+      {
+        "fqdn": "www.shanque.example",
+        "public_ip": "198.51.100.128",
+        "member": "edge01",
+        "ports": [
+          "tcp/443"
+        ]
+      },
+      {
+        "fqdn": "shop.shanque.example",
+        "public_ip": "198.51.100.129",
+        "member": "shop01",
+        "ports": [
+          "tcp/443"
+        ]
+      }
+    ],
+    "faults": []
+  },
+  "version": "x6ea6820ed2-g2.u12"
+}

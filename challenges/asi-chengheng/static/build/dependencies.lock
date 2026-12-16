@@ -1,0 +1,20 @@
+# Dependencies & Component SHA-256 Lock — chengheng (2026-12-16T09:17:00Z)
+component	u-ch-dns	kb/components/u-ch-dns.yaml	sha256:a87944b8b8b08bf9ca2c05e32c4a26691b0e39d082b44af351a3169282c58cfc
+component	u-ch-portal	kb/components/u-ch-portal.yaml	sha256:f917d779bd0d94e62994909b0c981722b1c65d562d3122b6da73b01c8ed5dd56
+component	u-ch-records	kb/components/u-ch-records.yaml	sha256:2571a383c2368032a200a031792639e7945e292704cc884ac9a0f7324787107b
+component	u-ch-supervision	kb/components/u-ch-supervision.yaml	sha256:2b98df4c8de3b8c9095cf3498728e3a6ac2dbc331329bdc26b668030245cbad3
+component	u-civic-ledger	kb/components/u-civic-ledger.yaml	sha256:f3ed9fc34c3d554a748e72761b3172e9a4449cc1b23c6b6a031f3e0a6eda88c7
+oss	BIND9	apt/pkg	u-ch-dns	L3
+oss	Prometheus Node Exporter	apt/pkg	u-ch-portal	L2
+oss	Nginx	apt/pkg	u-ch-portal	L3
+oss	VersityGW	1.11.0	u-ch-records	L3
+oss	Prometheus Node Exporter	apt/pkg	u-ch-records	L2
+oss	PostgreSQL	16	u-ch-records	L4
+oss	Redis	apt/pkg	u-ch-records	L2
+oss	Meilisearch	1.59.0	u-ch-supervision	L3
+oss	Prometheus Node Exporter	apt/pkg	u-ch-supervision	L2
+oss	Prometheus	apt/pkg	u-ch-supervision	L3
+oss	PostgreSQL	apt/pkg	u-ch-supervision	L3
+oss	Nginx	apt/pkg	u-ch-supervision	L3
+oss	Prometheus Node Exporter	apt/pkg	u-civic-ledger	L2
+oss	PostgreSQL	apt/pkg	u-civic-ledger	L3

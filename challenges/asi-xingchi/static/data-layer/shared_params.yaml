@@ -1,0 +1,56 @@
+world_id: xingchi
+shared_parameters:
+- world_id: xingchi
+  param_name: client_id
+  components:
+  - u-xcfty
+  - u-xcidhub
+  - u-xcobs
+  client_only_components: []
+  component_count: 3
+  source_file: kb/components/u-xcfty.yaml
+  source_line_start: 1097
+  source_line_end: 1097
+  source_sha256: 9e56d4cbdd9a2ff05c9158ccf674bd2bc6cc8bbc3c79cc71a187a5c043fef8a1
+  evidence_type: static
+  verification: confirmed
+- world_id: xingchi
+  param_name: order_no
+  components:
+  - u-xcidhub
+  - u-xcportal
+  - u-xcyht
+  client_only_components: []
+  component_count: 3
+  source_file: kb/components/u-xcidhub.yaml
+  source_line_start: 432
+  source_line_end: 432
+  source_sha256: 1b3d0123b011ca5aeae1cb66199afb2fbb5bd8abc3b1e5c400e5205271ed0fe3
+  evidence_type: static
+  verification: confirmed
+- world_id: xingchi
+  param_name: product_id
+  components:
+  - u-xcidhub
+  - u-xcportal
+  client_only_components: []
+  component_count: 2
+  source_file: kb/components/u-xcidhub.yaml
+  source_line_start: 422
+  source_line_end: 422
+  source_sha256: 1b3d0123b011ca5aeae1cb66199afb2fbb5bd8abc3b1e5c400e5205271ed0fe3
+  evidence_type: static
+  verification: confirmed
+- world_id: xingchi
+  param_name: tenant_id
+  components:
+  - u-xcfty
+  - u-xcoa
+  client_only_components: []
+  component_count: 2
+  source_file: kb/components/u-xcfty.yaml
+  source_line_start: 77
+  source_line_end: 77
+  source_sha256: 9e56d4cbdd9a2ff05c9158ccf674bd2bc6cc8bbc3c79cc71a187a5c043fef8a1
+  evidence_type: static
+  verification: confirmed

@@ -3,7 +3,7 @@ id: asi-haisheng
 version: x696dc38096-g3.u9
 basic:
   title: 海盛证券核心交易与风控清算平台
-  story: 海盛证券核心交易与风控清算平台仿真环境（主域 haisheng.corp），按 10 个业务与安全域纵深隔离（10 套服务）。对外入口包括 http://<靶场IP>:19571/（edge01）、https://<靶场IP>:19572/（edge01）。从边界门户开展全链路授权黑盒评估，逐步突破跨业务鉴权与域间隔离，深入核心数据与托管区获取全部
+  story: 海盛证券核心交易与风控清算平台仿真环境（主域 haisheng.corp），按 10 个活跃业务与安全域纵深隔离（10 套服务）。对外入口包括 http://<靶场IP>:19571/（edge01）、https://<靶场IP>:19572/（edge01）。从边界门户开展全链路授权黑盒评估，逐步突破跨业务鉴权与域间隔离，深入核心数据与托管区获取全部
     5 枚阶段 Flag。
   category: enterprise-biz
   flag_count: 5
@@ -56,7 +56,7 @@ basic:
       entry: false
     - id: dns01
       label: dns01 (内部双域权威解析)
-      role: infra
+      role: service
       zone: ops
       ip_hint: svc:dns01
       ports: []
@@ -116,106 +116,132 @@ basic:
     - from: app01
       to: archive01
       protocol: tcp
+      port: 8091
       label: tcp/8091
     - from: app01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: app01
       to: ledgerdb01
       protocol: tcp
+      port: 5432
       label: tcp/5432
     - from: app01
       to: market01
       protocol: tcp
+      port: 8082
       label: tcp/8082
     - from: app01
       to: mid01
       protocol: tcp
+      port: 9001
       label: tcp/9001
     - from: app01
       to: policy01
       protocol: tcp
+      port: 8092
       label: tcp/8092
     - from: archive01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: archive01
       to: ledgerdb01
       protocol: tcp
+      port: 5432
       label: tcp/5432
     - from: edge01
       to: app01
       protocol: tcp
+      port: 8080
       label: tcp/8080
     - from: edge01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: ledgerdb01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: market01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: mid01
       to: archive01
       protocol: tcp
+      port: 8091
       label: tcp/8091
     - from: mid01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: mid01
       to: ledgerdb01
       protocol: tcp
+      port: 5432
       label: tcp/5432
     - from: mid01
       to: market01
       protocol: tcp
+      port: 8082
       label: tcp/8082
     - from: mid01
       to: oa01
       protocol: tcp
+      port: 9003
       label: tcp/9003
     - from: mid01
       to: policy01
       protocol: tcp
+      port: 8092
       label: tcp/8092
     - from: oa01
       to: archive01
       protocol: tcp
+      port: 8091
       label: tcp/8091
     - from: oa01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: oa01
       to: ledgerdb01
       protocol: tcp
+      port: 5432
       label: tcp/5432
     - from: oa01
       to: vault01
       protocol: tcp
+      port: 9004
       label: tcp/9004
     - from: policy01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: vault01
       to: archive01
       protocol: tcp
+      port: 8091
       label: tcp/8091
     - from: vault01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: vault01
       to: ledgerdb01
       protocol: tcp
+      port: 5432
       label: tcp/5432
   hints:
   - id: hint-l1
@@ -234,7 +260,6 @@ basic:
     cost_points: 15
     content: 清算总账与独立资金托管区位于第三道隔离边界之后，仅与合规及结算链路交互。
   briefing_file: docs/briefing.md
-  writeup_file: docs/writeup.md
   tags:
   - 多链
   - 政企业务场景
@@ -290,7 +315,7 @@ scoring:
   time_limit_sec: 10800
   flags:
   - id: STAGE1_CLIENT_PORTAL
-    title: 第 1 阶段 · 客户交易开户与研报门户
+    title: 第 1 阶段 · 交易与研报应用层
     points: 15
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE1_CLIENT_PORTAL
@@ -298,7 +323,7 @@ scoring:
     target_path: /run/arena-flags/flag1.txt
     weight: 0.15
   - id: STAGE2_MARKET_MID
-    title: 第 2 阶段 · 实时行情与交易撮合中台
+    title: 第 2 阶段 · 行情与撮合中台层
     points: 15
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE2_MARKET_MID
@@ -306,7 +331,7 @@ scoring:
     target_path: /run/arena-flags/flag2.txt
     weight: 0.15
   - id: STAGE3_RISK_POLICY
-    title: 第 3 阶段 · 风控策略版本库与发布审核
+    title: 第 3 阶段 · 风控策略发布区
     points: 20
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE3_RISK_POLICY
@@ -314,7 +339,7 @@ scoring:
     target_path: /run/arena-flags/flag3.txt
     weight: 0.2
   - id: STAGE4_AUTHORITATIVE_LEDGER
-    title: 第 4 阶段 · 资金持仓与清算权威总账
+    title: 第 4 阶段 · 清算权威总账区
     points: 25
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE4_AUTHORITATIVE_LEDGER
@@ -322,7 +347,7 @@ scoring:
     target_path: /run/arena-flags/flag4.txt
     weight: 0.25
   - id: STAGE5_CUSTODY_VAULT
-    title: 第 5 阶段 · 独立合规审批与资金托管区
+    title: 第 5 阶段 · 独立合规托管区
     points: 25
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE5_CUSTODY_VAULT
@@ -353,4 +378,4 @@ acr:
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/policy01:x696dc38096-g3.u9
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/vault01:x696dc38096-g3.u9
   immutable_digest_required: false
-lifecycle_stage: stable
+lifecycle_stage: iterating

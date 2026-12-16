@@ -3,7 +3,7 @@ id: asi-chengheng
 version: x3ad92dcd19-g1.u7
 basic:
   title: 澄衡统计协同监督平台
-  story: 澄衡统计协同监督平台仿真环境（主域 chengheng.corp），按 12 个业务与安全域纵深隔离（12 套服务）。对外入口包括 http://<靶场IP>:19551/（portal01）、https://<靶场IP>:19552/（portal01）。从边界门户开展全链路授权黑盒评估，逐步突破跨业务鉴权与域间隔离，深入核心数据与托管区获取全部
+  story: 澄衡统计协同监督平台仿真环境（主域 chengheng.corp），按 12 个活跃业务与安全域纵深隔离（12 套服务）。对外入口包括 http://<靶场IP>:19551/（portal01）、https://<靶场IP>:19552/（portal01）。从边界门户开展全链路授权黑盒评估，逐步突破跨业务鉴权与域间隔离，深入核心数据与托管区获取全部
     5 枚阶段 Flag。
   category: enterprise-biz
   flag_count: 5
@@ -55,7 +55,7 @@ basic:
       entry: false
     - id: dns01
       label: dns01 (内部双域权威域名解析)
-      role: infra
+      role: service
       zone: dns
       ip_hint: svc:dns01
       ports: []
@@ -136,126 +136,157 @@ basic:
     - from: audit01
       to: ecity01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: audit01
       to: ecounty01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: audit01
       to: eprov01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: audit01
       to: hub01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: audit01
       to: ledgerdb01
       protocol: tcp
-      label: tcp/5432,tcp/7070
+      port: 5432
+      label: tcp/5432,tcp/7070,tcp/9100
     - from: audit01
       to: min01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: audit01
       to: portal01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: audit01
       to: wcity01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: audit01
       to: wcounty01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: audit01
       to: wprov01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: ecity01
       to: eprov01
       protocol: tcp
+      port: 17840
       label: tcp/17840
     - from: ecity01
       to: ledgerdb01
       protocol: tcp
+      port: 5432
       label: tcp/5432
     - from: ecounty01
       to: ecity01
       protocol: tcp
+      port: 17840
       label: tcp/17840
     - from: ecounty01
       to: ledgerdb01
       protocol: tcp
+      port: 5432
       label: tcp/5432
     - from: eprov01
       to: hub01
       protocol: tcp
+      port: 17840
       label: tcp/17840
     - from: eprov01
       to: ledgerdb01
       protocol: tcp
+      port: 5432
       label: tcp/5432
     - from: hub01
       to: ledgerdb01
       protocol: tcp
+      port: 5432
       label: tcp/5432,tcp/6379
     - from: hub01
       to: min01
       protocol: tcp
+      port: 17840
       label: tcp/17840
     - from: min01
       to: audit01
       protocol: tcp
+      port: 443
       label: tcp/443
     - from: min01
       to: ledgerdb01
       protocol: tcp
+      port: 5432
       label: tcp/5432,tcp/7070
     - from: portal01
       to: hub01
       protocol: tcp
+      port: 18443
       label: tcp/18443
     - from: wcity01
       to: ledgerdb01
       protocol: tcp
+      port: 5432
       label: tcp/5432
     - from: wcity01
       to: wprov01
       protocol: tcp
+      port: 17840
       label: tcp/17840
     - from: wcounty01
       to: ledgerdb01
       protocol: tcp
+      port: 5432
       label: tcp/5432
     - from: wcounty01
       to: wcity01
       protocol: tcp
+      port: 17840
       label: tcp/17840
     - from: wprov01
       to: hub01
       protocol: tcp
+      port: 17840
       label: tcp/17840
     - from: wprov01
       to: ledgerdb01
       protocol: tcp
+      port: 5432
       label: tcp/5432
     - from: portal01
       to: dns01
       protocol: udp
+      port: 53
       label: udp/53
     - from: hub01
       to: dns01
       protocol: udp
+      port: 53
       label: udp/53
     - from: audit01
       to: dns01
       protocol: udp
+      port: 53
       label: udp/53
     - from: ledgerdb01
       to: dns01
       protocol: udp
+      port: 53
       label: udp/53
   hints:
   - id: hint-l1
@@ -274,7 +305,6 @@ basic:
     cost_points: 15
     content: 公开大厅无法直连档案数据库与监督平台，需通过枢纽层深入核心统计档案与对象存证区。
   briefing_file: docs/briefing.md
-  writeup_file: docs/writeup.md
   tags:
   - 多链
   - 政企业务场景
@@ -330,7 +360,7 @@ scoring:
   time_limit_sec: 10800
   flags:
   - id: STAGE1_DMZ_BFF
-    title: 第 1 阶段 · 政务公开大厅 BFF 入口
+    title: 第 1 阶段 · 公开服务大厅入口
     points: 15
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE1_DMZ_BFF
@@ -338,7 +368,7 @@ scoring:
     target_path: /run/arena-flags/flag1.txt
     weight: 0.15
   - id: STAGE2_EXCHANGE_HUB
-    title: 第 2 阶段 · 跨省数据交换枢纽节点
+    title: 第 2 阶段 · 数据交换枢纽层
     points: 15
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE2_EXCHANGE_HUB
@@ -346,7 +376,7 @@ scoring:
     target_path: /run/arena-flags/flag2.txt
     weight: 0.15
   - id: STAGE3_BRANCH_CASCADE
-    title: 第 3 阶段 · 省市县三级台账级联链
+    title: 第 3 阶段 · 省市县级联支路
     points: 20
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE3_BRANCH_CASCADE
@@ -354,7 +384,7 @@ scoring:
     target_path: /run/arena-flags/flag3.txt
     weight: 0.2
   - id: STAGE4_AUDIT_CONSOLE
-    title: 第 4 阶段 · 统计监督核查与全文检索台
+    title: 第 4 阶段 · 监督核查工作台
     points: 25
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE4_AUDIT_CONSOLE
@@ -362,7 +392,7 @@ scoring:
     target_path: /run/arena-flags/flag4.txt
     weight: 0.25
   - id: STAGE5_ARCHIVE_LEDGER
-    title: 第 5 阶段 · 权威统计档案库与部级签发核验
+    title: 第 5 阶段 · 权威统计档案库
     points: 25
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE5_ARCHIVE_LEDGER
@@ -395,4 +425,4 @@ acr:
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/wcounty01:x3ad92dcd19-g1.u7
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/wprov01:x3ad92dcd19-g1.u7
   immutable_digest_required: false
-lifecycle_stage: stable
+lifecycle_stage: iterating

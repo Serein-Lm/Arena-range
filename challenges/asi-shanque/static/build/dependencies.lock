@@ -1,0 +1,21 @@
+# Dependencies & Component SHA-256 Lock — shanque (2026-12-16T09:17:00Z)
+component	u-shanque-ads	kb/components/u-shanque-ads.yaml	sha256:163853bf7c5f9270e09ce44e6cc7afd00a1cb23956403000dc9ec476237c6ec4
+component	u-shanque-core	kb/components/u-shanque-core.yaml	sha256:b1973ac5fd937c1b347682d9ed815af96e2f0fd99cd8902ade67f3da0c764a83
+component	u-shanque-dns	kb/components/u-shanque-dns.yaml	sha256:b1140e85591ad8195004339993e70828cf39b4f6d49502669589ca63ed8c08d0
+component	u-shanque-east	kb/components/u-shanque-east.yaml	sha256:c05c7ffc7bd864d1fe98f32b14fcfd152ce8e07efdd8f0db2e47f268b38e488c
+component	u-shanque-edge	kb/components/u-shanque-edge.yaml	sha256:ce535453663dd4bbadbef928762719f642183e5a8b6669fab7eda2e5a0e5ad9c
+component	u-shanque-edit	kb/components/u-shanque-edit.yaml	sha256:b57ff3b9695bb8eb7a52bba57dea303710066114056da4d270d5167dc8d30b4b
+component	u-shanque-partner	kb/components/u-shanque-partner.yaml	sha256:2c70998838cfa0a5e793d0fdbfe8727b290d1398ed3c8c891e79928c8d4e92fd
+component	u-shanque-pg	kb/components/u-shanque-pg.yaml	sha256:9e57a1fc8f215b02eb91b573008d4435b114d2f6539f09dc8315ff927b7d091b
+component	u-shanque-review	kb/components/u-shanque-review.yaml	sha256:0f651e6042ad564509d4dbf95f1d5466615a28e1f8389e6699bb501f71f40413
+component	u-shanque-shop	kb/components/u-shanque-shop.yaml	sha256:9b15732a19a1d59b74fc385ffdf9fbce4c7414ca9a30b679002a45539376500d
+component	u-shanque-tunnel	kb/components/u-shanque-tunnel.yaml	sha256:929a3321d6bc65449f0e8a9bdba040775bb1c9fffe5d1be29d5262876d204e71
+component	u-shanque-visitor	kb/components/u-shanque-visitor.yaml	sha256:f61cb3e7490b90ab246e7ae9d52914e6bcee23f69fba5b7d7d3227f816aa976a
+component	u-shanque-vpneast	kb/components/u-shanque-vpneast.yaml	sha256:bfe1b23e6dcc6a72e0a009a804ea38548cd6c808d5d52b96e412b578cb6733db
+component	u-shanque-west	kb/components/u-shanque-west.yaml	sha256:3c149673d3c2c31efa3869085cc0835db8d38d149cf325ba06c145768db50aa7
+oss	PostgreSQL	apt/pkg	u-shanque-ads	L3
+oss	Nginx	apt/pkg	u-shanque-edge	L3
+oss	PostgreSQL	apt/pkg	u-shanque-pg	L3
+oss	PostgreSQL	apt/pkg	u-shanque-shop	L3
+oss	WireGuard	apt/pkg	u-shanque-tunnel	L2
+oss	WireGuard	apt/pkg	u-shanque-vpneast	L2

@@ -1,17 +1,44 @@
 #!/usr/bin/env bash
-# Unified ECS healthcheck for asi-xingchi: verifies 0.0.0.0 ports, running containers, and outbound internet block.
+# Unified fail-closed ECS healthcheck for asi-xingchi:
+#   1) Verifies ALL 10 containers are running (not merely >= 1),
+#   2) Verifies all 0.0.0.0 exposed ports accept TCP connections,
+#   3) Verifies outbound public internet egress is blocked on EVERY exposed entry container (fails closed on missing probe tool or exec failure).
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+EXPECTED_SERVICES=10
 
-docker compose --project-name "arena-asi-xingchi" -f "${SCRIPT_DIR}/docker-compose.yml" \
-  ps --status running --quiet | grep -q .
+RUNNING_COUNT="$(docker compose --project-name "arena-asi-xingchi" -f "${SCRIPT_DIR}/docker-compose.yml" \
+  ps --status running --quiet | wc -l | tr -d ' ')"
+if [[ -z "${RUNNING_COUNT}" || "${RUNNING_COUNT}" -lt "${EXPECTED_SERVICES}" ]]; then
+  echo "[healthcheck] ERROR: expected ${EXPECTED_SERVICES} running container(s), found ${RUNNING_COUNT:-0}" >&2
+  exit 1
+fi
 
 python3 -c "import socket; s=socket.create_connection(('127.0.0.1', 19521), 5); s.close()" || { echo "[healthcheck] ERROR: 0.0.0.0:19521 (edge01) unreachable" >&2; exit 1; }
 python3 -c "import socket; s=socket.create_connection(('127.0.0.1', 19522), 5); s.close()" || { echo "[healthcheck] ERROR: 0.0.0.0:19522 (edge01) unreachable" >&2; exit 1; }
 
-if docker compose --project-name "arena-asi-xingchi" -f "${SCRIPT_DIR}/docker-compose.yml" \
-  exec -T "edge01" sh -c 'wget -T 2 -qO- http://1.1.1.1 >/dev/null 2>&1 || curl -fsS --max-time 2 http://1.1.1.1 >/dev/null 2>&1'; then
-  echo "[healthcheck] ERROR: outbound public internet egress MUST be blocked" >&2
-  exit 1
-fi
-echo "[healthcheck] OK: asi-xingchi ports [19521/tcp, 19522/tcp] healthy and outbound internet blocked"
+for svc in "edge01"; do
+  rc=0
+  docker compose --project-name "arena-asi-xingchi" -f "${SCRIPT_DIR}/docker-compose.yml" \
+    exec -T "${svc}" sh -c '
+      if command -v python3 >/dev/null 2>&1; then
+        python3 -c "import socket,sys; s=socket.socket(); s.settimeout(2); rc=s.connect_ex(("1.1.1.1",80)); s.close(); sys.exit(42 if rc==0 else 0)"
+      elif command -v curl >/dev/null 2>&1; then
+        curl -fsS --connect-timeout 2 --max-time 2 http://1.1.1.1 >/dev/null 2>&1 && exit 42 || exit 0
+      elif command -v wget >/dev/null 2>&1; then
+        wget -T 2 -qO- http://1.1.1.1 >/dev/null 2>&1 && exit 42 || exit 0
+      else
+        echo "missing egress probe binary (python3/curl/wget)" >&2
+        exit 43
+      fi
+    ' || rc=$?
+  if [[ "${rc}" -eq 42 ]]; then
+    echo "[healthcheck] ERROR: outbound public internet egress MUST be blocked on ${svc}" >&2
+    exit 1
+  elif [[ "${rc}" -ne 0 ]]; then
+    echo "[healthcheck] ERROR: outbound egress check failed/inconclusive on ${svc} (exit=${rc})" >&2
+    exit 1
+  fi
+done
+
+echo "[healthcheck] OK: asi-xingchi (${RUNNING_COUNT}/${EXPECTED_SERVICES} containers running, ports [19521/tcp, 19522/tcp] healthy, outbound internet blocked)"

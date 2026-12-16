@@ -19,7 +19,7 @@ services:
       UPSTREAM_INTAKE01: intake01:8511
       UPSTREAM_SCHED01: sched01:18640
       UPSTREAM_STORE01: store01:18640
-      ARENA_FLAG_STAGE5_CLOUD_CONTROL: ${ARENA_FLAG_STAGE5_CLOUD_CONTROL:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE5_CLOUD_CONTROL: ${ARENA_FLAG_STAGE5_CLOUD_CONTROL:-}
     networks:
       qc-z-api:
         aliases: &id001
@@ -71,7 +71,7 @@ services:
       ASI_ZONE: lan
       ASI_DOMAIN: qicloud.corp
       ASI_ORIG_IP: 10.123.201.61
-      ARENA_FLAG_STAGE6_MINISTRY_IAAS: ${ARENA_FLAG_STAGE6_MINISTRY_IAAS:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE6_MINISTRY_IAAS: ${ARENA_FLAG_STAGE6_MINISTRY_IAAS:-}
     networks:
       qc-z-lan:
         aliases:
@@ -180,13 +180,13 @@ services:
       ASI_DOMAIN: qicloud.corp
       ASI_ORIG_IP: 10.123.34.12
     networks:
-      qc-dmz-county:
+      qc-dmz-dns:
         aliases: &id007
         - ns.intra.qicloud.corp
         - dns01.intra.qicloud.corp
-      qc-dmz-dns:
-        aliases: *id007
       qc-z-api:
+        aliases: *id007
+      qc-z-city:
         aliases: *id007
       qc-z-eiawork:
         aliases: *id007
@@ -268,7 +268,7 @@ services:
       ASI_ZONE: xchg
       ASI_DOMAIN: qicloud.corp
       ASI_ORIG_IP: 10.177.94.91
-      ARENA_FLAG_STAGE2_EXCHANGE_HUB: ${ARENA_FLAG_STAGE2_EXCHANGE_HUB:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE2_EXCHANGE_HUB: ${ARENA_FLAG_STAGE2_EXCHANGE_HUB:-}
     networks:
       qc-dmz-xchg:
         aliases: &id008
@@ -294,7 +294,7 @@ services:
       UPSTREAM_DNS01: dns01:53
       UPSTREAM_EXCHANGE01: exchange01:8443
       UPSTREAM_RECORDS01: records01:8089
-      ARENA_FLAG_STAGE3_INTAKE_CASE: ${ARENA_FLAG_STAGE3_INTAKE_CASE:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE3_INTAKE_CASE: ${ARENA_FLAG_STAGE3_INTAKE_CASE:-}
     networks:
       qc-z-intake:
         aliases: &id009
@@ -443,7 +443,7 @@ services:
       ASI_ORIG_IP: 10.177.214.101
       UPSTREAM_DNS01: dns01:53
       UPSTREAM_EXCHANGE01: exchange01:9443
-      ARENA_FLAG_STAGE1_PUB_PORTAL: ${ARENA_FLAG_STAGE1_PUB_PORTAL:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE1_PUB_PORTAL: ${ARENA_FLAG_STAGE1_PUB_PORTAL:-}
     networks:
       qc-dmz-city:
         aliases: &id011
@@ -504,7 +504,7 @@ services:
       ASI_DOMAIN: qicloud.corp
       ASI_ORIG_IP: 10.177.77.41
       UPSTREAM_DNS01: dns01:53
-      ARENA_FLAG_STAGE4_ELECTRONIC_RECORDS: ${ARENA_FLAG_STAGE4_ELECTRONIC_RECORDS:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE4_ELECTRONIC_RECORDS: ${ARENA_FLAG_STAGE4_ELECTRONIC_RECORDS:-}
     networks:
       qc-z-records:
         aliases:

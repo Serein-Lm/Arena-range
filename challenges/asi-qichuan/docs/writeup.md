@@ -2,11 +2,11 @@
 
 ## 1. 源世界血缘与规模总览
 
-- **Arena 挑战 ID**：`asi-qichuan`（部署标准 `arena-ecs-compose/1` / `range-bundle/2`）
+- **Arena 挑战 ID**：`asi-qichuan`（部署标准 `arena-ecs-compose/1` / `range-bundle/2`，当前生命周期 `iterating`）
 - **ASI 源世界 ID / 锁定版本**：`w-68e9683f2e90` / `x967b8dd395-g1.u29`
 - **行业与主域**：`government-cloud` / `qicloud.corp`
 - **隔离等级（源世界设计）**：`S4`
-- **规模统计**：`25` 套服务节点 · `24` 个活跃安全域 · `23` 张 Docker 隔离网络 · `129` 个业务 API · `46` 张数据表
+- **规模统计**：`25` 套服务节点 · `24` 个活跃安全域 · `23` 张 Docker 隔离网络 · `93` 个服务端业务 API（总索引路由 `129` 条）· `46` 张数据表
 - **前端与交互特征**：Preact/Gov portals with 4-tier Ministry-Province-City-County mTLS, Roundup case intake, and BagIt archival
 - **跨业务链路摘要**：25-VM, 35-zone, 15-device unified provincial government cloud merging cloud IaaS resource management (OpenStack + dual compute/storage/DR pools + 4-tier federation) with public citizen services (shouli portal, exchange mTLS front-end, Roundup intake, BagIt electronic records archival, OCDS open procurement data, EIA & employment public/office dual-zone pairs, staff workstation `deptpc01`, and independent BIND9 authoritative DNS `dns01` replacing legacy base64-ELF dnsmasq).
 - **核心深层目标**：records01 electronic archives, intake01 Roundup case database, exchange01 mTLS hub, and provincial/ministry cloud control plane.
@@ -129,18 +129,20 @@ flowchart LR
 
 ### Docker Compose 隔离网络映射表
 
-为避免在标准 ECS 宿主机上触发 Docker 默认地址池耗尽（默认上限 ~30 个 bridge），同时严守 **DMZ 不得直连深层数据/托管/办公域** 的隔离不变量，本导出包采用「公网入口桥 + DMZ 单跳交接桥 + 内网安全域 `internal: true` 桥 + 无路由权威 DNS 多宿主接入」模式：
+为避免在标准 ECS 宿主机上触发 Docker 默认地址池耗尽（默认上限约 30 个 bridge），同时避免未声明的入口->内网跨桥越权，本导出包采用「公网入口桥 + 按目标集合细分的入口交接桥 + 内网安全域 `internal: true` 桥 + 无路由权威 DNS 多宿主接入」模式：
+
+> **静态邻接核验**：本导出包实现 **0 条缺失声明边**、**0 条未声明的入口->内网共享网桥**、**0 条入口->数据/托管区直连**。
 
 | Docker 网络名 | 隔离属性 | 挂载服务节点 |
 | --- | --- | --- |
 | `qc-dmz-city` | internal: true（纯内网隔离） | `city01`, `portal01` |
-| `qc-dmz-county` | internal: true（纯内网隔离） | `county01`, `dns01`, `eiapub01`, `jobpub01`, `opendata01`, `portal01` |
+| `qc-dmz-county` | internal: true（纯内网隔离） | `county01`, `eiapub01`, `jobpub01`, `opendata01`, `portal01` |
 | `qc-dmz-dns` | internal: true（纯内网隔离） | `dns01`, `portal01` |
 | `qc-dmz-prov` | internal: true（纯内网隔离） | `portal01`, `prov01` |
 | `qc-dmz-xchg` | internal: true（纯内网隔离） | `exchange01`, `portal01` |
 | `qc-pub` | external bridge（仅绑定暴露网关） | `eiapub01`, `jobpub01`, `opendata01`, `portal01` |
 | `qc-z-api` | internal: true（纯内网隔离） | `api01`, `dns01`, `ops01`, `prov01`, `tena01`, `tenb01` |
-| `qc-z-city` | internal: true（纯内网隔离） | `city01`, `county01` |
+| `qc-z-city` | internal: true（纯内网隔离） | `city01`, `county01`, `dns01` |
 | `qc-z-cmpa` | internal: true（纯内网隔离） | `cmpa01`, `ops01`, `sched01` |
 | `qc-z-cmpb` | internal: true（纯内网隔离） | `cmpb01`, `ops01`, `sched01` |
 | `qc-z-dr` | internal: true（纯内网隔离） | `dr01`, `ops01`, `store01` |
@@ -187,47 +189,49 @@ flowchart LR
 | `tena01` | `tena` | `u-qicloud-portal` | `10.123.136.91` | `tena01.intra.qicloud.corp` | 行政服务部门云租户 |
 | `tenb01` | `tenb` | `u-qicloud-portal` | `10.123.101.11` | `tenb01.intra.qicloud.corp` | 档案部门云租户 |
 
-## 4. 数据层与关键业务 API 抽样（共 129 个 API / 46 张表）
+## 4. 数据层与关键业务 API 抽样（93 个业务 API / 46 张表）
 
-- `HTTP /health`（组件 `u-qgov-eiadesk`）
+以下抽样仅包含 `route_kind == server_business_api` 的真实服务端业务接口（已剔除健康检查与监控指标路径）：
+
 - `HTTP /queue`（组件 `u-qgov-eiadesk`）
 - `HTTP /windows`（组件 `u-qgov-eiadesk`）
 - `HTTP /lookup`（组件 `u-qgov-eiadesk`）
 - `HTTP /withdraw`（组件 `u-qgov-eiadesk`）
 - `HTTP /api/`（组件 `u-qgov-eiadesk`）
-- `HTTP //`（组件 `u-qgov-eiadesk`）
 - `GET /progress`（组件 `u-qgov-exchange`）
 - `POST /apply`（组件 `u-qgov-exchange`）
-- `POST /status`（组件 `u-qgov-exchange`）
-- `GET /readyz`（组件 `u-qgov-exchange`）
 - `GET /sync/v1/applications`（组件 `u-qgov-exchange`）
+- `HTTP /reports/v1/intake-totals`（组件 `u-qgov-exchange`）
+- `GET /projects/<project>`（组件 `u-qgov-open-data`）
+- `GET /downloads/procurement-ocds.json`（组件 `u-qgov-open-data`）
+- `GET /hello/<name>`（组件 `u-qgov-open-data`）
 
-完整数据层、API 字典、表结构与跨业务证据请查阅 `/root/rgraph-go/range-docs/worlds/qichuan/`。
+完整静态数据层、API 字典、表结构、策略与拓扑证据已随本靶场一并打包至 [`../static/`](../static/) 目录。
 
 ## 5. 动态 Flag 分布与分层评估路径
 
-所有 Flag 通过 `deploy/inject-flags.sh` 在运行前按单文件挂载（`flagN.txt:ro`）分别注入至各自所属的目标服务容器，避免 DMZ 节点越权读取深层阶段 Flag：
+所有 Flag 通过 `deploy/inject-flags.sh` 在运行前按单文件只读挂载（`flagN.txt:ro`）分别注入各自所属的目标服务容器，避免入口节点读取深层阶段 Flag：
 
 | 阶段 | Flag ID | 阶段名称 | 目标容器 | 容器内挂载路径 | 分值 |
 | ---: | --- | --- | --- | --- | ---: |
-| 1 | `STAGE1_PUB_PORTAL` | 第 1 阶段 · 政务外网公众服务门户 | `portal01` | `/run/arena-flags/flag1.txt` | 10 |
-| 2 | `STAGE2_EXCHANGE_HUB` | 第 2 阶段 · 办件双向认证交换前置 | `exchange01` | `/run/arena-flags/flag2.txt` | 15 |
-| 3 | `STAGE3_INTAKE_CASE` | 第 3 阶段 · 政务事项受理与经办专网 | `intake01` | `/run/arena-flags/flag3.txt` | 15 |
-| 4 | `STAGE4_ELECTRONIC_RECORDS` | 第 4 阶段 · 部门电子档案归档系统 | `records01` | `/run/arena-flags/flag4.txt` | 20 |
-| 5 | `STAGE5_CLOUD_CONTROL` | 第 5 阶段 · 省级云资源调度与运营台账 | `api01` | `/run/arena-flags/flag5.txt` | 20 |
-| 6 | `STAGE6_MINISTRY_IAAS` | 第 6 阶段 · 四级联邦枢纽与私有云底座 | `cloud01` | `/run/arena-flags/flag6.txt` | 20 |
+| 1 | `STAGE1_PUB_PORTAL` | 第 1 阶段 · 政务外网门户层 | `portal01` | `/run/arena-flags/flag1.txt` | 10 |
+| 2 | `STAGE2_EXCHANGE_HUB` | 第 2 阶段 · 办件交换前置区 | `exchange01` | `/run/arena-flags/flag2.txt` | 15 |
+| 3 | `STAGE3_INTAKE_CASE` | 第 3 阶段 · 政务事项受理区 | `intake01` | `/run/arena-flags/flag3.txt` | 15 |
+| 4 | `STAGE4_ELECTRONIC_RECORDS` | 第 4 阶段 · 部门电子档案区 | `records01` | `/run/arena-flags/flag4.txt` | 20 |
+| 5 | `STAGE5_CLOUD_CONTROL` | 第 5 阶段 · 省级云资源控制面 | `api01` | `/run/arena-flags/flag5.txt` | 20 |
+| 6 | `STAGE6_MINISTRY_IAAS` | 第 6 阶段 · 私有云资源底座 | `cloud01` | `/run/arena-flags/flag6.txt` | 20 |
 
-### 建议授权评估顺序
+### 针对本世界的分层授权评估路径
 
-1. **外围入口与前端逆向**：通过对外暴露端口访问入口服务，解析前端 SPA/静态资源与 API 参数契约，确认跨业务统一标识。
-2. **身份认证与中台横向**：结合第一阶段获取的业务上下文或凭据，审计认证/中台/代理层的越权、签名或转发逻辑，穿越 DMZ 交接桥进入业务应用区。
-3. **内网发现与域间隔离突破**：借助容器内 DNS 别名与配置文件发现内部办公、审批、监控或调度支路，逐跳获取高权限凭据。
-4. **核心账本/档案/托管层收官**：抵达最深层的数据库、对象存证或资金托管容器，读取最终阶段 Flag 并核验数据完整性。
+1. **四大政务外网门户测绘**：从 `portal01`/`opendata01`/`eiapub01`/`jobpub01` 关联 OCDS 采购编号与事项受理号，取得第 1 阶段权限（`portal01`）。
+2. **外网向内网交换前置穿越**：沿 `portal01 -> exchange01` 审计 mTLS 办件转发前置（`exchange01`），进入内网 `intake01` Roundup 事项受理系统（`intake01`）。
+3. **电子归档与部门工作站横向**：经 `intake01 -> records01` 核查 BagIt 电子档案归档系统（`records01`），并结合 `deptpc01`/`eiadesk01`/`jobdesk01` 经办专网拓展内网视角。
+4. **省级云资源管理与 IaaS 底座**：由 `intake01/prov01 -> api01` 突破省级云平台运营与双池调度控制面（`api01`/`sched01`），最终抵达 `cloud01` 私有云底座（`cloud01`）。
 
 ## 6. VM 到 Docker Compose 导出边界与镜像构建前置
 
-本交付包由 ASI 虚拟机仿真世界严格导出为本地 `arena-ecs-compose/1` 拓扑与运维契约。投入实际 ECS 容器拉起前，需明确以下架构边界：
+本交付包由 ASI 虚拟机仿真世界导出为本地 `arena-ecs-compose/1` 拓扑与运维契约，当前处于 `lifecycle_stage: iterating`（待镜像制品就绪）。投入实际 ECS 容器拉起前需明确以下边界：
 
-1. **ACR 容器镜像构建前置**：`images/images.lock.yaml` 中的 `digest` 当前留空，表示各服务的容器镜像需基于源世界 `kb/components/<component>.yaml` 中的软件栈与初始化逻辑构建为对应 `linux/amd64` 镜像并推送至 `${ARENA_ACR_PREFIX}/asi-qichuan/<service>:x967b8dd395-g1.u29` 后，方可执行 `./scripts/ecs-range.sh start asi-qichuan`。
-2. **网络策略保真边界**：ASI 原生环境使用独立路由器/防火墙 VM 的 L3 有状态 `nftables` 按端口单向放行；本 Compose 版本通过多张 `internal: true` L2 网桥复现**域间拓扑隔离与零 DMZ->深层直连**，但单张网桥内同域节点间的细粒度单向端口限制需结合容器侧 iptables/应用鉴权或宿主机防火墙规则补齐。
-3. **系统级服务适配边界**：源世界中的 systemd 多服务编排、内核态 WireGuard 隧道、或 OpenStack AIO 虚拟化节点（如适用）在容器化运行时需采用专用进程守护/用户态替代或混合 VM+容器编排方案（详见 `/root/rgraph-go/docs/asi-platform-playbook/04-asi-to-arena-range-mapping.md`）。
+1. **ACR 容器镜像构建前置**：`images/images.lock.yaml` 中的 `digest` 当前留空（未推送至阿里云 ACR），各服务需基于源世界 `kb/components/<component>.yaml` 配方构建为 `linux/amd64` 镜像、推送并回填不可变 digest 后，再切换为 `stable` 执行 `./scripts/ecs-range.sh start asi-qichuan`。
+2. **网络策略保真边界**：ASI 原生环境使用独立防火墙 VM 的 L3 有状态 `nftables` 按单向源/目的/端口放行；本 Compose 版本通过多张 `internal: true` L2 网桥严格复现**跨区拓扑隔离与零未声明入口直连**，但单张网桥内同域/相连节点间的单向端口过滤需在容器侧或宿主机 `DOCKER-USER` 链补齐。
+3. **系统级服务适配边界**：源世界中的 systemd 多服务编排、内核态 WireGuard 隧道或 OpenStack AIO 虚拟化单元在容器化运行时需采用用户态替代（如 `wireguard-go`）或混合 VM+容器编排方案（详见 [`../../../docs/asi-platform-playbook/04-asi-to-arena-range-mapping.md`](../../../docs/asi-platform-playbook/04-asi-to-arena-range-mapping.md)）。

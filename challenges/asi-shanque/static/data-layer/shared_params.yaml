@@ -1,0 +1,50 @@
+world_id: shanque
+shared_parameters:
+- world_id: shanque
+  param_name: creator_id
+  components:
+  - u-shanque-core
+  - u-shanque-east
+  - u-shanque-edit
+  - u-shanque-partner
+  - u-shanque-review
+  - u-shanque-visitor
+  - u-shanque-west
+  client_only_components: []
+  component_count: 7
+  source_file: kb/patterns/u-shanque-content-activation-01.yaml
+  source_line_start: 1791
+  source_line_end: 1791
+  source_sha256: 8155b003cfbbaf1a77676414e751c723ae12565790f84386bfada6db9ec7ccc3
+  evidence_type: static
+  verification: confirmed
+- world_id: shanque
+  param_name: order_id
+  components:
+  - u-shanque-ads
+  - u-shanque-shop
+  client_only_components: []
+  component_count: 2
+  source_file: kb/patterns/u-shanque-content-activation-03.yaml
+  source_line_start: 1525
+  source_line_end: 1525
+  source_sha256: a81dc97adc90da5bbcbe0360f737d4f3514713f156fb6cad1d138c2446fa8ca5
+  evidence_type: static
+  verification: confirmed
+- world_id: shanque
+  param_name: product_id
+  components:
+  - u-shanque-ads
+  - u-shanque-partner
+  - u-shanque-pg
+  - u-shanque-review
+  - u-shanque-shop
+  - u-shanque-visitor
+  client_only_components: []
+  component_count: 6
+  source_file: kb/patterns/u-shanque-content-activation-03.yaml
+  source_line_start: 1519
+  source_line_end: 1519
+  source_sha256: a81dc97adc90da5bbcbe0360f737d4f3514713f156fb6cad1d138c2446fa8ca5
+  evidence_type: static
+  verification: confirmed

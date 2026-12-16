@@ -3,7 +3,7 @@ id: asi-xingyue
 version: x9bca724cf5-g1.u8
 basic:
   title: 星悦互动内容电商与创作者平台
-  story: 星悦互动内容电商与创作者平台仿真环境（主域 xingyue.corp），按 9 个业务与安全域纵深隔离（9 套服务）。对外入口包括 http://<靶场IP>:19561/（edge01）、https://<靶场IP>:19562/（edge01）。从边界门户开展全链路授权黑盒评估，逐步突破跨业务鉴权与域间隔离，深入核心数据与托管区获取全部
+  story: 星悦互动内容电商与创作者平台仿真环境（主域 xingyue.corp），按 9 个活跃业务与安全域纵深隔离（9 套服务）。对外入口包括 http://<靶场IP>:19561/（edge01）、https://<靶场IP>:19562/（edge01）。从边界门户开展全链路授权黑盒评估，逐步突破跨业务鉴权与域间隔离，深入核心数据与托管区获取全部
     5 枚阶段 Flag。
   category: enterprise-biz
   flag_count: 5
@@ -60,7 +60,7 @@ basic:
       entry: false
     - id: dns01
       label: dns01 (内部权威域名服务)
-      role: infra
+      role: service
       zone: ops
       ip_hint: svc:dns01
       ports: []
@@ -106,91 +106,113 @@ basic:
     - from: app01
       to: db01
       protocol: tcp
+      port: 5432
       label: tcp/5432,tcp/6379
     - from: app01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: app01
       to: media01
       protocol: tcp
+      port: 8090
       label: tcp/8090
     - from: app01
       to: mid01
       protocol: tcp
+      port: 7001
       label: tcp/7001
     - from: creator01
       to: db01
       protocol: tcp
+      port: 5432
       label: tcp/5432,tcp/6379
     - from: creator01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: creator01
       to: media01
       protocol: tcp
+      port: 8090
       label: tcp/8090
     - from: creator01
       to: oa01
       protocol: tcp
+      port: 7003
       label: tcp/7003
     - from: db01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: edge01
       to: app01
       protocol: tcp
+      port: 8080
       label: tcp/8080
     - from: edge01
       to: creator01
       protocol: tcp
+      port: 3002
       label: tcp/3002
     - from: edge01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: media01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: mid01
       to: db01
       protocol: tcp
+      port: 5432
       label: tcp/5432
     - from: mid01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: mid01
       to: oa01
       protocol: tcp
+      port: 7003
       label: tcp/7003
     - from: mid01
       to: vault01
       protocol: tcp
+      port: 7004
       label: tcp/7004
     - from: oa01
       to: db01
       protocol: tcp
+      port: 5432
       label: tcp/5432
     - from: oa01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: oa01
       to: vault01
       protocol: tcp
+      port: 7004
       label: tcp/7004
     - from: vault01
       to: db01
       protocol: tcp
+      port: 5432
       label: tcp/5432
     - from: vault01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
   hints:
   - id: hint-l1
     level: 1
@@ -208,7 +230,6 @@ basic:
     cost_points: 15
     content: 复式财务账本与清结算托管位于深层内网，需经中台或内部审核节点逐级突破。
   briefing_file: docs/briefing.md
-  writeup_file: docs/writeup.md
   tags:
   - 多链
   - 政企业务场景
@@ -263,7 +284,7 @@ scoring:
   time_limit_sec: 10800
   flags:
   - id: STAGE1_SOCIAL_SHOP
-    title: 第 1 阶段 · 社区互动与内容电商前端
+    title: 第 1 阶段 · 社区与商城应用层
     points: 15
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE1_SOCIAL_SHOP
@@ -271,7 +292,7 @@ scoring:
     target_path: /run/arena-flags/flag1.txt
     weight: 0.15
   - id: STAGE2_CREATOR_MEDIA
-    title: 第 2 阶段 · 创作者工作室与素材检索层
+    title: 第 2 阶段 · 创作者与素材检索层
     points: 15
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE2_CREATOR_MEDIA
@@ -279,7 +300,7 @@ scoring:
     target_path: /run/arena-flags/flag2.txt
     weight: 0.15
   - id: STAGE3_OMS_COMMISSION
-    title: 第 3 阶段 · 订单履约与创作者分佣中台
+    title: 第 3 阶段 · 履约与分佣中台层
     points: 20
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE3_OMS_COMMISSION
@@ -287,7 +308,7 @@ scoring:
     target_path: /run/arena-flags/flag3.txt
     weight: 0.2
   - id: STAGE4_OPS_APPROVAL
-    title: 第 4 阶段 · 内部运营审核 OA 中心
+    title: 第 4 阶段 · 内部运营审核区
     points: 25
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE4_OPS_APPROVAL
@@ -295,7 +316,7 @@ scoring:
     target_path: /run/arena-flags/flag4.txt
     weight: 0.25
   - id: STAGE5_LEDGER_VAULT
-    title: 第 5 阶段 · 复式账本与资金清结算托管区
+    title: 第 5 阶段 · 资金清结算托管区
     points: 25
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE5_LEDGER_VAULT
@@ -325,4 +346,4 @@ acr:
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingyue/oa01:x9bca724cf5-g1.u8
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingyue/vault01:x9bca724cf5-g1.u8
   immutable_digest_required: false
-lifecycle_stage: stable
+lifecycle_stage: iterating

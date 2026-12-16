@@ -1,0 +1,24 @@
+# Dependencies & Component SHA-256 Lock — xingchi (2026-12-16T09:17:00Z)
+component	u-xcapppx	kb/components/u-xcapppx.yaml	sha256:ae5b318760669044e4c0c1fdc319b1dfeb0e165bd0b2e83a9dd641ac61d07957
+component	u-xcboss	kb/components/u-xcboss.yaml	sha256:83130c7e6a7d2ce9125799d26d4a5b91b284d013240b9a404d992ed0b670d21c
+component	u-xcdns	kb/components/u-xcdns.yaml	sha256:a19601e9b682783a0c0385a24db0d8e59fd9022cb13a45d2a426df1672a8c19a
+component	u-xcedge	kb/components/u-xcedge.yaml	sha256:e1490c60437b4bb48e8681a5d866d70d78e64d2af89c5a74ba9817d9771cbab7
+component	u-xcfty	kb/components/u-xcfty.yaml	sha256:9e56d4cbdd9a2ff05c9158ccf674bd2bc6cc8bbc3c79cc71a187a5c043fef8a1
+component	u-xcidhub	kb/components/u-xcidhub.yaml	sha256:1b3d0123b011ca5aeae1cb66199afb2fbb5bd8abc3b1e5c400e5205271ed0fe3
+component	u-xcoa	kb/components/u-xcoa.yaml	sha256:a37522828d0c1176bb49ad6c2ebb89dd8cfecfa1cba862eea2f19dbd879d44ba
+component	u-xcobs	kb/components/u-xcobs.yaml	sha256:7ac25b52d12373e58a3f0ca67b0d35f571c627b5edafd1c37ad48a770315f87d
+component	u-xcportal	kb/components/u-xcportal.yaml	sha256:02b657040a30252ba825ca81e3717742814d36ce5b84ec09af95fec2ea56f415
+component	u-xcyht	kb/components/u-xcyht.yaml	sha256:aaf8c7c226fd73b79818dee91613e66992de4b218effdc92be206ac36fddea9d
+oss	Nginx	apt/pkg	u-xcapppx	L3
+oss	PostgreSQL	apt/pkg	u-xcboss	L3
+oss	Redis	7	u-xcboss	L3
+oss	BIND9	apt/pkg	u-xcdns	L3
+oss	Nginx	apt/pkg	u-xcedge	L3
+oss	MySQL	8.0	u-xcfty	L4
+oss	MySQL	8.0	u-xcidhub	L4
+oss	PostgreSQL	16	u-xcoa	L3
+oss	Redis	apt/pkg	u-xcoa	L3
+oss	Gitea	1.23.1	u-xcobs	L3
+oss	Grafana	11.1.0	u-xcobs	L3
+oss	Loki	2.9.10	u-xcobs	L3
+oss	MySQL	apt/pkg	u-xcportal	L3

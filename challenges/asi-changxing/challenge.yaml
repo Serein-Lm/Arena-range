@@ -3,7 +3,7 @@ id: asi-changxing
 version: x8078a3e94a-g2.u11
 basic:
   title: 畅行智联实时调度与企业计费平台
-  story: 畅行智联实时调度与企业计费平台仿真环境（主域 changxing.corp），按 11 个业务与安全域纵深隔离（11 套服务）。对外入口包括 http://<靶场IP>:19581/（edge01）。从边界门户开展全链路授权黑盒评估，逐步突破跨业务鉴权与域间隔离，深入核心数据与托管区获取全部
+  story: 畅行智联实时调度与企业计费平台仿真环境（主域 changxing.corp），按 11 个活跃业务与安全域纵深隔离（11 套服务）。对外入口包括 http://<靶场IP>:19581/（edge01）。从边界门户开展全链路授权黑盒评估，逐步突破跨业务鉴权与域间隔离，深入核心数据与托管区获取全部
     5 枚阶段 Flag。
   category: enterprise-biz
   flag_count: 5
@@ -59,7 +59,7 @@ basic:
       entry: false
     - id: dns01
       label: dns01 (内部权威域名解析)
-      role: infra
+      role: service
       zone: ops
       ip_hint: svc:dns01
       ports: []
@@ -125,118 +125,147 @@ basic:
     - from: app01
       to: bill01
       protocol: tcp
+      port: 8084
       label: tcp/8084
     - from: app01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: app01
       to: docs01
       protocol: tcp
+      port: 8093
       label: tcp/8093
     - from: app01
       to: mid01
       protocol: tcp
+      port: 8081
       label: tcp/8081
     - from: bill01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: bill01
       to: docs01
       protocol: tcp
+      port: 8093
       label: tcp/8093
     - from: bill01
       to: oa01
       protocol: tcp
+      port: 8103
       label: tcp/8103
     - from: docs01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: edge01
       to: app01
       protocol: tcp
+      port: 8080
       label: tcp/8080
     - from: edge01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: geo01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: geodb01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: mid01
       to: bill01
       protocol: tcp
+      port: 8084
       label: tcp/8084
     - from: mid01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: mid01
       to: docs01
       protocol: tcp
+      port: 8093
       label: tcp/8093
     - from: mid01
       to: geo01
       protocol: tcp
+      port: 8083
       label: tcp/8083
     - from: mid01
       to: geodb01
       protocol: tcp
+      port: 5432
       label: tcp/5432
     - from: oa01
       to: bill01
       protocol: tcp
+      port: 8084
       label: tcp/8084
     - from: oa01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: oa01
       to: vault01
       protocol: tcp
+      port: 8082
       label: tcp/8082
     - from: opsmon01
       to: app01
       protocol: tcp
+      port: 8080
       label: tcp/8080
     - from: opsmon01
       to: bill01
       protocol: tcp
+      port: 8084
       label: tcp/8084
     - from: opsmon01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: opsmon01
       to: geo01
       protocol: tcp
+      port: 8083
       label: tcp/8083
     - from: opsmon01
       to: mid01
       protocol: tcp
+      port: 8081
       label: tcp/8081
     - from: opsmon01
       to: vault01
       protocol: tcp
+      port: 8082
       label: tcp/8082
     - from: vault01
       to: bill01
       protocol: tcp
+      port: 8084
       label: tcp/8084
     - from: vault01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: vault01
       to: docs01
       protocol: tcp
+      port: 8093
       label: tcp/8093
   hints:
   - id: hint-l1
@@ -255,7 +284,6 @@ basic:
     cost_points: 15
     content: 企业开票与回款核销位于深层财务隔离区，需沿调度与授信业务链逐层验证。
   briefing_file: docs/briefing.md
-  writeup_file: docs/writeup.md
   tags:
   - 多链
   - 政企业务场景
@@ -302,7 +330,7 @@ scoring:
   time_limit_sec: 10800
   flags:
   - id: STAGE1_MOBILITY_APP
-    title: 第 1 阶段 · 三端出行门户与业务接入层
+    title: 第 1 阶段 · 三端出行应用层
     points: 15
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE1_MOBILITY_APP
@@ -310,7 +338,7 @@ scoring:
     target_path: /run/arena-flags/flag1.txt
     weight: 0.15
   - id: STAGE2_DISPATCH_GEO
-    title: 第 2 阶段 · 实时运力定位与行程调度中台
+    title: 第 2 阶段 · 实时运力调度中台
     points: 15
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE2_DISPATCH_GEO
@@ -318,7 +346,7 @@ scoring:
     target_path: /run/arena-flags/flag2.txt
     weight: 0.15
   - id: STAGE3_TRIP_FACT_DB
-    title: 第 3 阶段 · 调度支路行程事实数据库
+    title: 第 3 阶段 · 行程事实数据支路
     points: 20
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE3_TRIP_FACT_DB
@@ -326,7 +354,7 @@ scoring:
     target_path: /run/arena-flags/flag3.txt
     weight: 0.2
   - id: STAGE4_CORP_BILLING
-    title: 第 4 阶段 · 企业计费开票与授信审批支路
+    title: 第 4 阶段 · 企业计费开票支路
     points: 25
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE4_CORP_BILLING
@@ -334,7 +362,7 @@ scoring:
     target_path: /run/arena-flags/flag4.txt
     weight: 0.25
   - id: STAGE5_SETTLEMENT_VAULT
-    title: 第 5 阶段 · 收款核销与资金托管区
+    title: 第 5 阶段 · 回款核销托管区
     points: 25
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE5_SETTLEMENT_VAULT
@@ -366,4 +394,4 @@ acr:
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing/opsmon01:x8078a3e94a-g2.u11
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing/vault01:x8078a3e94a-g2.u11
   immutable_digest_required: false
-lifecycle_stage: stable
+lifecycle_stage: iterating

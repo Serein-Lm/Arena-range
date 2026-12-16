@@ -1,0 +1,654 @@
+{
+  "topology": {
+    "zones": [
+      {
+        "name": "inet",
+        "role": "internet",
+        "title": "外部互联网接入区",
+        "subnet": "192.0.2.0/24",
+        "gw": "192.0.2.2"
+      },
+      {
+        "name": "dmz",
+        "role": "dmz",
+        "title": "边界边缘接入区",
+        "subnet": "10.173.163.0/24",
+        "gw": "10.173.163.1"
+      },
+      {
+        "name": "transit",
+        "role": "transit",
+        "title": "边界核心互联段",
+        "subnet": "10.173.249.0/24",
+        "gw": "10.173.249.2"
+      },
+      {
+        "name": "suptr",
+        "role": "suptr",
+        "title": "供应链隔离互联段",
+        "subnet": "10.173.13.0/24",
+        "gw": "10.173.13.1"
+      },
+      {
+        "name": "corptr",
+        "role": "corptr",
+        "title": "办公运营隔离互联段",
+        "subnet": "10.173.106.0/24",
+        "gw": "10.173.106.1"
+      },
+      {
+        "name": "app",
+        "role": "app",
+        "title": "应用反向代理区",
+        "subnet": "10.173.254.0/24",
+        "gw": "10.173.254.1"
+      },
+      {
+        "name": "life",
+        "role": "life",
+        "title": "车主生态与统一身份区",
+        "subnet": "10.173.57.0/24",
+        "gw": "10.173.57.1"
+      },
+      {
+        "name": "supply",
+        "role": "supply",
+        "title": "供应链与制造执行区",
+        "subnet": "10.173.20.0/24",
+        "gw": "10.173.20.1"
+      },
+      {
+        "name": "corp",
+        "role": "corp",
+        "title": "运营管理与办公合规区",
+        "subnet": "10.173.14.0/24",
+        "gw": "10.173.14.1"
+      },
+      {
+        "name": "obs",
+        "role": "obs",
+        "title": "可观测性、审计与内网 DNS 区",
+        "subnet": "10.173.33.0/24",
+        "gw": "10.173.33.1"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "apppx01",
+        "zone": "app",
+        "kind": "app",
+        "title": "应用反向代理",
+        "ip": "10.173.254.41",
+        "component": "u-xcapppx",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "boss01",
+        "zone": "corp",
+        "kind": "container",
+        "title": "运营管理宿主",
+        "ip": "10.173.14.101",
+        "component": "docker-host",
+        "os": "linux",
+        "vcpu": 3,
+        "ram_gb": 2.5
+      },
+      {
+        "id": "bossenv01",
+        "zone": "corp",
+        "kind": "container",
+        "title": "运营后台与缓存",
+        "ip": "10.173.14.101",
+        "component": "u-xcboss",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 1.5,
+        "host": "boss01"
+      },
+      {
+        "id": "dns01",
+        "zone": "obs",
+        "kind": "app",
+        "title": "企业内网权威DNS服务",
+        "ip": "10.173.33.32",
+        "component": "u-xcdns",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "edge01",
+        "zone": "dmz",
+        "kind": "app",
+        "title": "统一边缘入口",
+        "ip": "10.173.163.31",
+        "component": "u-xcedge",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "fty01",
+        "zone": "supply",
+        "kind": "container",
+        "title": "制造执行宿主",
+        "ip": "10.173.20.41",
+        "component": "docker-host",
+        "os": "linux",
+        "vcpu": 3,
+        "ram_gb": 2.5
+      },
+      {
+        "id": "ftyenv01",
+        "zone": "supply",
+        "kind": "container",
+        "title": "工厂智造与供应链库",
+        "ip": "10.173.20.41",
+        "component": "u-xcfty",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 1.5,
+        "host": "fty01"
+      },
+      {
+        "id": "idhub01",
+        "zone": "life",
+        "kind": "container",
+        "title": "统一身份宿主",
+        "ip": "10.173.57.51",
+        "component": "docker-host",
+        "os": "linux",
+        "vcpu": 3,
+        "ram_gb": 2.5
+      },
+      {
+        "id": "idhubenv01",
+        "zone": "life",
+        "kind": "container",
+        "title": "统一身份与账户库",
+        "ip": "10.173.57.51",
+        "component": "u-xcidhub",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 1.5,
+        "host": "idhub01"
+      },
+      {
+        "id": "oa01",
+        "zone": "corp",
+        "kind": "container",
+        "title": "办公合规宿主",
+        "ip": "10.173.14.102",
+        "component": "docker-host",
+        "os": "linux",
+        "vcpu": 3,
+        "ram_gb": 3
+      },
+      {
+        "id": "oaenv01",
+        "zone": "corp",
+        "kind": "container",
+        "title": "安全培训、审批与合同管理",
+        "ip": "10.173.14.102",
+        "component": "u-xcoa",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 2,
+        "host": "oa01"
+      },
+      {
+        "id": "obs01",
+        "zone": "obs",
+        "kind": "container",
+        "title": "可观测性宿主",
+        "ip": "10.173.33.31",
+        "component": "docker-host",
+        "os": "linux",
+        "vcpu": 3,
+        "ram_gb": 3.5
+      },
+      {
+        "id": "obsenv01",
+        "zone": "obs",
+        "kind": "container",
+        "title": "监控、日志与代码托管",
+        "ip": "10.173.33.31",
+        "component": "u-xcobs",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 2.5,
+        "host": "obs01"
+      },
+      {
+        "id": "portal01",
+        "zone": "life",
+        "kind": "container",
+        "title": "车主门户宿主",
+        "ip": "10.173.57.52",
+        "component": "docker-host",
+        "os": "linux",
+        "vcpu": 3,
+        "ram_gb": 2.5
+      },
+      {
+        "id": "portalenv01",
+        "zone": "life",
+        "kind": "container",
+        "title": "车主社区、商城与试驾",
+        "ip": "10.173.57.52",
+        "component": "u-xcportal",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 1.5,
+        "host": "portal01"
+      },
+      {
+        "id": "yht01",
+        "zone": "supply",
+        "kind": "container",
+        "title": "供应商协同宿主",
+        "ip": "10.173.20.42",
+        "component": "docker-host",
+        "os": "linux",
+        "vcpu": 3,
+        "ram_gb": 2
+      },
+      {
+        "id": "yhtenv01",
+        "zone": "supply",
+        "kind": "container",
+        "title": "友互通供应商工作台",
+        "ip": "10.173.20.42",
+        "component": "u-xcyht",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 1,
+        "host": "yht01"
+      }
+    ],
+    "devices": [
+      {
+        "id": "isp01",
+        "title": "运营商路由器",
+        "zones": [
+          "inet"
+        ],
+        "ip": "192.0.2.2",
+        "upstream": true
+      },
+      {
+        "id": "fw-edge",
+        "title": "出口防火墙",
+        "zones": [
+          "inet",
+          "dmz",
+          "transit"
+        ],
+        "ip": "10.173.249.2",
+        "nat": true
+      },
+      {
+        "id": "fw-core",
+        "title": "核心防火墙",
+        "zones": [
+          "transit",
+          "app",
+          "life",
+          "suptr",
+          "corptr",
+          "obs"
+        ],
+        "ip": "",
+        "core": true
+      },
+      {
+        "id": "fw-supply",
+        "title": "核心防火墙",
+        "zones": [
+          "suptr",
+          "supply"
+        ],
+        "ip": "10.173.13.2"
+      },
+      {
+        "id": "fw-corp",
+        "title": "核心防火墙",
+        "zones": [
+          "corptr",
+          "corp"
+        ],
+        "ip": "10.173.106.2"
+      }
+    ],
+    "links": [
+      {
+        "from": "apppx01",
+        "to": "boss01",
+        "slot": "",
+        "type": "boss-upstream",
+        "ports": [
+          "tcp/8081"
+        ],
+        "cross": true
+      },
+      {
+        "from": "apppx01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "apppx01",
+        "to": "portal01",
+        "slot": "",
+        "type": "portal-upstream",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "apppx01",
+        "to": "yht01",
+        "slot": "",
+        "type": "supply-upstream",
+        "ports": [
+          "tcp/8080"
+        ],
+        "cross": true
+      },
+      {
+        "from": "boss01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "boss01",
+        "to": "oa01",
+        "slot": "",
+        "type": "oa-approval",
+        "ports": [
+          "tcp/8120",
+          "tcp/5432"
+        ],
+        "cross": false
+      },
+      {
+        "from": "boss01",
+        "to": "obs01",
+        "slot": "",
+        "type": "observability",
+        "ports": [
+          "tcp/3000",
+          "tcp/3001",
+          "tcp/3100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "edge01",
+        "to": "apppx01",
+        "slot": "",
+        "type": "edge-proxy",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "edge01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "oa01",
+        "to": "boss01",
+        "slot": "",
+        "type": "session-cache",
+        "ports": [
+          "tcp/6379"
+        ],
+        "cross": false
+      },
+      {
+        "from": "oa01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "oa01",
+        "to": "obs01",
+        "slot": "",
+        "type": "audit-log",
+        "ports": [
+          "tcp/3001",
+          "tcp/3100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "portal01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "portal01",
+        "to": "idhub01",
+        "slot": "",
+        "type": "idhub-auth",
+        "ports": [
+          "tcp/8101",
+          "tcp/3306"
+        ],
+        "cross": false
+      },
+      {
+        "from": "yht01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "yht01",
+        "to": "fty01",
+        "slot": "",
+        "type": "mes-sync",
+        "ports": [
+          "tcp/8112"
+        ],
+        "cross": false
+      }
+    ],
+    "policy": [
+      {
+        "from": "inet",
+        "to": [
+          "dmz"
+        ],
+        "ports": [
+          "tcp/80",
+          "tcp/443"
+        ]
+      },
+      {
+        "from": "dmz",
+        "to": [
+          "app"
+        ],
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "from": "app",
+        "to": [
+          "life"
+        ],
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "from": "app",
+        "to": [
+          "supply"
+        ],
+        "ports": [
+          "tcp/8080"
+        ]
+      },
+      {
+        "from": "app",
+        "to": [
+          "corp"
+        ],
+        "ports": [
+          "tcp/8081"
+        ]
+      },
+      {
+        "from": "life",
+        "to": [
+          "life"
+        ],
+        "ports": [
+          "tcp/8101",
+          "tcp/3306"
+        ]
+      },
+      {
+        "from": "supply",
+        "to": [
+          "supply"
+        ],
+        "ports": [
+          "tcp/8112"
+        ]
+      },
+      {
+        "from": "corp",
+        "to": [
+          "corp"
+        ],
+        "ports": [
+          "tcp/8120",
+          "tcp/5432",
+          "tcp/6379"
+        ]
+      },
+      {
+        "from": "dmz",
+        "to": [
+          "obs"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "app",
+        "to": [
+          "obs"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "life",
+        "to": [
+          "obs"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "supply",
+        "to": [
+          "obs"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "corp",
+        "to": [
+          "obs"
+        ],
+        "ports": [
+          "tcp/3000",
+          "tcp/3001",
+          "tcp/3100",
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      }
+    ],
+    "published": [
+      {
+        "fqdn": "www.xingchiauto.example",
+        "public_ip": "192.0.2.111",
+        "member": "edge01",
+        "ports": [
+          "tcp/80",
+          "tcp/443"
+        ]
+      }
+    ],
+    "faults": []
+  },
+  "version": "x3651799df0-g1.u18"
+}

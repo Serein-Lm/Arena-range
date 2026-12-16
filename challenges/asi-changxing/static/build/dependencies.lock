@@ -1,0 +1,21 @@
+# Dependencies & Component SHA-256 Lock — changxing (2026-12-16T09:17:00Z)
+component	u-changxing-app	kb/components/u-changxing-app.yaml	sha256:9835284ae073fb37e98200b8e16e357f87a68e9e6275aa46b28d94a34f9ed240
+component	u-changxing-bill	kb/components/u-changxing-bill.yaml	sha256:2419325ea121d19798ebadfff35bd1091be9bc2057a90860ba3424875a64306d
+component	u-changxing-dns	kb/components/u-changxing-dns.yaml	sha256:dbd83135bed184ff12bcd1c9f08d7aee8596f8a29b7733a7e67add796c665e35
+component	u-changxing-docs	kb/components/u-changxing-docs.yaml	sha256:939ab40f455612d87f8f24ba5d7501389713dc7e9c0c5cd85d55cd1de863f17d
+component	u-changxing-edge	kb/components/u-changxing-edge.yaml	sha256:44d2058172d829a59b91dfd6ad4787f30623b9711724a6486c7c369939c84103
+component	u-changxing-geo	kb/components/u-changxing-geo.yaml	sha256:3281266af989bdf14ef05193eec3214a0d3e06491745f99007d8b6adf79ea326
+component	u-changxing-geodb	kb/components/u-changxing-geodb.yaml	sha256:6adb17d77b9fa0c77bac2815ccfd4c3459e7d8602bb0bca7b75dbb2eb3221a00
+component	u-changxing-mid	kb/components/u-changxing-mid.yaml	sha256:7e674e7d7503112f07022efbe9f632f07450c5c18ca7471301da005f98a8b183
+component	u-changxing-oa	kb/components/u-changxing-oa.yaml	sha256:d2aba2578eb0b8f6ad73e9fc06dbf39d9eefffbb8fb4430bc45010e207f567dc
+component	u-changxing-opsmon	kb/components/u-changxing-opsmon.yaml	sha256:a58d1e9daf2012ce3a775d5420b6a277a420eafd10921d9805f6e27b6419556a
+component	u-changxing-vault	kb/components/u-changxing-vault.yaml	sha256:283170b242763b09056d2917021984a34966b97f1ab38ec2f88cda14d222144c
+oss	MySQL	apt/pkg	u-changxing-bill	L4
+oss	BIND9	apt/pkg	u-changxing-dns	L3
+oss	VersityGW	1.11.0	u-changxing-docs	L3
+oss	Nginx	apt/pkg	u-changxing-edge	L3
+oss	Redis	apt/pkg	u-changxing-geo	L3
+oss	PostgreSQL	16	u-changxing-geodb	L4
+oss	PostgreSQL	apt/pkg	u-changxing-mid	L3
+oss	Grafana	11.1.0	u-changxing-opsmon	L3
+oss	Prometheus	apt/pkg	u-changxing-opsmon	L3

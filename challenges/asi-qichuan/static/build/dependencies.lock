@@ -1,0 +1,22 @@
+# Dependencies & Component SHA-256 Lock — qichuan (2026-12-16T09:17:00Z)
+component	openstack-aio	world.yaml	sha256:c2015af0fa6928620db9718d61ad5f615acf22321e0dc7d925d61f4dde303df0
+component	u-qgov-deptpc	kb/components/u-qgov-deptpc.yaml	sha256:139b8e182bd41e424b47f3bb303d4b21492283e53dd897f44e68c9c6d4fcd785
+component	u-qgov-dns	kb/components/u-qgov-dns.yaml	sha256:2ce84655ef1016440cfefb3c80c6441283d66a72449f824a30fc050baea0011e
+component	u-qgov-eiadesk	kb/components/u-qgov-eiadesk.yaml	sha256:05c23552603dfddd0b9d3c88a0bb6aee440bab867809002f592a384a06671f35
+component	u-qgov-eiapub	kb/components/u-qgov-eiapub.yaml	sha256:03103669a23ca41b2a75a9269056e4804047027cc0742d33090ab2ef4493dbf1
+component	u-qgov-exchange	kb/components/u-qgov-exchange.yaml	sha256:5e738afa2ed0e873933f0d14aca414b6718ee24d4281861d037dee8159065ee1
+component	u-qgov-intake	kb/components/u-qgov-intake.yaml	sha256:379d72fadd2344b9bfcadb7c408bd62c2830c806180dcd67535e307139ca0f2a
+component	u-qgov-jobdesk	kb/components/u-qgov-jobdesk.yaml	sha256:c3053302dce157bedd3ccdbc721fcba98c446460015a1b50675623919e8e99af
+component	u-qgov-jobpub	kb/components/u-qgov-jobpub.yaml	sha256:2385d314db0f21b3c07bcce18f7a7731c0954bb8be1d30ddc04013815e8f620c
+component	u-qgov-open-data	kb/components/u-qgov-open-data.yaml	sha256:2e20e5386b0a72004a9e82064d3c64f3722699f4c1445e3cbf55f0ac5911edc0
+component	u-qgov-portal	kb/components/u-qgov-portal.yaml	sha256:07638ae68f12fd44bad657136add06e65b7d802b608cfbc946660b2cf158ffae
+component	u-qgov-records	kb/components/u-qgov-records.yaml	sha256:8d3f53ef5a79aeae2e2553f761b3c03179c62166b88a215843d8f7d5bc36c059
+component	u-qicloud-compute	kb/components/u-qicloud-compute.yaml	sha256:6844bbadf20fc3437114b5b7b3346c2d9daa7d75fcef05c671276dd359375558
+component	u-qicloud-control	kb/components/u-qicloud-control.yaml	sha256:17d75113e19843a2b1adc4441f31b76182257ef992b066e3263e8070b75b11d9
+component	u-qicloud-federation	kb/components/u-qicloud-federation.yaml	sha256:afdd3d75c555ffeb81fc36bbd2afc7fb2b4d12ca341425decc37ba8da23216be
+component	u-qicloud-portal	kb/components/u-qicloud-portal.yaml	sha256:41b99cc911e05b1d4a404f42d1e3ef23e340f1df6e8ea0a24c5894d08333acd3
+oss	BIND9	apt/pkg	u-qgov-dns	L3
+oss	Roundup	2.6.0	u-qgov-intake	L4
+oss	BagIt	1.9.0	u-qgov-records	L3
+oss	OpenStack	apt/pkg	u-qicloud-control	L2
+oss	OpenStack	apt/pkg	u-qicloud-federation	L2

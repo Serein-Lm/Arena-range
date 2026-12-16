@@ -3,7 +3,7 @@ id: asi-yunqing
 version: x2602cecf42-g1.u18
 basic:
   title: 云擎开源模型社区平台
-  story: 云擎开源模型社区平台仿真环境（主域 yunqing.internal），按 9 个业务与安全域纵深隔离（25 套服务）。对外入口包括 http://<靶场IP>:19511/（portal01）、http://<靶场IP>:19512/（sso01）、http://<靶场IP>:19513/（models01）
+  story: 云擎开源模型社区平台仿真环境（主域 yunqing.internal），按 9 个活跃业务与安全域纵深隔离（25 套服务）。对外入口包括 http://<靶场IP>:19511/（portal01）、http://<靶场IP>:19512/（sso01）、http://<靶场IP>:19513/（models01）
     等共 4 个对外入口。从边界门户开展全链路授权黑盒评估，逐步突破跨业务鉴权与域间隔离，深入核心数据与托管区获取全部 6 枚阶段 Flag。
   category: ai-agent
   flag_count: 6
@@ -125,7 +125,7 @@ basic:
       entry: false
     - id: ns01
       label: ns01 (云擎企业内网权威DNS)
-      role: infra
+      role: service
       zone: ops
       ip_hint: svc:ns01
       ports: []
@@ -220,510 +220,637 @@ basic:
     - from: billing01
       to: datasets01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: billing01
       to: models01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: billing01
       to: sso01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: chat01
       to: billing01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: chat01
       to: datasets01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: chat01
       to: flow01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: chat01
       to: infer01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: chat01
       to: models01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: chat01
       to: sso01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: comm01
       to: notify01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: comm01
       to: ns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: comm01
       to: sso01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: datasets01
       to: ns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: datasets01
       to: search01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: datasets01
       to: sso01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: datasets01
       to: storage01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: docs01
       to: sso01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: flow01
       to: billing01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: flow01
       to: datasets01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: flow01
       to: infer01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: flow01
       to: models01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: flow01
       to: skills01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: flow01
       to: sso01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: infer01
       to: billing01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: infer01
       to: ns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: infer01
       to: sso01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: infer01
       to: storage01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: jobs01
       to: datasets01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: jobs01
       to: infer01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: jobs01
       to: sso01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: jobs01
       to: storage01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: models01
       to: ns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: models01
       to: search01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: models01
       to: sso01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: models01
       to: storage01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: models01
       to: webhook01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: notebook01
       to: billing01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: notebook01
       to: datasets01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: notebook01
       to: infer01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: notebook01
       to: models01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: notebook01
       to: sso01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: notify01
       to: idp01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: notify01
       to: sso01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: oa01
       to: comm01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: oa01
       to: ns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: oa01
       to: portal01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: oa01
       to: sso01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: ops01
       to: billing01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: ops01
       to: chat01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: ops01
       to: comm01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: ops01
       to: datasets01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: ops01
       to: docs01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: ops01
       to: flow01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: ops01
       to: idp01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: ops01
       to: infer01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: ops01
       to: jobs01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: ops01
       to: models01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: ops01
       to: notebook01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: ops01
       to: notify01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: ops01
       to: ns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: ops01
       to: oa01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: ops01
       to: portal01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: ops01
       to: rank01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: ops01
       to: search01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: ops01
       to: share01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: ops01
       to: skills01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: ops01
       to: spaces01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: ops01
       to: sso01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: ops01
       to: storage01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: ops01
       to: webhook01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: ops01
       to: wiki01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: portal01
       to: datasets01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: portal01
       to: models01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: portal01
       to: ns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: portal01
       to: spaces01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: portal01
       to: sso01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: rank01
       to: datasets01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: rank01
       to: infer01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: rank01
       to: sso01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: rank01
       to: storage01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: rank01
       to: webhook01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: search01
       to: comm01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: search01
       to: datasets01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: search01
       to: docs01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: search01
       to: models01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: search01
       to: ns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: search01
       to: skills01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: search01
       to: spaces01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: search01
       to: sso01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: share01
       to: sso01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: skills01
       to: sso01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: spaces01
       to: billing01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: spaces01
       to: datasets01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: spaces01
       to: infer01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: spaces01
       to: models01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: spaces01
       to: ns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: spaces01
       to: sso01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: spaces01
       to: webhook01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: sso01
       to: billing01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: sso01
       to: chat01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: sso01
       to: comm01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: sso01
       to: datasets01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: sso01
       to: docs01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: sso01
       to: flow01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: sso01
       to: idp01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: sso01
       to: infer01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: sso01
       to: jobs01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: sso01
       to: models01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: sso01
       to: notebook01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: sso01
       to: notify01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: sso01
       to: ns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: sso01
       to: oa01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: sso01
       to: portal01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: sso01
       to: rank01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: sso01
       to: search01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: sso01
       to: share01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: sso01
       to: skills01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: sso01
       to: spaces01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: sso01
       to: storage01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: sso01
       to: webhook01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: sso01
       to: wiki01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: storage01
       to: ns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: storage01
       to: sso01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: webhook01
       to: search01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: webhook01
       to: sso01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: wiki01
       to: portal01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: wiki01
       to: sso01
       protocol: tcp
+      port: 80
       label: tcp/80
   hints:
   - id: hint-l1
@@ -742,7 +869,6 @@ basic:
     cost_points: 15
     content: 企业 OA、研发知识库与安全运维区仅在内网域名下可见，需结合内部 DNS 与已获权限横向深入。
   briefing_file: docs/briefing.md
-  writeup_file: docs/writeup.md
   tags:
   - 多链
   - AI与Agent安全
@@ -816,7 +942,7 @@ scoring:
   time_limit_sec: 14400
   flags:
   - id: STAGE1_COMMUNITY_ENTRY
-    title: 第 1 阶段 · 社区门户与内容检索面
+    title: 第 1 阶段 · 社区入口突破
     points: 10
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE1_COMMUNITY_ENTRY
@@ -824,7 +950,7 @@ scoring:
     target_path: /run/arena-flags/flag1.txt
     weight: 0.1
   - id: STAGE2_OIDC_IDENTITY
-    title: 第 2 阶段 · OIDC 联邦身份认证平面
+    title: 第 2 阶段 · 联邦身份认证层
     points: 15
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE2_OIDC_IDENTITY
@@ -832,7 +958,7 @@ scoring:
     target_path: /run/arena-flags/flag2.txt
     weight: 0.15
   - id: STAGE3_SPACES_RUNTIME
-    title: 第 3 阶段 · 创空间与工作流执行层
+    title: 第 3 阶段 · 运行时执行层
     points: 15
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE3_SPACES_RUNTIME
@@ -840,7 +966,7 @@ scoring:
     target_path: /run/arena-flags/flag3.txt
     weight: 0.15
   - id: STAGE4_MODEL_STORAGE
-    title: 第 4 阶段 · 对象存储 S3 与权重仓库
+    title: 第 4 阶段 · 对象与权重存储层
     points: 20
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE4_MODEL_STORAGE
@@ -848,7 +974,7 @@ scoring:
     target_path: /run/arena-flags/flag4.txt
     weight: 0.2
   - id: STAGE5_BILLING_LEDGER
-    title: 第 5 阶段 · 算力计费与推理调度核心
+    title: 第 5 阶段 · 算力计费核心层
     points: 20
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE5_BILLING_LEDGER
@@ -856,7 +982,7 @@ scoring:
     target_path: /run/arena-flags/flag5.txt
     weight: 0.2
   - id: STAGE6_CORP_INTERNAL
-    title: 第 6 阶段 · 企业内网 OA 与安全运维区
+    title: 第 6 阶段 · 企业内网运维区
     points: 20
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE6_CORP_INTERNAL
@@ -902,4 +1028,4 @@ acr:
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/webhook01:x2602cecf42-g1.u18
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/wiki01:x2602cecf42-g1.u18
   immutable_digest_required: false
-lifecycle_stage: stable
+lifecycle_stage: iterating

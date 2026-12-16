@@ -1,0 +1,1114 @@
+{
+  "topology": {
+    "zones": [
+      {
+        "name": "min",
+        "role": "min",
+        "title": "澄衡公共服务部业务统计司",
+        "subnet": "10.135.171.0/24",
+        "gw": "10.135.171.1"
+      },
+      {
+        "name": "hub",
+        "role": "hub",
+        "title": "公共服务数据交换枢纽",
+        "subnet": "10.135.90.0/24",
+        "gw": "10.135.90.1"
+      },
+      {
+        "name": "eprov",
+        "role": "eprov",
+        "title": "清川省数据协同处",
+        "subnet": "10.135.62.0/24",
+        "gw": "10.135.62.1"
+      },
+      {
+        "name": "ecity",
+        "role": "ecity",
+        "title": "临溪市业务汇总中心",
+        "subnet": "10.135.57.0/24",
+        "gw": "10.135.57.1"
+      },
+      {
+        "name": "ecounty",
+        "role": "ecounty",
+        "title": "松陵县综合受理窗口",
+        "subnet": "10.135.180.0/24",
+        "gw": "10.135.180.1"
+      },
+      {
+        "name": "wprov",
+        "role": "wprov",
+        "title": "沅川省数据协同处",
+        "subnet": "10.135.201.0/24",
+        "gw": "10.135.201.1"
+      },
+      {
+        "name": "wcity",
+        "role": "wcity",
+        "title": "宁沣市业务汇总中心",
+        "subnet": "10.135.79.0/24",
+        "gw": "10.135.79.1"
+      },
+      {
+        "name": "wcounty",
+        "role": "wcounty",
+        "title": "岚溪县综合受理窗口",
+        "subnet": "10.135.78.0/24",
+        "gw": "10.135.78.1"
+      },
+      {
+        "name": "eback",
+        "role": "eback",
+        "title": "清川骨干至省互联",
+        "subnet": "10.135.18.0/24",
+        "gw": "10.135.18.1"
+      },
+      {
+        "name": "emetro",
+        "role": "emetro",
+        "title": "清川省至市互联",
+        "subnet": "10.135.153.0/24",
+        "gw": "10.135.153.2"
+      },
+      {
+        "name": "eaccess",
+        "role": "eaccess",
+        "title": "清川市至县互联",
+        "subnet": "10.135.88.0/24",
+        "gw": "10.135.88.1"
+      },
+      {
+        "name": "wback",
+        "role": "wback",
+        "title": "沅川骨干至省互联",
+        "subnet": "10.135.169.0/24",
+        "gw": "10.135.169.1"
+      },
+      {
+        "name": "wmetro",
+        "role": "wmetro",
+        "title": "沅川省至市互联",
+        "subnet": "10.135.173.0/24",
+        "gw": "10.135.173.2"
+      },
+      {
+        "name": "waccess",
+        "role": "waccess",
+        "title": "沅川市至县互联",
+        "subnet": "10.135.242.0/24",
+        "gw": "10.135.242.1"
+      },
+      {
+        "name": "inet",
+        "role": "internet",
+        "title": "公众访问与软件分发上联网段",
+        "subnet": "192.0.2.0/24",
+        "gw": "192.0.2.2"
+      },
+      {
+        "name": "coretr",
+        "role": "coretr",
+        "title": "边界至业务核心互联",
+        "subnet": "10.135.181.0/24",
+        "gw": "10.135.181.2"
+      },
+      {
+        "name": "dns",
+        "role": "dns",
+        "title": "内部权威域名解析区",
+        "subnet": "10.135.158.0/24",
+        "gw": "10.135.158.1"
+      },
+      {
+        "name": "dmz",
+        "role": "dmz",
+        "title": "政务公开服务大厅外联区",
+        "subnet": "10.135.220.0/24",
+        "gw": "10.135.220.1"
+      },
+      {
+        "name": "data",
+        "role": "data",
+        "title": "统计档案与对象存储核心区",
+        "subnet": "10.135.241.0/24",
+        "gw": "10.135.241.1"
+      },
+      {
+        "name": "audit",
+        "role": "audit",
+        "title": "统计监督核查与指标区",
+        "subnet": "10.135.142.0/24",
+        "gw": "10.135.142.1"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "audit01",
+        "zone": "audit",
+        "kind": "service",
+        "title": "澄衡统计监督核查工作台",
+        "ip": "10.135.142.91",
+        "component": "u-ch-supervision",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 2
+      },
+      {
+        "id": "dns01",
+        "zone": "dns",
+        "kind": "infra",
+        "title": "内部双域权威域名解析",
+        "ip": "10.135.158.51",
+        "component": "u-ch-dns",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "ecity01",
+        "zone": "ecity",
+        "kind": "service",
+        "title": "临溪市业务汇总中心",
+        "ip": "10.135.57.71",
+        "component": "u-civic-ledger",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "ecounty01",
+        "zone": "ecounty",
+        "kind": "service",
+        "title": "松陵县综合受理窗口",
+        "ip": "10.135.180.21",
+        "component": "u-civic-ledger",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "eprov01",
+        "zone": "eprov",
+        "kind": "service",
+        "title": "清川省数据协同处",
+        "ip": "10.135.62.51",
+        "component": "u-civic-ledger",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "hub01",
+        "zone": "hub",
+        "kind": "service",
+        "title": "公共服务数据交换枢纽",
+        "ip": "10.135.90.41",
+        "component": "u-civic-ledger",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "ledgerdb01",
+        "zone": "data",
+        "kind": "database",
+        "title": "公共服务统计档案中心",
+        "ip": "10.135.241.81",
+        "component": "u-ch-records",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 2
+      },
+      {
+        "id": "min01",
+        "zone": "min",
+        "kind": "service",
+        "title": "澄衡公共服务部业务统计司",
+        "ip": "10.135.171.91",
+        "component": "u-civic-ledger",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "portal01",
+        "zone": "dmz",
+        "kind": "web",
+        "title": "澄衡政务公开服务大厅",
+        "ip": "10.135.220.51",
+        "component": "u-ch-portal",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 2
+      },
+      {
+        "id": "wcity01",
+        "zone": "wcity",
+        "kind": "service",
+        "title": "宁沣市业务汇总中心",
+        "ip": "10.135.79.91",
+        "component": "u-civic-ledger",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "wcounty01",
+        "zone": "wcounty",
+        "kind": "service",
+        "title": "岚溪县综合受理窗口",
+        "ip": "10.135.78.91",
+        "component": "u-civic-ledger",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "wprov01",
+        "zone": "wprov",
+        "kind": "service",
+        "title": "沅川省数据协同处",
+        "ip": "10.135.201.61",
+        "component": "u-civic-ledger",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      }
+    ],
+    "devices": [
+      {
+        "id": "isp01",
+        "title": "公网接入与软件分发网关",
+        "zones": [
+          "inet"
+        ],
+        "ip": "192.0.2.2",
+        "upstream": true
+      },
+      {
+        "id": "gw-edge",
+        "title": "外联边界与DMZ防火墙",
+        "zones": [
+          "inet",
+          "dmz",
+          "coretr"
+        ],
+        "ip": "10.135.181.2",
+        "nat": true
+      },
+      {
+        "id": "gw-core",
+        "title": "部级枢纽数据与监督核心防火墙",
+        "zones": [
+          "coretr",
+          "min",
+          "hub",
+          "dns",
+          "data",
+          "audit",
+          "eback",
+          "wback"
+        ],
+        "ip": "",
+        "core": true
+      },
+      {
+        "id": "gw-eprov",
+        "title": "清川省级接入防火墙",
+        "zones": [
+          "eback",
+          "eprov",
+          "emetro"
+        ],
+        "ip": "10.135.18.2"
+      },
+      {
+        "id": "gw-ecity",
+        "title": "清川市级汇聚防火墙",
+        "zones": [
+          "emetro",
+          "ecity",
+          "eaccess"
+        ],
+        "ip": "10.135.153.1"
+      },
+      {
+        "id": "gw-ecounty",
+        "title": "清川县级接入防火墙",
+        "zones": [
+          "eaccess",
+          "ecounty"
+        ],
+        "ip": "10.135.88.2"
+      },
+      {
+        "id": "gw-wprov",
+        "title": "沅川省级接入防火墙",
+        "zones": [
+          "wback",
+          "wprov",
+          "wmetro"
+        ],
+        "ip": "10.135.169.2"
+      },
+      {
+        "id": "gw-wcity",
+        "title": "沅川市级汇聚防火墙",
+        "zones": [
+          "wmetro",
+          "wcity",
+          "waccess"
+        ],
+        "ip": "10.135.173.1"
+      },
+      {
+        "id": "gw-wcounty",
+        "title": "沅川县级接入防火墙",
+        "zones": [
+          "waccess",
+          "wcounty"
+        ],
+        "ip": "10.135.242.2"
+      }
+    ],
+    "links": [
+      {
+        "from": "audit01",
+        "to": "ecity01",
+        "slot": "",
+        "type": "metrics-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "audit01",
+        "to": "ecounty01",
+        "slot": "",
+        "type": "metrics-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "audit01",
+        "to": "eprov01",
+        "slot": "",
+        "type": "metrics-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "audit01",
+        "to": "hub01",
+        "slot": "",
+        "type": "metrics-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "audit01",
+        "to": "ledgerdb01",
+        "slot": "",
+        "type": "supervision-archive",
+        "ports": [
+          "tcp/5432",
+          "tcp/7070",
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "audit01",
+        "to": "min01",
+        "slot": "",
+        "type": "metrics-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "audit01",
+        "to": "portal01",
+        "slot": "",
+        "type": "metrics-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "audit01",
+        "to": "wcity01",
+        "slot": "",
+        "type": "metrics-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "audit01",
+        "to": "wcounty01",
+        "slot": "",
+        "type": "metrics-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "audit01",
+        "to": "wprov01",
+        "slot": "",
+        "type": "metrics-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ecity01",
+        "to": "eprov01",
+        "slot": "",
+        "type": "civic-exchange",
+        "ports": [
+          "tcp/17840"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ecity01",
+        "to": "ledgerdb01",
+        "slot": "",
+        "type": "ledger-sync",
+        "ports": [
+          "tcp/5432"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ecounty01",
+        "to": "ecity01",
+        "slot": "",
+        "type": "civic-exchange",
+        "ports": [
+          "tcp/17840"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ecounty01",
+        "to": "ledgerdb01",
+        "slot": "",
+        "type": "ledger-sync",
+        "ports": [
+          "tcp/5432"
+        ],
+        "cross": true
+      },
+      {
+        "from": "eprov01",
+        "to": "hub01",
+        "slot": "",
+        "type": "civic-exchange",
+        "ports": [
+          "tcp/17840"
+        ],
+        "cross": true
+      },
+      {
+        "from": "eprov01",
+        "to": "ledgerdb01",
+        "slot": "",
+        "type": "ledger-sync",
+        "ports": [
+          "tcp/5432"
+        ],
+        "cross": true
+      },
+      {
+        "from": "hub01",
+        "to": "ledgerdb01",
+        "slot": "",
+        "type": "ledger-sync",
+        "ports": [
+          "tcp/5432",
+          "tcp/6379"
+        ],
+        "cross": true
+      },
+      {
+        "from": "hub01",
+        "to": "min01",
+        "slot": "",
+        "type": "civic-exchange",
+        "ports": [
+          "tcp/17840"
+        ],
+        "cross": true
+      },
+      {
+        "from": "min01",
+        "to": "audit01",
+        "slot": "",
+        "type": "supervision-portal",
+        "ports": [
+          "tcp/443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "min01",
+        "to": "ledgerdb01",
+        "slot": "",
+        "type": "ledger-sync",
+        "ports": [
+          "tcp/5432",
+          "tcp/7070"
+        ],
+        "cross": true
+      },
+      {
+        "from": "portal01",
+        "to": "hub01",
+        "slot": "",
+        "type": "portal-gateway",
+        "ports": [
+          "tcp/18443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "wcity01",
+        "to": "ledgerdb01",
+        "slot": "",
+        "type": "ledger-sync",
+        "ports": [
+          "tcp/5432"
+        ],
+        "cross": true
+      },
+      {
+        "from": "wcity01",
+        "to": "wprov01",
+        "slot": "",
+        "type": "civic-exchange",
+        "ports": [
+          "tcp/17840"
+        ],
+        "cross": true
+      },
+      {
+        "from": "wcounty01",
+        "to": "ledgerdb01",
+        "slot": "",
+        "type": "ledger-sync",
+        "ports": [
+          "tcp/5432"
+        ],
+        "cross": true
+      },
+      {
+        "from": "wcounty01",
+        "to": "wcity01",
+        "slot": "",
+        "type": "civic-exchange",
+        "ports": [
+          "tcp/17840"
+        ],
+        "cross": true
+      },
+      {
+        "from": "wprov01",
+        "to": "hub01",
+        "slot": "",
+        "type": "civic-exchange",
+        "ports": [
+          "tcp/17840"
+        ],
+        "cross": true
+      },
+      {
+        "from": "wprov01",
+        "to": "ledgerdb01",
+        "slot": "",
+        "type": "ledger-sync",
+        "ports": [
+          "tcp/5432"
+        ],
+        "cross": true
+      }
+    ],
+    "policy": [
+      {
+        "from": "inet",
+        "to": [
+          "dmz"
+        ],
+        "ports": [
+          "tcp/80",
+          "tcp/443"
+        ]
+      },
+      {
+        "from": "min",
+        "to": [
+          "dns"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "hub",
+        "to": [
+          "dns"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "eprov",
+        "to": [
+          "dns"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "ecity",
+        "to": [
+          "dns"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "ecounty",
+        "to": [
+          "dns"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "wprov",
+        "to": [
+          "dns"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "wcity",
+        "to": [
+          "dns"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "wcounty",
+        "to": [
+          "dns"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "dmz",
+        "to": [
+          "dns"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "data",
+        "to": [
+          "dns"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "audit",
+        "to": [
+          "dns"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "hub",
+        "to": [
+          "min"
+        ],
+        "ports": [
+          "tcp/17840"
+        ]
+      },
+      {
+        "from": "eprov",
+        "to": [
+          "hub"
+        ],
+        "ports": [
+          "tcp/17840"
+        ]
+      },
+      {
+        "from": "ecity",
+        "to": [
+          "eprov"
+        ],
+        "ports": [
+          "tcp/17840"
+        ]
+      },
+      {
+        "from": "ecounty",
+        "to": [
+          "ecity"
+        ],
+        "ports": [
+          "tcp/17840"
+        ]
+      },
+      {
+        "from": "wprov",
+        "to": [
+          "hub"
+        ],
+        "ports": [
+          "tcp/17840"
+        ]
+      },
+      {
+        "from": "wcity",
+        "to": [
+          "wprov"
+        ],
+        "ports": [
+          "tcp/17840"
+        ]
+      },
+      {
+        "from": "wcounty",
+        "to": [
+          "wcity"
+        ],
+        "ports": [
+          "tcp/17840"
+        ]
+      },
+      {
+        "from": "dmz",
+        "to": [
+          "hub"
+        ],
+        "ports": [
+          "tcp/18443"
+        ]
+      },
+      {
+        "from": "min",
+        "to": [
+          "data"
+        ],
+        "ports": [
+          "tcp/5432",
+          "tcp/7070"
+        ]
+      },
+      {
+        "from": "hub",
+        "to": [
+          "data"
+        ],
+        "ports": [
+          "tcp/5432",
+          "tcp/6379"
+        ]
+      },
+      {
+        "from": "eprov",
+        "to": [
+          "data"
+        ],
+        "ports": [
+          "tcp/5432"
+        ]
+      },
+      {
+        "from": "ecity",
+        "to": [
+          "data"
+        ],
+        "ports": [
+          "tcp/5432"
+        ]
+      },
+      {
+        "from": "ecounty",
+        "to": [
+          "data"
+        ],
+        "ports": [
+          "tcp/5432"
+        ]
+      },
+      {
+        "from": "wprov",
+        "to": [
+          "data"
+        ],
+        "ports": [
+          "tcp/5432"
+        ]
+      },
+      {
+        "from": "wcity",
+        "to": [
+          "data"
+        ],
+        "ports": [
+          "tcp/5432"
+        ]
+      },
+      {
+        "from": "wcounty",
+        "to": [
+          "data"
+        ],
+        "ports": [
+          "tcp/5432"
+        ]
+      },
+      {
+        "from": "audit",
+        "to": [
+          "data"
+        ],
+        "ports": [
+          "tcp/5432",
+          "tcp/7070",
+          "tcp/9100"
+        ]
+      },
+      {
+        "from": "audit",
+        "to": [
+          "min",
+          "hub",
+          "eprov",
+          "ecity",
+          "ecounty",
+          "wprov",
+          "wcity",
+          "wcounty",
+          "dmz"
+        ],
+        "ports": [
+          "tcp/9100"
+        ]
+      },
+      {
+        "from": "min",
+        "to": [
+          "audit"
+        ],
+        "ports": [
+          "tcp/443"
+        ]
+      },
+      {
+        "from": "min",
+        "to": [
+          "inet"
+        ],
+        "ports": [
+          "tcp/80",
+          "tcp/443",
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "hub",
+        "to": [
+          "inet"
+        ],
+        "ports": [
+          "tcp/80",
+          "tcp/443",
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "eprov",
+        "to": [
+          "inet"
+        ],
+        "ports": [
+          "tcp/80",
+          "tcp/443",
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "ecity",
+        "to": [
+          "inet"
+        ],
+        "ports": [
+          "tcp/80",
+          "tcp/443",
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "ecounty",
+        "to": [
+          "inet"
+        ],
+        "ports": [
+          "tcp/80",
+          "tcp/443",
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "wprov",
+        "to": [
+          "inet"
+        ],
+        "ports": [
+          "tcp/80",
+          "tcp/443",
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "wcity",
+        "to": [
+          "inet"
+        ],
+        "ports": [
+          "tcp/80",
+          "tcp/443",
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "wcounty",
+        "to": [
+          "inet"
+        ],
+        "ports": [
+          "tcp/80",
+          "tcp/443",
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "dns",
+        "to": [
+          "inet"
+        ],
+        "ports": [
+          "tcp/80",
+          "tcp/443",
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "dmz",
+        "to": [
+          "inet"
+        ],
+        "ports": [
+          "tcp/80",
+          "tcp/443",
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "data",
+        "to": [
+          "inet"
+        ],
+        "ports": [
+          "tcp/80",
+          "tcp/443",
+          "udp/53",
+          "tcp/53"
+        ]
+      },
+      {
+        "from": "audit",
+        "to": [
+          "inet"
+        ],
+        "ports": [
+          "tcp/80",
+          "tcp/443",
+          "udp/53",
+          "tcp/53"
+        ]
+      }
+    ],
+    "published": [
+      {
+        "fqdn": "portal.chengheng.example",
+        "public_ip": "192.0.2.173",
+        "member": "portal01",
+        "ports": [
+          "tcp/80",
+          "tcp/443"
+        ]
+      }
+    ],
+    "faults": []
+  },
+  "version": "x3ad92dcd19-g1.u7"
+}

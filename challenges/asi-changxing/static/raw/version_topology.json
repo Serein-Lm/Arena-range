@@ -1,0 +1,909 @@
+{
+  "topology": {
+    "zones": [
+      {
+        "name": "inet",
+        "role": "internet",
+        "title": "互联网",
+        "subnet": "203.0.113.0/24",
+        "gw": "203.0.113.2"
+      },
+      {
+        "name": "dmz",
+        "role": "dmz",
+        "title": "边界接入",
+        "subnet": "10.153.1.0/24",
+        "gw": "10.153.1.1"
+      },
+      {
+        "name": "transit",
+        "role": "transit",
+        "title": "边界核心互联",
+        "subnet": "10.153.191.0/24",
+        "gw": "10.153.191.2"
+      },
+      {
+        "name": "app",
+        "role": "app",
+        "title": "业务门户",
+        "subnet": "10.153.73.0/24",
+        "gw": "10.153.73.1"
+      },
+      {
+        "name": "docs",
+        "role": "docs",
+        "title": "证照档案",
+        "subnet": "10.153.134.0/24",
+        "gw": "10.153.134.1"
+      },
+      {
+        "name": "opsmon",
+        "role": "opsmon",
+        "title": "运营监控",
+        "subnet": "10.153.233.0/24",
+        "gw": "10.153.233.1"
+      },
+      {
+        "name": "ops",
+        "role": "ops",
+        "title": "权威解析",
+        "subnet": "10.153.116.0/24",
+        "gw": "10.153.116.1"
+      },
+      {
+        "name": "disptr",
+        "role": "disptr",
+        "title": "调度互联",
+        "subnet": "10.153.187.0/24",
+        "gw": "10.153.187.1"
+      },
+      {
+        "name": "mid",
+        "role": "mid",
+        "title": "调度中台",
+        "subnet": "10.153.164.0/24",
+        "gw": "10.153.164.1"
+      },
+      {
+        "name": "geo",
+        "role": "geo",
+        "title": "实时定位",
+        "subnet": "10.153.179.0/24",
+        "gw": "10.153.179.1"
+      },
+      {
+        "name": "geodb",
+        "role": "geodb",
+        "title": "行程事实",
+        "subnet": "10.153.239.0/24",
+        "gw": "10.153.239.1"
+      },
+      {
+        "name": "credtr",
+        "role": "credtr",
+        "title": "授信互联",
+        "subnet": "10.153.50.0/24",
+        "gw": "10.153.50.1"
+      },
+      {
+        "name": "billing",
+        "role": "billing",
+        "title": "企业计费",
+        "subnet": "10.153.114.0/24",
+        "gw": "10.153.114.1"
+      },
+      {
+        "name": "office",
+        "role": "office",
+        "title": "授信审批",
+        "subnet": "10.153.124.0/24",
+        "gw": "10.153.124.1"
+      },
+      {
+        "name": "vault",
+        "role": "vault",
+        "title": "回款核销",
+        "subnet": "10.153.235.0/24",
+        "gw": "10.153.235.1"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "app01",
+        "zone": "app",
+        "kind": "app",
+        "title": "出行与企业用车门户",
+        "ip": "10.153.73.91",
+        "component": "u-changxing-app",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 1.5
+      },
+      {
+        "id": "bill01",
+        "zone": "billing",
+        "kind": "app",
+        "title": "企业计费与开票",
+        "ip": "10.153.114.71",
+        "component": "u-changxing-bill",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 2
+      },
+      {
+        "id": "dns01",
+        "zone": "ops",
+        "kind": "app",
+        "title": "内部权威域名解析",
+        "ip": "10.153.116.81",
+        "component": "u-changxing-dns",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "docs01",
+        "zone": "docs",
+        "kind": "app",
+        "title": "证照与电子凭证档案",
+        "ip": "10.153.134.31",
+        "component": "u-changxing-docs",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 1.5
+      },
+      {
+        "id": "edge01",
+        "zone": "dmz",
+        "kind": "app",
+        "title": "三端接入网关",
+        "ip": "10.153.1.81",
+        "component": "u-changxing-edge",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "geo01",
+        "zone": "geo",
+        "kind": "app",
+        "title": "车辆定位与在线运力",
+        "ip": "10.153.179.71",
+        "component": "u-changxing-geo",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 1.5
+      },
+      {
+        "id": "geodb01",
+        "zone": "geodb",
+        "kind": "app",
+        "title": "调度与行程事实库",
+        "ip": "10.153.239.71",
+        "component": "u-changxing-geodb",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 2
+      },
+      {
+        "id": "mid01",
+        "zone": "mid",
+        "kind": "app",
+        "title": "行程调度中台",
+        "ip": "10.153.164.31",
+        "component": "u-changxing-mid",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 1.5
+      },
+      {
+        "id": "oa01",
+        "zone": "office",
+        "kind": "app",
+        "title": "企业授信审批",
+        "ip": "10.153.124.81",
+        "component": "u-changxing-oa",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 1.5
+      },
+      {
+        "id": "opsmon01",
+        "zone": "opsmon",
+        "kind": "app",
+        "title": "调度计费监控",
+        "ip": "10.153.233.41",
+        "component": "u-changxing-opsmon",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 2
+      },
+      {
+        "id": "vault01",
+        "zone": "vault",
+        "kind": "app",
+        "title": "收款核销与托管",
+        "ip": "10.153.235.31",
+        "component": "u-changxing-vault",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 1.5
+      }
+    ],
+    "devices": [
+      {
+        "id": "isp01",
+        "title": "运营商接入路由器",
+        "zones": [
+          "inet"
+        ],
+        "ip": "203.0.113.2",
+        "upstream": true
+      },
+      {
+        "id": "fw-edge",
+        "title": "边界防火墙",
+        "zones": [
+          "inet",
+          "dmz",
+          "transit"
+        ],
+        "ip": "10.153.191.2",
+        "nat": true
+      },
+      {
+        "id": "fw-core",
+        "title": "核心防火墙",
+        "zones": [
+          "transit",
+          "app",
+          "docs",
+          "opsmon",
+          "ops",
+          "disptr",
+          "credtr"
+        ],
+        "ip": "",
+        "core": true
+      },
+      {
+        "id": "fw-disp",
+        "title": "核心防火墙",
+        "zones": [
+          "disptr",
+          "mid",
+          "geo",
+          "geodb"
+        ],
+        "ip": "10.153.187.2"
+      },
+      {
+        "id": "fw-cred",
+        "title": "核心防火墙",
+        "zones": [
+          "credtr",
+          "billing",
+          "office",
+          "vault"
+        ],
+        "ip": "10.153.50.2"
+      }
+    ],
+    "links": [
+      {
+        "from": "app01",
+        "to": "bill01",
+        "slot": "",
+        "type": "corporate-billing",
+        "ports": [
+          "tcp/8084"
+        ],
+        "cross": true
+      },
+      {
+        "from": "app01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "app01",
+        "to": "docs01",
+        "slot": "",
+        "type": "driver-docs",
+        "ports": [
+          "tcp/8093"
+        ],
+        "cross": true
+      },
+      {
+        "from": "app01",
+        "to": "mid01",
+        "slot": "",
+        "type": "trip-dispatch",
+        "ports": [
+          "tcp/8081"
+        ],
+        "cross": true
+      },
+      {
+        "from": "bill01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "bill01",
+        "to": "docs01",
+        "slot": "",
+        "type": "invoice-docs",
+        "ports": [
+          "tcp/8093"
+        ],
+        "cross": true
+      },
+      {
+        "from": "bill01",
+        "to": "oa01",
+        "slot": "",
+        "type": "invoice-notice",
+        "ports": [
+          "tcp/8103"
+        ],
+        "cross": true
+      },
+      {
+        "from": "docs01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "edge01",
+        "to": "app01",
+        "slot": "",
+        "type": "edge-proxy",
+        "ports": [
+          "tcp/8080"
+        ],
+        "cross": true
+      },
+      {
+        "from": "edge01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "geo01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "geodb01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mid01",
+        "to": "bill01",
+        "slot": "",
+        "type": "completion-sync",
+        "ports": [
+          "tcp/8084"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mid01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mid01",
+        "to": "docs01",
+        "slot": "",
+        "type": "trip-docs",
+        "ports": [
+          "tcp/8093"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mid01",
+        "to": "geo01",
+        "slot": "",
+        "type": "nearby-vehicles",
+        "ports": [
+          "tcp/8083"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mid01",
+        "to": "geodb01",
+        "slot": "",
+        "type": "trip-facts",
+        "ports": [
+          "tcp/5432"
+        ],
+        "cross": true
+      },
+      {
+        "from": "oa01",
+        "to": "bill01",
+        "slot": "",
+        "type": "credit-approval",
+        "ports": [
+          "tcp/8084"
+        ],
+        "cross": true
+      },
+      {
+        "from": "oa01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "oa01",
+        "to": "vault01",
+        "slot": "",
+        "type": "payment-approval",
+        "ports": [
+          "tcp/8082"
+        ],
+        "cross": true
+      },
+      {
+        "from": "opsmon01",
+        "to": "app01",
+        "slot": "",
+        "type": "prometheus-scrape",
+        "ports": [
+          "tcp/8080"
+        ],
+        "cross": true
+      },
+      {
+        "from": "opsmon01",
+        "to": "bill01",
+        "slot": "",
+        "type": "prometheus-scrape",
+        "ports": [
+          "tcp/8084"
+        ],
+        "cross": true
+      },
+      {
+        "from": "opsmon01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "opsmon01",
+        "to": "geo01",
+        "slot": "",
+        "type": "prometheus-scrape",
+        "ports": [
+          "tcp/8083"
+        ],
+        "cross": true
+      },
+      {
+        "from": "opsmon01",
+        "to": "mid01",
+        "slot": "",
+        "type": "prometheus-scrape",
+        "ports": [
+          "tcp/8081"
+        ],
+        "cross": true
+      },
+      {
+        "from": "opsmon01",
+        "to": "vault01",
+        "slot": "",
+        "type": "prometheus-scrape",
+        "ports": [
+          "tcp/8082"
+        ],
+        "cross": true
+      },
+      {
+        "from": "vault01",
+        "to": "bill01",
+        "slot": "",
+        "type": "payment-reconcile",
+        "ports": [
+          "tcp/8084"
+        ],
+        "cross": true
+      },
+      {
+        "from": "vault01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "vault01",
+        "to": "docs01",
+        "slot": "",
+        "type": "payment-docs",
+        "ports": [
+          "tcp/8093"
+        ],
+        "cross": true
+      }
+    ],
+    "policy": [
+      {
+        "from": "inet",
+        "to": [
+          "dmz"
+        ],
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "from": "dmz",
+        "to": [
+          "app"
+        ],
+        "ports": [
+          "tcp/8080"
+        ]
+      },
+      {
+        "from": "app",
+        "to": [
+          "mid"
+        ],
+        "ports": [
+          "tcp/8081"
+        ]
+      },
+      {
+        "from": "app",
+        "to": [
+          "docs"
+        ],
+        "ports": [
+          "tcp/8093"
+        ]
+      },
+      {
+        "from": "app",
+        "to": [
+          "billing"
+        ],
+        "ports": [
+          "tcp/8084"
+        ]
+      },
+      {
+        "from": "mid",
+        "to": [
+          "geo"
+        ],
+        "ports": [
+          "tcp/8083"
+        ]
+      },
+      {
+        "from": "mid",
+        "to": [
+          "geodb"
+        ],
+        "ports": [
+          "tcp/5432"
+        ]
+      },
+      {
+        "from": "mid",
+        "to": [
+          "billing"
+        ],
+        "ports": [
+          "tcp/8084"
+        ]
+      },
+      {
+        "from": "mid",
+        "to": [
+          "docs"
+        ],
+        "ports": [
+          "tcp/8093"
+        ]
+      },
+      {
+        "from": "billing",
+        "to": [
+          "docs"
+        ],
+        "ports": [
+          "tcp/8093"
+        ]
+      },
+      {
+        "from": "billing",
+        "to": [
+          "office"
+        ],
+        "ports": [
+          "tcp/8103"
+        ]
+      },
+      {
+        "from": "office",
+        "to": [
+          "billing"
+        ],
+        "ports": [
+          "tcp/8084"
+        ]
+      },
+      {
+        "from": "office",
+        "to": [
+          "vault"
+        ],
+        "ports": [
+          "tcp/8082"
+        ]
+      },
+      {
+        "from": "vault",
+        "to": [
+          "billing"
+        ],
+        "ports": [
+          "tcp/8084"
+        ]
+      },
+      {
+        "from": "vault",
+        "to": [
+          "docs"
+        ],
+        "ports": [
+          "tcp/8093"
+        ]
+      },
+      {
+        "from": "opsmon",
+        "to": [
+          "app"
+        ],
+        "ports": [
+          "tcp/8080"
+        ]
+      },
+      {
+        "from": "opsmon",
+        "to": [
+          "mid"
+        ],
+        "ports": [
+          "tcp/8081"
+        ]
+      },
+      {
+        "from": "opsmon",
+        "to": [
+          "geo"
+        ],
+        "ports": [
+          "tcp/8083"
+        ]
+      },
+      {
+        "from": "opsmon",
+        "to": [
+          "billing"
+        ],
+        "ports": [
+          "tcp/8084"
+        ]
+      },
+      {
+        "from": "opsmon",
+        "to": [
+          "vault"
+        ],
+        "ports": [
+          "tcp/8082"
+        ]
+      },
+      {
+        "from": "dmz",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "app",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "docs",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "opsmon",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "mid",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "geo",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "geodb",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "billing",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "office",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "vault",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      }
+    ],
+    "published": [
+      {
+        "fqdn": "ride.changxing.example",
+        "public_ip": "203.0.113.183",
+        "member": "edge01",
+        "ports": [
+          "tcp/80"
+        ]
+      }
+    ],
+    "faults": []
+  },
+  "version": "x8078a3e94a-g2.u11"
+}

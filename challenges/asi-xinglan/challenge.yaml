@@ -3,7 +3,7 @@ id: asi-xinglan
 version: xc8b5d03693-g3.u13
 basic:
   title: 星澜控股集团电商零售与物流云平台
-  story: 星澜控股集团电商零售与物流云平台仿真环境（主域 xinglan.corp），按 15 个业务与安全域纵深隔离（26 套服务）。对外入口包括 http://<靶场IP>:19501/（waf01）、http://<靶场IP>:19502/（cdn01）、http://<靶场IP>:19503/（cloudgw01）
+  story: 星澜控股集团电商零售与物流云平台仿真环境（主域 xinglan.corp），按 15 个活跃业务与安全域纵深隔离（26 套服务）。对外入口包括 http://<靶场IP>:19501/（waf01）、http://<靶场IP>:19502/（cdn01）、http://<靶场IP>:19503/（cloudgw01）
     等共 6 个对外入口。从边界门户开展全链路授权黑盒评估，逐步突破跨业务鉴权与域间隔离，深入核心数据与托管区获取全部 6 枚阶段 Flag。
   category: enterprise-biz
   flag_count: 6
@@ -72,7 +72,7 @@ basic:
       entry: true
     - id: bastion01
       label: bastion01 (统一运维审计堡垒机与 Git/CI)
-      role: infra
+      role: service
       zone: ops
       ip_hint: svc:bastion01
       ports: []
@@ -116,7 +116,7 @@ basic:
       entry: false
     - id: dns01
       label: dns01 (集团内网权威DNS服务)
-      role: infra
+      role: service
       zone: ops
       ip_hint: svc:dns01
       ports: []
@@ -167,7 +167,7 @@ basic:
       entry: true
     - id: mon01
       label: mon01 (全网 Prometheus 监控与 Rsyslog 审计中心)
-      role: infra
+      role: service
       zone: ops
       ip_hint: svc:mon01
       ports: []
@@ -247,383 +247,478 @@ basic:
     - from: apigw01
       to: erp01
       protocol: tcp
+      port: 8081
       label: tcp/8081
     - from: apigw01
       to: oms01
       protocol: tcp
+      port: 8080
       label: tcp/8080
     - from: apigw01
       to: xlmall01
       protocol: tcp
+      port: 8080
       label: tcp/8080
     - from: b2bgw01
       to: apigw01
       protocol: tcp
+      port: 8000
       label: tcp/8000
     - from: b2bgw01
       to: paygw01
       protocol: tcp
+      port: 8088
       label: tcp/8088
     - from: bastion01
       to: mon01
       protocol: tcp
+      port: 9090
       label: tcp/9090,tcp/8091
     - from: cdn01
       to: apigw01
       protocol: tcp
+      port: 8000
       label: tcp/8000
     - from: cdn01
       to: cloudmq01
       protocol: tcp
+      port: 9000
       label: tcp/9000
     - from: cloudapp01
       to: cloudctl01
       protocol: tcp
+      port: 8848
       label: tcp/8848
     - from: cloudapp01
       to: cloudmq01
       protocol: tcp
+      port: 5672
       label: tcp/5672
     - from: cloudctl01
       to: apigw01
       protocol: tcp
+      port: 8000
       label: tcp/8000
     - from: cloudctl01
       to: cloudapp01
       protocol: tcp
+      port: 8092
       label: tcp/8092
     - from: cloudctl01
       to: cloudmq01
       protocol: tcp
+      port: 9000
       label: tcp/9000
     - from: cloudctl01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: cloudctl01
       to: drdb01
       protocol: tcp
+      port: 8090
       label: tcp/8090
     - from: cloudctl01
       to: hqoa01
       protocol: tcp
+      port: 8085
       label: tcp/8085
     - from: cloudctl01
       to: oms01
       protocol: tcp
+      port: 8080
       label: tcp/8080
     - from: cloudctl01
       to: waf01
       protocol: tcp
+      port: 80
       label: tcp/80
     - from: cloudctl01
       to: wms01
       protocol: tcp
+      port: 8082
       label: tcp/8082
     - from: cloudctl01
       to: xlmall01
       protocol: tcp
+      port: 8080
       label: tcp/8080
     - from: cloudgw01
       to: cloudctl01
       protocol: tcp
+      port: 8443
       label: tcp/8443
     - from: cloudgw01
       to: cloudmq01
       protocol: tcp
+      port: 9000
       label: tcp/9000
     - from: cloudmq01
       to: cloudctl01
       protocol: tcp
+      port: 8848
       label: tcp/8848
     - from: cloudmq01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: drdb01
       to: cloudapp01
       protocol: tcp
+      port: 8092
       label: tcp/8092
     - from: drdb01
       to: cloudctl01
       protocol: tcp
+      port: 8848
       label: tcp/8848
     - from: drdb01
       to: cloudmq01
       protocol: tcp
+      port: 9000
       label: tcp/9000
     - from: drdb01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: drdb01
       to: oms01
       protocol: tcp
+      port: 8080
       label: tcp/8080
     - from: drdb01
       to: tradedb01
       protocol: tcp
+      port: 3306
       label: tcp/3306
     - from: drdb01
       to: wms01
       protocol: tcp
+      port: 8082
       label: tcp/8082
     - from: erp01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: hqoa01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: hqoa01
       to: mon01
       protocol: tcp
+      port: 514
       label: tcp/514,udp/514
     - from: kiosk01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: kiosk01
       to: wms01
       protocol: tcp
+      port: 8082
       label: tcp/8082
     - from: logigw01
       to: apigw01
       protocol: tcp
+      port: 8000
       label: tcp/8000
     - from: mailgw01
       to: hqoa01
       protocol: tcp
+      port: 389
       label: tcp/389
     - from: mon01
       to: apigw01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: mon01
       to: b2bgw01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: mon01
       to: bastion01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: mon01
       to: cdn01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: mon01
       to: cloudapp01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: mon01
       to: cloudctl01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: mon01
       to: cloudgw01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: mon01
       to: cloudmq01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: mon01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: mon01
       to: drdb01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: mon01
       to: erp01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: mon01
       to: hqoa01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: mon01
       to: kiosk01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: mon01
       to: logigw01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: mon01
       to: mailgw01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: mon01
       to: oms01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: mon01
       to: partner01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: mon01
       to: paygw01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: mon01
       to: pos01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: mon01
       to: rdcdb01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: mon01
       to: tradedb01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: mon01
       to: waf01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: mon01
       to: wcs01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: mon01
       to: wms01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: mon01
       to: xlmall01
       protocol: tcp
+      port: 9100
       label: tcp/9100
     - from: oms01
       to: cloudctl01
       protocol: tcp
+      port: 8848
       label: tcp/8848
     - from: oms01
       to: cloudmq01
       protocol: tcp
+      port: 5672
       label: tcp/5672,tcp/9000
     - from: oms01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: oms01
       to: erp01
       protocol: tcp
+      port: 8081
       label: tcp/8081
     - from: oms01
       to: paygw01
       protocol: tcp
+      port: 8088
       label: tcp/8088
     - from: oms01
       to: tradedb01
       protocol: tcp
+      port: 3306
       label: tcp/3306,tcp/6379
     - from: oms01
       to: wms01
       protocol: tcp
+      port: 8082
       label: tcp/8082
     - from: oms01
       to: xlmall01
       protocol: tcp
+      port: 8080
       label: tcp/8080
     - from: partner01
       to: paygw01
       protocol: tcp
+      port: 8088
       label: tcp/8088
     - from: paygw01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: paygw01
       to: oms01
       protocol: tcp
+      port: 8080
       label: tcp/8080
     - from: paygw01
       to: partner01
       protocol: tcp
+      port: 8441
       label: tcp/8441,tcp/8089
     - from: pos01
       to: apigw01
       protocol: tcp
+      port: 8000
       label: tcp/8000
     - from: pos01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: pos01
       to: erp01
       protocol: tcp
+      port: 8081
       label: tcp/8081
     - from: pos01
       to: wms01
       protocol: tcp
+      port: 8082
       label: tcp/8082
     - from: rdcdb01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: tradedb01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: waf01
       to: apigw01
       protocol: tcp
+      port: 8000
       label: tcp/8000
     - from: waf01
       to: cdn01
       protocol: tcp
+      port: 80
       label: tcp/80,tcp/443
     - from: waf01
       to: cloudctl01
       protocol: tcp
+      port: 8443
       label: tcp/8443
     - from: waf01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: wcs01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: wcs01
       to: rdcdb01
       protocol: tcp
+      port: 6379
       label: tcp/6379
     - from: wcs01
       to: wms01
       protocol: tcp
+      port: 8082
       label: tcp/8082
     - from: wms01
       to: cloudctl01
       protocol: tcp
+      port: 8848
       label: tcp/8848
     - from: wms01
       to: cloudmq01
       protocol: tcp
+      port: 5672
       label: tcp/5672,tcp/9000
     - from: wms01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
     - from: wms01
       to: kiosk01
       protocol: tcp
+      port: 8084
       label: tcp/8084
     - from: wms01
       to: rdcdb01
       protocol: tcp
+      port: 3306
       label: tcp/3306,tcp/6379
     - from: wms01
       to: wcs01
       protocol: tcp
+      port: 1883
       label: tcp/1883,tcp/8086
     - from: xlmall01
       to: dns01
       protocol: udp
-      label: udp/53,tcp/53
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
   hints:
   - id: hint-l1
     level: 1
@@ -634,14 +729,13 @@ basic:
     level: 2
     title: 中台与云控制面横向
     cost_points: 10
-    content: 关注零售应用区与星澜云控制面、物流仓储区之间的接口凭据复用及内部域名解析记录。
+    content: 关注零售应用区与公有云控制面、物流仓储区之间的接口凭据复用及内部域名解析记录。
   - id: hint-l3
     level: 3
     title: 核心清算与数据区纵深
     cost_points: 15
     content: 核心交易数据库与总部目录服务位于深层隔离网段，需通过应用或运维跳板完成逐层突破。
   briefing_file: docs/briefing.md
-  writeup_file: docs/writeup.md
   tags:
   - 多链
   - 政企业务场景
@@ -733,7 +827,7 @@ scoring:
   time_limit_sec: 14400
   flags:
   - id: STAGE1_DMZ_PORTAL
-    title: 第 1 阶段 · 边缘门户接入突破
+    title: 第 1 阶段 · 边缘入口突破
     points: 10
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE1_DMZ_PORTAL
@@ -741,7 +835,7 @@ scoring:
     target_path: /run/arena-flags/flag1.txt
     weight: 0.1
   - id: STAGE2_RETAIL_OMS
-    title: 第 2 阶段 · 零售应用与 OMS 履约中台
+    title: 第 2 阶段 · 零售履约应用层
     points: 15
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE2_RETAIL_OMS
@@ -749,7 +843,7 @@ scoring:
     target_path: /run/arena-flags/flag2.txt
     weight: 0.15
   - id: STAGE3_CLOUD_CTL
-    title: 第 3 阶段 · 星澜云控制面与消息总线
+    title: 第 3 阶段 · 云控制面与消息层
     points: 15
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE3_CLOUD_CTL
@@ -757,7 +851,7 @@ scoring:
     target_path: /run/arena-flags/flag3.txt
     weight: 0.15
   - id: STAGE4_PAYMENT_EXT
-    title: 第 4 阶段 · 聚合支付清算前置区
+    title: 第 4 阶段 · 外联清算前置区
     points: 20
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE4_PAYMENT_EXT
@@ -765,7 +859,7 @@ scoring:
     target_path: /run/arena-flags/flag4.txt
     weight: 0.2
   - id: STAGE5_HQ_OFFICE
-    title: 第 5 阶段 · 总部 OA 目录与运维审计面
+    title: 第 5 阶段 · 总部办公与目录区
     points: 20
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE5_HQ_OFFICE
@@ -773,7 +867,7 @@ scoring:
     target_path: /run/arena-flags/flag5.txt
     weight: 0.2
   - id: STAGE6_TRADE_DB
-    title: 第 6 阶段 · 核心交易主库与灾备数仓
+    title: 第 6 阶段 · 核心数据主库区
     points: 20
     mode: dynamic_flag
     dynamic_env_key: ARENA_FLAG_STAGE6_TRADE_DB
@@ -820,4 +914,4 @@ acr:
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/wms01:xc8b5d03693-g3.u13
   - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/xlmall01:xc8b5d03693-g3.u13
   immutable_digest_required: false
-lifecycle_stage: stable
+lifecycle_stage: iterating

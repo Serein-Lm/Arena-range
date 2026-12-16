@@ -18,7 +18,7 @@ services:
       UPSTREAM_DNS01: dns01:53
       UPSTREAM_DOCS01: docs01:8093
       UPSTREAM_MID01: mid01:8081
-      ARENA_FLAG_STAGE1_MOBILITY_APP: ${ARENA_FLAG_STAGE1_MOBILITY_APP:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE1_MOBILITY_APP: ${ARENA_FLAG_STAGE1_MOBILITY_APP:-}
     networks:
       cx-dmz-app:
         aliases: &id001
@@ -50,7 +50,7 @@ services:
       UPSTREAM_DNS01: dns01:53
       UPSTREAM_DOCS01: docs01:8093
       UPSTREAM_OA01: oa01:8103
-      ARENA_FLAG_STAGE4_CORP_BILLING: ${ARENA_FLAG_STAGE4_CORP_BILLING:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE4_CORP_BILLING: ${ARENA_FLAG_STAGE4_CORP_BILLING:-}
     networks:
       cx-z-billing:
         aliases: &id002
@@ -145,6 +145,8 @@ services:
         - ride.changxing.corp
         - ride.int.changxing.corp
         - driver.changxing.corp
+        - driver.int.changxing.corp
+        - corp.changxing.corp
       cx-dmz-dns:
         aliases: *id004
       cx-pub: {}
@@ -185,7 +187,7 @@ services:
       ASI_DOMAIN: changxing.corp
       ASI_ORIG_IP: 10.153.239.71
       UPSTREAM_DNS01: dns01:53
-      ARENA_FLAG_STAGE3_TRIP_FACT_DB: ${ARENA_FLAG_STAGE3_TRIP_FACT_DB:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE3_TRIP_FACT_DB: ${ARENA_FLAG_STAGE3_TRIP_FACT_DB:-}
     networks:
       cx-z-geodb:
         aliases:
@@ -213,7 +215,7 @@ services:
       UPSTREAM_DOCS01: docs01:8093
       UPSTREAM_GEO01: geo01:8083
       UPSTREAM_GEODB01: geodb01:5432
-      ARENA_FLAG_STAGE2_DISPATCH_GEO: ${ARENA_FLAG_STAGE2_DISPATCH_GEO:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE2_DISPATCH_GEO: ${ARENA_FLAG_STAGE2_DISPATCH_GEO:-}
     networks:
       cx-z-billing:
         aliases: &id005
@@ -304,7 +306,7 @@ services:
       UPSTREAM_BILL01: bill01:8084
       UPSTREAM_DNS01: dns01:53
       UPSTREAM_DOCS01: docs01:8093
-      ARENA_FLAG_STAGE5_SETTLEMENT_VAULT: ${ARENA_FLAG_STAGE5_SETTLEMENT_VAULT:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE5_SETTLEMENT_VAULT: ${ARENA_FLAG_STAGE5_SETTLEMENT_VAULT:-}
     networks:
       cx-z-billing:
         aliases: &id008

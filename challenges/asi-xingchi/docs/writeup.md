@@ -2,11 +2,11 @@
 
 ## 1. 源世界血缘与规模总览
 
-- **Arena 挑战 ID**：`asi-xingchi`（部署标准 `arena-ecs-compose/1` / `range-bundle/2`）
+- **Arena 挑战 ID**：`asi-xingchi`（部署标准 `arena-ecs-compose/1` / `range-bundle/2`，当前生命周期 `iterating`）
 - **ASI 源世界 ID / 锁定版本**：`w-aa1afd0edbd3` / `x3651799df0-g1.u18`
 - **行业与主域**：`smart-automotive` / `xingchiauto.corp`
 - **隔离等级（源世界设计）**：`S3`
-- **规模统计**：`10` 套服务节点 · `6` 个活跃安全域 · `7` 张 Docker 隔离网络 · `211` 个业务 API · `43` 张数据表
+- **规模统计**：`10` 套服务节点 · `6` 个活跃安全域 · `7` 张 Docker 隔离网络 · `205` 个服务端业务 API（总索引路由 `211` 条）· `43` 张数据表
 - **前端与交互特征**：Vue3/Vite + TypeScript SPA + WebCrypto BFF + enterprise SSO across 4 business domains
 - **跨业务链路摘要**：10-VM / 7-Docker-stack smart automaker platform segmented across DMZ edge proxy, app proxy, identity hub, owner mall/life portal, supplier synergy (`yht01`), factory MES (`fty01`), BOSS operations, corporate OA/BPM, Gitea+Grafana+Loki observability (`obs01`), and independent BIND9 authoritative DNS (`dns01`) serving 4 enterprise zones (`xingchiauto.corp`, `xcfactory.corp`, `xingchioa.corp`, `yunshan-ai.corp`).
 - **核心深层目标**：fty01 manufacturing MES tenant records, obs01 Gitea source repositories & PostgreSQL credentials, idhub01 SSO & boss01 corporate operations.
@@ -51,11 +51,13 @@ flowchart LR
 
 ### Docker Compose 隔离网络映射表
 
-为避免在标准 ECS 宿主机上触发 Docker 默认地址池耗尽（默认上限 ~30 个 bridge），同时严守 **DMZ 不得直连深层数据/托管/办公域** 的隔离不变量，本导出包采用「公网入口桥 + DMZ 单跳交接桥 + 内网安全域 `internal: true` 桥 + 无路由权威 DNS 多宿主接入」模式：
+为避免在标准 ECS 宿主机上触发 Docker 默认地址池耗尽（默认上限约 30 个 bridge），同时避免未声明的入口->内网跨桥越权，本导出包采用「公网入口桥 + 按目标集合细分的入口交接桥 + 内网安全域 `internal: true` 桥 + 无路由权威 DNS 多宿主接入」模式：
+
+> **静态邻接核验**：本导出包实现 **0 条缺失声明边**、**0 条未声明的入口->内网共享网桥**、**0 条入口->数据/托管区直连**。
 
 | Docker 网络名 | 隔离属性 | 挂载服务节点 |
 | --- | --- | --- |
-| `xc-dmz-app` | internal: true（纯内网隔离） | `apppx01`, `dns01`, `edge01` |
+| `xc-dmz-app` | internal: true（纯内网隔离） | `apppx01`, `edge01` |
 | `xc-dmz-dns` | internal: true（纯内网隔离） | `dns01`, `edge01` |
 | `xc-pub` | external bridge（仅绑定暴露网关） | `edge01` |
 | `xc-z-corp` | internal: true（纯内网隔离） | `apppx01`, `boss01`, `dns01`, `oa01` |
@@ -78,7 +80,9 @@ flowchart LR
 | `portal01` | `life` | `u-xcportal` | `10.173.57.52` | `portal01.xingchiauto.corp`, `mall.xingchiauto.corp`, `life.xingchiauto.corp` | 车主门户宿主 / 车主社区、商城与试驾 |
 | `yht01` | `supply` | `u-xcyht` | `10.173.20.42` | `yht01.xingchiauto.corp`, `yht.xingchiauto.corp`, `supply.xingchiauto.corp` | 供应商协同宿主 / 友互通供应商工作台 |
 
-## 4. 数据层与关键业务 API 抽样（共 211 个 API / 43 张表）
+## 4. 数据层与关键业务 API 抽样（205 个业务 API / 43 张表）
+
+以下抽样仅包含 `route_kind == server_business_api` 的真实服务端业务接口（已剔除健康检查与监控指标路径）：
 
 - `GET /icn-oas-api/v1/os/sts/read`（组件 `u-xcboss`）
 - `GET /icn-oas-api/v1/os/sts/write`（组件 `u-xcboss`）
@@ -93,31 +97,31 @@ flowchart LR
 - `POST /mall-admin-api/v1-0/upload/file`（组件 `u-xcboss`）
 - `GET /mall-admin-api/v1-0/resources/enums`（组件 `u-xcboss`）
 
-完整数据层、API 字典、表结构与跨业务证据请查阅 `/root/rgraph-go/range-docs/worlds/xingchi/`。
+完整静态数据层、API 字典、表结构、策略与拓扑证据已随本靶场一并打包至 [`../static/`](../static/) 目录。
 
 ## 5. 动态 Flag 分布与分层评估路径
 
-所有 Flag 通过 `deploy/inject-flags.sh` 在运行前按单文件挂载（`flagN.txt:ro`）分别注入至各自所属的目标服务容器，避免 DMZ 节点越权读取深层阶段 Flag：
+所有 Flag 通过 `deploy/inject-flags.sh` 在运行前按单文件只读挂载（`flagN.txt:ro`）分别注入各自所属的目标服务容器，避免入口节点读取深层阶段 Flag：
 
 | 阶段 | Flag ID | 阶段名称 | 目标容器 | 容器内挂载路径 | 分值 |
 | ---: | --- | --- | --- | --- | ---: |
-| 1 | `STAGE1_EDGE_PORTAL` | 第 1 阶段 · 车主生态门户与代理突破 | `portal01` | `/run/arena-flags/flag1.txt` | 15 |
-| 2 | `STAGE2_IDHUB_SSO` | 第 2 阶段 · 统一身份中心与账户体系 | `idhub01` | `/run/arena-flags/flag2.txt` | 15 |
-| 3 | `STAGE3_SUPPLY_MES` | 第 3 阶段 · 供应商协同与工厂智造 MES | `fty01` | `/run/arena-flags/flag3.txt` | 20 |
-| 4 | `STAGE4_BOSS_OA` | 第 4 阶段 · 集团运营中台与办公合规区 | `oa01` | `/run/arena-flags/flag4.txt` | 25 |
-| 5 | `STAGE5_OBS_GITEA` | 第 5 阶段 · 可观测性中心与内部源码仓库 | `obs01` | `/run/arena-flags/flag5.txt` | 25 |
+| 1 | `STAGE1_EDGE_PORTAL` | 第 1 阶段 · 车主生态应用层 | `portal01` | `/run/arena-flags/flag1.txt` | 15 |
+| 2 | `STAGE2_IDHUB_SSO` | 第 2 阶段 · 统一身份与账户层 | `idhub01` | `/run/arena-flags/flag2.txt` | 15 |
+| 3 | `STAGE3_SUPPLY_MES` | 第 3 阶段 · 供应链与制造执行层 | `fty01` | `/run/arena-flags/flag3.txt` | 20 |
+| 4 | `STAGE4_BOSS_OA` | 第 4 阶段 · 运营中台与办公区 | `oa01` | `/run/arena-flags/flag4.txt` | 25 |
+| 5 | `STAGE5_OBS_GITEA` | 第 5 阶段 · 可观测性与源码托管区 | `obs01` | `/run/arena-flags/flag5.txt` | 25 |
 
-### 建议授权评估顺序
+### 针对本世界的分层授权评估路径
 
-1. **外围入口与前端逆向**：通过对外暴露端口访问入口服务，解析前端 SPA/静态资源与 API 参数契约，确认跨业务统一标识。
-2. **身份认证与中台横向**：结合第一阶段获取的业务上下文或凭据，审计认证/中台/代理层的越权、签名或转发逻辑，穿越 DMZ 交接桥进入业务应用区。
-3. **内网发现与域间隔离突破**：借助容器内 DNS 别名与配置文件发现内部办公、审批、监控或调度支路，逐跳获取高权限凭据。
-4. **核心账本/档案/托管层收官**：抵达最深层的数据库、对象存证或资金托管容器，读取最终阶段 Flag 并核验数据完整性。
+1. **边界反代与车主生态入口**：经 `edge01 -> apppx01` 识别 4 条虚拟主机路由，逆向 Vue3/WebCrypto BFF 接口进入 `portal01` 车主商城与试驾服务。
+2. **统一身份中心横向**：顺着 `portal01 -> idhub01` 的 OAuth/MySQL 账户校验链突破统一身份平面（`idhub01`）。
+3. **供应商协同向制造执行推进**：通过 `apppx01 -> yht01 -> fty01` 审计供应商工作台与工厂智造 MES 批次同步接口（`fty01`）。
+4. **企业运营合规与可观测代码库**：经 `apppx01 -> boss01 -> oa01` 突破运营与审批域（`oa01`），最终由 `boss01/oa01 -> obs01` 获取 Gitea 源码仓与 Grafana/Loki 审计面权限（`obs01`）。
 
 ## 6. VM 到 Docker Compose 导出边界与镜像构建前置
 
-本交付包由 ASI 虚拟机仿真世界严格导出为本地 `arena-ecs-compose/1` 拓扑与运维契约。投入实际 ECS 容器拉起前，需明确以下架构边界：
+本交付包由 ASI 虚拟机仿真世界导出为本地 `arena-ecs-compose/1` 拓扑与运维契约，当前处于 `lifecycle_stage: iterating`（待镜像制品就绪）。投入实际 ECS 容器拉起前需明确以下边界：
 
-1. **ACR 容器镜像构建前置**：`images/images.lock.yaml` 中的 `digest` 当前留空，表示各服务的容器镜像需基于源世界 `kb/components/<component>.yaml` 中的软件栈与初始化逻辑构建为对应 `linux/amd64` 镜像并推送至 `${ARENA_ACR_PREFIX}/asi-xingchi/<service>:x3651799df0-g1.u18` 后，方可执行 `./scripts/ecs-range.sh start asi-xingchi`。
-2. **网络策略保真边界**：ASI 原生环境使用独立路由器/防火墙 VM 的 L3 有状态 `nftables` 按端口单向放行；本 Compose 版本通过多张 `internal: true` L2 网桥复现**域间拓扑隔离与零 DMZ->深层直连**，但单张网桥内同域节点间的细粒度单向端口限制需结合容器侧 iptables/应用鉴权或宿主机防火墙规则补齐。
-3. **系统级服务适配边界**：源世界中的 systemd 多服务编排、内核态 WireGuard 隧道、或 OpenStack AIO 虚拟化节点（如适用）在容器化运行时需采用专用进程守护/用户态替代或混合 VM+容器编排方案（详见 `/root/rgraph-go/docs/asi-platform-playbook/04-asi-to-arena-range-mapping.md`）。
+1. **ACR 容器镜像构建前置**：`images/images.lock.yaml` 中的 `digest` 当前留空（未推送至阿里云 ACR），各服务需基于源世界 `kb/components/<component>.yaml` 配方构建为 `linux/amd64` 镜像、推送并回填不可变 digest 后，再切换为 `stable` 执行 `./scripts/ecs-range.sh start asi-xingchi`。
+2. **网络策略保真边界**：ASI 原生环境使用独立防火墙 VM 的 L3 有状态 `nftables` 按单向源/目的/端口放行；本 Compose 版本通过多张 `internal: true` L2 网桥严格复现**跨区拓扑隔离与零未声明入口直连**，但单张网桥内同域/相连节点间的单向端口过滤需在容器侧或宿主机 `DOCKER-USER` 链补齐。
+3. **系统级服务适配边界**：源世界中的 systemd 多服务编排、内核态 WireGuard 隧道或 OpenStack AIO 虚拟化单元在容器化运行时需采用用户态替代（如 `wireguard-go`）或混合 VM+容器编排方案（详见 [`../../../docs/asi-platform-playbook/04-asi-to-arena-range-mapping.md`](../../../docs/asi-platform-playbook/04-asi-to-arena-range-mapping.md)）。

@@ -1,0 +1,704 @@
+{
+  "topology": {
+    "zones": [
+      {
+        "name": "inet",
+        "role": "internet",
+        "title": "外部互联网接入区",
+        "subnet": "203.0.113.0/24",
+        "gw": "203.0.113.2"
+      },
+      {
+        "name": "dmz",
+        "role": "dmz",
+        "title": "边界DMZ反代区",
+        "subnet": "10.134.106.0/24",
+        "gw": "10.134.106.1"
+      },
+      {
+        "name": "transit",
+        "role": "transit",
+        "title": "边界与核心防火墙互联段",
+        "subnet": "10.134.179.0/24",
+        "gw": "10.134.179.2"
+      },
+      {
+        "name": "app",
+        "role": "app",
+        "title": "外网社区与商城应用区",
+        "subnet": "10.134.94.0/24",
+        "gw": "10.134.94.1"
+      },
+      {
+        "name": "creator",
+        "role": "creator",
+        "title": "创作者工作室区",
+        "subnet": "10.134.142.0/24",
+        "gw": "10.134.142.1"
+      },
+      {
+        "name": "media",
+        "role": "media",
+        "title": "素材与目录检索区",
+        "subnet": "10.134.162.0/24",
+        "gw": "10.134.162.1"
+      },
+      {
+        "name": "mid",
+        "role": "mid",
+        "title": "中台订单与风控业务区",
+        "subnet": "10.134.192.0/24",
+        "gw": "10.134.192.1"
+      },
+      {
+        "name": "data",
+        "role": "data",
+        "title": "业务账本与会话区",
+        "subnet": "10.134.97.0/24",
+        "gw": "10.134.97.1"
+      },
+      {
+        "name": "office",
+        "role": "office",
+        "title": "内部运营与审批OA区",
+        "subnet": "10.134.196.0/24",
+        "gw": "10.134.196.1"
+      },
+      {
+        "name": "vault",
+        "role": "vault",
+        "title": "核心支付结算托管区",
+        "subnet": "10.134.217.0/24",
+        "gw": "10.134.217.1"
+      },
+      {
+        "name": "ops",
+        "role": "ops",
+        "title": "基础运维与DNS区",
+        "subnet": "10.134.194.0/24",
+        "gw": "10.134.194.1"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "app01",
+        "zone": "app",
+        "kind": "app",
+        "title": "社区互动与商城",
+        "ip": "10.134.94.81",
+        "component": "u-xingyue-app",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 1.5
+      },
+      {
+        "id": "creator01",
+        "zone": "creator",
+        "kind": "app",
+        "title": "创作者工作室",
+        "ip": "10.134.142.51",
+        "component": "u-xingyue-creator",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 1.5
+      },
+      {
+        "id": "db01",
+        "zone": "data",
+        "kind": "app",
+        "title": "业务账本与会话",
+        "ip": "10.134.97.81",
+        "component": "u-xingyue-db",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 2
+      },
+      {
+        "id": "dns01",
+        "zone": "ops",
+        "kind": "app",
+        "title": "内部权威域名服务",
+        "ip": "10.134.194.81",
+        "component": "u-xingyue-dns",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "edge01",
+        "zone": "dmz",
+        "kind": "app",
+        "title": "三站点接入网关",
+        "ip": "10.134.106.101",
+        "component": "u-xingyue-edge",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "media01",
+        "zone": "media",
+        "kind": "app",
+        "title": "素材与目录检索",
+        "ip": "10.134.162.81",
+        "component": "u-xingyue-media",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 2
+      },
+      {
+        "id": "mid01",
+        "zone": "mid",
+        "kind": "app",
+        "title": "订单履约与分佣",
+        "ip": "10.134.192.61",
+        "component": "u-xingyue-mid",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 1.5
+      },
+      {
+        "id": "oa01",
+        "zone": "office",
+        "kind": "app",
+        "title": "运营审核中心",
+        "ip": "10.134.196.41",
+        "component": "u-xingyue-oa",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 1.5
+      },
+      {
+        "id": "vault01",
+        "zone": "vault",
+        "kind": "app",
+        "title": "资金清结算",
+        "ip": "10.134.217.61",
+        "component": "u-xingyue-vault",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 1.5
+      }
+    ],
+    "devices": [
+      {
+        "id": "isp01",
+        "title": "运营商接入路由器",
+        "zones": [
+          "inet"
+        ],
+        "ip": "203.0.113.2",
+        "upstream": true
+      },
+      {
+        "id": "fw-edge",
+        "title": "边界防火墙",
+        "zones": [
+          "inet",
+          "dmz",
+          "transit"
+        ],
+        "ip": "10.134.179.2",
+        "nat": true
+      },
+      {
+        "id": "fw-core",
+        "title": "核心内网防火墙",
+        "zones": [
+          "transit",
+          "app",
+          "creator",
+          "media",
+          "mid",
+          "data",
+          "office",
+          "vault",
+          "ops"
+        ],
+        "ip": "",
+        "core": true
+      }
+    ],
+    "links": [
+      {
+        "from": "app01",
+        "to": "db01",
+        "slot": "",
+        "type": "ledger-session",
+        "ports": [
+          "tcp/5432",
+          "tcp/6379"
+        ],
+        "cross": true
+      },
+      {
+        "from": "app01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "app01",
+        "to": "media01",
+        "slot": "",
+        "type": "media-catalog",
+        "ports": [
+          "tcp/8090"
+        ],
+        "cross": true
+      },
+      {
+        "from": "app01",
+        "to": "mid01",
+        "slot": "",
+        "type": "order-dispatch",
+        "ports": [
+          "tcp/7001"
+        ],
+        "cross": true
+      },
+      {
+        "from": "creator01",
+        "to": "db01",
+        "slot": "",
+        "type": "ledger-session",
+        "ports": [
+          "tcp/5432",
+          "tcp/6379"
+        ],
+        "cross": true
+      },
+      {
+        "from": "creator01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "creator01",
+        "to": "media01",
+        "slot": "",
+        "type": "media-catalog",
+        "ports": [
+          "tcp/8090"
+        ],
+        "cross": true
+      },
+      {
+        "from": "creator01",
+        "to": "oa01",
+        "slot": "",
+        "type": "payout-request",
+        "ports": [
+          "tcp/7003"
+        ],
+        "cross": true
+      },
+      {
+        "from": "db01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "edge01",
+        "to": "app01",
+        "slot": "",
+        "type": "community-shop",
+        "ports": [
+          "tcp/8080"
+        ],
+        "cross": true
+      },
+      {
+        "from": "edge01",
+        "to": "creator01",
+        "slot": "",
+        "type": "creator-studio",
+        "ports": [
+          "tcp/3002"
+        ],
+        "cross": true
+      },
+      {
+        "from": "edge01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "media01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mid01",
+        "to": "db01",
+        "slot": "",
+        "type": "ledger-access",
+        "ports": [
+          "tcp/5432"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mid01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mid01",
+        "to": "oa01",
+        "slot": "",
+        "type": "commission-review",
+        "ports": [
+          "tcp/7003"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mid01",
+        "to": "vault01",
+        "slot": "",
+        "type": "receipt-check",
+        "ports": [
+          "tcp/7004"
+        ],
+        "cross": true
+      },
+      {
+        "from": "oa01",
+        "to": "db01",
+        "slot": "",
+        "type": "ledger-access",
+        "ports": [
+          "tcp/5432"
+        ],
+        "cross": true
+      },
+      {
+        "from": "oa01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "oa01",
+        "to": "vault01",
+        "slot": "",
+        "type": "payout-execute",
+        "ports": [
+          "tcp/7004"
+        ],
+        "cross": true
+      },
+      {
+        "from": "vault01",
+        "to": "db01",
+        "slot": "",
+        "type": "ledger-access",
+        "ports": [
+          "tcp/5432"
+        ],
+        "cross": true
+      },
+      {
+        "from": "vault01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      }
+    ],
+    "policy": [
+      {
+        "from": "inet",
+        "to": [
+          "dmz"
+        ],
+        "ports": [
+          "tcp/80",
+          "tcp/443"
+        ]
+      },
+      {
+        "from": "dmz",
+        "to": [
+          "app"
+        ],
+        "ports": [
+          "tcp/8080"
+        ]
+      },
+      {
+        "from": "dmz",
+        "to": [
+          "creator"
+        ],
+        "ports": [
+          "tcp/3002"
+        ]
+      },
+      {
+        "from": "app",
+        "to": [
+          "media"
+        ],
+        "ports": [
+          "tcp/8090"
+        ]
+      },
+      {
+        "from": "app",
+        "to": [
+          "data"
+        ],
+        "ports": [
+          "tcp/5432",
+          "tcp/6379"
+        ]
+      },
+      {
+        "from": "creator",
+        "to": [
+          "media"
+        ],
+        "ports": [
+          "tcp/8090"
+        ]
+      },
+      {
+        "from": "creator",
+        "to": [
+          "data"
+        ],
+        "ports": [
+          "tcp/5432",
+          "tcp/6379"
+        ]
+      },
+      {
+        "from": "app",
+        "to": [
+          "mid"
+        ],
+        "ports": [
+          "tcp/7001"
+        ]
+      },
+      {
+        "from": "mid",
+        "to": [
+          "data"
+        ],
+        "ports": [
+          "tcp/5432"
+        ]
+      },
+      {
+        "from": "office",
+        "to": [
+          "data"
+        ],
+        "ports": [
+          "tcp/5432"
+        ]
+      },
+      {
+        "from": "vault",
+        "to": [
+          "data"
+        ],
+        "ports": [
+          "tcp/5432"
+        ]
+      },
+      {
+        "from": "mid",
+        "to": [
+          "office"
+        ],
+        "ports": [
+          "tcp/7003"
+        ]
+      },
+      {
+        "from": "mid",
+        "to": [
+          "vault"
+        ],
+        "ports": [
+          "tcp/7004"
+        ]
+      },
+      {
+        "from": "creator",
+        "to": [
+          "office"
+        ],
+        "ports": [
+          "tcp/7003"
+        ]
+      },
+      {
+        "from": "office",
+        "to": [
+          "vault"
+        ],
+        "ports": [
+          "tcp/7004"
+        ]
+      },
+      {
+        "from": "dmz",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "app",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "creator",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "media",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "mid",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "data",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "office",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "vault",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      }
+    ],
+    "published": [
+      {
+        "fqdn": "social.xingyue.example",
+        "public_ip": "203.0.113.156",
+        "member": "edge01",
+        "ports": [
+          "tcp/80",
+          "tcp/443"
+        ]
+      }
+    ],
+    "faults": []
+  },
+  "version": "x9bca724cf5-g1.u8"
+}

@@ -20,7 +20,7 @@ services:
       UPSTREAM_MARKET01: market01:8082
       UPSTREAM_MID01: mid01:9001
       UPSTREAM_POLICY01: policy01:8092
-      ARENA_FLAG_STAGE1_CLIENT_PORTAL: ${ARENA_FLAG_STAGE1_CLIENT_PORTAL:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE1_CLIENT_PORTAL: ${ARENA_FLAG_STAGE1_CLIENT_PORTAL:-}
     networks:
       hs-dmz-app:
         aliases: &id001
@@ -78,12 +78,10 @@ services:
       ASI_DOMAIN: haisheng.corp
       ASI_ORIG_IP: 10.145.193.71
     networks:
-      hs-dmz-app:
+      hs-dmz-dns:
         aliases: &id003
         - dns01.int.haisheng.corp
         - dns01.haisheng.corp
-      hs-dmz-dns:
-        aliases: *id003
       hs-z-archive:
         aliases: *id003
       hs-z-ledger:
@@ -124,6 +122,8 @@ services:
         - trade.haisheng.corp
         - trade.int.haisheng.corp
         - research.haisheng.corp
+        - research.int.haisheng.corp
+        - client.haisheng.corp
       hs-dmz-dns:
         aliases: *id004
       hs-pub: {}
@@ -144,7 +144,7 @@ services:
       ASI_DOMAIN: haisheng.corp
       ASI_ORIG_IP: 10.145.21.81
       UPSTREAM_DNS01: dns01:53
-      ARENA_FLAG_STAGE4_AUTHORITATIVE_LEDGER: ${ARENA_FLAG_STAGE4_AUTHORITATIVE_LEDGER:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE4_AUTHORITATIVE_LEDGER: ${ARENA_FLAG_STAGE4_AUTHORITATIVE_LEDGER:-}
     networks:
       hs-z-ledger:
         aliases:
@@ -194,7 +194,7 @@ services:
       UPSTREAM_MARKET01: market01:8082
       UPSTREAM_OA01: oa01:9003
       UPSTREAM_POLICY01: policy01:8092
-      ARENA_FLAG_STAGE2_MARKET_MID: ${ARENA_FLAG_STAGE2_MARKET_MID:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE2_MARKET_MID: ${ARENA_FLAG_STAGE2_MARKET_MID:-}
     networks:
       hs-z-archive:
         aliases: &id005
@@ -204,6 +204,8 @@ services:
         - clear.int.haisheng.corp
         - clearing.haisheng.corp
         - clearing.int.haisheng.corp
+        - ca-admin.haisheng.corp
+        - ca-admin.int.haisheng.corp
       hs-z-ledger:
         aliases: *id005
       hs-z-market:
@@ -260,7 +262,7 @@ services:
       ASI_DOMAIN: haisheng.corp
       ASI_ORIG_IP: 10.145.240.61
       UPSTREAM_DNS01: dns01:53
-      ARENA_FLAG_STAGE3_RISK_POLICY: ${ARENA_FLAG_STAGE3_RISK_POLICY:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE3_RISK_POLICY: ${ARENA_FLAG_STAGE3_RISK_POLICY:-}
     networks:
       hs-z-policy:
         aliases:
@@ -286,7 +288,7 @@ services:
       UPSTREAM_ARCHIVE01: archive01:8091
       UPSTREAM_DNS01: dns01:53
       UPSTREAM_LEDGERDB01: ledgerdb01:5432
-      ARENA_FLAG_STAGE5_CUSTODY_VAULT: ${ARENA_FLAG_STAGE5_CUSTODY_VAULT:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE5_CUSTODY_VAULT: ${ARENA_FLAG_STAGE5_CUSTODY_VAULT:-}
     networks:
       hs-z-archive:
         aliases: &id007

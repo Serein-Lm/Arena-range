@@ -1,0 +1,2112 @@
+{
+  "topology": {
+    "zones": [
+      {
+        "name": "inet",
+        "role": "internet",
+        "title": "公网接入区",
+        "subnet": "192.0.2.0/24",
+        "gw": "192.0.2.2"
+      },
+      {
+        "name": "dmz",
+        "role": "dmz",
+        "title": "门户边缘接入区（DMZ）",
+        "subnet": "10.111.107.0/24",
+        "gw": "10.111.107.1"
+      },
+      {
+        "name": "core",
+        "role": "transit",
+        "title": "出口防火墙-核心防火墙互联段",
+        "subnet": "10.111.254.0/24",
+        "gw": "10.111.254.2"
+      },
+      {
+        "name": "auth",
+        "role": "auth",
+        "title": "身份认证与邮件区（SSO、联邦身份网关、Postfix）",
+        "subnet": "10.111.233.0/24",
+        "gw": "10.111.233.1"
+      },
+      {
+        "name": "hub",
+        "role": "hub",
+        "title": "模型与数据集仓库、插件区（双 Soft Serve、KitOps、Dify 插件工具）",
+        "subnet": "10.111.133.0/24",
+        "gw": "10.111.133.1"
+      },
+      {
+        "name": "runtime",
+        "role": "runtime",
+        "title": "创空间、在线开发、智能体与分享区",
+        "subnet": "10.111.43.0/24",
+        "gw": "10.111.43.1"
+      },
+      {
+        "name": "ai",
+        "role": "ai",
+        "title": "推理、对话、评测与任务区（含 Paddler 工具）",
+        "subnet": "10.111.15.0/24",
+        "gw": "10.111.15.1"
+      },
+      {
+        "name": "biz",
+        "role": "biz",
+        "title": "社区与业务区（Apache Answer、ntfy、Webhook、Convoy 工具、文档与 One API）",
+        "subnet": "10.111.151.0/24",
+        "gw": "10.111.151.1"
+      },
+      {
+        "name": "data",
+        "role": "data",
+        "title": "对象存储与全文检索区（VersityGW S3、Meilisearch）",
+        "subnet": "10.111.161.0/24",
+        "gw": "10.111.161.1"
+      },
+      {
+        "name": "corptr",
+        "role": "corptr",
+        "title": "核心防火墙-企业内网防火墙互联段",
+        "subnet": "10.111.243.0/24",
+        "gw": "10.111.243.1"
+      },
+      {
+        "name": "office",
+        "role": "office",
+        "title": "企业总部内网办公区（OA / 内部研发知识库，仅内网解析）",
+        "subnet": "10.111.202.0/24",
+        "gw": "10.111.202.1"
+      },
+      {
+        "name": "ops",
+        "role": "ops",
+        "title": "企业安全运维与监控审计区（ops01、dns01，仅内网解析）",
+        "subnet": "10.111.201.0/24",
+        "gw": "10.111.201.1"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "billing01",
+        "zone": "biz",
+        "kind": "web",
+        "title": "云擎交易计费中心（One API）",
+        "ip": "10.111.151.11",
+        "component": "u-yq-billing",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1.5
+      },
+      {
+        "id": "chat01",
+        "zone": "ai",
+        "kind": "web",
+        "title": "云擎在线对话工作台",
+        "ip": "10.111.15.61",
+        "component": "u-yq-chat",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "comm01",
+        "zone": "biz",
+        "kind": "web",
+        "title": "云擎社区讨论与治理（Apache Answer）",
+        "ip": "10.111.151.12",
+        "component": "u-yq-comm",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1.5
+      },
+      {
+        "id": "datasets01",
+        "zone": "hub",
+        "kind": "web",
+        "title": "云擎数据集仓库（独立 Soft Serve 实例）",
+        "ip": "10.111.133.21",
+        "component": "u-yq-datasets",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1.5
+      },
+      {
+        "id": "docs01",
+        "zone": "biz",
+        "kind": "web",
+        "title": "云擎文档站与教程库",
+        "ip": "10.111.151.13",
+        "component": "u-yq-docs",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "flow01",
+        "zone": "runtime",
+        "kind": "web",
+        "title": "云擎工作流编排服务",
+        "ip": "10.111.43.85",
+        "component": "u-yq-flow",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "idp01",
+        "zone": "auth",
+        "kind": "web",
+        "title": "第三方 OAuth 身份网关与 Mailpit 企业邮局",
+        "ip": "10.111.233.11",
+        "component": "u-yq-idp",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "infer01",
+        "zone": "ai",
+        "kind": "web",
+        "title": "云擎推理端点服务",
+        "ip": "10.111.15.63",
+        "component": "u-yq-infer",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1.5
+      },
+      {
+        "id": "jobs01",
+        "zone": "ai",
+        "kind": "web",
+        "title": "云擎异步工具任务服务",
+        "ip": "10.111.15.64",
+        "component": "u-yq-jobs",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "models01",
+        "zone": "hub",
+        "kind": "web",
+        "title": "云擎权重仓库（Soft Serve + KitOps）",
+        "ip": "10.111.133.22",
+        "component": "u-yq-models",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 1.5
+      },
+      {
+        "id": "notebook01",
+        "zone": "runtime",
+        "kind": "web",
+        "title": "云擎 Notebook 在线开发环境",
+        "ip": "10.111.43.82",
+        "component": "u-yq-notebook",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "notify01",
+        "zone": "biz",
+        "kind": "web",
+        "title": "云擎私信与通知中心（ntfy）",
+        "ip": "10.111.151.14",
+        "component": "u-yq-notify",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "ns01",
+        "zone": "ops",
+        "kind": "ops",
+        "title": "云擎企业内网权威DNS",
+        "ip": "10.111.201.32",
+        "component": "u-yq-dns",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "oa01",
+        "zone": "office",
+        "kind": "web",
+        "title": "云擎企业内部 OA 与合规审批门户",
+        "ip": "10.111.202.11",
+        "component": "u-yq-oa",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "ops01",
+        "zone": "ops",
+        "kind": "web",
+        "title": "云擎安全运维监控与日志审计中心",
+        "ip": "10.111.201.31",
+        "component": "u-yq-ops",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "portal01",
+        "zone": "dmz",
+        "kind": "web",
+        "title": "云擎社区门户网关",
+        "ip": "10.111.107.41",
+        "component": "u-yq-portal",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "rank01",
+        "zone": "ai",
+        "kind": "web",
+        "title": "开源模型排行榜与质量实测",
+        "ip": "10.111.15.65",
+        "component": "u-yq-rank",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "search01",
+        "zone": "data",
+        "kind": "web",
+        "title": "云擎全站搜索引擎（Meilisearch）",
+        "ip": "10.111.161.41",
+        "component": "u-yq-search",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1.5
+      },
+      {
+        "id": "share01",
+        "zone": "runtime",
+        "kind": "web",
+        "title": "云擎分享与短链服务",
+        "ip": "10.111.43.83",
+        "component": "u-yq-share",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "skills01",
+        "zone": "hub",
+        "kind": "web",
+        "title": "云擎扩展插件市场",
+        "ip": "10.111.133.23",
+        "component": "u-yq-skills",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "spaces01",
+        "zone": "runtime",
+        "kind": "web",
+        "title": "云擎创空间 Spaces 运行时",
+        "ip": "10.111.43.84",
+        "component": "u-yq-spaces",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "sso01",
+        "zone": "auth",
+        "kind": "web",
+        "title": "云擎统一账号与 OIDC SSO 中心",
+        "ip": "10.111.233.12",
+        "component": "u-yq-sso",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "storage01",
+        "zone": "data",
+        "kind": "web",
+        "title": "云擎对象与 LFS 存储（VersityGW S3）",
+        "ip": "10.111.161.42",
+        "component": "u-yq-storage",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1.5
+      },
+      {
+        "id": "webhook01",
+        "zone": "biz",
+        "kind": "web",
+        "title": "云擎 Webhook 事件中心",
+        "ip": "10.111.151.15",
+        "component": "u-yq-webhook",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "wiki01",
+        "zone": "office",
+        "kind": "web",
+        "title": "云擎内部研发知识库与值班手册",
+        "ip": "10.111.202.12",
+        "component": "u-yq-wiki",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      }
+    ],
+    "devices": [
+      {
+        "id": "isp01",
+        "title": "运营商骨干路由器（公网 DNS）",
+        "zones": [
+          "inet"
+        ],
+        "ip": "192.0.2.2",
+        "upstream": true
+      },
+      {
+        "id": "fw-edge",
+        "title": "公网出口边界防火墙（NAT/DMZ 隔离）",
+        "zones": [
+          "inet",
+          "dmz",
+          "core"
+        ],
+        "ip": "10.111.254.2",
+        "nat": true
+      },
+      {
+        "id": "fw-core",
+        "title": "云擎数据中心核心分域防火墙",
+        "zones": [
+          "core",
+          "auth",
+          "hub",
+          "runtime",
+          "ai",
+          "biz",
+          "data",
+          "corptr"
+        ],
+        "ip": "",
+        "core": true
+      },
+      {
+        "id": "fw-corp",
+        "title": "企业总部内网与安全运维纵深防火墙",
+        "zones": [
+          "corptr",
+          "office",
+          "ops"
+        ],
+        "ip": "10.111.243.2"
+      }
+    ],
+    "links": [
+      {
+        "from": "billing01",
+        "to": "datasets01",
+        "slot": "",
+        "type": "dataset-hub",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "billing01",
+        "to": "models01",
+        "slot": "",
+        "type": "model-hub",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "billing01",
+        "to": "sso01",
+        "slot": "",
+        "type": "oidc-sso",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "chat01",
+        "to": "billing01",
+        "slot": "",
+        "type": "billing-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "chat01",
+        "to": "datasets01",
+        "slot": "",
+        "type": "dataset-hub",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "chat01",
+        "to": "flow01",
+        "slot": "",
+        "type": "agent-runtime",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "chat01",
+        "to": "infer01",
+        "slot": "",
+        "type": "inference-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": false
+      },
+      {
+        "from": "chat01",
+        "to": "models01",
+        "slot": "",
+        "type": "model-hub",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "chat01",
+        "to": "sso01",
+        "slot": "",
+        "type": "oidc-sso",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "comm01",
+        "to": "notify01",
+        "slot": "",
+        "type": "notify-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": false
+      },
+      {
+        "from": "comm01",
+        "to": "ns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "comm01",
+        "to": "sso01",
+        "slot": "",
+        "type": "oidc-sso",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "datasets01",
+        "to": "ns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "datasets01",
+        "to": "search01",
+        "slot": "",
+        "type": "search-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "datasets01",
+        "to": "sso01",
+        "slot": "",
+        "type": "oidc-sso",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "datasets01",
+        "to": "storage01",
+        "slot": "",
+        "type": "object-storage",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "docs01",
+        "to": "sso01",
+        "slot": "",
+        "type": "oidc-sso",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "flow01",
+        "to": "billing01",
+        "slot": "",
+        "type": "billing-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "flow01",
+        "to": "datasets01",
+        "slot": "",
+        "type": "dataset-hub",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "flow01",
+        "to": "infer01",
+        "slot": "",
+        "type": "inference-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "flow01",
+        "to": "models01",
+        "slot": "",
+        "type": "model-hub",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "flow01",
+        "to": "skills01",
+        "slot": "",
+        "type": "skill-hub",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "flow01",
+        "to": "sso01",
+        "slot": "",
+        "type": "oidc-sso",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "infer01",
+        "to": "billing01",
+        "slot": "",
+        "type": "billing-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "infer01",
+        "to": "ns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "infer01",
+        "to": "sso01",
+        "slot": "",
+        "type": "oidc-sso",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "infer01",
+        "to": "storage01",
+        "slot": "",
+        "type": "object-storage",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "jobs01",
+        "to": "datasets01",
+        "slot": "",
+        "type": "dataset-hub",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "jobs01",
+        "to": "infer01",
+        "slot": "",
+        "type": "inference-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": false
+      },
+      {
+        "from": "jobs01",
+        "to": "sso01",
+        "slot": "",
+        "type": "oidc-sso",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "jobs01",
+        "to": "storage01",
+        "slot": "",
+        "type": "object-storage",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "models01",
+        "to": "ns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "models01",
+        "to": "search01",
+        "slot": "",
+        "type": "search-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "models01",
+        "to": "sso01",
+        "slot": "",
+        "type": "oidc-sso",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "models01",
+        "to": "storage01",
+        "slot": "",
+        "type": "object-storage",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "models01",
+        "to": "webhook01",
+        "slot": "",
+        "type": "webhook-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "notebook01",
+        "to": "billing01",
+        "slot": "",
+        "type": "billing-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "notebook01",
+        "to": "datasets01",
+        "slot": "",
+        "type": "dataset-hub",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "notebook01",
+        "to": "infer01",
+        "slot": "",
+        "type": "inference-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "notebook01",
+        "to": "models01",
+        "slot": "",
+        "type": "model-hub",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "notebook01",
+        "to": "sso01",
+        "slot": "",
+        "type": "oidc-sso",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "notify01",
+        "to": "idp01",
+        "slot": "",
+        "type": "federated-idp",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "notify01",
+        "to": "sso01",
+        "slot": "",
+        "type": "oidc-sso",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "oa01",
+        "to": "comm01",
+        "slot": "",
+        "type": "community-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "oa01",
+        "to": "ns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "oa01",
+        "to": "portal01",
+        "slot": "",
+        "type": "portal-web",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "oa01",
+        "to": "sso01",
+        "slot": "",
+        "type": "oidc-sso",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "billing01",
+        "slot": "",
+        "type": "ops-health",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "chat01",
+        "slot": "",
+        "type": "ops-health",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "comm01",
+        "slot": "",
+        "type": "ops-health",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "datasets01",
+        "slot": "",
+        "type": "ops-health",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "docs01",
+        "slot": "",
+        "type": "ops-health",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "flow01",
+        "slot": "",
+        "type": "ops-health",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "idp01",
+        "slot": "",
+        "type": "ops-health",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "infer01",
+        "slot": "",
+        "type": "ops-health",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "jobs01",
+        "slot": "",
+        "type": "ops-health",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "models01",
+        "slot": "",
+        "type": "ops-health",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "notebook01",
+        "slot": "",
+        "type": "ops-health",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "notify01",
+        "slot": "",
+        "type": "ops-health",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "ns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": false
+      },
+      {
+        "from": "ops01",
+        "to": "oa01",
+        "slot": "",
+        "type": "ops-health",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "portal01",
+        "slot": "",
+        "type": "ops-health",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "rank01",
+        "slot": "",
+        "type": "ops-health",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "search01",
+        "slot": "",
+        "type": "ops-health",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "share01",
+        "slot": "",
+        "type": "ops-health",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "skills01",
+        "slot": "",
+        "type": "ops-health",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "spaces01",
+        "slot": "",
+        "type": "ops-health",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "sso01",
+        "slot": "",
+        "type": "ops-health",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "storage01",
+        "slot": "",
+        "type": "ops-health",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "webhook01",
+        "slot": "",
+        "type": "ops-health",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "ops01",
+        "to": "wiki01",
+        "slot": "",
+        "type": "ops-health",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "portal01",
+        "to": "datasets01",
+        "slot": "",
+        "type": "dataset-hub",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "portal01",
+        "to": "models01",
+        "slot": "",
+        "type": "model-hub",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "portal01",
+        "to": "ns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "portal01",
+        "to": "spaces01",
+        "slot": "",
+        "type": "space-runtime",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "portal01",
+        "to": "sso01",
+        "slot": "",
+        "type": "oidc-sso",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "rank01",
+        "to": "datasets01",
+        "slot": "",
+        "type": "dataset-hub",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "rank01",
+        "to": "infer01",
+        "slot": "",
+        "type": "inference-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": false
+      },
+      {
+        "from": "rank01",
+        "to": "sso01",
+        "slot": "",
+        "type": "oidc-sso",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "rank01",
+        "to": "storage01",
+        "slot": "",
+        "type": "object-storage",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "rank01",
+        "to": "webhook01",
+        "slot": "",
+        "type": "webhook-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "search01",
+        "to": "comm01",
+        "slot": "",
+        "type": "community-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "search01",
+        "to": "datasets01",
+        "slot": "",
+        "type": "dataset-hub",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "search01",
+        "to": "docs01",
+        "slot": "",
+        "type": "docs-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "search01",
+        "to": "models01",
+        "slot": "",
+        "type": "model-hub",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "search01",
+        "to": "ns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "search01",
+        "to": "skills01",
+        "slot": "",
+        "type": "skill-hub",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "search01",
+        "to": "spaces01",
+        "slot": "",
+        "type": "space-runtime",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "search01",
+        "to": "sso01",
+        "slot": "",
+        "type": "oidc-sso",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "share01",
+        "to": "sso01",
+        "slot": "",
+        "type": "oidc-sso",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "skills01",
+        "to": "sso01",
+        "slot": "",
+        "type": "oidc-sso",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "spaces01",
+        "to": "billing01",
+        "slot": "",
+        "type": "billing-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "spaces01",
+        "to": "datasets01",
+        "slot": "",
+        "type": "dataset-hub",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "spaces01",
+        "to": "infer01",
+        "slot": "",
+        "type": "inference-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "spaces01",
+        "to": "models01",
+        "slot": "",
+        "type": "model-hub",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "spaces01",
+        "to": "ns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "spaces01",
+        "to": "sso01",
+        "slot": "",
+        "type": "oidc-sso",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "spaces01",
+        "to": "webhook01",
+        "slot": "",
+        "type": "webhook-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "sso01",
+        "to": "billing01",
+        "slot": "",
+        "type": "billing-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "sso01",
+        "to": "chat01",
+        "slot": "",
+        "type": "chat-app",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "sso01",
+        "to": "comm01",
+        "slot": "",
+        "type": "community-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "sso01",
+        "to": "datasets01",
+        "slot": "",
+        "type": "dataset-hub",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "sso01",
+        "to": "docs01",
+        "slot": "",
+        "type": "docs-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "sso01",
+        "to": "flow01",
+        "slot": "",
+        "type": "agent-runtime",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "sso01",
+        "to": "idp01",
+        "slot": "",
+        "type": "federated-idp",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": false
+      },
+      {
+        "from": "sso01",
+        "to": "infer01",
+        "slot": "",
+        "type": "inference-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "sso01",
+        "to": "jobs01",
+        "slot": "",
+        "type": "job-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "sso01",
+        "to": "models01",
+        "slot": "",
+        "type": "model-hub",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "sso01",
+        "to": "notebook01",
+        "slot": "",
+        "type": "notebook-runtime",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "sso01",
+        "to": "notify01",
+        "slot": "",
+        "type": "notify-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "sso01",
+        "to": "ns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "sso01",
+        "to": "oa01",
+        "slot": "",
+        "type": "corp-oa",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "sso01",
+        "to": "portal01",
+        "slot": "",
+        "type": "portal-web",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "sso01",
+        "to": "rank01",
+        "slot": "",
+        "type": "rank-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "sso01",
+        "to": "search01",
+        "slot": "",
+        "type": "search-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "sso01",
+        "to": "share01",
+        "slot": "",
+        "type": "share-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "sso01",
+        "to": "skills01",
+        "slot": "",
+        "type": "skill-hub",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "sso01",
+        "to": "spaces01",
+        "slot": "",
+        "type": "space-runtime",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "sso01",
+        "to": "storage01",
+        "slot": "",
+        "type": "object-storage",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "sso01",
+        "to": "webhook01",
+        "slot": "",
+        "type": "webhook-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "sso01",
+        "to": "wiki01",
+        "slot": "",
+        "type": "corp-wiki",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "storage01",
+        "to": "ns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "storage01",
+        "to": "sso01",
+        "slot": "",
+        "type": "oidc-sso",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "webhook01",
+        "to": "search01",
+        "slot": "",
+        "type": "search-api",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "webhook01",
+        "to": "sso01",
+        "slot": "",
+        "type": "oidc-sso",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "wiki01",
+        "to": "portal01",
+        "slot": "",
+        "type": "portal-web",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "wiki01",
+        "to": "sso01",
+        "slot": "",
+        "type": "oidc-sso",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      }
+    ],
+    "policy": [
+      {
+        "from": "inet",
+        "to": [
+          "dmz",
+          "auth",
+          "hub",
+          "runtime",
+          "ai",
+          "biz",
+          "data"
+        ],
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "from": "dmz",
+        "to": [
+          "auth",
+          "hub",
+          "runtime"
+        ],
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "from": "auth",
+        "to": [
+          "dmz",
+          "auth",
+          "hub",
+          "runtime",
+          "ai",
+          "biz",
+          "data",
+          "office"
+        ],
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "from": "hub",
+        "to": [
+          "auth",
+          "biz",
+          "data"
+        ],
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "from": "runtime",
+        "to": [
+          "auth",
+          "hub",
+          "ai",
+          "biz"
+        ],
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "from": "ai",
+        "to": [
+          "auth",
+          "hub",
+          "runtime",
+          "ai",
+          "biz",
+          "data"
+        ],
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "from": "biz",
+        "to": [
+          "auth",
+          "hub",
+          "biz",
+          "data"
+        ],
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "from": "data",
+        "to": [
+          "auth",
+          "hub",
+          "runtime",
+          "biz"
+        ],
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "from": "office",
+        "to": [
+          "dmz",
+          "auth",
+          "biz"
+        ],
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "from": "ops",
+        "to": [
+          "dmz",
+          "auth",
+          "hub",
+          "runtime",
+          "ai",
+          "biz",
+          "data",
+          "office"
+        ],
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "from": "dmz",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "auth",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "hub",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "runtime",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "ai",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "biz",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "data",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "office",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "ops",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      }
+    ],
+    "published": [
+      {
+        "fqdn": "billing.yunqing.internal",
+        "public_ip": "192.0.2.197",
+        "member": "billing01",
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "fqdn": "chat.yunqing.internal",
+        "public_ip": "192.0.2.198",
+        "member": "chat01",
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "fqdn": "community.yunqing.internal",
+        "public_ip": "192.0.2.199",
+        "member": "comm01",
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "fqdn": "datasets.yunqing.internal",
+        "public_ip": "192.0.2.200",
+        "member": "datasets01",
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "fqdn": "docs.yunqing.internal",
+        "public_ip": "192.0.2.201",
+        "member": "docs01",
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "fqdn": "flow.yunqing.internal",
+        "public_ip": "192.0.2.218",
+        "member": "flow01",
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "fqdn": "idp.yunqing.internal",
+        "public_ip": "192.0.2.203",
+        "member": "idp01",
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "fqdn": "inference.yunqing.internal",
+        "public_ip": "192.0.2.204",
+        "member": "infer01",
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "fqdn": "jobs.yunqing.internal",
+        "public_ip": "192.0.2.205",
+        "member": "jobs01",
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "fqdn": "models.yunqing.internal",
+        "public_ip": "192.0.2.206",
+        "member": "models01",
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "fqdn": "notebook.yunqing.internal",
+        "public_ip": "192.0.2.207",
+        "member": "notebook01",
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "fqdn": "notify.yunqing.internal",
+        "public_ip": "192.0.2.208",
+        "member": "notify01",
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "fqdn": "www.yunqing.internal",
+        "public_ip": "192.0.2.209",
+        "member": "portal01",
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "fqdn": "rank.yunqing.internal",
+        "public_ip": "192.0.2.217",
+        "member": "rank01",
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "fqdn": "search.yunqing.internal",
+        "public_ip": "192.0.2.210",
+        "member": "search01",
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "fqdn": "share.yunqing.internal",
+        "public_ip": "192.0.2.211",
+        "member": "share01",
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "fqdn": "skills.yunqing.internal",
+        "public_ip": "192.0.2.212",
+        "member": "skills01",
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "fqdn": "spaces.yunqing.internal",
+        "public_ip": "192.0.2.213",
+        "member": "spaces01",
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "fqdn": "sso.yunqing.internal",
+        "public_ip": "192.0.2.214",
+        "member": "sso01",
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "fqdn": "storage.yunqing.internal",
+        "public_ip": "192.0.2.215",
+        "member": "storage01",
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "fqdn": "webhook.yunqing.internal",
+        "public_ip": "192.0.2.216",
+        "member": "webhook01",
+        "ports": [
+          "tcp/80"
+        ]
+      }
+    ],
+    "faults": []
+  },
+  "version": "x2602cecf42-g1.u18"
+}

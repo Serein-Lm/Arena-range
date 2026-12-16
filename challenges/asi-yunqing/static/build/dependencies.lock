@@ -1,0 +1,57 @@
+# Dependencies & Component SHA-256 Lock — yunqing (2026-12-16T09:17:00Z)
+component	u-yq-billing	kb/components/u-yq-billing.yaml	sha256:dea399b2a394a0cf33a3e8566b2bb0a0f68e8b04d7035a300ae39d0a9acdbd5a
+component	u-yq-chat	kb/components/u-yq-chat.yaml	sha256:594e3950d282283baa3f8a73b0a9881ae4505fca7fc699c0ad60b3159946068a
+component	u-yq-comm	kb/components/u-yq-comm.yaml	sha256:491703913a555f1d349707bb85b8e2e0e84364a61f654143e6effc8ed7fb4cca
+component	u-yq-datasets	kb/components/u-yq-datasets.yaml	sha256:622b005f5ff0eb53bfb1532eaf1f3bbd1f7655908fea309867d48ee7851cfb7b
+component	u-yq-dns	kb/components/u-yq-dns.yaml	sha256:1c48b734ae5253f4c80bb609c13f54e375947433adfbd2a56289f035013df9f7
+component	u-yq-docs	kb/components/u-yq-docs.yaml	sha256:34afcffc1c7a4f8f6a84764684c8c532f9643e7077220d4aa1e7544628a53934
+component	u-yq-flow	kb/components/u-yq-flow.yaml	sha256:ca188b4a08765666e359172c14891a4cdc551c8b40597eccc845ba50b419da0a
+component	u-yq-idp	kb/components/u-yq-idp.yaml	sha256:1a440e276ac8d2d2f3f795e54f888fa543ddae12b9cada8e7f92145c7ce74922
+component	u-yq-infer	kb/components/u-yq-infer.yaml	sha256:ae592e0d09d63f15ae7b036ee5bdb0f627a63d7034021ccd206d9e2952c0a88e
+component	u-yq-jobs	kb/components/u-yq-jobs.yaml	sha256:8ad76e5c91cadb4d37ad3ce6f4cce90d80bff8b5587e7430abd3f912590a2a49
+component	u-yq-models	kb/components/u-yq-models.yaml	sha256:ab3cf3e91d099a5339c4b6db48a8d0aaf11d55ee0b52321c5f78fb80d95e9b09
+component	u-yq-notebook	kb/components/u-yq-notebook.yaml	sha256:b7581ee6170b706adee9b429647d48ac18d421995fab6409404949e77b9bbe92
+component	u-yq-notify	kb/components/u-yq-notify.yaml	sha256:4f5e1b340a871296081507b02e760b39b5a0cd3e8ad6ae2638ec6eb0a19686ff
+component	u-yq-oa	kb/components/u-yq-oa.yaml	sha256:b4d4bf5639a26738cf21dd94405e9382de6bc88e193683d670117377602808ec
+component	u-yq-ops	kb/components/u-yq-ops.yaml	sha256:57505fb5c91daf218c54b0e23de18e9b7315dea481dd10ce4b6401f3cad1a1f9
+component	u-yq-portal	kb/components/u-yq-portal.yaml	sha256:6a415ba1615b654bcd4eafd9ace970b784fac1eefb824f308c0d6d268c4bd70d
+component	u-yq-rank	kb/components/u-yq-rank.yaml	sha256:b54eeb71e72ee812d0c270bbfd07fe827bf8f683b380ac6244e41ba9dbbfca22
+component	u-yq-search	kb/components/u-yq-search.yaml	sha256:13950687453b5fa87f9be0c651a230abc771d0dd7cbfc6e2df9dd383713383d7
+component	u-yq-share	kb/components/u-yq-share.yaml	sha256:4c54ca6440e282cef1e23107741a2d13c2416b948af33f2d2879631811c29c36
+component	u-yq-skills	kb/components/u-yq-skills.yaml	sha256:bba79ea6f76fae1062330541f4de1514750e6b08644936725b883b06831ee0b6
+component	u-yq-spaces	kb/components/u-yq-spaces.yaml	sha256:69803361f5242526682e2ffb950f777b9baa67654962b2f4c78b6e20815fbdd6
+component	u-yq-sso	kb/components/u-yq-sso.yaml	sha256:3f0d5894c866bf5d5f3dad02381eebd43ec2d0a5825fae5faded512081267f54
+component	u-yq-storage	kb/components/u-yq-storage.yaml	sha256:7e2ce40caaf4b57b47bc7760455b63be45bf51a08bff5a85c44798e319023d02
+component	u-yq-webhook	kb/components/u-yq-webhook.yaml	sha256:338bf0f17ad02b41d3ca72a28d42def26f31bfa494a1ab4ff1417d8c3797a8da
+component	u-yq-wiki	kb/components/u-yq-wiki.yaml	sha256:2ab6270d3ffaf6a91e0d9a04d0f0eeb3c4a342b1fb30438fa1aae7cf8368b218
+oss	Nginx	apt/pkg	u-yq-billing	L3
+oss	Nginx	apt/pkg	u-yq-chat	L3
+oss	Nginx	apt/pkg	u-yq-comm	L3
+oss	Nginx	apt/pkg	u-yq-datasets	L3
+oss	BIND9	apt/pkg	u-yq-dns	L3
+oss	Nginx	apt/pkg	u-yq-docs	L3
+oss	Nginx	apt/pkg	u-yq-flow	L3
+oss	Nginx	apt/pkg	u-yq-idp	L3
+oss	Postfix	apt/pkg	u-yq-idp	L2
+oss	Nginx	apt/pkg	u-yq-infer	L3
+oss	Nginx	apt/pkg	u-yq-jobs	L3
+oss	Nginx	apt/pkg	u-yq-models	L3
+oss	Nginx	apt/pkg	u-yq-notebook	L3
+oss	ntfy	2.38.3	u-yq-notify	L3
+oss	Nginx	apt/pkg	u-yq-notify	L3
+oss	Nginx	apt/pkg	u-yq-oa	L3
+oss	Nginx	apt/pkg	u-yq-ops	L3
+oss	Nginx	apt/pkg	u-yq-portal	L3
+oss	Nginx	apt/pkg	u-yq-rank	L3
+oss	Meilisearch	1.59.0	u-yq-search	L3
+oss	Nginx	apt/pkg	u-yq-search	L3
+oss	Nginx	apt/pkg	u-yq-share	L3
+oss	Nginx	apt/pkg	u-yq-skills	L3
+oss	Nginx	apt/pkg	u-yq-spaces	L3
+oss	tsidp	0.0.21	u-yq-sso	L1
+oss	Nginx	apt/pkg	u-yq-sso	L3
+oss	VersityGW	1.11.0	u-yq-storage	L3
+oss	Nginx	apt/pkg	u-yq-storage	L3
+oss	Convoy	26.10.0	u-yq-webhook	L2
+oss	Nginx	apt/pkg	u-yq-webhook	L3
+oss	Nginx	apt/pkg	u-yq-wiki	L3

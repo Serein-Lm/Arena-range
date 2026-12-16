@@ -22,7 +22,7 @@ services:
       UPSTREAM_LEDGERDB01: ledgerdb01:5432
       UPSTREAM_MIN01: min01:9100
       UPSTREAM_PORTAL01: portal01:9100
-      ARENA_FLAG_STAGE4_AUDIT_CONSOLE: ${ARENA_FLAG_STAGE4_AUDIT_CONSOLE:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE4_AUDIT_CONSOLE: ${ARENA_FLAG_STAGE4_AUDIT_CONSOLE:-}
     networks:
       ch-dmz-audit:
         aliases: &id001
@@ -32,6 +32,8 @@ services:
         - audit.intra.chengheng.corp
         - supervision.chengheng.corp
         - supervision.intra.chengheng.corp
+        - metrics.chengheng.corp
+        - metrics.intra.chengheng.corp
       ch-z-data:
         aliases: *id001
       ch-z-ecity:
@@ -66,12 +68,10 @@ services:
       ASI_DOMAIN: chengheng.corp
       ASI_ORIG_IP: 10.135.158.51
     networks:
-      ch-dmz-audit:
+      ch-dmz-dns:
         aliases: &id002
         - dns01.intra.chengheng.corp
         - dns01.chengheng.corp
-      ch-dmz-dns:
-        aliases: *id002
       ch-z-data:
         aliases: *id002
       ch-z-dns:
@@ -145,7 +145,7 @@ services:
       ASI_ORIG_IP: 10.135.62.51
       UPSTREAM_HUB01: hub01:17840
       UPSTREAM_LEDGERDB01: ledgerdb01:5432
-      ARENA_FLAG_STAGE3_BRANCH_CASCADE: ${ARENA_FLAG_STAGE3_BRANCH_CASCADE:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE3_BRANCH_CASCADE: ${ARENA_FLAG_STAGE3_BRANCH_CASCADE:-}
     networks:
       ch-z-data:
         aliases: &id005
@@ -175,7 +175,7 @@ services:
       UPSTREAM_DNS01: dns01:53
       UPSTREAM_LEDGERDB01: ledgerdb01:5432
       UPSTREAM_MIN01: min01:17840
-      ARENA_FLAG_STAGE2_EXCHANGE_HUB: ${ARENA_FLAG_STAGE2_EXCHANGE_HUB:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE2_EXCHANGE_HUB: ${ARENA_FLAG_STAGE2_EXCHANGE_HUB:-}
     networks:
       ch-dmz-hub:
         aliases: &id006
@@ -205,7 +205,7 @@ services:
       ASI_DOMAIN: chengheng.corp
       ASI_ORIG_IP: 10.135.241.81
       UPSTREAM_DNS01: dns01:53
-      ARENA_FLAG_STAGE5_ARCHIVE_LEDGER: ${ARENA_FLAG_STAGE5_ARCHIVE_LEDGER:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE5_ARCHIVE_LEDGER: ${ARENA_FLAG_STAGE5_ARCHIVE_LEDGER:-}
     networks:
       ch-z-data:
         aliases:
@@ -215,6 +215,8 @@ services:
         - records.intra.chengheng.corp
         - ledgerdb.chengheng.corp
         - ledgerdb.intra.chengheng.corp
+        - s3-archive.chengheng.corp
+        - s3-archive.intra.chengheng.corp
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag5.txt:/run/arena-flags/flag5.txt:ro
   min01:
@@ -256,7 +258,7 @@ services:
       ASI_ORIG_IP: 10.135.220.51
       UPSTREAM_DNS01: dns01:53
       UPSTREAM_HUB01: hub01:18443
-      ARENA_FLAG_STAGE1_DMZ_BFF: ${ARENA_FLAG_STAGE1_DMZ_BFF:-FLAG{placeholder}}
+      ARENA_FLAG_STAGE1_DMZ_BFF: ${ARENA_FLAG_STAGE1_DMZ_BFF:-}
     networks:
       ch-dmz-audit:
         aliases: &id008
@@ -266,6 +268,7 @@ services:
         - portal.chengheng.corp
         - portal.intra.chengheng.corp
         - public.chengheng.corp
+        - public.intra.chengheng.corp
       ch-dmz-dns:
         aliases: *id008
       ch-dmz-hub:

@@ -1,0 +1,2684 @@
+{
+  "topology": {
+    "zones": [
+      {
+        "name": "inet",
+        "role": "internet",
+        "title": "互联网公网区",
+        "subnet": "203.0.113.0/24",
+        "gw": "203.0.113.2"
+      },
+      {
+        "name": "dmz",
+        "role": "dmz",
+        "title": "集团互联网公网 DMZ 区（6 大公网入口网关）",
+        "subnet": "10.86.223.0/24",
+        "gw": "10.86.223.1"
+      },
+      {
+        "name": "core",
+        "role": "transit",
+        "title": "出口防火墙-集团核心防火墙互联段",
+        "subnet": "10.86.14.0/24",
+        "gw": "10.86.14.2"
+      },
+      {
+        "name": "office",
+        "role": "office",
+        "title": "临澜青澜总部协同办公区（OA/OpenLDAP/Samba）",
+        "subnet": "10.86.85.0/24",
+        "gw": "10.86.85.1"
+      },
+      {
+        "name": "ops",
+        "role": "ops",
+        "title": "安全运维与可观测性审计区（堡垒机/Git/Prometheus/Rsyslog/内网权威 DNS）",
+        "subnet": "10.86.141.0/24",
+        "gw": "10.86.141.1"
+      },
+      {
+        "name": "dctr",
+        "role": "dctr",
+        "title": "集团核心-零售数据中心互联段",
+        "subnet": "10.86.16.0/24",
+        "gw": "10.86.16.1"
+      },
+      {
+        "name": "app",
+        "role": "app",
+        "title": "智慧零售核心应用区（API网关/商城/OMS/ERP）",
+        "subnet": "10.86.110.0/24",
+        "gw": "10.86.110.1"
+      },
+      {
+        "name": "data",
+        "role": "data",
+        "title": "智慧零售核心数据区（MariaDB 主库/Redis 缓存）",
+        "subnet": "10.86.26.0/24",
+        "gw": "10.86.26.1"
+      },
+      {
+        "name": "cloudtr",
+        "role": "cloudtr",
+        "title": "集团核心-星澜云 AZ-A 边界防火墙互联段",
+        "subnet": "10.86.208.0/24",
+        "gw": "10.86.208.2"
+      },
+      {
+        "name": "cldfab",
+        "role": "cldfab",
+        "title": "星澜云防火墙-云核心交换机汇聚段",
+        "subnet": "10.86.205.0/24",
+        "gw": "10.86.205.1"
+      },
+      {
+        "name": "cldctl",
+        "role": "cldctl",
+        "title": "星澜云控制面区（CMP 控制台/微服务注册配置中心）",
+        "subnet": "10.86.62.0/24",
+        "gw": "10.86.62.1"
+      },
+      {
+        "name": "cldaza",
+        "role": "cldaza",
+        "title": "星澜云 AZ-A 生产资源池（RabbitMQ/OSS + 弹性计算消费引擎）",
+        "subnet": "10.86.70.0/24",
+        "gw": "10.86.70.1"
+      },
+      {
+        "name": "drhq",
+        "role": "drhq",
+        "title": "主中心核心-同城 DWDM 光纤专线入段",
+        "subnet": "10.86.29.0/24",
+        "gw": "10.86.29.2"
+      },
+      {
+        "name": "drsite",
+        "role": "drsite",
+        "title": "同城 DWDM 光纤专线-灾备中心防火墙出段",
+        "subnet": "10.86.181.0/24",
+        "gw": "10.86.181.1"
+      },
+      {
+        "name": "cldazb",
+        "role": "cldazb",
+        "title": "星澜云 AZ-B 同城灾备与大数据区（MariaDB 热备从库 + PG 数仓 BI）",
+        "subnet": "10.86.92.0/24",
+        "gw": "10.86.92.1"
+      },
+      {
+        "name": "exttr",
+        "role": "exttr",
+        "title": "集团核心-外联边界防火墙互联段",
+        "subnet": "10.86.50.0/24",
+        "gw": "10.86.50.1"
+      },
+      {
+        "name": "ext",
+        "role": "external",
+        "title": "金融支付清算与品牌 EDI 外联前置区（星澜支付聚合平台）",
+        "subnet": "10.86.168.0/24",
+        "gw": "10.86.168.1"
+      },
+      {
+        "name": "pnet",
+        "role": "partner",
+        "title": "第三方星联清结算与品牌供应商隔离专网",
+        "subnet": "172.29.10.0/24",
+        "gw": "172.29.10.1"
+      },
+      {
+        "name": "wantr",
+        "role": "wantr",
+        "title": "集团核心-广域网防火墙互联段",
+        "subnet": "10.86.126.0/24",
+        "gw": "10.86.126.1"
+      },
+      {
+        "name": "wanhq",
+        "role": "wanhq",
+        "title": "总部广域网 MPLS 专线入段",
+        "subnet": "10.86.161.0/24",
+        "gw": "10.86.161.1"
+      },
+      {
+        "name": "wanrdc",
+        "role": "wanrdc",
+        "title": "澜海星港超级云仓 MPLS 专线出段",
+        "subnet": "10.86.23.0/24",
+        "gw": "10.86.23.2"
+      },
+      {
+        "name": "rdctr",
+        "role": "rdctr",
+        "title": "云仓防火墙-园区核心交换机互联段",
+        "subnet": "10.86.215.0/24",
+        "gw": "10.86.215.1"
+      },
+      {
+        "name": "rdc",
+        "role": "rdc",
+        "title": "澜海星港超级云仓应用区（WMS 仓储 / TMS 运输调度）",
+        "subnet": "10.86.234.0/24",
+        "gw": "10.86.234.1"
+      },
+      {
+        "name": "rdcdb",
+        "role": "rdcdb",
+        "title": "澜海星港超级云仓本地仓配数据区（MariaDB + Redis）",
+        "subnet": "10.86.115.0/24",
+        "gw": "10.86.115.1"
+      },
+      {
+        "name": "term",
+        "role": "term",
+        "title": "物流园区月台与司机自助打单区（CUPS + 自助终端）",
+        "subnet": "10.86.143.0/24",
+        "gw": "10.86.143.1"
+      },
+      {
+        "name": "whtr",
+        "role": "ptr",
+        "title": "云仓核心交换-智能分拣 OT 防火墙互联段",
+        "subnet": "10.86.108.0/24",
+        "gw": "10.86.108.2"
+      },
+      {
+        "name": "iot",
+        "role": "iot",
+        "title": "智能分拣与冷链传感 OT 隔离区（WCS/AGV/MQTT）",
+        "subnet": "10.86.54.0/24",
+        "gw": "10.86.54.1"
+      },
+      {
+        "name": "wanrs",
+        "role": "wanrs",
+        "title": "星港云仓→旗舰门店 MPLS 二级专线入段",
+        "subnet": "10.86.96.0/24",
+        "gw": "10.86.96.2"
+      },
+      {
+        "name": "wanst",
+        "role": "wanst",
+        "title": "旗舰门店 MPLS 二级专线出段",
+        "subnet": "10.86.249.0/24",
+        "gw": "10.86.249.2"
+      },
+      {
+        "name": "store",
+        "role": "branch",
+        "title": "临澜星耀广场星澜智购旗舰门店收银区（POS/自提核销）",
+        "subnet": "10.86.198.0/24",
+        "gw": "10.86.198.1"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "apigw01",
+        "zone": "app",
+        "kind": "lb",
+        "title": "零售 HAProxy L7 API 网关",
+        "ip": "10.86.110.71",
+        "component": "u-xl-apigw",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "b2bgw01",
+        "zone": "dmz",
+        "kind": "web",
+        "title": "供应商 B2B / 零售云门户与 SFTP 网关",
+        "ip": "10.86.223.51",
+        "component": "u-xl-b2bgw",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "bastion01",
+        "zone": "ops",
+        "kind": "ops",
+        "title": "统一运维审计堡垒机与 Git/CI",
+        "ip": "10.86.141.71",
+        "component": "u-xl-bastion",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "cdn01",
+        "zone": "dmz",
+        "kind": "web",
+        "title": "星澜云边缘 CDN PoP",
+        "ip": "10.86.223.52",
+        "component": "u-xl-cdn",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "cloudapp01",
+        "zone": "cldaza",
+        "kind": "app",
+        "title": "星澜云 AZ-A 弹性计算与 AMQP 消费引擎",
+        "ip": "10.86.70.81",
+        "component": "u-xl-cloudapp",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "cloudctl01",
+        "zone": "cldctl",
+        "kind": "app",
+        "title": "星澜云 CMP 控制面与注册中心",
+        "ip": "10.86.62.101",
+        "component": "u-xl-cloudctl",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "cloudgw01",
+        "zone": "dmz",
+        "kind": "web",
+        "title": "星澜云公有云门户与 OpenAPI 网关",
+        "ip": "10.86.223.53",
+        "component": "u-xl-cloudgw",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "cloudmq01",
+        "zone": "cldaza",
+        "kind": "mq",
+        "title": "星澜云 AZ-A RabbitMQ 与 OSS",
+        "ip": "10.86.70.82",
+        "component": "u-xl-cloudmq",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 1.5
+      },
+      {
+        "id": "dns01",
+        "zone": "ops",
+        "kind": "ops",
+        "title": "集团内网权威DNS服务",
+        "ip": "10.86.141.73",
+        "component": "u-xl-dns",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "drdb01",
+        "zone": "cldazb",
+        "kind": "db",
+        "title": "星澜云 AZ-B MariaDB 同城灾备与 PG 数仓 BI",
+        "ip": "10.86.92.41",
+        "component": "u-xl-drdb",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 2
+      },
+      {
+        "id": "erp01",
+        "zone": "app",
+        "kind": "container",
+        "title": "星澜智购供应链ERP系统",
+        "ip": "10.86.110.72",
+        "component": "u-xlerp",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 4
+      },
+      {
+        "id": "hqoa01",
+        "zone": "office",
+        "kind": "office",
+        "title": "青澜总部 OA/OpenLDAP/Samba",
+        "ip": "10.86.85.21",
+        "component": "u-xl-hqoa",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "kiosk01",
+        "zone": "term",
+        "kind": "office",
+        "title": "月台司机自助打单终端 CUPS/Kiosk",
+        "ip": "10.86.143.61",
+        "component": "u-xl-kiosk",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "logigw01",
+        "zone": "dmz",
+        "kind": "web",
+        "title": "星澜物流查单与送装/月台预约门户",
+        "ip": "10.86.223.54",
+        "component": "u-xl-logigw",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "mailgw01",
+        "zone": "dmz",
+        "kind": "mail",
+        "title": "企业邮件网关 Postfix/Dovecot 与 Webmail",
+        "ip": "10.86.223.55",
+        "component": "u-xl-mailgw",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "mon01",
+        "zone": "ops",
+        "kind": "monitor",
+        "title": "全网 Prometheus 监控与 Rsyslog 审计中心",
+        "ip": "10.86.141.72",
+        "component": "u-xl-mon",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 1.5
+      },
+      {
+        "id": "oms01",
+        "zone": "app",
+        "kind": "app",
+        "title": "星澜智购 OMS 订单履约中台",
+        "ip": "10.86.110.73",
+        "component": "u-xl-oms",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "partner01",
+        "zone": "pnet",
+        "kind": "app",
+        "title": "第三方清算与品牌供应商直连节点",
+        "ip": "172.29.10.61",
+        "component": "u-xl-partner",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "paygw01",
+        "zone": "ext",
+        "kind": "container",
+        "title": "星澜支付聚合支付系统",
+        "ip": "10.86.168.71",
+        "component": "u-xlepay",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 2
+      },
+      {
+        "id": "pos01",
+        "zone": "store",
+        "kind": "app",
+        "title": "临澜星耀广场星澜智购云店 POS 网关",
+        "ip": "10.86.198.91",
+        "component": "u-xl-pos",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "rdcdb01",
+        "zone": "rdcdb",
+        "kind": "db",
+        "title": "澜海星港超级云仓本地仓配库 MariaDB+Redis",
+        "ip": "10.86.115.101",
+        "component": "u-xl-rdcdb",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "tradedb01",
+        "zone": "data",
+        "kind": "db",
+        "title": "核心交易 MariaDB 主库与 Redis 缓存",
+        "ip": "10.86.26.21",
+        "component": "u-xl-tradedb",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 1.5
+      },
+      {
+        "id": "waf01",
+        "zone": "dmz",
+        "kind": "web",
+        "title": "公网边缘 WAF 统一门户",
+        "ip": "10.86.223.56",
+        "component": "u-xl-waf",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "wcs01",
+        "zone": "iot",
+        "kind": "iot",
+        "title": "OT 智能分拣线 WCS/AGV 与 MQTT 网关",
+        "ip": "10.86.54.51",
+        "component": "u-xl-wcs",
+        "os": "linux",
+        "vcpu": 1,
+        "ram_gb": 1
+      },
+      {
+        "id": "wms01",
+        "zone": "rdc",
+        "kind": "app",
+        "title": "澜海星港超级云仓 WMS 系统",
+        "ip": "10.86.234.11",
+        "component": "u-xlwms",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 3
+      },
+      {
+        "id": "xlmall01",
+        "zone": "app",
+        "kind": "container",
+        "title": "星澜智购核心电商系统",
+        "ip": "10.86.110.74",
+        "component": "u-xlmall",
+        "os": "linux",
+        "vcpu": 2,
+        "ram_gb": 7
+      }
+    ],
+    "devices": [
+      {
+        "id": "isp01",
+        "title": "运营商公网骨干路由器（带公网 DNS）",
+        "zones": [
+          "inet"
+        ],
+        "ip": "203.0.113.2",
+        "upstream": true
+      },
+      {
+        "id": "fw-edge",
+        "title": "集团互联网出口边界防火墙（NAT/DMZ 隔离）",
+        "zones": [
+          "inet",
+          "dmz",
+          "core"
+        ],
+        "ip": "10.86.14.2",
+        "nat": true
+      },
+      {
+        "id": "fw-core",
+        "title": "星澜控股集团总部核心防火墙",
+        "zones": [
+          "core",
+          "office",
+          "ops",
+          "dctr",
+          "cloudtr",
+          "drhq",
+          "exttr",
+          "wantr"
+        ],
+        "ip": "",
+        "core": true
+      },
+      {
+        "id": "fw-dc",
+        "title": "智慧零售核心数据中心防火墙",
+        "zones": [
+          "dctr",
+          "app",
+          "data"
+        ],
+        "ip": "10.86.16.2"
+      },
+      {
+        "id": "fw-cloud",
+        "title": "星澜云 AZ-A 生产区安全边界防火墙",
+        "zones": [
+          "cloudtr",
+          "cldfab"
+        ],
+        "ip": "10.86.208.1"
+      },
+      {
+        "id": "sw-cloud",
+        "title": "星澜云 AZ-A 数据中心核心汇聚交换机（控制面 / AZ-A 资源池）",
+        "zones": [
+          "cldfab",
+          "cldctl",
+          "cldaza"
+        ],
+        "ip": "10.86.205.2"
+      },
+      {
+        "id": "dwdm-dr",
+        "title": "同城灾备 DWDM 波分复用光纤专线（主中心↔北岸 AZ-B 灾备中心）",
+        "zones": [
+          "drhq",
+          "drsite"
+        ],
+        "ip": "10.86.29.1"
+      },
+      {
+        "id": "fw-dr",
+        "title": "星澜云 AZ-B 同城灾备中心独立边界防火墙",
+        "zones": [
+          "drsite",
+          "cldazb"
+        ],
+        "ip": "10.86.181.2"
+      },
+      {
+        "id": "fw-ext",
+        "title": "支付清算与品牌供应链外联边界防火墙",
+        "zones": [
+          "exttr",
+          "ext",
+          "pnet"
+        ],
+        "ip": "10.86.50.2"
+      },
+      {
+        "id": "fw-wan",
+        "title": "集团广域网 MPLS 专线汇聚防火墙",
+        "zones": [
+          "wantr",
+          "wanhq"
+        ],
+        "ip": "10.86.126.2"
+      },
+      {
+        "id": "mpls-rdc",
+        "title": "运营商 MPLS 一级骨干专线（总部↔澜海星港超级云仓）",
+        "zones": [
+          "wanhq",
+          "wanrdc"
+        ],
+        "ip": "10.86.161.2"
+      },
+      {
+        "id": "fw-rdc",
+        "title": "澜海星港超级云仓园区边界防火墙",
+        "zones": [
+          "wanrdc",
+          "rdctr"
+        ],
+        "ip": "10.86.23.1"
+      },
+      {
+        "id": "sw-rdc",
+        "title": "澜海星港超级云仓园区核心汇聚交换机（WMS/仓配库/月台终端/OT接入/门店专线）",
+        "zones": [
+          "rdctr",
+          "rdc",
+          "rdcdb",
+          "term",
+          "whtr",
+          "wanrs"
+        ],
+        "ip": "10.86.215.2"
+      },
+      {
+        "id": "fw-whse",
+        "title": "星港云仓智能分拣 OT 边界防火墙",
+        "zones": [
+          "whtr",
+          "iot"
+        ],
+        "ip": "10.86.108.1"
+      },
+      {
+        "id": "mpls-store",
+        "title": "运营商 MPLS 二级区域专线（星港云仓↔星耀旗舰云店）",
+        "zones": [
+          "wanrs",
+          "wanst"
+        ],
+        "ip": "10.86.96.1"
+      },
+      {
+        "id": "fw-store",
+        "title": "临澜星耀广场星澜智购旗舰门店边界防火墙",
+        "zones": [
+          "wanst",
+          "store"
+        ],
+        "ip": "10.86.249.1"
+      }
+    ],
+    "links": [
+      {
+        "from": "apigw01",
+        "to": "erp01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8081"
+        ],
+        "cross": false
+      },
+      {
+        "from": "apigw01",
+        "to": "oms01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8080"
+        ],
+        "cross": false
+      },
+      {
+        "from": "apigw01",
+        "to": "xlmall01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8080"
+        ],
+        "cross": false
+      },
+      {
+        "from": "b2bgw01",
+        "to": "apigw01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8000"
+        ],
+        "cross": true
+      },
+      {
+        "from": "b2bgw01",
+        "to": "paygw01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8088"
+        ],
+        "cross": true
+      },
+      {
+        "from": "bastion01",
+        "to": "mon01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/9090",
+          "tcp/8091"
+        ],
+        "cross": false
+      },
+      {
+        "from": "cdn01",
+        "to": "apigw01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8000"
+        ],
+        "cross": true
+      },
+      {
+        "from": "cdn01",
+        "to": "cloudmq01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/9000"
+        ],
+        "cross": true
+      },
+      {
+        "from": "cloudapp01",
+        "to": "cloudctl01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8848"
+        ],
+        "cross": true
+      },
+      {
+        "from": "cloudapp01",
+        "to": "cloudmq01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/5672"
+        ],
+        "cross": false
+      },
+      {
+        "from": "cloudctl01",
+        "to": "apigw01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8000"
+        ],
+        "cross": true
+      },
+      {
+        "from": "cloudctl01",
+        "to": "cloudapp01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8092"
+        ],
+        "cross": true
+      },
+      {
+        "from": "cloudctl01",
+        "to": "cloudmq01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/9000"
+        ],
+        "cross": true
+      },
+      {
+        "from": "cloudctl01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "cloudctl01",
+        "to": "drdb01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8090"
+        ],
+        "cross": true
+      },
+      {
+        "from": "cloudctl01",
+        "to": "hqoa01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8085"
+        ],
+        "cross": true
+      },
+      {
+        "from": "cloudctl01",
+        "to": "oms01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8080"
+        ],
+        "cross": true
+      },
+      {
+        "from": "cloudctl01",
+        "to": "waf01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/80"
+        ],
+        "cross": true
+      },
+      {
+        "from": "cloudctl01",
+        "to": "wms01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8082"
+        ],
+        "cross": true
+      },
+      {
+        "from": "cloudctl01",
+        "to": "xlmall01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8080"
+        ],
+        "cross": true
+      },
+      {
+        "from": "cloudgw01",
+        "to": "cloudctl01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "cloudgw01",
+        "to": "cloudmq01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/9000"
+        ],
+        "cross": true
+      },
+      {
+        "from": "cloudmq01",
+        "to": "cloudctl01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8848"
+        ],
+        "cross": true
+      },
+      {
+        "from": "cloudmq01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "drdb01",
+        "to": "cloudapp01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8092"
+        ],
+        "cross": true
+      },
+      {
+        "from": "drdb01",
+        "to": "cloudctl01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8848"
+        ],
+        "cross": true
+      },
+      {
+        "from": "drdb01",
+        "to": "cloudmq01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/9000"
+        ],
+        "cross": true
+      },
+      {
+        "from": "drdb01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "drdb01",
+        "to": "oms01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8080"
+        ],
+        "cross": true
+      },
+      {
+        "from": "drdb01",
+        "to": "tradedb01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/3306"
+        ],
+        "cross": true
+      },
+      {
+        "from": "drdb01",
+        "to": "wms01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8082"
+        ],
+        "cross": true
+      },
+      {
+        "from": "erp01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "hqoa01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "hqoa01",
+        "to": "mon01",
+        "slot": "",
+        "type": "syslog",
+        "ports": [
+          "tcp/514",
+          "udp/514"
+        ],
+        "cross": true
+      },
+      {
+        "from": "kiosk01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "kiosk01",
+        "to": "wms01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8082"
+        ],
+        "cross": true
+      },
+      {
+        "from": "logigw01",
+        "to": "apigw01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8000"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mailgw01",
+        "to": "hqoa01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/389"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mon01",
+        "to": "apigw01",
+        "slot": "",
+        "type": "prometheus-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mon01",
+        "to": "b2bgw01",
+        "slot": "",
+        "type": "prometheus-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mon01",
+        "to": "bastion01",
+        "slot": "",
+        "type": "prometheus-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": false
+      },
+      {
+        "from": "mon01",
+        "to": "cdn01",
+        "slot": "",
+        "type": "prometheus-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mon01",
+        "to": "cloudapp01",
+        "slot": "",
+        "type": "prometheus-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mon01",
+        "to": "cloudctl01",
+        "slot": "",
+        "type": "prometheus-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mon01",
+        "to": "cloudgw01",
+        "slot": "",
+        "type": "prometheus-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mon01",
+        "to": "cloudmq01",
+        "slot": "",
+        "type": "prometheus-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mon01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": false
+      },
+      {
+        "from": "mon01",
+        "to": "drdb01",
+        "slot": "",
+        "type": "prometheus-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mon01",
+        "to": "erp01",
+        "slot": "",
+        "type": "prometheus-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mon01",
+        "to": "hqoa01",
+        "slot": "",
+        "type": "prometheus-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mon01",
+        "to": "kiosk01",
+        "slot": "",
+        "type": "prometheus-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mon01",
+        "to": "logigw01",
+        "slot": "",
+        "type": "prometheus-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mon01",
+        "to": "mailgw01",
+        "slot": "",
+        "type": "prometheus-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mon01",
+        "to": "oms01",
+        "slot": "",
+        "type": "prometheus-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mon01",
+        "to": "partner01",
+        "slot": "",
+        "type": "prometheus-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mon01",
+        "to": "paygw01",
+        "slot": "",
+        "type": "prometheus-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mon01",
+        "to": "pos01",
+        "slot": "",
+        "type": "prometheus-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mon01",
+        "to": "rdcdb01",
+        "slot": "",
+        "type": "prometheus-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mon01",
+        "to": "tradedb01",
+        "slot": "",
+        "type": "prometheus-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mon01",
+        "to": "waf01",
+        "slot": "",
+        "type": "prometheus-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mon01",
+        "to": "wcs01",
+        "slot": "",
+        "type": "prometheus-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mon01",
+        "to": "wms01",
+        "slot": "",
+        "type": "prometheus-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "mon01",
+        "to": "xlmall01",
+        "slot": "",
+        "type": "prometheus-scrape",
+        "ports": [
+          "tcp/9100"
+        ],
+        "cross": true
+      },
+      {
+        "from": "oms01",
+        "to": "cloudctl01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8848"
+        ],
+        "cross": true
+      },
+      {
+        "from": "oms01",
+        "to": "cloudmq01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/5672",
+          "tcp/9000"
+        ],
+        "cross": true
+      },
+      {
+        "from": "oms01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "oms01",
+        "to": "erp01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8081"
+        ],
+        "cross": false
+      },
+      {
+        "from": "oms01",
+        "to": "paygw01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8088"
+        ],
+        "cross": true
+      },
+      {
+        "from": "oms01",
+        "to": "tradedb01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/3306",
+          "tcp/6379"
+        ],
+        "cross": true
+      },
+      {
+        "from": "oms01",
+        "to": "wms01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8082"
+        ],
+        "cross": true
+      },
+      {
+        "from": "oms01",
+        "to": "xlmall01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8080"
+        ],
+        "cross": false
+      },
+      {
+        "from": "partner01",
+        "to": "paygw01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8088"
+        ],
+        "cross": true
+      },
+      {
+        "from": "paygw01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "paygw01",
+        "to": "oms01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8080"
+        ],
+        "cross": true
+      },
+      {
+        "from": "paygw01",
+        "to": "partner01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8441",
+          "tcp/8089"
+        ],
+        "cross": true
+      },
+      {
+        "from": "pos01",
+        "to": "apigw01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8000"
+        ],
+        "cross": true
+      },
+      {
+        "from": "pos01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "pos01",
+        "to": "erp01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8081"
+        ],
+        "cross": true
+      },
+      {
+        "from": "pos01",
+        "to": "wms01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8082"
+        ],
+        "cross": true
+      },
+      {
+        "from": "rdcdb01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "tradedb01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "waf01",
+        "to": "apigw01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8000"
+        ],
+        "cross": true
+      },
+      {
+        "from": "waf01",
+        "to": "cdn01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/80",
+          "tcp/443"
+        ],
+        "cross": false
+      },
+      {
+        "from": "waf01",
+        "to": "cloudctl01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8443"
+        ],
+        "cross": true
+      },
+      {
+        "from": "waf01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "wcs01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "wcs01",
+        "to": "rdcdb01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/6379"
+        ],
+        "cross": true
+      },
+      {
+        "from": "wcs01",
+        "to": "wms01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8082"
+        ],
+        "cross": true
+      },
+      {
+        "from": "wms01",
+        "to": "cloudctl01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8848"
+        ],
+        "cross": true
+      },
+      {
+        "from": "wms01",
+        "to": "cloudmq01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/5672",
+          "tcp/9000"
+        ],
+        "cross": true
+      },
+      {
+        "from": "wms01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      },
+      {
+        "from": "wms01",
+        "to": "kiosk01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/8084"
+        ],
+        "cross": true
+      },
+      {
+        "from": "wms01",
+        "to": "rdcdb01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/3306",
+          "tcp/6379"
+        ],
+        "cross": true
+      },
+      {
+        "from": "wms01",
+        "to": "wcs01",
+        "slot": "",
+        "type": "tcp",
+        "ports": [
+          "tcp/1883",
+          "tcp/8086"
+        ],
+        "cross": true
+      },
+      {
+        "from": "xlmall01",
+        "to": "dns01",
+        "slot": "",
+        "type": "internal-dns",
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ],
+        "cross": true
+      }
+    ],
+    "policy": [
+      {
+        "from": "inet",
+        "to": [
+          "dmz"
+        ],
+        "ports": [
+          "tcp/80",
+          "tcp/443",
+          "tcp/25",
+          "tcp/587",
+          "tcp/143",
+          "tcp/2222"
+        ]
+      },
+      {
+        "from": "dmz",
+        "to": [
+          "app"
+        ],
+        "ports": [
+          "tcp/8000"
+        ]
+      },
+      {
+        "from": "dmz",
+        "to": [
+          "cldctl"
+        ],
+        "ports": [
+          "tcp/8443"
+        ]
+      },
+      {
+        "from": "dmz",
+        "to": [
+          "cldaza"
+        ],
+        "ports": [
+          "tcp/9000"
+        ]
+      },
+      {
+        "from": "dmz",
+        "to": [
+          "ext"
+        ],
+        "ports": [
+          "tcp/8088"
+        ]
+      },
+      {
+        "from": "dmz",
+        "to": [
+          "office"
+        ],
+        "ports": [
+          "tcp/389"
+        ]
+      },
+      {
+        "from": "app",
+        "to": [
+          "data"
+        ],
+        "ports": [
+          "tcp/3306",
+          "tcp/6379"
+        ]
+      },
+      {
+        "from": "app",
+        "to": [
+          "cldctl"
+        ],
+        "ports": [
+          "tcp/8848",
+          "tcp/8443"
+        ]
+      },
+      {
+        "from": "app",
+        "to": [
+          "cldaza"
+        ],
+        "ports": [
+          "tcp/5672",
+          "tcp/9000",
+          "tcp/8092"
+        ]
+      },
+      {
+        "from": "app",
+        "to": [
+          "rdc"
+        ],
+        "ports": [
+          "tcp/8082"
+        ]
+      },
+      {
+        "from": "app",
+        "to": [
+          "ext"
+        ],
+        "ports": [
+          "tcp/8440",
+          "tcp/8088"
+        ]
+      },
+      {
+        "from": "app",
+        "to": [
+          "office"
+        ],
+        "ports": [
+          "tcp/389",
+          "tcp/8085"
+        ]
+      },
+      {
+        "from": "cldctl",
+        "to": [
+          "cldaza"
+        ],
+        "ports": [
+          "tcp/5672",
+          "tcp/15672",
+          "tcp/9000",
+          "tcp/8092"
+        ]
+      },
+      {
+        "from": "cldctl",
+        "to": [
+          "cldazb"
+        ],
+        "ports": [
+          "tcp/8090"
+        ]
+      },
+      {
+        "from": "cldctl",
+        "to": [
+          "app"
+        ],
+        "ports": [
+          "tcp/8000",
+          "tcp/8080",
+          "tcp/8081"
+        ]
+      },
+      {
+        "from": "cldctl",
+        "to": [
+          "rdc"
+        ],
+        "ports": [
+          "tcp/8082"
+        ]
+      },
+      {
+        "from": "cldctl",
+        "to": [
+          "dmz"
+        ],
+        "ports": [
+          "tcp/80"
+        ]
+      },
+      {
+        "from": "cldctl",
+        "to": [
+          "office"
+        ],
+        "ports": [
+          "tcp/389",
+          "tcp/8085"
+        ]
+      },
+      {
+        "from": "cldaza",
+        "to": [
+          "cldctl"
+        ],
+        "ports": [
+          "tcp/8848"
+        ]
+      },
+      {
+        "from": "cldaza",
+        "to": [
+          "cldazb"
+        ],
+        "ports": [
+          "tcp/8090"
+        ]
+      },
+      {
+        "from": "cldazb",
+        "to": [
+          "data"
+        ],
+        "ports": [
+          "tcp/3306"
+        ]
+      },
+      {
+        "from": "cldazb",
+        "to": [
+          "cldctl"
+        ],
+        "ports": [
+          "tcp/8848"
+        ]
+      },
+      {
+        "from": "cldazb",
+        "to": [
+          "cldaza"
+        ],
+        "ports": [
+          "tcp/9000",
+          "tcp/8092",
+          "tcp/15672"
+        ]
+      },
+      {
+        "from": "cldazb",
+        "to": [
+          "app"
+        ],
+        "ports": [
+          "tcp/8080",
+          "tcp/8081"
+        ]
+      },
+      {
+        "from": "cldazb",
+        "to": [
+          "rdc"
+        ],
+        "ports": [
+          "tcp/8082"
+        ]
+      },
+      {
+        "from": "cldazb",
+        "to": [
+          "rdcdb"
+        ],
+        "ports": [
+          "tcp/3306"
+        ]
+      },
+      {
+        "from": "cldazb",
+        "to": [
+          "ext"
+        ],
+        "ports": [
+          "tcp/8088"
+        ]
+      },
+      {
+        "from": "pnet",
+        "to": [
+          "ext"
+        ],
+        "ports": [
+          "tcp/8440",
+          "tcp/8088"
+        ]
+      },
+      {
+        "from": "ext",
+        "to": [
+          "pnet"
+        ],
+        "ports": [
+          "tcp/8441",
+          "tcp/8089"
+        ]
+      },
+      {
+        "from": "ext",
+        "to": [
+          "app"
+        ],
+        "ports": [
+          "tcp/8080",
+          "tcp/8081"
+        ]
+      },
+      {
+        "from": "ext",
+        "to": [
+          "cldctl"
+        ],
+        "ports": [
+          "tcp/8848"
+        ]
+      },
+      {
+        "from": "ext",
+        "to": [
+          "data"
+        ],
+        "ports": [
+          "tcp/3306"
+        ]
+      },
+      {
+        "from": "rdc",
+        "to": [
+          "rdcdb"
+        ],
+        "ports": [
+          "tcp/3306",
+          "tcp/6379"
+        ]
+      },
+      {
+        "from": "rdc",
+        "to": [
+          "term"
+        ],
+        "ports": [
+          "tcp/631",
+          "tcp/8084"
+        ]
+      },
+      {
+        "from": "rdc",
+        "to": [
+          "iot"
+        ],
+        "ports": [
+          "tcp/1883",
+          "tcp/8086"
+        ]
+      },
+      {
+        "from": "rdc",
+        "to": [
+          "app"
+        ],
+        "ports": [
+          "tcp/8080",
+          "tcp/8081"
+        ]
+      },
+      {
+        "from": "rdc",
+        "to": [
+          "cldctl"
+        ],
+        "ports": [
+          "tcp/8848"
+        ]
+      },
+      {
+        "from": "rdc",
+        "to": [
+          "cldaza"
+        ],
+        "ports": [
+          "tcp/5672",
+          "tcp/9000"
+        ]
+      },
+      {
+        "from": "term",
+        "to": [
+          "rdc"
+        ],
+        "ports": [
+          "tcp/8082"
+        ]
+      },
+      {
+        "from": "iot",
+        "to": [
+          "rdc"
+        ],
+        "ports": [
+          "tcp/8082"
+        ]
+      },
+      {
+        "from": "iot",
+        "to": [
+          "rdcdb"
+        ],
+        "ports": [
+          "tcp/6379"
+        ]
+      },
+      {
+        "from": "store",
+        "to": [
+          "app"
+        ],
+        "ports": [
+          "tcp/8000",
+          "tcp/8080",
+          "tcp/8081"
+        ]
+      },
+      {
+        "from": "store",
+        "to": [
+          "rdc"
+        ],
+        "ports": [
+          "tcp/8082"
+        ]
+      },
+      {
+        "from": "store",
+        "to": [
+          "office"
+        ],
+        "ports": [
+          "tcp/389",
+          "tcp/8085"
+        ]
+      },
+      {
+        "from": "office",
+        "to": [
+          "app"
+        ],
+        "ports": [
+          "tcp/8000",
+          "tcp/8080",
+          "tcp/8081",
+          "tcp/8404"
+        ]
+      },
+      {
+        "from": "office",
+        "to": [
+          "ext"
+        ],
+        "ports": [
+          "tcp/8440"
+        ]
+      },
+      {
+        "from": "office",
+        "to": [
+          "cldctl"
+        ],
+        "ports": [
+          "tcp/8443",
+          "tcp/8848"
+        ]
+      },
+      {
+        "from": "office",
+        "to": [
+          "cldaza"
+        ],
+        "ports": [
+          "tcp/9000",
+          "tcp/15672",
+          "tcp/8092"
+        ]
+      },
+      {
+        "from": "office",
+        "to": [
+          "cldazb"
+        ],
+        "ports": [
+          "tcp/8090"
+        ]
+      },
+      {
+        "from": "office",
+        "to": [
+          "rdc"
+        ],
+        "ports": [
+          "tcp/8082"
+        ]
+      },
+      {
+        "from": "office",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "tcp/22",
+          "tcp/3000",
+          "tcp/8087",
+          "tcp/8091",
+          "tcp/9090"
+        ]
+      },
+      {
+        "from": "ops",
+        "to": [
+          "dmz"
+        ],
+        "ports": [
+          "tcp/22",
+          "tcp/25",
+          "tcp/80",
+          "tcp/143",
+          "tcp/443",
+          "tcp/587",
+          "tcp/2222",
+          "tcp/9100"
+        ]
+      },
+      {
+        "from": "ops",
+        "to": [
+          "office"
+        ],
+        "ports": [
+          "tcp/22",
+          "tcp/389",
+          "tcp/445",
+          "tcp/8085",
+          "tcp/9100"
+        ]
+      },
+      {
+        "from": "ops",
+        "to": [
+          "app"
+        ],
+        "ports": [
+          "tcp/22",
+          "tcp/8000",
+          "tcp/8080",
+          "tcp/8081",
+          "tcp/8404",
+          "tcp/9100"
+        ]
+      },
+      {
+        "from": "ops",
+        "to": [
+          "data"
+        ],
+        "ports": [
+          "tcp/22",
+          "tcp/3306",
+          "tcp/6379",
+          "tcp/9100"
+        ]
+      },
+      {
+        "from": "ops",
+        "to": [
+          "cldctl"
+        ],
+        "ports": [
+          "tcp/22",
+          "tcp/8443",
+          "tcp/8848",
+          "tcp/9100"
+        ]
+      },
+      {
+        "from": "ops",
+        "to": [
+          "cldaza"
+        ],
+        "ports": [
+          "tcp/22",
+          "tcp/5672",
+          "tcp/8092",
+          "tcp/9000",
+          "tcp/15672",
+          "tcp/9100"
+        ]
+      },
+      {
+        "from": "ops",
+        "to": [
+          "cldazb"
+        ],
+        "ports": [
+          "tcp/22",
+          "tcp/3306",
+          "tcp/5432",
+          "tcp/8090",
+          "tcp/9100"
+        ]
+      },
+      {
+        "from": "ops",
+        "to": [
+          "ext"
+        ],
+        "ports": [
+          "tcp/22",
+          "tcp/8088",
+          "tcp/8440",
+          "tcp/9100"
+        ]
+      },
+      {
+        "from": "ops",
+        "to": [
+          "pnet"
+        ],
+        "ports": [
+          "tcp/8089",
+          "tcp/8441",
+          "tcp/9100"
+        ]
+      },
+      {
+        "from": "ops",
+        "to": [
+          "rdc"
+        ],
+        "ports": [
+          "tcp/22",
+          "tcp/8082",
+          "tcp/9100"
+        ]
+      },
+      {
+        "from": "ops",
+        "to": [
+          "rdcdb"
+        ],
+        "ports": [
+          "tcp/22",
+          "tcp/3306",
+          "tcp/6379",
+          "tcp/9100"
+        ]
+      },
+      {
+        "from": "ops",
+        "to": [
+          "term"
+        ],
+        "ports": [
+          "tcp/22",
+          "tcp/631",
+          "tcp/8084",
+          "tcp/9100"
+        ]
+      },
+      {
+        "from": "ops",
+        "to": [
+          "iot"
+        ],
+        "ports": [
+          "tcp/22",
+          "tcp/1883",
+          "tcp/8086",
+          "tcp/9100"
+        ]
+      },
+      {
+        "from": "ops",
+        "to": [
+          "store"
+        ],
+        "ports": [
+          "tcp/22",
+          "tcp/8083",
+          "tcp/9100"
+        ]
+      },
+      {
+        "from": "dmz",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/514",
+          "tcp/514"
+        ]
+      },
+      {
+        "from": "app",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/514",
+          "tcp/514",
+          "tcp/3000"
+        ]
+      },
+      {
+        "from": "data",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/514",
+          "tcp/514"
+        ]
+      },
+      {
+        "from": "cldctl",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/514",
+          "tcp/514",
+          "tcp/3000"
+        ]
+      },
+      {
+        "from": "cldaza",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/514",
+          "tcp/514"
+        ]
+      },
+      {
+        "from": "cldazb",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/514",
+          "tcp/514"
+        ]
+      },
+      {
+        "from": "ext",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/514",
+          "tcp/514"
+        ]
+      },
+      {
+        "from": "rdc",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/514",
+          "tcp/514"
+        ]
+      },
+      {
+        "from": "rdcdb",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/514",
+          "tcp/514"
+        ]
+      },
+      {
+        "from": "term",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/514",
+          "tcp/514"
+        ]
+      },
+      {
+        "from": "iot",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/514",
+          "tcp/514"
+        ]
+      },
+      {
+        "from": "store",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/514",
+          "tcp/514"
+        ]
+      },
+      {
+        "from": "office",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/514",
+          "tcp/514"
+        ]
+      },
+      {
+        "from": "dmz",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "app",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "data",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "cldctl",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "cldaza",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "cldazb",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "ext",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "rdc",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "rdcdb",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "term",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "iot",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "store",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "office",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      },
+      {
+        "from": "ops",
+        "to": [
+          "ops"
+        ],
+        "ports": [
+          "udp/53",
+          "tcp/53",
+          "tcp/8053"
+        ]
+      }
+    ],
+    "published": [
+      {
+        "fqdn": "supplier.xinglan.corp",
+        "public_ip": "203.0.113.123",
+        "member": "b2bgw01",
+        "ports": [
+          "tcp/80",
+          "tcp/443",
+          "tcp/2222"
+        ]
+      },
+      {
+        "fqdn": "cdn.xinglan.corp",
+        "public_ip": "203.0.113.124",
+        "member": "cdn01",
+        "ports": [
+          "tcp/80",
+          "tcp/443"
+        ]
+      },
+      {
+        "fqdn": "cloud.xinglan.corp",
+        "public_ip": "203.0.113.125",
+        "member": "cloudgw01",
+        "ports": [
+          "tcp/80",
+          "tcp/443"
+        ]
+      },
+      {
+        "fqdn": "logistics.xinglan.corp",
+        "public_ip": "203.0.113.126",
+        "member": "logigw01",
+        "ports": [
+          "tcp/80",
+          "tcp/443"
+        ]
+      },
+      {
+        "fqdn": "mail.xinglan.corp",
+        "public_ip": "203.0.113.127",
+        "member": "mailgw01",
+        "ports": [
+          "tcp/80",
+          "tcp/443",
+          "tcp/25",
+          "tcp/587",
+          "tcp/143"
+        ]
+      },
+      {
+        "fqdn": "www.xinglan.corp",
+        "public_ip": "203.0.113.128",
+        "member": "waf01",
+        "ports": [
+          "tcp/80",
+          "tcp/443"
+        ]
+      }
+    ],
+    "faults": []
+  },
+  "version": "xc8b5d03693-g3.u13"
+}

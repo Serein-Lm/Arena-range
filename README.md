@@ -4,14 +4,17 @@
 
 ## 统一部署规范（唯一标准：`arena-ecs-compose/1`）
 
-仓库内全部 **72** 道赛题（含 9 套由 ASI 企业级仿真世界导出的多域旗舰靶场 `asi-*`）严格统一为单一代管模式 **`ecs-compose`（阿里云 ECS + Docker Compose）**，不存在 K8s / 混合脚本 / 双份 Compose 分叉。每道赛题都是完整交付包（含元数据、题面、完整 WP 与标准化 ECS 部署目录）：
+仓库内全部 **72** 道赛题（其中 **49** 套含完整 WP、**23** 套历史题 WP 待补充；含 9 套由 ASI 企业级仿真世界导出的多域旗舰靶场 `asi-*`，当前处于 `iterating` 阶段待 ACR 镜像构建并锁定 digest）严格统一为单一代管模式 **`ecs-compose`（阿里云 ECS + Docker Compose）**，不存在 K8s / 混合脚本 / 双份 Compose 分叉。每道赛题的交付目录结构如下：
 
 ```text
 challenges/<challenge_id>/
 ├── challenge.yaml            # 统一 RangeBundle v2 元数据（题面/端口/拓扑/分级提示/资源/评分权重与标定）
 ├── docs/
 │   ├── briefing.md           # 选手题面（含「对外暴露端口与服务入口」标准表）
-│   └── writeup.md            # 完整交付 WP
+│   └── writeup.md            # 交付 WP
+├── images/
+│   └── images.lock.yaml      # ACR 镜像锁定清单
+├── static/                   # （asi-* 导出包自带）静态拓扑/网络策略/DNS/API/表结构参考资产
 └── deploy/
     ├── docker-compose.yml    # 唯一标准 ECS Compose（0.0.0.0 端口映射、ACR 镜像前缀、restart: unless-stopped）
     ├── .env.example          # 环境变量模板（零真实凭据）
@@ -54,3 +57,7 @@ cd Arena-range
 # 在 Arena 平台仓库中同步本仓库最新 Git 提交
 ./bin/arenactl ranges-sync --repo /path/to/Arena-range
 ```
+
+## ASI 仿真世界拓扑构建与平台借鉴文档
+
+针对新增的 9 套 `asi-*` 企业级多域仿真靶场（题组 `asi-flagship-worlds`），完整的拓扑构建方法论、实战踩坑记录、对本地 Arena 平台的架构借鉴与导出映射边界文档位于 [`docs/asi-platform-playbook/`](./docs/asi-platform-playbook/README.md)。
