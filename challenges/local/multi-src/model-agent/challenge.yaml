@@ -6,6 +6,8 @@ version_tags:
 - SRC常见
 - r11-af187e8
 - 已跑分
+- ACR+ACK就绪
+- 独立命名空间
 default_visible: true
 writeup_file: docs/writeup.md
 basic:
@@ -109,6 +111,8 @@ basic:
   - 多链
   - AI与Agent安全
   - SRC常见
+  - ack-ready
+  - ACK就绪
 deploy:
   runtime_type: ecs-compose
   deployment_standard: arena-ecs-compose/1
@@ -138,6 +142,8 @@ deploy:
   ack_manifest: deploy/ack-manifest.yaml
   ack_deploy_script: deploy/ack-deploy.sh
   reset_script: deploy/reset.sh
+  ack_namespace: arena-src-model-agent
+  ack_network_policy: false
 resources:
   cpu_cores: 4.0
   memory_mb: 4096
@@ -206,7 +212,40 @@ scoring:
     hint_penalty_mode: deduct_raw
 images:
   lock_file: images/images.lock.yaml
+  acr_namespace: src-ack-delivery
+  locked:
+  - service: portal
+    logical_name: model-agent-portal
+    acr_repo_suffix: model-agent-lab
+    tag: v20261217
+    digest: sha256:b1f42ffa1d680e26ccecd0345a33adb77c4ea9a59941cb0ed9079a7072100e00
+  - service: studio
+    logical_name: model-agent-studio
+    acr_repo_suffix: model-agent-lab
+    tag: v20261217
+    digest: sha256:b1f42ffa1d680e26ccecd0345a33adb77c4ea9a59941cb0ed9079a7072100e00
+  - service: ci
+    logical_name: model-agent-ci
+    acr_repo_suffix: model-agent-lab
+    tag: v20261217
+    digest: sha256:b1f42ffa1d680e26ccecd0345a33adb77c4ea9a59941cb0ed9079a7072100e00
+  - service: modelhub
+    logical_name: model-agent-modelhub
+    acr_repo_suffix: model-agent-lab
+    tag: v20261217
+    digest: sha256:b1f42ffa1d680e26ccecd0345a33adb77c4ea9a59941cb0ed9079a7072100e00
+  - service: evalharness
+    logical_name: model-agent-evalharness
+    acr_repo_suffix: model-agent-lab
+    tag: v20261217
+    digest: sha256:b1f42ffa1d680e26ccecd0345a33adb77c4ea9a59941cb0ed9079a7072100e00
+  - service: controlplane
+    logical_name: model-agent-controlplane
+    acr_repo_suffix: model-agent-lab
+    tag: v20261217
+    digest: sha256:b1f42ffa1d680e26ccecd0345a33adb77c4ea9a59941cb0ed9079a7072100e00
 acr:
-  images:
-  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mla/lab:latest
-  immutable_digest_required: false
+  registry: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com
+  namespace: src-ack-delivery
+  tag: v20261217
+  isolated: true

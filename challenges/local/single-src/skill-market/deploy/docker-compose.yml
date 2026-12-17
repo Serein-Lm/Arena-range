@@ -1,9 +1,9 @@
-# Standardized Arena ECS Docker Compose (skill-market)
 services:
   skillmart:
-    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/skillmart/node:latest
+    image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/skill-market-node:v20261217
+    restart: unless-stopped
     environment:
-      FLAG: ${ARENA_FLAG_FLAG_STAGE_1:-FLAG{placeholder}}
+      FLAG: ${FLAG:-FLAG{snakeyaml_frontmatter_spring_gadget_rce}}
       SKILL_DATA_DIR: /data/skills
       SKILL_UPLOAD_DIR: /data/uploads
     ports:
@@ -20,9 +20,6 @@ services:
       timeout: 5s
       retries: 30
       start_period: 20s
-    restart: unless-stopped
-    volumes:
-    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
 networks:
   skillmart-pub:
     driver: bridge

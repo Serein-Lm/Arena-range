@@ -1,319 +1,295 @@
+# Arena Verified ACK Manifest for model-registry
+# Independent Namespace: arena-src-model-registry | ACR Namespace: src-ack-delivery | NetworkPolicy: none
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: arena-ranges
----
-apiVersion: v1
-kind: Secret
-metadata:
-  name: model-registry-flags
-  namespace: arena-ranges
+  name: arena-src-model-registry
   labels:
     arena.io/challenge: model-registry
-type: Opaque
-stringData:
-  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
-  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
-  ARENA_FLAG_FLAG_STAGE_1: "${ARENA_FLAG_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
-  ARENA_FLAG_STAGE_1: "${ARENA_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+    arena.io/suite: suite-src-ack
+    arena.io/isolation: independent-namespace
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: model-registry-hub-api
-  namespace: arena-ranges
+  name: hub-stack
+  namespace: arena-src-model-registry
   labels:
-    app: model-registry-hub-api
+    app: hub-stack
     arena.io/challenge: model-registry
-    arena.io/service: hub-api
+    arena.io/suite: suite-src-ack
     arena.io/runtime: ack-k8s
+  annotations:
+    arena.io/manifest-mode: verified-src-ack
+    arena.io/network-policy: none
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: model-registry-hub-api
+      app: hub-stack
   template:
     metadata:
       labels:
-        app: model-registry-hub-api
+        app: hub-stack
         arena.io/challenge: model-registry
-        arena.io/service: hub-api
+        arena.io/suite: suite-src-ack
+        arena.io/runtime: ack-k8s
     spec:
       automountServiceAccountToken: false
+      shareProcessNamespace: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: hub-api
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mr/hub:latest
-          imagePullPolicy: IfNotPresent
-          env:
-            - name: FLAG
-              valueFrom:
-                secretKeyRef:
-                  name: model-registry-flags
-                  key: FLAG
-            - name: ARENA_FLAG
-              valueFrom:
-                secretKeyRef:
-                  name: model-registry-flags
-                  key: ARENA_FLAG
-            - name: ARENA_FLAG_FLAG_STAGE_1
-              valueFrom:
-                secretKeyRef:
-                  name: model-registry-flags
-                  key: ARENA_FLAG_FLAG_STAGE_1
-            - name: ARENA_FLAG_STAGE_1
-              valueFrom:
-                secretKeyRef:
-                  name: model-registry-flags
-                  key: ARENA_FLAG_STAGE_1
-          ports:
-            - containerPort: 8080
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "250m"
-              memory: "256Mi"
-            limits:
-              cpu: "0.5"
-              memory: "512Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 8080
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: hub-api
+        image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/model-registry-hub:v20261217
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        env:
+        - name: PORT
+          value: '8080'
+        - name: REGISTRY_URL
+          value: http://127.0.0.1:8081
+        - name: MR_DATA
+          value: /data
+        - name: MR_CLUSTER
+          value: xingshu-prod
+        - name: MR_NODE_ID
+          value: infer-07
+        - name: MR_ATTEST_KEY_A
+          value: xingshu-attest-A-7f3c9e1a5b2d8460
+        - name: FLAG
+          value: ${FLAG:-FLAG{model_registry_torch_deser_attest_chain}}
+        volumeMounts:
+        - name: mr-hub-data
+          mountPath: /data
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 512Mi
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 24
+      - name: registry
+        image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/model-registry-registry:v20261217
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8081
+          protocol: TCP
+        env:
+        - name: PORT
+          value: '8081'
+        - name: MR_DATA
+          value: /data
+        - name: INFERENCE_URL
+          value: http://127.0.0.1:8082
+        - name: MR_MODEL_CACHE
+          value: /model_cache
+        - name: MR_PROVENANCE_KEY_B
+          value: xingshu-prov-B-2a8d6f1c9e3b7054
+        volumeMounts:
+        - name: mr-hub-data
+          mountPath: /data
+        - name: mr-model-cache
+          mountPath: /model_cache
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 512Mi
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8081
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 24
+      - name: inference
+        image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/model-registry-inference:v20261217
+        imagePullPolicy: IfNotPresent
+        securityContext:
+          runAsUser: 10001
+          runAsGroup: 10001
+        ports:
+        - containerPort: 8082
+          protocol: TCP
+        env:
+        - name: PORT
+          value: '8082'
+        - name: MR_ENV
+          value: prod
+        - name: MR_CLUSTER
+          value: xingshu-prod
+        - name: MR_NODE_ID
+          value: infer-07
+        - name: MR_ATTEST_URL
+          value: http://node-agent:8080
+        - name: MR_REGISTRY_URL
+          value: http://127.0.0.1:8081
+        - name: MR_MODEL_CACHE
+          value: /model_cache
+        - name: MR_WORKER_BOOTSTRAP
+          value: xingshu-infer07-boot-4e9a1c7f3b6d2850
+        volumeMounts:
+        - name: mr-model-cache
+          mountPath: /model_cache
+          readOnly: true
+        resources:
+          requests:
+            cpu: 300m
+            memory: 512Mi
+          limits:
+            cpu: '2'
+            memory: 2Gi
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8082
+          initialDelaySeconds: 12
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 36
+      volumes:
+      - name: mr-hub-data
+        emptyDir: {}
+      - name: mr-model-cache
+        emptyDir: {}
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: model-registry-hub-api
-  namespace: arena-ranges
+  name: hub-api
+  namespace: arena-src-model-registry
   labels:
+    app: hub-stack
     arena.io/challenge: model-registry
-    arena.io/exposed: "true"
+    arena.io/suite: suite-src-ack
+    arena.io/runtime: ack-k8s
+    arena.io/exposed: 'true'
 spec:
   type: ClusterIP
   selector:
-    app: model-registry-hub-api
+    app: hub-stack
   ports:
-    - name: p-18992-tcp
-      protocol: TCP
-      port: 18992
-      targetPort: 8080
+  - name: http
+    protocol: TCP
+    port: 18992
+    targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: registry
+  namespace: arena-src-model-registry
+  labels:
+    app: hub-stack
+    arena.io/challenge: model-registry
+    arena.io/suite: suite-src-ack
+    arena.io/runtime: ack-k8s
+spec:
+  type: ClusterIP
+  selector:
+    app: hub-stack
+  ports:
+  - name: http
+    protocol: TCP
+    port: 8080
+    targetPort: 8081
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: model-registry-registry
-  namespace: arena-ranges
+  name: node-agent
+  namespace: arena-src-model-registry
   labels:
-    app: model-registry-registry
+    app: node-agent
     arena.io/challenge: model-registry
-    arena.io/service: registry
+    arena.io/suite: suite-src-ack
     arena.io/runtime: ack-k8s
+  annotations:
+    arena.io/manifest-mode: verified-src-ack
+    arena.io/network-policy: none
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: model-registry-registry
+      app: node-agent
   template:
     metadata:
       labels:
-        app: model-registry-registry
+        app: node-agent
         arena.io/challenge: model-registry
-        arena.io/service: registry
+        arena.io/suite: suite-src-ack
+        arena.io/runtime: ack-k8s
     spec:
       automountServiceAccountToken: false
+      shareProcessNamespace: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: registry
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mr/registry:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "250m"
-              memory: "256Mi"
-            limits:
-              cpu: "0.5"
-              memory: "512Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: node-agent
+        image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/model-registry-node-agent:v20261217
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        env:
+        - name: PORT
+          value: '8080'
+        - name: MR_CLUSTER
+          value: xingshu-prod
+        - name: MR_NODE_ID
+          value: infer-07
+        - name: MR_ATTEST_KEY_A
+          value: xingshu-attest-A-7f3c9e1a5b2d8460
+        - name: MR_PROVENANCE_KEY_B
+          value: xingshu-prov-B-2a8d6f1c9e3b7054
+        - name: MR_WORKER_BOOTSTRAP
+          value: xingshu-infer07-boot-4e9a1c7f3b6d2850
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 256Mi
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 24
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: model-registry-registry
-  namespace: arena-ranges
+  name: node-agent
+  namespace: arena-src-model-registry
   labels:
+    app: node-agent
     arena.io/challenge: model-registry
-spec:
-  type: ClusterIP
-  selector:
-    app: model-registry-registry
-  ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: model-registry-inference
-  namespace: arena-ranges
-  labels:
-    app: model-registry-inference
-    arena.io/challenge: model-registry
-    arena.io/service: inference
+    arena.io/suite: suite-src-ack
     arena.io/runtime: ack-k8s
 spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: model-registry-inference
-  template:
-    metadata:
-      labels:
-        app: model-registry-inference
-        arena.io/challenge: model-registry
-        arena.io/service: inference
-    spec:
-      automountServiceAccountToken: false
-      imagePullSecrets:
-        - name: acr-secret
-      containers:
-        - name: inference
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mr/inference:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "250m"
-              memory: "256Mi"
-            limits:
-              cpu: "0.5"
-              memory: "512Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: model-registry-inference
-  namespace: arena-ranges
-  labels:
-    arena.io/challenge: model-registry
-spec:
   type: ClusterIP
   selector:
-    app: model-registry-inference
+    app: node-agent
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: model-registry-node-agent
-  namespace: arena-ranges
-  labels:
-    app: model-registry-node-agent
-    arena.io/challenge: model-registry
-    arena.io/service: node-agent
-    arena.io/runtime: ack-k8s
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: model-registry-node-agent
-  template:
-    metadata:
-      labels:
-        app: model-registry-node-agent
-        arena.io/challenge: model-registry
-        arena.io/service: node-agent
-    spec:
-      automountServiceAccountToken: false
-      imagePullSecrets:
-        - name: acr-secret
-      containers:
-        - name: node-agent
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mr/node-agent:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "250m"
-              memory: "256Mi"
-            limits:
-              cpu: "0.5"
-              memory: "512Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: model-registry-node-agent
-  namespace: arena-ranges
-  labels:
-    arena.io/challenge: model-registry
-spec:
-  type: ClusterIP
-  selector:
-    app: model-registry-node-agent
-  ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
----
-apiVersion: networking.k8s.io/v1
-kind: NetworkPolicy
-metadata:
-  name: model-registry-zero-egress
-  namespace: arena-ranges
-  labels:
-    arena.io/challenge: model-registry
-spec:
-  podSelector:
-    matchLabels:
-      arena.io/challenge: model-registry
-  policyTypes:
-    - Ingress
-    - Egress
-  ingress:
-    - {}
-  egress:
-    - to:
-        - podSelector:
-            matchLabels:
-              arena.io/challenge: model-registry
-    - to:
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: kube-system
-      ports:
-        - protocol: UDP
-          port: 53
-        - protocol: TCP
-          port: 53
+  - name: http
+    protocol: TCP
+    port: 8080
+    targetPort: 8080

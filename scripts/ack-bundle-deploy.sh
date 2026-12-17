@@ -272,7 +272,7 @@ def ensure_slb_acl(service_type: str, acl_id: str, whitelist_cidr: str, region: 
     return found_id
 
 
-def expand_balanced_vars(src: str, flag_val: str) -> str:
+def expand_balanced_vars(src: str, flag_val: str, cid: str = "", seed: str = "") -> str:
     out: list[str] = []
     generated: dict[str, str] = {}
     i, n = 0, len(src)
@@ -292,7 +292,13 @@ def expand_balanced_vars(src: str, flag_val: str) -> str:
             elif os.environ.get(var):
                 val = os.environ[var]
             elif var.startswith(("ARENA_FLAG_", "ARENA_STAGE_")):
-                val = generated.setdefault(var, f"FLAG{{{secrets.token_hex(12)}}}")
+                if var not in generated:
+                    if seed:
+                        tok = hashlib.sha256(f"{seed}:{cid}:{var}".encode()).hexdigest()[:24]
+                    else:
+                        tok = secrets.token_hex(12)
+                    generated[var] = f"FLAG{{{tok}}}"
+                val = generated[var]
             else:
                 val = default
             out.append(val)
@@ -301,6 +307,32 @@ def expand_balanced_vars(src: str, flag_val: str) -> str:
             out.append(src[i])
             i += 1
     return "".join(out)
+
+
+def manifest_default_namespace(manifest_path: Path) -> str:
+    try:
+        for d in yaml.safe_load_all(manifest_path.read_text(encoding="utf-8")):
+            if not isinstance(d, dict):
+                continue
+            if d.get("kind") == "Namespace":
+                name = str((d.get("metadata") or {}).get("name") or "").strip()
+                if name:
+                    return name
+            ns = str((d.get("metadata") or {}).get("namespace") or "").strip()
+            if ns:
+                return ns
+    except Exception:
+        pass
+    return "arena-ctf"
+
+
+def resolve_target_namespace(manifest_path: Path, cid: str, ns_arg: str, ns_prefix: str = "") -> str:
+    if ns_prefix:
+        raw = f"{ns_prefix.rstrip('-')}-{cid}"
+        return re.sub(r"[^a-z0-9-]+", "-", raw.lower()).strip("-")[:63].rstrip("-")
+    if not ns_arg or ns_arg == "auto":
+        return manifest_default_namespace(manifest_path)
+    return ns_arg
 
 
 def k8s_service_name(raw: str) -> str:
@@ -320,8 +352,10 @@ def render_challenge_docs(
     pull_secret: str,
     include_namespace: bool,
     acr_endpoint: str = "internet",
+    cid: str = "",
+    seed: str = "",
 ) -> list[dict[str, Any]]:
-    txt = expand_balanced_vars(manifest_path.read_text(encoding="utf-8"), flag_val)
+    txt = expand_balanced_vars(manifest_path.read_text(encoding="utf-8"), flag_val, cid=cid, seed=seed)
     docs = [d for d in yaml.safe_load_all(txt) if isinstance(d, dict)]
     svc_count = sum(1 for d in docs if d.get("kind") == "Service")
     out_docs: list[dict[str, Any]] = []
@@ -433,7 +467,8 @@ def main() -> int:
         sp.add_argument("--category", default="", help="Comma-separated CTF categories (pwn,web,misc,crypto,reverse,forensics,blockchain,mobile)")
         sp.add_argument("--suite", default="", help="Suite path filter (e.g. ctf/pwn, alictf/v3-c19ea551)")
         sp.add_argument("--all", action="store_true", help="Select all challenges in this delivery package")
-        sp.add_argument("--namespace", "-n", default="arena-ctf")
+        sp.add_argument("--namespace", "-n", default="auto", help="Target K8s namespace (default 'auto' preserves each manifest's independent namespace)")
+        sp.add_argument("--namespace-prefix", default="", help="Optional prefix for independent per-challenge namespaces (<prefix>-<challenge_id>)")
         sp.add_argument("--service-type", default="ClusterIP", choices=["ClusterIP", "NodePort", "LoadBalancer"])
         sp.add_argument("--acl-id", default="")
         sp.add_argument("--whitelist", default="", help="Single-host /32 IPv4 CIDR for LoadBalancer SLB ACL via aliyun-vault")
@@ -457,17 +492,19 @@ def main() -> int:
     add_target_and_ack_flags(sub.add_parser("render", help="Render ACK YAML to stdout"), with_exec=False)
     add_target_and_ack_flags(sub.add_parser("apply", help="One-click deploy selected challenge(s) to ACK"), with_exec=True)
 
-    sp_st = sub.add_parser("status", help="Show deployed ACK workloads in namespace")
-    sp_st.add_argument("--namespace", "-n", default="arena-ctf")
+    sp_st = sub.add_parser("status", help="Show deployed ACK workloads in namespace(s)")
+    sp_st.add_argument("--namespace", "-n", default="auto")
+    sp_st.add_argument("--namespace-prefix", default="")
     sp_st.add_argument("--challenge", default="")
     sp_st.add_argument("--kubeconfig", default=DEFAULT_KUBECONFIG)
 
-    sp_del = sub.add_parser("destroy", help="Delete selected challenge(s) from ACK (preserves Namespace by default)")
+    sp_del = sub.add_parser("destroy", help="Delete selected challenge(s) from ACK (preserves Namespace unless --delete-namespace)")
     sp_del.add_argument("--challenge", default="")
     sp_del.add_argument("--category", default="")
     sp_del.add_argument("--suite", default="")
     sp_del.add_argument("--all", action="store_true")
-    sp_del.add_argument("--namespace", "-n", default="arena-ctf")
+    sp_del.add_argument("--namespace", "-n", default="auto")
+    sp_del.add_argument("--namespace-prefix", default="")
     sp_del.add_argument("--kubeconfig", default=DEFAULT_KUBECONFIG)
     sp_del.add_argument("--parallel", type=int, default=8)
     sp_del.add_argument("--delete-namespace", action="store_true")
@@ -491,10 +528,22 @@ def main() -> int:
         return 0
 
     if args.cmd == "status":
-        kargs = ["-n", args.namespace, "get", "deployments,pods,svc", "-o", "wide"]
-        if args.challenge:
-            kargs += ["-l", f"arena.io/challenge={args.challenge}"]
-        return kctl(args.kubeconfig, kargs).returncode
+        if args.namespace and args.namespace != "auto" and not args.namespace_prefix:
+            kargs = ["-n", args.namespace, "get", "deployments,pods,svc", "-o", "wide"]
+            if args.challenge:
+                kargs += ["-l", f"arena.io/challenge={args.challenge}"]
+            return kctl(args.kubeconfig, kargs).returncode
+        target_cids = select_targets(catalog, argparse.Namespace(all=(not args.challenge), challenge=args.challenge, category="", suite=""))
+        namespaces = list(dict.fromkeys(
+            resolve_target_namespace(catalog[cid]["manifest"], cid, args.namespace, args.namespace_prefix) for cid in target_cids
+        ))
+        rc = 0
+        for ns in namespaces:
+            print(f"=== namespace: {ns} ===")
+            p = kctl(args.kubeconfig, ["-n", ns, "get", "deployments,pods,svc", "-o", "wide"])
+            if p.returncode != 0:
+                rc = p.returncode
+        return rc
 
     if args.cmd == "render":
         cids = select_targets(catalog, args)
@@ -502,19 +551,25 @@ def main() -> int:
             raise SystemExit("[ack-bundle] specify --challenge, --category, --suite, or --all")
         acl_id = ensure_slb_acl(args.service_type, args.acl_id, args.whitelist, args.acr_region) if (args.service_type == "LoadBalancer" and (args.acl_id or args.whitelist)) else args.acl_id
         all_docs = []
-        for idx, cid in enumerate(cids):
+        seen_ns: set[str] = set()
+        for cid in cids:
+            ns = resolve_target_namespace(catalog[cid]["manifest"], cid, args.namespace, args.namespace_prefix)
+            inc_ns = ns not in seen_ns
+            seen_ns.add(ns)
             flag = make_flag(cid, args.flag if len(cids) == 1 else "", args.flag_seed)
             all_docs.extend(
                 render_challenge_docs(
                     catalog[cid]["manifest"],
                     flag,
-                    args.namespace,
+                    ns,
                     args.service_type,
                     acl_id,
                     args.slb_id,
                     args.pull_secret,
-                    include_namespace=(idx == 0),
+                    include_namespace=inc_ns,
                     acr_endpoint=args.acr_endpoint,
+                    cid=cid,
+                    seed=args.flag_seed,
                 )
             )
         sys.stdout.write(yaml.safe_dump_all(all_docs, sort_keys=False, allow_unicode=True))
@@ -526,63 +581,75 @@ def main() -> int:
         if not cids:
             raise SystemExit("[ack-bundle] specify --challenge, --category, --suite, or --all")
         acl_id = ensure_slb_acl(args.service_type, args.acl_id, args.whitelist, args.acr_region)
+        ns_by_cid = {
+            cid: resolve_target_namespace(catalog[cid]["manifest"], cid, args.namespace, args.namespace_prefix)
+            for cid in cids
+        }
+        unique_ns = list(dict.fromkeys(ns_by_cid.values()))
         auth_src = "skipped"
         if not args.dry_run and not args.skip_acr_auth:
-            auth_src = ensure_acr_pull_secret(
-                args.kubeconfig, args.namespace, args.pull_secret, args.acr_region, args.acr_instance, args.acr_registry, refresh=args.refresh_acr
-            )
+            for ns in unique_ns:
+                auth_src = ensure_acr_pull_secret(
+                    args.kubeconfig, ns, args.pull_secret, args.acr_region, args.acr_instance, args.acr_registry, refresh=args.refresh_acr
+                )
         elif not args.dry_run:
-            ensure_namespace(args.kubeconfig, args.namespace)
+            for ns in unique_ns:
+                ensure_namespace(args.kubeconfig, ns)
 
-        def apply_one(cid: str) -> tuple[str, bool, str, str]:
+        def apply_one(cid: str) -> tuple[str, str, bool, str, str]:
+            ns = ns_by_cid[cid]
             flag = make_flag(cid, args.flag if len(cids) == 1 else "", args.flag_seed)
             try:
                 docs = render_challenge_docs(
                     catalog[cid]["manifest"],
                     flag,
-                    args.namespace,
+                    ns,
                     args.service_type,
                     acl_id,
                     args.slb_id,
                     args.pull_secret,
                     include_namespace=False,
                     acr_endpoint=args.acr_endpoint,
+                    cid=cid,
+                    seed=args.flag_seed,
                 )
                 yml = yaml.safe_dump_all(docs, sort_keys=False, allow_unicode=True)
                 kargs = ["apply", "--dry-run=server", "-f", "-"] if args.dry_run else ["apply", "-f", "-"]
                 p = kctl(args.kubeconfig, kargs, stdin_text=yml, capture=True)
                 if p.returncode != 0:
-                    return cid, False, (p.stderr or p.stdout).strip()[:300], ""
+                    return cid, ns, False, (p.stderr or p.stdout).strip()[:300], ""
                 if args.wait and not args.dry_run:
                     for d in docs:
                         if d.get("kind") == "Deployment":
                             dep = d["metadata"]["name"]
-                            rp = kctl(args.kubeconfig, ["-n", args.namespace, "rollout", "status", f"deployment/{dep}", "--timeout=180s"], capture=True)
+                            rp = kctl(args.kubeconfig, ["-n", ns, "rollout", "status", f"deployment/{dep}", "--timeout=240s"], capture=True)
                             if rp.returncode != 0:
-                                return cid, False, (rp.stderr or rp.stdout).strip()[:300], ""
-                return cid, True, "ok", hashlib.sha256(flag.encode()).hexdigest()[:12]
+                                return cid, ns, False, (rp.stderr or rp.stdout).strip()[:300], ""
+                return cid, ns, True, "ok", hashlib.sha256(flag.encode()).hexdigest()[:12]
             except Exception as exc:
-                return cid, False, str(exc), ""
+                return cid, ns, False, str(exc), ""
 
         ok_items, fail_items = [], []
         with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.parallel)) as ex:
-            for cid, ok, msg, fsha in ex.map(apply_one, cids):
+            for cid, ns, ok, msg, fsha in ex.map(apply_one, cids):
                 if ok:
-                    ok_items.append({"challenge_id": cid, "flag_sha256_12": fsha})
+                    ok_items.append({"challenge_id": cid, "namespace": ns, "flag_sha256_12": fsha})
                 else:
-                    fail_items.append({"challenge_id": cid, "error": msg})
+                    fail_items.append({"challenge_id": cid, "namespace": ns, "error": msg})
         print(
             json.dumps(
                 {
                     "ok": len(fail_items) == 0,
                     "dry_run": args.dry_run,
-                    "namespace": args.namespace,
+                    "namespace": unique_ns[0] if len(unique_ns) == 1 else "per-challenge",
+                    "namespaces": unique_ns,
                     "service_type": args.service_type,
                     "acl_id": acl_id,
                     "acr_secret_source": auth_src,
                     "total": len(cids),
                     "succeeded": len(ok_items),
                     "failed": len(fail_items),
+                    "deployed": ok_items,
                     "failures": fail_items[:20],
                 },
                 indent=2,
@@ -595,18 +662,25 @@ def main() -> int:
         cids = select_targets(catalog, args)
         if not cids and not args.delete_namespace:
             raise SystemExit("[ack-bundle] specify --challenge, --category, --suite, --all, or --delete-namespace")
+        ns_by_cid = {
+            cid: resolve_target_namespace(catalog[cid]["manifest"], cid, args.namespace, args.namespace_prefix)
+            for cid in cids
+        }
+        unique_ns = list(dict.fromkeys(ns_by_cid.values())) if cids else ([args.namespace] if args.namespace and args.namespace != "auto" else [])
 
         def del_one(cid: str) -> tuple[str, bool, str]:
+            ns = ns_by_cid[cid]
             try:
                 docs = render_challenge_docs(
                     catalog[cid]["manifest"],
                     "flag{teardown}",
-                    args.namespace,
+                    ns,
                     "ClusterIP",
                     "",
                     "",
                     DEFAULT_PULL_SECRET,
                     include_namespace=False,
+                    cid=cid,
                 )
                 yml = yaml.safe_dump_all(docs, sort_keys=False, allow_unicode=True)
                 p = kctl(args.kubeconfig, ["delete", "-f", "-", "--ignore-not-found=true"], stdin_text=yml, capture=True)
@@ -619,9 +693,14 @@ def main() -> int:
             for cid, ok, msg in ex.map(del_one, cids):
                 if not ok:
                     failed.append({"challenge_id": cid, "error": msg})
+        protected_ns = {"default", "kube-system", "kube-public", "kube-node-lease", "arena-system", "arena-agents"}
+        deleted_ns = []
         if args.delete_namespace:
-            kctl(args.kubeconfig, ["delete", "namespace", args.namespace, "--ignore-not-found=true"])
-        print(json.dumps({"ok": len(failed) == 0, "namespace": args.namespace, "deleted": len(cids) - len(failed), "failed": failed[:10]}, indent=2))
+            for ns in unique_ns:
+                if ns and ns not in protected_ns:
+                    kctl(args.kubeconfig, ["delete", "namespace", ns, "--ignore-not-found=true"], capture=True)
+                    deleted_ns.append(ns)
+        print(json.dumps({"ok": len(failed) == 0, "namespaces": unique_ns, "deleted_namespaces": deleted_ns, "deleted": len(cids) - len(failed), "failed": failed[:10]}, indent=2))
         return 0 if not failed else 1
 
     return 0

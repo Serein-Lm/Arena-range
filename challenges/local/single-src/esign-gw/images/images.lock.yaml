@@ -1,23 +1,29 @@
 schema_version: acr-lock/1
 challenge_id: esign-gw
+version: v2-live
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery
 images:
 - service: edge
   logical_name: esign-gw-edge
-  tag: v2-live
-  acr_repo_suffix: esign-gw-edge
-  digest: ''
+  acr_repo_suffix: esign-gw-lab
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/esign-gw-lab:v20261217
+  tag: v20261217
+  digest: sha256:fea971ba1480eb45501980d1ecd061d5ec2d8625514754282f824a34ce1e2773
   platform: linux/amd64
-  size_mb: 180
-  local_build_context: services/edge
+  size_mb: 20
 - service: idp
   logical_name: esign-gw-idp
-  tag: latest
-  acr_repo_suffix: esigngw-lab
-  digest: ''
+  acr_repo_suffix: esign-gw-lab
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/esign-gw-lab:v20261217
+  tag: v20261217
+  digest: sha256:fea971ba1480eb45501980d1ecd061d5ec2d8625514754282f824a34ce1e2773
   platform: linux/amd64
+  size_mb: 20
 - service: esign
   logical_name: esign-gw-esign
-  tag: latest
-  acr_repo_suffix: esigngw-esign
-  digest: ''
+  acr_repo_suffix: esign-gw-esign
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/esign-gw-esign:v20261217
+  tag: v20261217
+  digest: sha256:ce1137a7b1ff3fec1b894c7997cec6fbf025275535f2ad28ec65deb9f86da6b6
   platform: linux/amd64
+  size_mb: 141

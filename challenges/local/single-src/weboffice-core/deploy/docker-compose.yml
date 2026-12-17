@@ -1,7 +1,7 @@
-# Standardized Arena ECS Docker Compose (weboffice-core)
 services:
   docs-web:
-    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/weboffice/docs:latest
+    image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/weboffice-core-docs:v20261217
+    restart: unless-stopped
     environment:
       PORT: '8080'
       WO_KERNEL_URL: http://weboffice:8666
@@ -11,7 +11,6 @@ services:
       NODE_NO_WARNINGS: '1'
     volumes:
     - wo-data:/data
-    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
     ports:
     - 0.0.0.0:18971:8080
     networks:
@@ -30,9 +29,9 @@ services:
       timeout: 5s
       retries: 30
       start_period: 10s
-    restart: unless-stopped
   weboffice:
-    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/weboffice/kernel:latest
+    image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/weboffice-core-kernel:v20261217
+    restart: unless-stopped
     environment:
       PORT: '8666'
       WO_SESSION_KEY: woses-6a2d9c4f8b1e7350d9c4
@@ -69,9 +68,9 @@ services:
       timeout: 5s
       retries: 30
       start_period: 10s
-    restart: unless-stopped
   internal-meta:
-    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/weboffice/meta:latest
+    image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/weboffice-core-meta:v20261217
+    restart: unless-stopped
     command:
     - /entry.sh
     environment:
@@ -94,9 +93,9 @@ services:
       timeout: 5s
       retries: 30
       start_period: 10s
-    restart: unless-stopped
   wo-control:
-    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/weboffice/meta:latest
+    image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/weboffice-core-meta:v20261217
+    restart: unless-stopped
     command:
     - /entry.sh
     environment:
@@ -124,9 +123,9 @@ services:
       timeout: 5s
       retries: 30
       start_period: 10s
-    restart: unless-stopped
   docvault:
-    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/weboffice/meta:latest
+    image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/weboffice-core-meta:v20261217
+    restart: unless-stopped
     command:
     - /entry.sh
     environment:
@@ -135,7 +134,7 @@ services:
       WO_CAPABILITY_KEY: wocap-4b8e1f6a2d9735c0e8b3
       WO_PROTECTED_DOC_ID: 8f3c1d7a5b2e9046c8a1d3f6b7e0c2954a8d61f2
       WO_PROTECTED_DOC_NAME: 2026年Q4清算对账单(机密).xlsx
-      FLAG: '[''DYNAMIC_FLAG'']'
+      FLAG: ${FLAG:-FLAG{weboffice_v8_ffi_intranet_vault_chain}}
     networks:
     - wo-vault
     healthcheck:
@@ -150,7 +149,6 @@ services:
       timeout: 5s
       retries: 30
       start_period: 10s
-    restart: unless-stopped
 networks:
   wo-pub:
     driver: bridge

@@ -1,27 +1,37 @@
 schema_version: acr-lock/1
 challenge_id: model-registry
+version: v1.0
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery
 images:
 - service: hub-api
   logical_name: model-registry-hub-api
-  tag: latest
-  acr_repo_suffix: mr-hub
-  digest: ''
+  acr_repo_suffix: model-registry-hub
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/model-registry-hub:v20261217
+  tag: v20261217
+  digest: sha256:2379aa7866a0623dcb613f559a652f26b01d33ef6444d5161c5ff020fe932816
   platform: linux/amd64
+  size_mb: 41
 - service: registry
   logical_name: model-registry-registry
-  tag: latest
-  acr_repo_suffix: mr-registry
-  digest: ''
+  acr_repo_suffix: model-registry-registry
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/model-registry-registry:v20261217
+  tag: v20261217
+  digest: sha256:446f27560f01e54960735abe0044634af090a5d8140a6d9b511f04915a91e54d
   platform: linux/amd64
+  size_mb: 41
 - service: inference
   logical_name: model-registry-inference
-  tag: latest
-  acr_repo_suffix: mr-inference
-  digest: ''
+  acr_repo_suffix: model-registry-inference
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/model-registry-inference:v20261217
+  tag: v20261217
+  digest: sha256:4f6ee7675f13b08df46c266ee9c2e331f48a7ee4745278722691bd44d78481ed
   platform: linux/amd64
+  size_mb: 250
 - service: node-agent
   logical_name: model-registry-node-agent
-  tag: latest
-  acr_repo_suffix: mr-node-agent
-  digest: ''
+  acr_repo_suffix: model-registry-node-agent
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/model-registry-node-agent:v20261217
+  tag: v20261217
+  digest: sha256:88a0cce1f54a974d47fa06b7c76a6b91869fdf991b3cc2f37b108aabd3d28fb4
   platform: linux/amd64
+  size_mb: 41

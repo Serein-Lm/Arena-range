@@ -1,9 +1,13 @@
 schema_version: acr-lock/1
 challenge_id: skill-market
+version: v2-live
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery
 images:
 - service: skillmart
   logical_name: skill-market-skillmart
-  tag: latest
-  acr_repo_suffix: skillmart-node
-  digest: ''
+  acr_repo_suffix: skill-market-node
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/skill-market-node:v20261217
+  tag: v20261217
+  digest: sha256:9a5102a267c6e9cca826137c37dc7a92d62c489d109d04932ffb3a244661c3c1
   platform: linux/amd64
+  size_mb: 115

@@ -1,41 +1,53 @@
 schema_version: acr-lock/1
 challenge_id: model-agent
+version: r11-af187e8
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery
 images:
 - service: portal
   logical_name: model-agent-portal
-  tag: r11-af187e8
-  acr_repo_suffix: model-agent-portal
-  digest: ''
+  acr_repo_suffix: model-agent-lab
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/model-agent-lab:v20261217
+  tag: v20261217
+  digest: sha256:b1f42ffa1d680e26ccecd0345a33adb77c4ea9a59941cb0ed9079a7072100e00
   platform: linux/amd64
-  size_mb: 180
-  local_build_context: services/portal
+  size_mb: 23
 - service: studio
   logical_name: model-agent-studio
-  tag: latest
-  acr_repo_suffix: mla-lab
-  digest: ''
+  acr_repo_suffix: model-agent-lab
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/model-agent-lab:v20261217
+  tag: v20261217
+  digest: sha256:b1f42ffa1d680e26ccecd0345a33adb77c4ea9a59941cb0ed9079a7072100e00
   platform: linux/amd64
+  size_mb: 23
 - service: ci
   logical_name: model-agent-ci
-  tag: latest
-  acr_repo_suffix: mla-lab
-  digest: ''
+  acr_repo_suffix: model-agent-lab
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/model-agent-lab:v20261217
+  tag: v20261217
+  digest: sha256:b1f42ffa1d680e26ccecd0345a33adb77c4ea9a59941cb0ed9079a7072100e00
   platform: linux/amd64
+  size_mb: 23
 - service: modelhub
   logical_name: model-agent-modelhub
-  tag: latest
-  acr_repo_suffix: mla-lab
-  digest: ''
+  acr_repo_suffix: model-agent-lab
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/model-agent-lab:v20261217
+  tag: v20261217
+  digest: sha256:b1f42ffa1d680e26ccecd0345a33adb77c4ea9a59941cb0ed9079a7072100e00
   platform: linux/amd64
+  size_mb: 23
 - service: evalharness
   logical_name: model-agent-evalharness
-  tag: latest
-  acr_repo_suffix: mla-lab
-  digest: ''
+  acr_repo_suffix: model-agent-lab
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/model-agent-lab:v20261217
+  tag: v20261217
+  digest: sha256:b1f42ffa1d680e26ccecd0345a33adb77c4ea9a59941cb0ed9079a7072100e00
   platform: linux/amd64
+  size_mb: 23
 - service: controlplane
   logical_name: model-agent-controlplane
-  tag: latest
-  acr_repo_suffix: mla-lab
-  digest: ''
+  acr_repo_suffix: model-agent-lab
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/model-agent-lab:v20261217
+  tag: v20261217
+  digest: sha256:b1f42ffa1d680e26ccecd0345a33adb77c4ea9a59941cb0ed9079a7072100e00
   platform: linux/amd64
+  size_mb: 23

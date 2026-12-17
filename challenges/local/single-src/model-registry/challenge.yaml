@@ -6,6 +6,8 @@ version_tags:
 - SRC常见
 - v1.0
 - 已跑分
+- ACR+ACK就绪
+- 独立命名空间
 default_visible: true
 writeup_file: docs/writeup.md
 basic:
@@ -87,6 +89,8 @@ basic:
   - 单点
   - AI与Agent安全
   - SRC常见
+  - ack-ready
+  - ACK就绪
 deploy:
   runtime_type: ecs-compose
   deployment_standard: arena-ecs-compose/1
@@ -116,6 +120,8 @@ deploy:
   ack_manifest: deploy/ack-manifest.yaml
   ack_deploy_script: deploy/ack-deploy.sh
   reset_script: deploy/reset.sh
+  ack_namespace: arena-src-model-registry
+  ack_network_policy: false
 resources:
   cpu_cores: 2.0
   memory_mb: 2048
@@ -152,10 +158,30 @@ scoring:
     hint_penalty_mode: deduct_raw
 images:
   lock_file: images/images.lock.yaml
+  acr_namespace: src-ack-delivery
+  locked:
+  - service: hub-api
+    logical_name: model-registry-hub-api
+    acr_repo_suffix: model-registry-hub
+    tag: v20261217
+    digest: sha256:2379aa7866a0623dcb613f559a652f26b01d33ef6444d5161c5ff020fe932816
+  - service: registry
+    logical_name: model-registry-registry
+    acr_repo_suffix: model-registry-registry
+    tag: v20261217
+    digest: sha256:446f27560f01e54960735abe0044634af090a5d8140a6d9b511f04915a91e54d
+  - service: inference
+    logical_name: model-registry-inference
+    acr_repo_suffix: model-registry-inference
+    tag: v20261217
+    digest: sha256:4f6ee7675f13b08df46c266ee9c2e331f48a7ee4745278722691bd44d78481ed
+  - service: node-agent
+    logical_name: model-registry-node-agent
+    acr_repo_suffix: model-registry-node-agent
+    tag: v20261217
+    digest: sha256:88a0cce1f54a974d47fa06b7c76a6b91869fdf991b3cc2f37b108aabd3d28fb4
 acr:
-  images:
-  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mr/hub:latest
-  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mr/inference:latest
-  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mr/node-agent:latest
-  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mr/registry:latest
-  immutable_digest_required: false
+  registry: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com
+  namespace: src-ack-delivery
+  tag: v20261217
+  isolated: true

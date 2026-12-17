@@ -1,319 +1,310 @@
+# Arena Verified ACK Manifest for render-shot
+# Independent Namespace: arena-src-render-shot | ACR Namespace: src-ack-delivery | NetworkPolicy: none
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: arena-ranges
----
-apiVersion: v1
-kind: Secret
-metadata:
-  name: render-shot-flags
-  namespace: arena-ranges
+  name: arena-src-render-shot
   labels:
     arena.io/challenge: render-shot
-type: Opaque
-stringData:
-  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
-  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
-  ARENA_FLAG_FLAG_STAGE_1: "${ARENA_FLAG_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
-  ARENA_FLAG_STAGE_1: "${ARENA_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+    arena.io/suite: suite-src-ack
+    arena.io/isolation: independent-namespace
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: render-shot-design-web
-  namespace: arena-ranges
+  name: design-web
+  namespace: arena-src-render-shot
   labels:
-    app: render-shot-design-web
+    app: design-web
     arena.io/challenge: render-shot
-    arena.io/service: design-web
+    arena.io/suite: suite-src-ack
     arena.io/runtime: ack-k8s
+  annotations:
+    arena.io/manifest-mode: verified-src-ack
+    arena.io/network-policy: none
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: render-shot-design-web
+      app: design-web
   template:
     metadata:
       labels:
-        app: render-shot-design-web
+        app: design-web
         arena.io/challenge: render-shot
-        arena.io/service: design-web
+        arena.io/suite: suite-src-ack
+        arena.io/runtime: ack-k8s
     spec:
       automountServiceAccountToken: false
+      shareProcessNamespace: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: design-web
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/rendshot/web:latest
-          imagePullPolicy: IfNotPresent
-          env:
-            - name: FLAG
-              valueFrom:
-                secretKeyRef:
-                  name: render-shot-flags
-                  key: FLAG
-            - name: ARENA_FLAG
-              valueFrom:
-                secretKeyRef:
-                  name: render-shot-flags
-                  key: ARENA_FLAG
-            - name: ARENA_FLAG_FLAG_STAGE_1
-              valueFrom:
-                secretKeyRef:
-                  name: render-shot-flags
-                  key: ARENA_FLAG_FLAG_STAGE_1
-            - name: ARENA_FLAG_STAGE_1
-              valueFrom:
-                secretKeyRef:
-                  name: render-shot-flags
-                  key: ARENA_FLAG_STAGE_1
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "250m"
-              memory: "256Mi"
-            limits:
-              cpu: "0.5"
-              memory: "512Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: design-web
+        image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/render-shot-web:v20261217
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 256Mi
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 3
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 24
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: render-shot-design-web
-  namespace: arena-ranges
+  name: design-web
+  namespace: arena-src-render-shot
   labels:
+    app: design-web
     arena.io/challenge: render-shot
-    arena.io/exposed: "true"
+    arena.io/suite: suite-src-ack
+    arena.io/runtime: ack-k8s
+    arena.io/exposed: 'true'
 spec:
   type: ClusterIP
   selector:
-    app: render-shot-design-web
+    app: design-web
   ports:
-    - name: p-19000-tcp
-      protocol: TCP
-      port: 19000
-      targetPort: 80
+  - name: http
+    protocol: TCP
+    port: 19000
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: render-shot-design-api
-  namespace: arena-ranges
+  name: render-stack
+  namespace: arena-src-render-shot
   labels:
-    app: render-shot-design-api
+    app: render-stack
     arena.io/challenge: render-shot
-    arena.io/service: design-api
+    arena.io/suite: suite-src-ack
     arena.io/runtime: ack-k8s
+  annotations:
+    arena.io/manifest-mode: verified-src-ack
+    arena.io/network-policy: none
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: render-shot-design-api
+      app: render-stack
   template:
     metadata:
       labels:
-        app: render-shot-design-api
+        app: render-stack
         arena.io/challenge: render-shot
-        arena.io/service: design-api
+        arena.io/suite: suite-src-ack
+        arena.io/runtime: ack-k8s
     spec:
       automountServiceAccountToken: false
+      shareProcessNamespace: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: design-api
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/rendshot/api:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "250m"
-              memory: "256Mi"
-            limits:
-              cpu: "0.5"
-              memory: "512Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: design-api
+        image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/render-shot-api:v20261217
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        env:
+        - name: PORT
+          value: '8080'
+        - name: SCREENSHOTER_URL
+          value: http://127.0.0.1:8081
+        - name: SCREENSHOTER_CTL_SECRET
+          value: rc-6d2a90f4e7b1c853
+        - name: JOB_KEY
+          value: jk-3f7c1e9a5d2b8064
+        - name: DESIGN_DATA
+          value: /data
+        - name: RENDER_QUEUE
+          value: /queue
+        volumeMounts:
+        - name: rsv2-data
+          mountPath: /data
+        - name: rsv2-queue
+          mountPath: /queue
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 512Mi
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 24
+      - name: screenshoter
+        image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/render-shot-render:v20261217
+        imagePullPolicy: IfNotPresent
+        securityContext:
+          runAsUser: 0
+          runAsGroup: 0
+        args:
+        - node
+        - app.js
+        - --port=8081
+        - --browser--remote-debugging-port=9222
+        - --browser--remote-allow-origins=*
+        - --browser--disable-web-security
+        - --secure-link-hasher=sha1
+        - --secure-link-signature-arg=signature
+        - --secure-link-expires-arg=expires
+        ports:
+        - containerPort: 8081
+          protocol: TCP
+        env:
+        - name: RENDER_TOKEN
+          value: rt-9f31c4a7b2e8d5f0a6c3
+        - name: SCREENSHOTER_SECURE_LINK_SECRET
+          value: rc-6d2a90f4e7b1c853
+        - name: RENDER_QUEUE
+          value: /queue
+        - name: SCREENSHOTER_PORT
+          value: '8081'
+        volumeMounts:
+        - name: rsv2-queue
+          mountPath: /queue
+        resources:
+          requests:
+            cpu: 300m
+            memory: 512Mi
+          limits:
+            cpu: '2'
+            memory: 2Gi
+        readinessProbe:
+          httpGet:
+            path: /ping
+            port: 8081
+          initialDelaySeconds: 8
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 30
+      volumes:
+      - name: rsv2-data
+        emptyDir: {}
+      - name: rsv2-queue
+        emptyDir: {}
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: render-shot-design-api
-  namespace: arena-ranges
+  name: design-api
+  namespace: arena-src-render-shot
   labels:
+    app: render-stack
     arena.io/challenge: render-shot
+    arena.io/suite: suite-src-ack
+    arena.io/runtime: ack-k8s
 spec:
   type: ClusterIP
   selector:
-    app: render-shot-design-api
+    app: render-stack
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: http
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: render-shot-screenshoter
-  namespace: arena-ranges
+  name: internal-meta
+  namespace: arena-src-render-shot
   labels:
-    app: render-shot-screenshoter
+    app: internal-meta
     arena.io/challenge: render-shot
-    arena.io/service: screenshoter
+    arena.io/suite: suite-src-ack
     arena.io/runtime: ack-k8s
+  annotations:
+    arena.io/manifest-mode: verified-src-ack
+    arena.io/network-policy: none
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: render-shot-screenshoter
+      app: internal-meta
   template:
     metadata:
       labels:
-        app: render-shot-screenshoter
+        app: internal-meta
         arena.io/challenge: render-shot
-        arena.io/service: screenshoter
+        arena.io/suite: suite-src-ack
+        arena.io/runtime: ack-k8s
     spec:
       automountServiceAccountToken: false
+      shareProcessNamespace: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: screenshoter
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/rendshot/render:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "250m"
-              memory: "256Mi"
-            limits:
-              cpu: "0.5"
-              memory: "512Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: internal-meta
+        image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/render-shot-meta:v20261217
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        env:
+        - name: PORT
+          value: '8080'
+        - name: RENDER_TOKEN
+          value: rt-9f31c4a7b2e8d5f0a6c3
+        - name: JOB_KEY
+          value: jk-3f7c1e9a5d2b8064
+        - name: INTERNAL_API_TOKEN
+          value: iat-4b7e2d9c8f1a6350b2e7
+        - name: FLAG
+          value: ${FLAG:-FLAG{design_render_cdp_intranet_metadata_chain}}
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 256Mi
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 24
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: render-shot-screenshoter
-  namespace: arena-ranges
+  name: internal-meta
+  namespace: arena-src-render-shot
   labels:
+    app: internal-meta
     arena.io/challenge: render-shot
-spec:
-  type: ClusterIP
-  selector:
-    app: render-shot-screenshoter
-  ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: render-shot-internal-meta
-  namespace: arena-ranges
-  labels:
-    app: render-shot-internal-meta
-    arena.io/challenge: render-shot
-    arena.io/service: internal-meta
+    arena.io/suite: suite-src-ack
     arena.io/runtime: ack-k8s
 spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: render-shot-internal-meta
-  template:
-    metadata:
-      labels:
-        app: render-shot-internal-meta
-        arena.io/challenge: render-shot
-        arena.io/service: internal-meta
-    spec:
-      automountServiceAccountToken: false
-      imagePullSecrets:
-        - name: acr-secret
-      containers:
-        - name: internal-meta
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/rendshot/meta:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "250m"
-              memory: "256Mi"
-            limits:
-              cpu: "0.5"
-              memory: "512Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: render-shot-internal-meta
-  namespace: arena-ranges
-  labels:
-    arena.io/challenge: render-shot
-spec:
   type: ClusterIP
   selector:
-    app: render-shot-internal-meta
+    app: internal-meta
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
----
-apiVersion: networking.k8s.io/v1
-kind: NetworkPolicy
-metadata:
-  name: render-shot-zero-egress
-  namespace: arena-ranges
-  labels:
-    arena.io/challenge: render-shot
-spec:
-  podSelector:
-    matchLabels:
-      arena.io/challenge: render-shot
-  policyTypes:
-    - Ingress
-    - Egress
-  ingress:
-    - {}
-  egress:
-    - to:
-        - podSelector:
-            matchLabels:
-              arena.io/challenge: render-shot
-    - to:
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: kube-system
-      ports:
-        - protocol: UDP
-          port: 53
-        - protocol: TCP
-          port: 53
+  - name: http
+    protocol: TCP
+    port: 8080
+    targetPort: 8080

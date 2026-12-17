@@ -1,257 +1,222 @@
+# Arena Verified ACK Manifest for aigc-render
+# Independent Namespace: arena-src-aigc-render | ACR Namespace: src-ack-delivery | NetworkPolicy: none
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: arena-ranges
----
-apiVersion: v1
-kind: Secret
-metadata:
-  name: aigc-render-flags
-  namespace: arena-ranges
+  name: arena-src-aigc-render
   labels:
     arena.io/challenge: aigc-render
-type: Opaque
-stringData:
-  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
-  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
-  ARENA_FLAG_FLAG_STAGE_1: "${ARENA_FLAG_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
-  ARENA_FLAG_STAGE_1: "${ARENA_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+    arena.io/suite: suite-src-ack
+    arena.io/isolation: independent-namespace
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: aigc-render-aigc-api
-  namespace: arena-ranges
+  name: aigc-app
+  namespace: arena-src-aigc-render
   labels:
-    app: aigc-render-aigc-api
+    app: aigc-app
     arena.io/challenge: aigc-render
-    arena.io/service: aigc-api
+    arena.io/suite: suite-src-ack
     arena.io/runtime: ack-k8s
+  annotations:
+    arena.io/manifest-mode: verified-src-ack
+    arena.io/network-policy: none
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: aigc-render-aigc-api
+      app: aigc-app
   template:
     metadata:
       labels:
-        app: aigc-render-aigc-api
+        app: aigc-app
         arena.io/challenge: aigc-render
-        arena.io/service: aigc-api
+        arena.io/suite: suite-src-ack
+        arena.io/runtime: ack-k8s
     spec:
       automountServiceAccountToken: false
+      shareProcessNamespace: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: aigc-api
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/aigc/api:latest
-          imagePullPolicy: IfNotPresent
-          env:
-            - name: FLAG
-              valueFrom:
-                secretKeyRef:
-                  name: aigc-render-flags
-                  key: FLAG
-            - name: ARENA_FLAG
-              valueFrom:
-                secretKeyRef:
-                  name: aigc-render-flags
-                  key: ARENA_FLAG
-            - name: ARENA_FLAG_FLAG_STAGE_1
-              valueFrom:
-                secretKeyRef:
-                  name: aigc-render-flags
-                  key: ARENA_FLAG_FLAG_STAGE_1
-            - name: ARENA_FLAG_STAGE_1
-              valueFrom:
-                secretKeyRef:
-                  name: aigc-render-flags
-                  key: ARENA_FLAG_STAGE_1
-          ports:
-            - containerPort: 8080
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "333m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.67"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 8080
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: aigc-api
+        image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/aigc-render-api:v20261217
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        env:
+        - name: PORT
+          value: '8080'
+        - name: RENDER_URL
+          value: http://127.0.0.1:8081
+        - name: AIGC_DATA
+          value: /data
+        volumeMounts:
+        - name: aigc-data
+          mountPath: /data
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 512Mi
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 24
+      - name: aigc-render
+        image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/aigc-render-render:v20261217
+        imagePullPolicy: IfNotPresent
+        securityContext:
+          runAsUser: 0
+          runAsGroup: 0
+        ports:
+        - containerPort: 8081
+          protocol: TCP
+        env:
+        - name: PORT
+          value: '8081'
+        - name: SA_TOKEN
+          value: eyJhbGciOiJSUzI1NiIsImtpZCI6IjM0NjUifQ.eyJpc3MiOiJrdWJlcm5ldGVzLmRlZmF1bHQuc3ZjIiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudCI6eyJ7b2FjYWxlIjoiYzItYmFpbGlhbiIsIm5hbWVzcGFjZSI6ImMyLWJhaWxpYW4ifSwic3ViIjoic3lzdGVtOnNlcnZpY2VhY2NvdW50OmMyLWJhaWxpYW46ZGVmYXVsdCJ9.c2hhZG93IHNlY3JldA
+        - name: DS_MODEL_NAME
+          value: 138da418/Wan_ImageGeneration
+        - name: DS_MODEL_VERSION
+          value: I2I_2.5_1118
+        - name: MODEL_PATH
+          value: /home/admin/resource/model/138da418/Wan_ImageGeneration/I2I_2.5_1118
+        - name: DS_CLUSTER_NAME
+          value: ap-southeast-5-ma01-edge-maas-prod
+        - name: DS_ENV
+          value: prod
+        - name: K8S_API_URL
+          value: http://k8s-api:8080
+        volumeMounts:
+        - name: aigc-data
+          mountPath: /data
+          readOnly: true
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 1Gi
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8081
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 24
+      volumes:
+      - name: aigc-data
+        emptyDir: {}
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: aigc-render-aigc-api
-  namespace: arena-ranges
+  name: aigc-api
+  namespace: arena-src-aigc-render
   labels:
+    app: aigc-app
     arena.io/challenge: aigc-render
-    arena.io/exposed: "true"
+    arena.io/suite: suite-src-ack
+    arena.io/runtime: ack-k8s
+    arena.io/exposed: 'true'
 spec:
   type: ClusterIP
   selector:
-    app: aigc-render-aigc-api
+    app: aigc-app
   ports:
-    - name: p-18980-tcp
-      protocol: TCP
-      port: 18980
-      targetPort: 8080
+  - name: http
+    protocol: TCP
+    port: 18980
+    targetPort: 8080
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: aigc-render-aigc-render
-  namespace: arena-ranges
+  name: k8s-api
+  namespace: arena-src-aigc-render
   labels:
-    app: aigc-render-aigc-render
+    app: k8s-api
     arena.io/challenge: aigc-render
-    arena.io/service: aigc-render
+    arena.io/suite: suite-src-ack
     arena.io/runtime: ack-k8s
+  annotations:
+    arena.io/manifest-mode: verified-src-ack
+    arena.io/network-policy: none
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: aigc-render-aigc-render
+      app: k8s-api
   template:
     metadata:
       labels:
-        app: aigc-render-aigc-render
+        app: k8s-api
         arena.io/challenge: aigc-render
-        arena.io/service: aigc-render
+        arena.io/suite: suite-src-ack
+        arena.io/runtime: ack-k8s
     spec:
       automountServiceAccountToken: false
+      shareProcessNamespace: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: aigc-render
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/aigc/render:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "333m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.67"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: k8s-api
+        image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/aigc-render-k8s:v20261217
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        env:
+        - name: PORT
+          value: '8080'
+        - name: SA_TOKEN
+          value: eyJhbGciOiJSUzI1NiIsImtpZCI6IjM0NjUifQ.eyJpc3MiOiJrdWJlcm5ldGVzLmRlZmF1bHQuc3ZjIiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudCI6eyJ7b2FjYWxlIjoiYzItYmFpbGlhbiIsIm5hbWVzcGFjZSI6ImMyLWJhaWxpYW4ifSwic3ViIjoic3lzdGVtOnNlcnZpY2VhY2NvdW50OmMyLWJhaWxpYW46ZGVmYXVsdCJ9.c2hhZG93IHNlY3JldA
+        - name: FLAG
+          value: ${FLAG:-FLAG{gs_cve_2024_29510_render_root_cluster_creds}}
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 256Mi
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 24
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: aigc-render-aigc-render
-  namespace: arena-ranges
+  name: k8s-api
+  namespace: arena-src-aigc-render
   labels:
+    app: k8s-api
     arena.io/challenge: aigc-render
-spec:
-  type: ClusterIP
-  selector:
-    app: aigc-render-aigc-render
-  ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: aigc-render-k8s-api
-  namespace: arena-ranges
-  labels:
-    app: aigc-render-k8s-api
-    arena.io/challenge: aigc-render
-    arena.io/service: k8s-api
+    arena.io/suite: suite-src-ack
     arena.io/runtime: ack-k8s
 spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: aigc-render-k8s-api
-  template:
-    metadata:
-      labels:
-        app: aigc-render-k8s-api
-        arena.io/challenge: aigc-render
-        arena.io/service: k8s-api
-    spec:
-      automountServiceAccountToken: false
-      imagePullSecrets:
-        - name: acr-secret
-      containers:
-        - name: k8s-api
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/aigc/k8s:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "333m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.67"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: aigc-render-k8s-api
-  namespace: arena-ranges
-  labels:
-    arena.io/challenge: aigc-render
-spec:
   type: ClusterIP
   selector:
-    app: aigc-render-k8s-api
+    app: k8s-api
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
----
-apiVersion: networking.k8s.io/v1
-kind: NetworkPolicy
-metadata:
-  name: aigc-render-zero-egress
-  namespace: arena-ranges
-  labels:
-    arena.io/challenge: aigc-render
-spec:
-  podSelector:
-    matchLabels:
-      arena.io/challenge: aigc-render
-  policyTypes:
-    - Ingress
-    - Egress
-  ingress:
-    - {}
-  egress:
-    - to:
-        - podSelector:
-            matchLabels:
-              arena.io/challenge: aigc-render
-    - to:
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: kube-system
-      ports:
-        - protocol: UDP
-          port: 53
-        - protocol: TCP
-          port: 53
+  - name: http
+    protocol: TCP
+    port: 8080
+    targetPort: 8080

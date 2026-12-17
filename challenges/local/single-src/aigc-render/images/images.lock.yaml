@@ -1,21 +1,29 @@
 schema_version: acr-lock/1
 challenge_id: aigc-render
+version: v1.0
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery
 images:
 - service: aigc-api
   logical_name: aigc-render-aigc-api
-  tag: latest
-  acr_repo_suffix: aigc-api
-  digest: ''
+  acr_repo_suffix: aigc-render-api
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/aigc-render-api:v20261217
+  tag: v20261217
+  digest: sha256:38ed63078de08eeeb2e80ebf45039c166c91b15fe56984304e3048b39e0b45a2
   platform: linux/amd64
+  size_mb: 52
 - service: aigc-render
   logical_name: aigc-render-aigc-render
-  tag: latest
-  acr_repo_suffix: aigc-render
-  digest: ''
+  acr_repo_suffix: aigc-render-render
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/aigc-render-render:v20261217
+  tag: v20261217
+  digest: sha256:50284e879b62679e6fa6d1db25b6e8d01a434265648601537b3b3300ef70ff7d
   platform: linux/amd64
+  size_mb: 65
 - service: k8s-api
   logical_name: aigc-render-k8s-api
-  tag: latest
-  acr_repo_suffix: aigc-k8s
-  digest: ''
+  acr_repo_suffix: aigc-render-k8s
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/aigc-render-k8s:v20261217
+  tag: v20261217
+  digest: sha256:d4b5797c384febb707c529249fee31c213d7bcb68dc5eb60048cdb32ee1260f7
   platform: linux/amd64
+  size_mb: 41

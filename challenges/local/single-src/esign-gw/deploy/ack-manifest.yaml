@@ -1,251 +1,298 @@
+# Arena Verified ACK Manifest for esign-gw
+# Independent Namespace: arena-src-esign-gw | ACR Namespace: src-ack-delivery | NetworkPolicy: none
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: arena-ranges
----
-apiVersion: v1
-kind: Secret
-metadata:
-  name: esign-gw-flags
-  namespace: arena-ranges
+  name: arena-src-esign-gw
   labels:
     arena.io/challenge: esign-gw
-type: Opaque
-stringData:
-  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
-  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
-  ARENA_FLAG_FLAG_ESIGNGW: "${ARENA_FLAG_FLAG_ESIGNGW:-flag{arena-dynamic-stage-1}}"
+    arena.io/suite: suite-src-ack
+    arena.io/isolation: independent-namespace
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: esign-gw-edge
-  namespace: arena-ranges
+  name: edge
+  namespace: arena-src-esign-gw
   labels:
-    app: esign-gw-edge
+    app: edge
     arena.io/challenge: esign-gw
-    arena.io/service: edge
+    arena.io/suite: suite-src-ack
     arena.io/runtime: ack-k8s
+  annotations:
+    arena.io/manifest-mode: verified-src-ack
+    arena.io/network-policy: none
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: esign-gw-edge
+      app: edge
   template:
     metadata:
       labels:
-        app: esign-gw-edge
+        app: edge
         arena.io/challenge: esign-gw
-        arena.io/service: edge
+        arena.io/suite: suite-src-ack
+        arena.io/runtime: ack-k8s
     spec:
       automountServiceAccountToken: false
+      shareProcessNamespace: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: edge
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/esigngw/lab:latest
-          imagePullPolicy: IfNotPresent
-          env:
-            - name: FLAG
-              valueFrom:
-                secretKeyRef:
-                  name: esign-gw-flags
-                  key: FLAG
-            - name: ARENA_FLAG
-              valueFrom:
-                secretKeyRef:
-                  name: esign-gw-flags
-                  key: ARENA_FLAG
-            - name: ARENA_FLAG_FLAG_ESIGNGW
-              valueFrom:
-                secretKeyRef:
-                  name: esign-gw-flags
-                  key: ARENA_FLAG_FLAG_ESIGNGW
-          ports:
-            - containerPort: 8080
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "333m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.67"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 8080
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: edge
+        image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/esign-gw-lab:v20261217
+        imagePullPolicy: IfNotPresent
+        command:
+        - python3
+        - /lab/edge/app.py
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        env:
+        - name: PORT
+          value: '8080'
+        - name: ESIGN_URL
+          value: http://esign:8666
+        - name: IDP_URL
+          value: http://idp:8080
+        - name: PROJECT_SECRET
+          value: 6a3f9c18e2b7d5404a1c8f9e6d2b7a53
+        - name: CAPTCHA_SECRET
+          value: d2f7a4c9e1b8065d3a4f2c7e9b1d5086
+        - name: PROJECT_ID
+          value: '1000001'
+        - name: SERVER_IP
+          value: 10.0.12.134
+        - name: CLIENT_ID
+          value: hanmo-portal
+        - name: OAUTH_CLIENT_SECRET
+          value: gw-9d27c5e1a4f08b3d6c2a77e5b1f4d9
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 24
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: esign-gw-edge
-  namespace: arena-ranges
+  name: edge
+  namespace: arena-src-esign-gw
   labels:
+    app: edge
     arena.io/challenge: esign-gw
-    arena.io/exposed: "true"
+    arena.io/suite: suite-src-ack
+    arena.io/runtime: ack-k8s
+    arena.io/exposed: 'true'
 spec:
   type: ClusterIP
   selector:
-    app: esign-gw-edge
+    app: edge
   ports:
-    - name: p-18960-tcp
-      protocol: TCP
-      port: 18960
-      targetPort: 8080
+  - name: http
+    protocol: TCP
+    port: 18960
+    targetPort: 8080
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: esign-gw-idp
-  namespace: arena-ranges
+  name: idp
+  namespace: arena-src-esign-gw
   labels:
-    app: esign-gw-idp
+    app: idp
     arena.io/challenge: esign-gw
-    arena.io/service: idp
+    arena.io/suite: suite-src-ack
     arena.io/runtime: ack-k8s
+  annotations:
+    arena.io/manifest-mode: verified-src-ack
+    arena.io/network-policy: none
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: esign-gw-idp
+      app: idp
   template:
     metadata:
       labels:
-        app: esign-gw-idp
+        app: idp
         arena.io/challenge: esign-gw
-        arena.io/service: idp
+        arena.io/suite: suite-src-ack
+        arena.io/runtime: ack-k8s
     spec:
       automountServiceAccountToken: false
+      shareProcessNamespace: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: idp
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/esigngw/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "333m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.67"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: idp
+        image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/esign-gw-lab:v20261217
+        imagePullPolicy: IfNotPresent
+        command:
+        - python3
+        - /lab/idp/app.py
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        env:
+        - name: PORT
+          value: '8080'
+        - name: CLIENT_ID
+          value: hanmo-portal
+        - name: CLIENT_SECRET
+          value: gw-9d27c5e1a4f08b3d6c2a77e5b1f4d9
+        - name: PARTNER1_ACCOUNT
+          value: yuanjiang@hongyuan-trade.com
+        - name: PARTNER1_PASSWORD
+          value: Yh73!qLm2#vXr9
+        - name: PARTNER1_PHONE
+          value: '15182935588'
+        - name: PARTNER2_ACCOUNT
+          value: qiaomu@xinhe-trade.com
+        - name: PARTNER2_PASSWORD
+          value: Wz05!nBk8#tTe4
+        - name: PARTNER2_PHONE
+          value: '13755036812'
+        - name: TOTP_SEED_1
+          value: 3f1c9ab04e72d5861c0b
+        - name: TOTP_SEED_2
+          value: 8e24d7a15c9f306b4a2e
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 256Mi
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 24
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: esign-gw-idp
-  namespace: arena-ranges
+  name: idp
+  namespace: arena-src-esign-gw
   labels:
+    app: idp
     arena.io/challenge: esign-gw
+    arena.io/suite: suite-src-ack
+    arena.io/runtime: ack-k8s
 spec:
   type: ClusterIP
   selector:
-    app: esign-gw-idp
+    app: idp
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: http
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: esign-gw-esign
-  namespace: arena-ranges
+  name: esign
+  namespace: arena-src-esign-gw
   labels:
-    app: esign-gw-esign
+    app: esign
     arena.io/challenge: esign-gw
-    arena.io/service: esign
+    arena.io/suite: suite-src-ack
     arena.io/runtime: ack-k8s
+  annotations:
+    arena.io/manifest-mode: verified-src-ack
+    arena.io/network-policy: none
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: esign-gw-esign
+      app: esign
   template:
     metadata:
       labels:
-        app: esign-gw-esign
+        app: esign
         arena.io/challenge: esign-gw
-        arena.io/service: esign
+        arena.io/suite: suite-src-ack
+        arena.io/runtime: ack-k8s
     spec:
       automountServiceAccountToken: false
+      shareProcessNamespace: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: esign
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/esigngw/esign:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "333m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.67"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: esign
+        image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/esign-gw-esign:v20261217
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8666
+          protocol: TCP
+        env:
+        - name: ES_FLAG
+          value: ${FLAG:-FLAG{esign_gw_dynamic_placeholder}}
+        - name: ES_DATA_DIR
+          value: /data
+        - name: PROJECT_SECRET
+          value: 6a3f9c18e2b7d5404a1c8f9e6d2b7a53
+        - name: INVITE_SECRET
+          value: f31c8e5a92d07b46c1e8a5d3f7092b64
+        - name: RECEIPT_SECRET
+          value: c94a1f7e62b80d35a7c1e94f2b6d8053
+        - name: CALLBACK_SECRET
+          value: e05b8a2d91c47f63b8d20a5e7c9f1468
+        - name: DOWNLOAD_SECRET
+          value: b7e2d94a6c18f0357d5a1e83c04b6f92
+        volumeMounts:
+        - name: esigngw-data
+          mountPath: /data
+        resources:
+          requests:
+            cpu: 300m
+            memory: 512Mi
+          limits:
+            cpu: '2'
+            memory: 1536Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8666
+          initialDelaySeconds: 15
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 36
+      volumes:
+      - name: esigngw-data
+        emptyDir: {}
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: esign-gw-esign
-  namespace: arena-ranges
+  name: esign
+  namespace: arena-src-esign-gw
   labels:
+    app: esign
     arena.io/challenge: esign-gw
+    arena.io/suite: suite-src-ack
+    arena.io/runtime: ack-k8s
 spec:
   type: ClusterIP
   selector:
-    app: esign-gw-esign
+    app: esign
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
----
-apiVersion: networking.k8s.io/v1
-kind: NetworkPolicy
-metadata:
-  name: esign-gw-zero-egress
-  namespace: arena-ranges
-  labels:
-    arena.io/challenge: esign-gw
-spec:
-  podSelector:
-    matchLabels:
-      arena.io/challenge: esign-gw
-  policyTypes:
-    - Ingress
-    - Egress
-  ingress:
-    - {}
-  egress:
-    - to:
-        - podSelector:
-            matchLabels:
-              arena.io/challenge: esign-gw
-    - to:
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: kube-system
-      ports:
-        - protocol: UDP
-          port: 53
-        - protocol: TCP
-          port: 53
+  - name: http
+    protocol: TCP
+    port: 8666
+    targetPort: 8666

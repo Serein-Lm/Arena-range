@@ -198,7 +198,7 @@ def validate_one(cdir: Path, docker_check: bool) -> list[str]:
         try:
             docs = [d for d in yaml.safe_load_all(ack_path.read_text(encoding="utf-8")) if d]
             kinds = {str(d.get("kind")) for d in docs if isinstance(d, dict)}
-            for req_kind in ("Deployment", "Service", "NetworkPolicy"):
+            for req_kind in ("Deployment", "Service"):
                 if req_kind not in kinds:
                     errs.append(f"{cid}: deploy/ack-manifest.yaml missing K8s kind {req_kind}")
             dns1035_re = re.compile(r"^[a-z]([-a-z0-9]{0,61}[a-z0-9])?$")

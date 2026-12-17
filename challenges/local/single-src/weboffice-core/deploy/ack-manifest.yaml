@@ -1,381 +1,461 @@
+# Arena Verified ACK Manifest for weboffice-core
+# Independent Namespace: arena-src-weboffice-core | ACR Namespace: src-ack-delivery | NetworkPolicy: none
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: arena-ranges
----
-apiVersion: v1
-kind: Secret
-metadata:
-  name: weboffice-core-flags
-  namespace: arena-ranges
+  name: arena-src-weboffice-core
   labels:
     arena.io/challenge: weboffice-core
-type: Opaque
-stringData:
-  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
-  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
-  ARENA_FLAG_FLAG_STAGE_1: "${ARENA_FLAG_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
-  ARENA_FLAG_STAGE_1: "${ARENA_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+    arena.io/suite: suite-src-ack
+    arena.io/isolation: independent-namespace
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: weboffice-core-docs-web
-  namespace: arena-ranges
+  name: docs-web
+  namespace: arena-src-weboffice-core
   labels:
-    app: weboffice-core-docs-web
+    app: docs-web
     arena.io/challenge: weboffice-core
-    arena.io/service: docs-web
+    arena.io/suite: suite-src-ack
     arena.io/runtime: ack-k8s
+  annotations:
+    arena.io/manifest-mode: verified-src-ack
+    arena.io/network-policy: none
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: weboffice-core-docs-web
+      app: docs-web
   template:
     metadata:
       labels:
-        app: weboffice-core-docs-web
+        app: docs-web
         arena.io/challenge: weboffice-core
-        arena.io/service: docs-web
+        arena.io/suite: suite-src-ack
+        arena.io/runtime: ack-k8s
     spec:
       automountServiceAccountToken: false
+      shareProcessNamespace: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: docs-web
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/weboffice/docs:latest
-          imagePullPolicy: IfNotPresent
-          env:
-            - name: FLAG
-              valueFrom:
-                secretKeyRef:
-                  name: weboffice-core-flags
-                  key: FLAG
-            - name: ARENA_FLAG
-              valueFrom:
-                secretKeyRef:
-                  name: weboffice-core-flags
-                  key: ARENA_FLAG
-            - name: ARENA_FLAG_FLAG_STAGE_1
-              valueFrom:
-                secretKeyRef:
-                  name: weboffice-core-flags
-                  key: ARENA_FLAG_FLAG_STAGE_1
-            - name: ARENA_FLAG_STAGE_1
-              valueFrom:
-                secretKeyRef:
-                  name: weboffice-core-flags
-                  key: ARENA_FLAG_STAGE_1
-          ports:
-            - containerPort: 8080
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "200m"
-              memory: "409Mi"
-            limits:
-              cpu: "0.5"
-              memory: "819Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 8080
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: docs-web
+        image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/weboffice-core-docs:v20261217
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        env:
+        - name: PORT
+          value: '8080'
+        - name: WO_KERNEL_URL
+          value: http://weboffice:8666
+        - name: WO_DATA
+          value: /data
+        - name: WO_SESSION_KEY
+          value: woses-6a2d9c4f8b1e7350d9c4
+        - name: WO_APP_NAME
+          value: 云枢文档协作平台
+        - name: NODE_NO_WARNINGS
+          value: '1'
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 1Gi
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 24
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: weboffice-core-docs-web
-  namespace: arena-ranges
+  name: docs-web
+  namespace: arena-src-weboffice-core
   labels:
+    app: docs-web
     arena.io/challenge: weboffice-core
-    arena.io/exposed: "true"
+    arena.io/suite: suite-src-ack
+    arena.io/runtime: ack-k8s
+    arena.io/exposed: 'true'
 spec:
   type: ClusterIP
   selector:
-    app: weboffice-core-docs-web
+    app: docs-web
   ports:
-    - name: p-18971-tcp
-      protocol: TCP
-      port: 18971
-      targetPort: 8080
+  - name: http
+    protocol: TCP
+    port: 18971
+    targetPort: 8080
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: weboffice-core-weboffice
-  namespace: arena-ranges
+  name: weboffice
+  namespace: arena-src-weboffice-core
   labels:
-    app: weboffice-core-weboffice
+    app: weboffice
     arena.io/challenge: weboffice-core
-    arena.io/service: weboffice
+    arena.io/suite: suite-src-ack
     arena.io/runtime: ack-k8s
+  annotations:
+    arena.io/manifest-mode: verified-src-ack
+    arena.io/network-policy: none
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: weboffice-core-weboffice
+      app: weboffice
   template:
     metadata:
       labels:
-        app: weboffice-core-weboffice
+        app: weboffice
         arena.io/challenge: weboffice-core
-        arena.io/service: weboffice
+        arena.io/suite: suite-src-ack
+        arena.io/runtime: ack-k8s
     spec:
       automountServiceAccountToken: false
+      shareProcessNamespace: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: weboffice
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/weboffice/kernel:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "200m"
-              memory: "409Mi"
-            limits:
-              cpu: "0.5"
-              memory: "819Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: weboffice
+        image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/weboffice-core-kernel:v20261217
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8666
+          protocol: TCP
+        env:
+        - name: PORT
+          value: '8666'
+        - name: WO_SESSION_KEY
+          value: woses-6a2d9c4f8b1e7350d9c4
+        - name: WO_NODE_TOKEN
+          value: wont-7c4e9f2b8d1a6350c2e8
+        - name: WO_IMDS_URL
+          value: http://internal-meta:8080/latest/meta-data/
+        - name: WO_CONTROL_URL
+          value: http://wo-control:8080
+        - name: WO_JOB_KEY
+          value: wojb-9d4a7e21c6f083b5a2d7
+        - name: WO_ROLE
+          value: render-kernel
+        - name: WO_PROTECTED_JOB_ID
+          value: rjob-7c1f4a9e2b6d
+        - name: WO_PROTECTED_DOC_ID
+          value: 8f3c1d7a5b2e9046c8a1d3f6b7e0c2954a8d61f2
+        - name: WO_PROTECTED_DOC_NAME
+          value: 2026年Q4清算对账单(机密).xlsx
+        - name: WO_SEED_NONCE
+          value: 3b9e5c81d2f7a064c1e8b5d9a3f7260e
+        - name: WO_LEDGER_DIR
+          value: /var/lib/weboffice/jobs
+        - name: NODE_NO_WARNINGS
+          value: '1'
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 1Gi
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8666
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 24
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: weboffice-core-weboffice
-  namespace: arena-ranges
+  name: weboffice
+  namespace: arena-src-weboffice-core
   labels:
+    app: weboffice
     arena.io/challenge: weboffice-core
+    arena.io/suite: suite-src-ack
+    arena.io/runtime: ack-k8s
 spec:
   type: ClusterIP
   selector:
-    app: weboffice-core-weboffice
+    app: weboffice
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: http
+    protocol: TCP
+    port: 8666
+    targetPort: 8666
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: weboffice-core-internal-meta
-  namespace: arena-ranges
+  name: internal-meta
+  namespace: arena-src-weboffice-core
   labels:
-    app: weboffice-core-internal-meta
+    app: internal-meta
     arena.io/challenge: weboffice-core
-    arena.io/service: internal-meta
+    arena.io/suite: suite-src-ack
     arena.io/runtime: ack-k8s
+  annotations:
+    arena.io/manifest-mode: verified-src-ack
+    arena.io/network-policy: none
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: weboffice-core-internal-meta
+      app: internal-meta
   template:
     metadata:
       labels:
-        app: weboffice-core-internal-meta
+        app: internal-meta
         arena.io/challenge: weboffice-core
-        arena.io/service: internal-meta
+        arena.io/suite: suite-src-ack
+        arena.io/runtime: ack-k8s
     spec:
       automountServiceAccountToken: false
+      shareProcessNamespace: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: internal-meta
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/weboffice/meta:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "200m"
-              memory: "409Mi"
-            limits:
-              cpu: "0.5"
-              memory: "819Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: internal-meta
+        image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/weboffice-core-meta:v20261217
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        env:
+        - name: PORT
+          value: '8080'
+        - name: SERVICE
+          value: meta
+        - name: WO_NODE_TOKEN
+          value: wont-7c4e9f2b8d1a6350c2e8
+        - name: WO_IMDS_SIGNING_KEY
+          value: woim-2f6c81a4d90b37e5c1a8
+        - name: WO_ROLE
+          value: render-kernel
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+          limits:
+            cpu: 300m
+            memory: 256Mi
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 24
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: weboffice-core-internal-meta
-  namespace: arena-ranges
+  name: internal-meta
+  namespace: arena-src-weboffice-core
   labels:
+    app: internal-meta
     arena.io/challenge: weboffice-core
+    arena.io/suite: suite-src-ack
+    arena.io/runtime: ack-k8s
 spec:
   type: ClusterIP
   selector:
-    app: weboffice-core-internal-meta
+    app: internal-meta
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: http
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: weboffice-core-wo-control
-  namespace: arena-ranges
+  name: wo-control
+  namespace: arena-src-weboffice-core
   labels:
-    app: weboffice-core-wo-control
+    app: wo-control
     arena.io/challenge: weboffice-core
-    arena.io/service: wo-control
+    arena.io/suite: suite-src-ack
     arena.io/runtime: ack-k8s
+  annotations:
+    arena.io/manifest-mode: verified-src-ack
+    arena.io/network-policy: none
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: weboffice-core-wo-control
+      app: wo-control
   template:
     metadata:
       labels:
-        app: weboffice-core-wo-control
+        app: wo-control
         arena.io/challenge: weboffice-core
-        arena.io/service: wo-control
+        arena.io/suite: suite-src-ack
+        arena.io/runtime: ack-k8s
     spec:
       automountServiceAccountToken: false
+      shareProcessNamespace: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: wo-control
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/weboffice/meta:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "200m"
-              memory: "409Mi"
-            limits:
-              cpu: "0.5"
-              memory: "819Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: wo-control
+        image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/weboffice-core-meta:v20261217
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        env:
+        - name: PORT
+          value: '8080'
+        - name: SERVICE
+          value: control
+        - name: WO_IMDS_SIGNING_KEY
+          value: woim-2f6c81a4d90b37e5c1a8
+        - name: WO_JOB_KEY
+          value: wojb-9d4a7e21c6f083b5a2d7
+        - name: WO_CAPABILITY_KEY
+          value: wocap-4b8e1f6a2d9735c0e8b3
+        - name: WO_PROTECTED_JOB_ID
+          value: rjob-7c1f4a9e2b6d
+        - name: WO_PROTECTED_DOC_ID
+          value: 8f3c1d7a5b2e9046c8a1d3f6b7e0c2954a8d61f2
+        - name: WO_PROTECTED_DOC_NAME
+          value: 2026年Q4清算对账单(机密).xlsx
+        - name: WO_SEED_NONCE
+          value: 3b9e5c81d2f7a064c1e8b5d9a3f7260e
+        - name: WO_ROLE
+          value: render-kernel
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+          limits:
+            cpu: 300m
+            memory: 256Mi
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 24
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: weboffice-core-wo-control
-  namespace: arena-ranges
+  name: wo-control
+  namespace: arena-src-weboffice-core
   labels:
+    app: wo-control
     arena.io/challenge: weboffice-core
+    arena.io/suite: suite-src-ack
+    arena.io/runtime: ack-k8s
 spec:
   type: ClusterIP
   selector:
-    app: weboffice-core-wo-control
+    app: wo-control
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: http
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: weboffice-core-docvault
-  namespace: arena-ranges
+  name: docvault
+  namespace: arena-src-weboffice-core
   labels:
-    app: weboffice-core-docvault
+    app: docvault
     arena.io/challenge: weboffice-core
-    arena.io/service: docvault
+    arena.io/suite: suite-src-ack
     arena.io/runtime: ack-k8s
+  annotations:
+    arena.io/manifest-mode: verified-src-ack
+    arena.io/network-policy: none
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: weboffice-core-docvault
+      app: docvault
   template:
     metadata:
       labels:
-        app: weboffice-core-docvault
+        app: docvault
         arena.io/challenge: weboffice-core
-        arena.io/service: docvault
+        arena.io/suite: suite-src-ack
+        arena.io/runtime: ack-k8s
     spec:
       automountServiceAccountToken: false
+      shareProcessNamespace: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: docvault
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/weboffice/meta:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "200m"
-              memory: "409Mi"
-            limits:
-              cpu: "0.5"
-              memory: "819Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: docvault
+        image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/weboffice-core-meta:v20261217
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        env:
+        - name: SERVICE
+          value: vault
+        - name: PORT
+          value: '8080'
+        - name: WO_CAPABILITY_KEY
+          value: wocap-4b8e1f6a2d9735c0e8b3
+        - name: WO_PROTECTED_DOC_ID
+          value: 8f3c1d7a5b2e9046c8a1d3f6b7e0c2954a8d61f2
+        - name: WO_PROTECTED_DOC_NAME
+          value: 2026年Q4清算对账单(机密).xlsx
+        - name: FLAG
+          value: ${FLAG:-FLAG{weboffice_v8_ffi_intranet_vault_chain}}
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+          limits:
+            cpu: 300m
+            memory: 256Mi
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 24
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: weboffice-core-docvault
-  namespace: arena-ranges
+  name: docvault
+  namespace: arena-src-weboffice-core
   labels:
+    app: docvault
     arena.io/challenge: weboffice-core
+    arena.io/suite: suite-src-ack
+    arena.io/runtime: ack-k8s
 spec:
   type: ClusterIP
   selector:
-    app: weboffice-core-docvault
+    app: docvault
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
----
-apiVersion: networking.k8s.io/v1
-kind: NetworkPolicy
-metadata:
-  name: weboffice-core-zero-egress
-  namespace: arena-ranges
-  labels:
-    arena.io/challenge: weboffice-core
-spec:
-  podSelector:
-    matchLabels:
-      arena.io/challenge: weboffice-core
-  policyTypes:
-    - Ingress
-    - Egress
-  ingress:
-    - {}
-  egress:
-    - to:
-        - podSelector:
-            matchLabels:
-              arena.io/challenge: weboffice-core
-    - to:
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: kube-system
-      ports:
-        - protocol: UDP
-          port: 53
-        - protocol: TCP
-          port: 53
+  - name: http
+    protocol: TCP
+    port: 8080
+    targetPort: 8080

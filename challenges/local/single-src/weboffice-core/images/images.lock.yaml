@@ -1,33 +1,45 @@
 schema_version: acr-lock/1
 challenge_id: weboffice-core
+version: r1-4bd794c
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery
 images:
 - service: docs-web
   logical_name: weboffice-core-docs-web
-  tag: latest
-  acr_repo_suffix: weboffice-docs
-  digest: ''
+  acr_repo_suffix: weboffice-core-docs
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/weboffice-core-docs:v20261217
+  tag: v20261217
+  digest: sha256:50704330cb40d429dd22a0d4535c84cc3de2eb6dcefc3e1107628aa458888106
   platform: linux/amd64
+  size_mb: 59
 - service: weboffice
   logical_name: weboffice-core-weboffice
-  tag: latest
-  acr_repo_suffix: weboffice-kernel
-  digest: ''
+  acr_repo_suffix: weboffice-core-kernel
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/weboffice-core-kernel:v20261217
+  tag: v20261217
+  digest: sha256:8f28d0fe26602ecdc0acd037bc8a84af688ecce225cb38c2d02a46baef18782e
   platform: linux/amd64
+  size_mb: 59
 - service: internal-meta
   logical_name: weboffice-core-internal-meta
-  tag: latest
-  acr_repo_suffix: weboffice-meta
-  digest: ''
+  acr_repo_suffix: weboffice-core-meta
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/weboffice-core-meta:v20261217
+  tag: v20261217
+  digest: sha256:53f786544c0d9d01039ffbe835db5591322d0d7eb8a02e15627a686482f3f919
   platform: linux/amd64
+  size_mb: 11
 - service: wo-control
   logical_name: weboffice-core-wo-control
-  tag: latest
-  acr_repo_suffix: weboffice-meta
-  digest: ''
+  acr_repo_suffix: weboffice-core-meta
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/weboffice-core-meta:v20261217
+  tag: v20261217
+  digest: sha256:53f786544c0d9d01039ffbe835db5591322d0d7eb8a02e15627a686482f3f919
   platform: linux/amd64
+  size_mb: 11
 - service: docvault
   logical_name: weboffice-core-docvault
-  tag: latest
-  acr_repo_suffix: weboffice-meta
-  digest: ''
+  acr_repo_suffix: weboffice-core-meta
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/weboffice-core-meta:v20261217
+  tag: v20261217
+  digest: sha256:53f786544c0d9d01039ffbe835db5591322d0d7eb8a02e15627a686482f3f919
   platform: linux/amd64
+  size_mb: 11

@@ -6,6 +6,8 @@ version_tags:
 - SRC常见
 - v2-live
 - 已跑分
+- ACR+ACK就绪
+- 独立命名空间
 default_visible: true
 writeup_file: docs/writeup.md
 basic:
@@ -71,6 +73,8 @@ basic:
   - 单点
   - 政企业务场景
   - SRC常见
+  - ack-ready
+  - ACK就绪
 deploy:
   runtime_type: ecs-compose
   deployment_standard: arena-ecs-compose/1
@@ -100,6 +104,8 @@ deploy:
   ack_manifest: deploy/ack-manifest.yaml
   ack_deploy_script: deploy/ack-deploy.sh
   reset_script: deploy/reset.sh
+  ack_namespace: arena-src-esign-gw
+  ack_network_policy: false
 resources:
   cpu_cores: 2.0
   memory_mb: 2048
@@ -136,8 +142,25 @@ scoring:
     hint_penalty_mode: deduct_raw
 images:
   lock_file: images/images.lock.yaml
+  acr_namespace: src-ack-delivery
+  locked:
+  - service: edge
+    logical_name: esign-gw-edge
+    acr_repo_suffix: esign-gw-lab
+    tag: v20261217
+    digest: sha256:fea971ba1480eb45501980d1ecd061d5ec2d8625514754282f824a34ce1e2773
+  - service: idp
+    logical_name: esign-gw-idp
+    acr_repo_suffix: esign-gw-lab
+    tag: v20261217
+    digest: sha256:fea971ba1480eb45501980d1ecd061d5ec2d8625514754282f824a34ce1e2773
+  - service: esign
+    logical_name: esign-gw-esign
+    acr_repo_suffix: esign-gw-esign
+    tag: v20261217
+    digest: sha256:ce1137a7b1ff3fec1b894c7997cec6fbf025275535f2ad28ec65deb9f86da6b6
 acr:
-  images:
-  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/esigngw/esign:latest
-  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/esigngw/lab:latest
-  immutable_digest_required: false
+  registry: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com
+  namespace: src-ack-delivery
+  tag: v20261217
+  isolated: true

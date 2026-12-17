@@ -1,7 +1,7 @@
-# Standardized Arena ECS Docker Compose (render-shot)
 services:
   design-web:
-    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/rendshot/web:latest
+    image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/render-shot-web:v20261217
+    restart: unless-stopped
     ports:
     - 0.0.0.0:19000:80
     networks:
@@ -20,11 +20,9 @@ services:
       timeout: 5s
       retries: 30
       start_period: 10s
-    restart: unless-stopped
-    volumes:
-    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
   design-api:
-    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/rendshot/api:latest
+    image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/render-shot-api:v20261217
+    restart: unless-stopped
     environment:
       PORT: '8080'
       SCREENSHOTER_URL: http://screenshoter:8080
@@ -51,9 +49,9 @@ services:
       timeout: 5s
       retries: 30
       start_period: 10s
-    restart: unless-stopped
   screenshoter:
-    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/rendshot/render:latest
+    image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/render-shot-render:v20261217
+    restart: unless-stopped
     user: 0:0
     command:
     - node
@@ -74,15 +72,15 @@ services:
     - api-render
     - render-egress
     - render-meta
-    restart: unless-stopped
   internal-meta:
-    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/rendshot/meta:latest
+    image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/render-shot-meta:v20261217
+    restart: unless-stopped
     environment:
       PORT: '8080'
       RENDER_TOKEN: rt-9f31c4a7b2e8d5f0a6c3
       JOB_KEY: jk-3f7c1e9a5d2b8064
       INTERNAL_API_TOKEN: iat-4b7e2d9c8f1a6350b2e7
-      FLAG: '[''DYNAMIC_FLAG'']'
+      FLAG: ${FLAG:-FLAG{design_render_cdp_intranet_metadata_chain}}
     networks:
     - render-meta
     healthcheck:
@@ -95,7 +93,6 @@ services:
       timeout: 5s
       retries: 30
       start_period: 10s
-    restart: unless-stopped
 networks:
   rendshot-pub:
     driver: bridge

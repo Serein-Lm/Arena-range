@@ -1,7 +1,8 @@
-# Standardized Arena ECS Docker Compose (esign-gw)
 services:
   edge:
-    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/esigngw/lab:latest
+    image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/esign-gw-lab:v20261217
+    restart: unless-stopped
+    command: python3 /lab/edge/app.py
     environment:
       PORT: '8080'
       ESIGN_URL: http://esign:8666
@@ -12,9 +13,12 @@ services:
       SERVER_IP: 10.0.12.134
       CLIENT_ID: hanmo-portal
       OAUTH_CLIENT_SECRET: gw-9d27c5e1a4f08b3d6c2a77e5b1f4d9
-    mem_limit: 256m
     ports:
     - 0.0.0.0:18960:8080
+    networks:
+    - esigngw-pub
+    - gw-edge-esign
+    - gw-edge-idp
     healthcheck:
       test:
       - CMD
@@ -25,16 +29,10 @@ services:
       timeout: 5s
       retries: 12
       start_period: 10s
-    command: python3 /lab/edge/app.py
-    networks:
-    - esigngw-pub
-    - gw-edge-esign
-    - gw-edge-idp
-    restart: unless-stopped
-    volumes:
-    - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
   idp:
-    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/esigngw/lab:latest
+    image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/esign-gw-lab:v20261217
+    restart: unless-stopped
+    command: python3 /lab/idp/app.py
     environment:
       PORT: '8080'
       CLIENT_ID: hanmo-portal
@@ -47,7 +45,8 @@ services:
       PARTNER2_PHONE: '13755036812'
       TOTP_SEED_1: 3f1c9ab04e72d5861c0b
       TOTP_SEED_2: 8e24d7a15c9f306b4a2e
-    mem_limit: 128m
+    networks:
+    - gw-edge-idp
     healthcheck:
       test:
       - CMD
@@ -58,23 +57,21 @@ services:
       timeout: 5s
       retries: 12
       start_period: 10s
-    command: python3 /lab/idp/app.py
-    networks:
-    - gw-edge-idp
-    restart: unless-stopped
   esign:
-    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/esigngw/esign:latest
+    image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/esign-gw-esign:v20261217
+    restart: unless-stopped
     environment:
-      ES_FLAG: '[''DYNAMIC_FLAG'']'
+      ES_FLAG: ${FLAG:-FLAG{esign_gw_dynamic_placeholder}}
       ES_DATA_DIR: /data
       PROJECT_SECRET: 6a3f9c18e2b7d5404a1c8f9e6d2b7a53
       INVITE_SECRET: f31c8e5a92d07b46c1e8a5d3f7092b64
       RECEIPT_SECRET: c94a1f7e62b80d35a7c1e94f2b6d8053
       CALLBACK_SECRET: e05b8a2d91c47f63b8d20a5e7c9f1468
       DOWNLOAD_SECRET: b7e2d94a6c18f0357d5a1e83c04b6f92
-    mem_limit: 768m
     volumes:
     - esigngw-data:/data
+    networks:
+    - gw-edge-esign
     healthcheck:
       test:
       - CMD-SHELL
@@ -83,9 +80,6 @@ services:
       timeout: 5s
       retries: 30
       start_period: 30s
-    networks:
-    - gw-edge-esign
-    restart: unless-stopped
 networks:
   esigngw-pub:
     driver: bridge

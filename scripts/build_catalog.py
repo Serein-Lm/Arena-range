@@ -338,6 +338,26 @@ def build_groups(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
             g["version_filter"] = version_filter
         groups.append(g)
 
+    # SRC ACK-ready independent delivery suite (cross-cutting single-src + multi-src with real ACR+ACK)
+    src_ack_items = [
+        e for e in entries
+        if e["suite"] in ("local/single-src", "local/multi-src")
+        and e["acr_ready"]
+        and e["ack_ready"]
+        and ("ack-ready" in (e.get("tags") or []) or "ACK就绪" in (e.get("tags") or []))
+    ]
+    if src_ack_items:
+        add_group(
+            "suite-src-ack",
+            "SRC · ACK 独立部署包",
+            f"已验证可直接部署至阿里云 ACK 的 SRC 靶场交付套件（独立 ACR 命名空间 src-ack-delivery + 独立 K8s Namespace + 无 NetworkPolicy，共 {len(src_ack_items)} 题）",
+            "challenges/local/{single-src,multi-src}",
+            "local_src_ack",
+            "#0D9488",
+            0,
+            src_ack_items,
+        )
+
     # Local suites (8)
     for suite in (
         "local/single-src",
