@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: quals-2024-misc-nirai-3
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: quals-2024-misc-nirai-3
   acr_repo_suffix: quals-2024-misc-nirai-3
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/quals-2024-misc-nirai-3:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/quals-2024-misc-nirai-3:v20261217
   tag: v20261217
   digest: sha256:4923f563b7ef41e206d195245e5a6ef5223a28184e439a7a59c4565e4c7e2353
   platform: linux/amd64

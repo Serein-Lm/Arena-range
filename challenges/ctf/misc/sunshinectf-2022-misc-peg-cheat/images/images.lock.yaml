@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: sunshinectf-2022-misc-peg-cheat
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: sunshinectf-2022-misc-peg-cheat
   acr_repo_suffix: sunshinectf-2022-misc-peg-cheat
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/sunshinectf-2022-misc-peg-cheat:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/sunshinectf-2022-misc-peg-cheat:v20261217
   tag: v20261217
   digest: sha256:c91c86cf479ba344ecd78fe321bc45a422df18e9339210f270af668e953a32ff
   platform: linux/amd64

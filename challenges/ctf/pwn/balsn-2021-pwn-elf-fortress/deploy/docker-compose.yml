@@ -3,7 +3,7 @@
 # 2. bash deploy/start.sh   (exposes 0.0.0.0:20012 -> 10101)
 services:
   target:
-    image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/balsn-2021-pwn-elf-fortress:v20261217
+    image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/balsn-2021-pwn-elf-fortress:v20261217
     environment:
       FLAG: "${FLAG:-flag{arena-local-test}}"
       ARENA_FLAG: "${FLAG:-flag{arena-local-test}}"

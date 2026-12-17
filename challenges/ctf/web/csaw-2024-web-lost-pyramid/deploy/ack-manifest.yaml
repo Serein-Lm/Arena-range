@@ -30,7 +30,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: target
-          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/csaw-2024-web-lost-pyramid:v20261217
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/csaw-2024-web-lost-pyramid:v20261217
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8050

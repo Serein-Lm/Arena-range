@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: athackctf-2025-reverse-sandboxer
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: athackctf-2025-reverse-sandboxer
   acr_repo_suffix: athackctf-2025-reverse-sandboxer
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/athackctf-2025-reverse-sandboxer:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/athackctf-2025-reverse-sandboxer:v20261217
   tag: v20261217
   digest: sha256:383495731b71160337d2851d69bdea3cefb55fc1187b595578bba3dd9e6d0cc8
   platform: linux/amd64

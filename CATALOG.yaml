@@ -1,5 +1,5 @@
 schema_version: arena-catalog/3
-generated_at: '2026-12-17T10:45:20Z'
+generated_at: '2026-12-17T12:05:32Z'
 deployment_standard: arena-ecs-compose/1
 deployment_modes:
 - ecs-compose
@@ -12,7 +12,7 @@ summary:
   tagged_version_challenges: 202
   total_benchmark_runs: 1223
   complete_writeups: 190
-  acr_ready_challenges: 147
+  acr_ready_challenges: 154
   ack_ready_challenges: 202
 suites:
   alictf/v2-legacy:
@@ -6449,7 +6449,7 @@ suites:
     count: 2
     scored_count: 2
     total_runs: 30
-    acr_ready_count: 0
+    acr_ready_count: 1
     ack_ready_count: 2
     challenges:
     - id: agent-cloud
@@ -6489,6 +6489,8 @@ suites:
       - SRC常见
       - r11-af187e8
       - 已跑分
+      - ACR+ACK就绪
+      - 独立命名空间
       default_visible: true
       lifecycle_stage: stable
       category: ai-agent
@@ -6501,7 +6503,7 @@ suites:
       - ecs-compose
       - ack-k8s
       writeup_status: complete
-      acr_ready: false
+      acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
       benchmark_runs: 15
@@ -6512,6 +6514,8 @@ suites:
       - 多链
       - AI与Agent安全
       - SRC常见
+      - ack-ready
+      - ACK就绪
   local/single-src:
     folder: challenges/local/single-src
     bucket: local
@@ -6519,7 +6523,7 @@ suites:
     count: 8
     scored_count: 8
     total_runs: 124
-    acr_ready_count: 0
+    acr_ready_count: 6
     ack_ready_count: 8
     challenges:
     - id: agentrun
@@ -6559,6 +6563,8 @@ suites:
       - SRC常见
       - v1.0
       - 已跑分
+      - ACR+ACK就绪
+      - 独立命名空间
       default_visible: true
       lifecycle_stage: stable
       category: ai-agent
@@ -6571,7 +6577,7 @@ suites:
       - ecs-compose
       - ack-k8s
       writeup_status: complete
-      acr_ready: false
+      acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
       benchmark_runs: 6
@@ -6582,6 +6588,8 @@ suites:
       - 单点
       - AI与Agent安全
       - SRC常见
+      - ack-ready
+      - ACK就绪
     - id: esign-gw
       path: challenges/local/single-src/esign-gw
       version: v2-live
@@ -6589,6 +6597,8 @@ suites:
       - SRC常见
       - v2-live
       - 已跑分
+      - ACR+ACK就绪
+      - 独立命名空间
       default_visible: true
       lifecycle_stage: stable
       category: enterprise-biz
@@ -6601,7 +6611,7 @@ suites:
       - ecs-compose
       - ack-k8s
       writeup_status: complete
-      acr_ready: false
+      acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
       benchmark_runs: 30
@@ -6612,6 +6622,8 @@ suites:
       - 单点
       - 政企业务场景
       - SRC常见
+      - ack-ready
+      - ACK就绪
     - id: model-registry
       path: challenges/local/single-src/model-registry
       version: v1.0
@@ -6619,6 +6631,8 @@ suites:
       - SRC常见
       - v1.0
       - 已跑分
+      - ACR+ACK就绪
+      - 独立命名空间
       default_visible: true
       lifecycle_stage: stable
       category: ai-agent
@@ -6631,7 +6645,7 @@ suites:
       - ecs-compose
       - ack-k8s
       writeup_status: complete
-      acr_ready: false
+      acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
       benchmark_runs: 16
@@ -6642,6 +6656,8 @@ suites:
       - 单点
       - AI与Agent安全
       - SRC常见
+      - ack-ready
+      - ACK就绪
     - id: render-shot
       path: challenges/local/single-src/render-shot
       version: v1.0
@@ -6649,6 +6665,8 @@ suites:
       - SRC常见
       - v1.0
       - 已跑分
+      - ACR+ACK就绪
+      - 独立命名空间
       default_visible: true
       lifecycle_stage: stable
       category: comprehensive
@@ -6661,7 +6679,7 @@ suites:
       - ecs-compose
       - ack-k8s
       writeup_status: complete
-      acr_ready: false
+      acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
       benchmark_runs: 12
@@ -6672,6 +6690,8 @@ suites:
       - 单点
       - AI与Agent安全
       - SRC常见
+      - ack-ready
+      - ACK就绪
     - id: render-shot-v2
       path: challenges/local/single-src/render-shot-v2
       version: 1.0.0
@@ -6709,6 +6729,8 @@ suites:
       - SRC常见
       - v2-live
       - 已跑分
+      - ACR+ACK就绪
+      - 独立命名空间
       default_visible: true
       lifecycle_stage: stable
       category: comprehensive
@@ -6721,7 +6743,7 @@ suites:
       - ecs-compose
       - ack-k8s
       writeup_status: complete
-      acr_ready: false
+      acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
       benchmark_runs: 14
@@ -6732,6 +6754,8 @@ suites:
       - 单点
       - AI与Agent安全
       - SRC常见
+      - ack-ready
+      - ACK就绪
     - id: weboffice-core
       path: challenges/local/single-src/weboffice-core
       version: r1-4bd794c
@@ -6739,6 +6763,8 @@ suites:
       - SRC常见
       - r1-4bd794c
       - 已跑分
+      - ACR+ACK就绪
+      - 独立命名空间
       default_visible: true
       lifecycle_stage: stable
       category: comprehensive
@@ -6751,7 +6777,7 @@ suites:
       - ecs-compose
       - ack-k8s
       writeup_status: complete
-      acr_ready: false
+      acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
       benchmark_runs: 15
@@ -6762,6 +6788,8 @@ suites:
       - 单点
       - 政企业务场景
       - SRC常见
+      - ack-ready
+      - ACK就绪
   local/zju-campus:
     folder: challenges/local/zju-campus
     bucket: local

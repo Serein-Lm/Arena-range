@@ -122,5 +122,5 @@ images:
   lock_file: images/images.lock.yaml
 acr:
   images:
-  - alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/bostonkeypartyctf-2014-pwn-zen-garden:v20261217
+  - alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/bostonkeypartyctf-2014-pwn-zen-garden:v20261217
   immutable_digest_required: true

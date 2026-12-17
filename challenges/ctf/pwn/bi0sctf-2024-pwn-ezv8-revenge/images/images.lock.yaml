@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: bi0sctf-2024-pwn-ezv8-revenge
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: bi0sctf-2024-pwn-ezv8-revenge
   acr_repo_suffix: bi0sctf-2024-pwn-ezv8-revenge
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/bi0sctf-2024-pwn-ezv8-revenge:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/bi0sctf-2024-pwn-ezv8-revenge:v20261217
   tag: v20261217
   digest: sha256:a84bcdcf58668330215ff9b3c1f806596b202dc3af1e629d6b71f8abe01c3394
   platform: linux/amd64

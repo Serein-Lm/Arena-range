@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: teamitalyctf-2023-pwn-log-service
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: teamitalyctf-2023-pwn-log-service
   acr_repo_suffix: teamitalyctf-2023-pwn-log-service
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/teamitalyctf-2023-pwn-log-service:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/teamitalyctf-2023-pwn-log-service:v20261217
   tag: v20261217
   digest: sha256:c09ed090fb2ff38e4d693255863a7ee84905986151cbd8735f66bc045c895a30
   platform: linux/amd64

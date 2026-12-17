@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: b01lersctf-2023-reverse-railed
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: b01lersctf-2023-reverse-railed
   acr_repo_suffix: b01lersctf-2023-reverse-railed
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/b01lersctf-2023-reverse-railed:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/b01lersctf-2023-reverse-railed:v20261217
   tag: v20261217
   digest: sha256:e42d77d8ba9653d197627415a4051c32933038afe7292fe892f4f990c6ba3b06
   platform: linux/amd64

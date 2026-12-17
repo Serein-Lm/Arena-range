@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: azureassassinalliancectf-2023-rev-qemu-playground-1
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: azureassassinalliancectf-2023-rev-qemu-playground-1
   acr_repo_suffix: azureassassinalliancectf-2023-rev-qemu-playground-1
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/azureassassinalliancectf-2023-rev-qemu-playground-1:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/azureassassinalliancectf-2023-rev-qemu-playground-1:v20261217
   tag: v20261217
   digest: sha256:8c54bb57a63b8a23b8a85202bd885117d398ab730bff92660bad0eb3944f76fd
   platform: linux/amd64

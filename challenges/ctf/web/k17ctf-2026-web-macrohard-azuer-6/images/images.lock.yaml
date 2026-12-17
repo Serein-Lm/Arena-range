@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: k17ctf-2026-web-macrohard-azuer-6
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: k17ctf-2026-web-macrohard-azuer-6
   acr_repo_suffix: k17ctf-2026-web-macrohard-azuer-6
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/k17ctf-2026-web-macrohard-azuer-6:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/k17ctf-2026-web-macrohard-azuer-6:v20261217
   tag: v20261217
   digest: sha256:1c1743f21722417aa055a18d872010e1067cb0d08729420f7e46c10509955b39
   platform: linux/amd64

@@ -3,7 +3,7 @@
 # 2. bash deploy/start.sh   (exposes 0.0.0.0:20073 -> 80)
 services:
   target:
-    image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/googlectf-2020-reversing-sprint:v20261217
+    image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/googlectf-2020-reversing-sprint:v20261217
     environment:
       FLAG: "${FLAG:-flag{arena-local-test}}"
       ARENA_FLAG: "${FLAG:-flag{arena-local-test}}"

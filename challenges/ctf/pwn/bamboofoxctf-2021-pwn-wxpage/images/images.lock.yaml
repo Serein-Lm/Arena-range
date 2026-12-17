@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: bamboofoxctf-2021-pwn-wxpage
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: bamboofoxctf-2021-pwn-wxpage
   acr_repo_suffix: bamboofoxctf-2021-pwn-wxpage
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/bamboofoxctf-2021-pwn-wxpage:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/bamboofoxctf-2021-pwn-wxpage:v20261217
   tag: v20261217
   digest: sha256:b71a57f4c96bbd971434e3a28ba60bf77fc76a42d554e3f28ed1951c5584ce7a
   platform: linux/amd64

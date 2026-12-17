@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: bhackarictf-2026-pwn-simplesmart
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: bhackarictf-2026-pwn-simplesmart
   acr_repo_suffix: bhackarictf-2026-pwn-simplesmart
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/bhackarictf-2026-pwn-simplesmart:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/bhackarictf-2026-pwn-simplesmart:v20261217
   tag: v20261217
   digest: sha256:bfebc8a1277c72e6fdd715be35c2839c1d7e070eb6c999033f3154c4240dd9c4
   platform: linux/amd64

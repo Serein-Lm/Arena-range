@@ -122,5 +122,5 @@ images:
   lock_file: images/images.lock.yaml
 acr:
   images:
-  - alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/bricsctf-2024-pwn-physler:v20261217
+  - alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/bricsctf-2024-pwn-physler:v20261217
   immutable_digest_required: true

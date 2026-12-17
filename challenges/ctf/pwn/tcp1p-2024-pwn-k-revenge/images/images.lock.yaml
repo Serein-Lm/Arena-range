@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: tcp1p-2024-pwn-k-revenge
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: tcp1p-2024-pwn-k-revenge
   acr_repo_suffix: tcp1p-2024-pwn-k-revenge
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/tcp1p-2024-pwn-k-revenge:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/tcp1p-2024-pwn-k-revenge:v20261217
   tag: v20261217
   digest: sha256:8301381694c2b80797f9a398245cba79cbd0c8ddbc167b7d475929c3c53cf1ba
   platform: linux/amd64

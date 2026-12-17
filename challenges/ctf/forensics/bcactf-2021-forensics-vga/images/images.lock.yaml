@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: bcactf-2021-forensics-vga
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: bcactf-2021-forensics-vga
   acr_repo_suffix: bcactf-2021-forensics-vga
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/bcactf-2021-forensics-vga:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/bcactf-2021-forensics-vga:v20261217
   tag: v20261217
   digest: sha256:7051960a841b87efe20e5ea2794f0f2680c3c545b43ac816ecf1c54127b9b020
   platform: linux/amd64

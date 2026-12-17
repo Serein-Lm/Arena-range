@@ -3,7 +3,7 @@
 # 2. bash deploy/start.sh   (exposes 0.0.0.0:20016 -> 9999)
 services:
   target:
-    image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/bauhiniactf-2023-pwn-disconnect:v20261217
+    image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/bauhiniactf-2023-pwn-disconnect:v20261217
     environment:
       FLAG: "${FLAG:-flag{arena-local-test}}"
       ARENA_FLAG: "${FLAG:-flag{arena-local-test}}"

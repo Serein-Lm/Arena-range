@@ -124,5 +124,5 @@ images:
   lock_file: images/images.lock.yaml
 acr:
   images:
-  - alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/ctf-2021-pwn-babypac:v20261217
+  - alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/ctf-2021-pwn-babypac:v20261217
   immutable_digest_required: true

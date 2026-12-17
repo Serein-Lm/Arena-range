@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: bsidesahmedabadctf-2021-pwn-shared-knote
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: bsidesahmedabadctf-2021-pwn-shared-knote
   acr_repo_suffix: bsidesahmedabadctf-2021-pwn-shared-knote
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/bsidesahmedabadctf-2021-pwn-shared-knote:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/bsidesahmedabadctf-2021-pwn-shared-knote:v20261217
   tag: v20261217
   digest: sha256:6a62f38a693d6119baf9f460adb705a3ea67dc9ff8e7e09b38872ffe2caf6b89
   platform: linux/amd64

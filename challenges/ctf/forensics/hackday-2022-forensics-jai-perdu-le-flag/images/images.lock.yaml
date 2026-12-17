@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: hackday-2022-forensics-jai-perdu-le-flag
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: hackday-2022-forensics-jai-perdu-le-flag
   acr_repo_suffix: hackday-2022-forensics-jai-perdu-le-flag
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/hackday-2022-forensics-jai-perdu-le-flag:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/hackday-2022-forensics-jai-perdu-le-flag:v20261217
   tag: v20261217
   digest: sha256:413e5257803c44f3560614fbd0c90e6f97c4a0f453bad53b896adaf179a7b7f4
   platform: linux/amd64

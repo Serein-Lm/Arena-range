@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: dalctf-2026-web-67
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: dalctf-2026-web-67
   acr_repo_suffix: dalctf-2026-web-67
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/dalctf-2026-web-67:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/dalctf-2026-web-67:v20261217
   tag: v20261217
   digest: sha256:3e549ff134235f67b52f7ebbf65e5774933d18d10c58afcd5fbdb3240528173d
   platform: linux/amd64

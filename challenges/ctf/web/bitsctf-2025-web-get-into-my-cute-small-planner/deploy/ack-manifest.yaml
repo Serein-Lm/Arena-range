@@ -30,7 +30,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: target
-          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/bitsctf-2025-web-get-into-my-cute-small-planner:v20261217
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/bitsctf-2025-web-get-into-my-cute-small-planner:v20261217
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3000

@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: ctfs-2022-pwn-bsidesmumbai-warmup
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: ctfs-2022-pwn-bsidesmumbai-warmup
   acr_repo_suffix: ctfs-2022-pwn-bsidesmumbai-warmup
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/ctfs-2022-pwn-bsidesmumbai-warmup:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/ctfs-2022-pwn-bsidesmumbai-warmup:v20261217
   tag: v20261217
   digest: sha256:b88fd6bdac5894f2a82119794bb78e14f82f996b3fc8df2fc510005de101ade8
   platform: linux/amd64

@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: cybhackctf-2024-web-kibxak-proxy
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: cybhackctf-2024-web-kibxak-proxy
   acr_repo_suffix: cybhackctf-2024-web-kibxak-proxy
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/cybhackctf-2024-web-kibxak-proxy:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/cybhackctf-2024-web-kibxak-proxy:v20261217
   tag: v20261217
   digest: sha256:6c21567feba51ad202ed69fe914b7a4cfc5f9374e19faf0c0768037e20299825
   platform: linux/amd64

@@ -30,7 +30,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: target
-          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/hkcert-2023-reverse-loot-and-scoot:v20261217
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/hkcert-2023-reverse-loot-and-scoot:v20261217
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 80

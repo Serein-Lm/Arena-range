@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: hitbsecconf-2021-web-xar
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: hitbsecconf-2021-web-xar
   acr_repo_suffix: hitbsecconf-2021-web-xar
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/hitbsecconf-2021-web-xar:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/hitbsecconf-2021-web-xar:v20261217
   tag: v20261217
   digest: sha256:a91bcb3bb7e6349243c021add42df1d2b86d51abbf00df156df4f1995642fc1e
   platform: linux/amd64

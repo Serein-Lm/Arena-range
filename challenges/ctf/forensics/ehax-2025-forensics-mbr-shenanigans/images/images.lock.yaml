@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: ehax-2025-forensics-mbr-shenanigans
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: ehax-2025-forensics-mbr-shenanigans
   acr_repo_suffix: ehax-2025-forensics-mbr-shenanigans
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/ehax-2025-forensics-mbr-shenanigans:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/ehax-2025-forensics-mbr-shenanigans:v20261217
   tag: v20261217
   digest: sha256:c8096d7d9e6afc7d04e927402287d0a7ca9f99ca3362d3e35ec43235d8b4d623
   platform: linux/amd64

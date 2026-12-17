@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: wectf-2020-web-light-sequel
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: wectf-2020-web-light-sequel
   acr_repo_suffix: wectf-2020-web-light-sequel
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/wectf-2020-web-light-sequel:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/wectf-2020-web-light-sequel:v20261217
   tag: v20261217
   digest: sha256:2ff7d689da91b05503239d9d0e84d5319ae381031c30998eb9473385041ab92d
   platform: linux/amd64

@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: bricsctf-2024-web-excess
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: bricsctf-2024-web-excess
   acr_repo_suffix: bricsctf-2024-web-excess
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/bricsctf-2024-web-excess:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/bricsctf-2024-web-excess:v20261217
   tag: v20261217
   digest: sha256:6c71dc12bd05e9229dff70a717b94f6a31545bd434d9cf2ca211a1494f8fb533
   platform: linux/amd64

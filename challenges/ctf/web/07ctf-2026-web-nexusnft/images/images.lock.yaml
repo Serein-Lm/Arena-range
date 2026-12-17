@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: 07ctf-2026-web-nexusnft
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: 07ctf-2026-web-nexusnft
   acr_repo_suffix: 07ctf-2026-web-nexusnft
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/07ctf-2026-web-nexusnft:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/07ctf-2026-web-nexusnft:v20261217
   tag: v20261217
   digest: sha256:18cb38dcccf877ef481f77a01052c67735ae01a7d4f1debc374873af07aa79a5
   platform: linux/amd64

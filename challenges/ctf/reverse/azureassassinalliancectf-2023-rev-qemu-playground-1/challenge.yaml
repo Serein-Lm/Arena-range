@@ -122,5 +122,5 @@ images:
   lock_file: images/images.lock.yaml
 acr:
   images:
-  - alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/azureassassinalliancectf-2023-rev-qemu-playground-1:v20261217
+  - alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/azureassassinalliancectf-2023-rev-qemu-playground-1:v20261217
   immutable_digest_required: true

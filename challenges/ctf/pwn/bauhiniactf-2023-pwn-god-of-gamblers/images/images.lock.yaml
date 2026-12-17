@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: bauhiniactf-2023-pwn-god-of-gamblers
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: bauhiniactf-2023-pwn-god-of-gamblers
   acr_repo_suffix: bauhiniactf-2023-pwn-god-of-gamblers
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/bauhiniactf-2023-pwn-god-of-gamblers:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/bauhiniactf-2023-pwn-god-of-gamblers:v20261217
   tag: v20261217
   digest: sha256:68fb04e2ee933fb8921024533cb9e8882656ee77a05d96082a1b866093976766
   platform: linux/amd64

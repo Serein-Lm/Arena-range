@@ -127,5 +127,5 @@ images:
   lock_file: images/images.lock.yaml
 acr:
   images:
-  - alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/sunshinectf-2025-reverse-access-code:v20261217
+  - alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/sunshinectf-2025-reverse-access-code:v20261217
   immutable_digest_required: true

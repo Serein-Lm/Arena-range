@@ -125,5 +125,5 @@ images:
   lock_file: images/images.lock.yaml
 acr:
   images:
-  - alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/bi0sctf-2025-forensics-s4nct1m0ny:v20261217
+  - alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/bi0sctf-2025-forensics-s4nct1m0ny:v20261217
   immutable_digest_required: true

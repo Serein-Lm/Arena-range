@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: bluehensctf-2026-web-screengrab
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: bluehensctf-2026-web-screengrab
   acr_repo_suffix: bluehensctf-2026-web-screengrab
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/bluehensctf-2026-web-screengrab:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/bluehensctf-2026-web-screengrab:v20261217
   tag: v20261217
   digest: sha256:83a9a04ae1beb0a75da0f4f7d795986aee315e7d39bdf8ce46397fb065cead03
   platform: linux/amd64

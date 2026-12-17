@@ -1,7 +1,25 @@
 schema_version: arena-range-groups/2
-generated_at: '2026-12-17T10:45:20Z'
+generated_at: '2026-12-17T12:05:32Z'
 taxonomy_source: folder-hierarchy
 groups:
+- id: suite-src-ack
+  name: SRC · ACK 独立部署包
+  description: 已验证可直接部署至阿里云 ACK 的 SRC 靶场交付套件（独立 ACR 命名空间 src-ack-delivery + 独立 K8s
+    Namespace + 无 NetworkPolicy，共 7 题）
+  folder: challenges/local/{single-src,multi-src}
+  group_category: local_src_ack
+  color: '#0D9488'
+  sort_order: 0
+  total_challenges: 7
+  scored_challenges: 7
+  challenge_ids:
+  - aigc-render
+  - esign-gw
+  - model-agent
+  - model-registry
+  - render-shot
+  - skill-market
+  - weboffice-core
 - id: suite-single-src
   name: 单链 · SRC 层面
   description: 本地单链路 SRC 常见业务漏洞靶场（challenges/local/single-src）

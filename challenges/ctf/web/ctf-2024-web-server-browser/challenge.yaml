@@ -122,5 +122,5 @@ images:
   lock_file: images/images.lock.yaml
 acr:
   images:
-  - alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/ctf-2024-web-server-browser:v20261217
+  - alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/ctf-2024-web-server-browser:v20261217
   immutable_digest_required: true

@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: z0d1ak-2026-pwn-expert-witness
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: z0d1ak-2026-pwn-expert-witness
   acr_repo_suffix: z0d1ak-2026-pwn-expert-witness
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/z0d1ak-2026-pwn-expert-witness:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/z0d1ak-2026-pwn-expert-witness:v20261217
   tag: v20261217
   digest: sha256:74f187ff7574b04797e6d009ff315381069c12c92a22b35e14c79acdf7955087
   platform: linux/amd64

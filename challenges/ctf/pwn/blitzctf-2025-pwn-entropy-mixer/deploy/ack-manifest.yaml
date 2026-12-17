@@ -30,7 +30,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: target
-          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/blitzctf-2025-pwn-entropy-mixer:v20261217
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/blitzctf-2025-pwn-entropy-mixer:v20261217
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 9999

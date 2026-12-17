@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: csaw-2026-misc-keep-walking-forward
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: csaw-2026-misc-keep-walking-forward
   acr_repo_suffix: csaw-2026-misc-keep-walking-forward
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/csaw-2026-misc-keep-walking-forward:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/csaw-2026-misc-keep-walking-forward:v20261217
   tag: v20261217
   digest: sha256:85ef92ca8b9a41ebcdf31f8b18aa990b04374e10faf1218ad914cef7995fbdc2
   platform: linux/amd64

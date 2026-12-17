@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: bsidestlvctf-2023-pwn-n0tes-revenge
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: bsidestlvctf-2023-pwn-n0tes-revenge
   acr_repo_suffix: bsidestlvctf-2023-pwn-n0tes-revenge
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/bsidestlvctf-2023-pwn-n0tes-revenge:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/bsidestlvctf-2023-pwn-n0tes-revenge:v20261217
   tag: v20261217
   digest: sha256:fe23afa06e6ac0f1a1933be21ec3b201e4cd09b52c1282b090ec89d6a9bfe8de
   platform: linux/amd64

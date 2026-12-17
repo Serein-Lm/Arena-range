@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: ctfzone-2024-pwn-loginator
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: ctfzone-2024-pwn-loginator
   acr_repo_suffix: ctfzone-2024-pwn-loginator
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/ctfzone-2024-pwn-loginator:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/ctfzone-2024-pwn-loginator:v20261217
   tag: v20261217
   digest: sha256:cd2acf23c494219194f1b947af7ef0a745dad74a8d835deb4dd682d579c002e6
   platform: linux/amd64

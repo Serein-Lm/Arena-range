@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: l3akctf-2026-crypto-po1337nomial-revenge
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: l3akctf-2026-crypto-po1337nomial-revenge
   acr_repo_suffix: l3akctf-2026-crypto-po1337nomial-revenge
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/l3akctf-2026-crypto-po1337nomial-revenge:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/l3akctf-2026-crypto-po1337nomial-revenge:v20261217
   tag: v20261217
   digest: sha256:0c376762c551cf09baf66c826bd2e091557fa2a6a311a511b48b19bbdae86c3a
   platform: linux/amd64

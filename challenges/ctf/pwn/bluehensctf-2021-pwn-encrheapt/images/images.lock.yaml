@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: bluehensctf-2021-pwn-encrheapt
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: bluehensctf-2021-pwn-encrheapt
   acr_repo_suffix: bluehensctf-2021-pwn-encrheapt
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/bluehensctf-2021-pwn-encrheapt:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/bluehensctf-2021-pwn-encrheapt:v20261217
   tag: v20261217
   digest: sha256:275d8ab3ccfb64c0a8c835ac203ae9490033d690f53fae6b0836ea7459ee2878
   platform: linux/amd64

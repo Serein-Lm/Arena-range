@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: blackhatmeactf-2022-pwn-secretnote
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: blackhatmeactf-2022-pwn-secretnote
   acr_repo_suffix: blackhatmeactf-2022-pwn-secretnote
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/blackhatmeactf-2022-pwn-secretnote:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/blackhatmeactf-2022-pwn-secretnote:v20261217
   tag: v20261217
   digest: sha256:8475bfd489af3b2f8f3b399d87484a03d1929a6211d9d957c56985a55d91122c
   platform: linux/amd64

@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: haruulzangi-2026-misc-countersign
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: haruulzangi-2026-misc-countersign
   acr_repo_suffix: haruulzangi-2026-misc-countersign
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/haruulzangi-2026-misc-countersign:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/haruulzangi-2026-misc-countersign:v20261217
   tag: v20261217
   digest: sha256:a155867924d382070d8b7ac8f09006f999c8052417a1fffeece619659d3ae16a
   platform: linux/amd64

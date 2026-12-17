@@ -124,5 +124,5 @@ images:
   lock_file: images/images.lock.yaml
 acr:
   images:
-  - alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/c3ctf-2016-crypto-ichnixwisse-250:v20261217
+  - alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/c3ctf-2016-crypto-ichnixwisse-250:v20261217
   immutable_digest_required: true

@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: nns-2026-reverse-small-guy
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: nns-2026-reverse-small-guy
   acr_repo_suffix: nns-2026-reverse-small-guy
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/nns-2026-reverse-small-guy:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/nns-2026-reverse-small-guy:v20261217
   tag: v20261217
   digest: sha256:34d22cb0658d8e025827bc0463761013a27a931c1244f5887a22dd69059986ce
   platform: linux/amd64

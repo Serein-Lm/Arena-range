@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: bkiscctf-2026-crypto-saas
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: bkiscctf-2026-crypto-saas
   acr_repo_suffix: bkiscctf-2026-crypto-saas
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/bkiscctf-2026-crypto-saas:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/bkiscctf-2026-crypto-saas:v20261217
   tag: v20261217
   digest: sha256:77e9a1f69065a344f2d539fdd57075e95edf43e0800552f71c85d2c3f177a19c
   platform: linux/amd64

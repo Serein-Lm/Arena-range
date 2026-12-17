@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: uiuctf-2026-web-explore-the-cave
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: uiuctf-2026-web-explore-the-cave
   acr_repo_suffix: uiuctf-2026-web-explore-the-cave
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/uiuctf-2026-web-explore-the-cave:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/uiuctf-2026-web-explore-the-cave:v20261217
   tag: v20261217
   digest: sha256:93c139fb9e6fcd1b4d4df14826a7b56da22ba6371ba100a5117499a82cceaa53
   platform: linux/amd64

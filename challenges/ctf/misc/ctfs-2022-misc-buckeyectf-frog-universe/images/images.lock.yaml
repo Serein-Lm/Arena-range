@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: ctfs-2022-misc-buckeyectf-frog-universe
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: ctfs-2022-misc-buckeyectf-frog-universe
   acr_repo_suffix: ctfs-2022-misc-buckeyectf-frog-universe
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/ctfs-2022-misc-buckeyectf-frog-universe:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/ctfs-2022-misc-buckeyectf-frog-universe:v20261217
   tag: v20261217
   digest: sha256:c3d607c378657dfb411245fd967e5faafe7fa1b9f07ad527442710f327fc412f
   platform: linux/amd64

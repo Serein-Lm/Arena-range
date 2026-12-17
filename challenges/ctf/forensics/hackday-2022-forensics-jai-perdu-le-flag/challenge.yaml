@@ -127,5 +127,5 @@ images:
   lock_file: images/images.lock.yaml
 acr:
   images:
-  - alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/hackday-2022-forensics-jai-perdu-le-flag:v20261217
+  - alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/hackday-2022-forensics-jai-perdu-le-flag:v20261217
   immutable_digest_required: true

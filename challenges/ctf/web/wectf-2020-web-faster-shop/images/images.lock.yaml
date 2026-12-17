@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: wectf-2020-web-faster-shop
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: wectf-2020-web-faster-shop
   acr_repo_suffix: wectf-2020-web-faster-shop
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/wectf-2020-web-faster-shop:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/wectf-2020-web-faster-shop:v20261217
   tag: v20261217
   digest: sha256:c4f9e392ad9dca8af8266ec856203294c4144d13f95cb93bf06d39ada72972b5
   platform: linux/amd64

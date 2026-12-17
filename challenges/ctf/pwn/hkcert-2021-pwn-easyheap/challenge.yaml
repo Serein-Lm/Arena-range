@@ -134,5 +134,5 @@ images:
   lock_file: images/images.lock.yaml
 acr:
   images:
-  - alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/hkcert-2021-pwn-easyheap:v20261217
+  - alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/hkcert-2021-pwn-easyheap:v20261217
   immutable_digest_required: true

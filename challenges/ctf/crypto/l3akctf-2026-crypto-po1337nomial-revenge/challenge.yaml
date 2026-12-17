@@ -127,5 +127,5 @@ images:
   lock_file: images/images.lock.yaml
 acr:
   images:
-  - alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/l3akctf-2026-crypto-po1337nomial-revenge:v20261217
+  - alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/l3akctf-2026-crypto-po1337nomial-revenge:v20261217
   immutable_digest_required: true

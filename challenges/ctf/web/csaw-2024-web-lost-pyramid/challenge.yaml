@@ -123,5 +123,5 @@ images:
   lock_file: images/images.lock.yaml
 acr:
   images:
-  - alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/csaw-2024-web-lost-pyramid:v20261217
+  - alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/csaw-2024-web-lost-pyramid:v20261217
   immutable_digest_required: true

@@ -30,7 +30,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: target
-          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/07ctf-2026-misc-sloppow-knight-low:v20261217
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/07ctf-2026-misc-sloppow-knight-low:v20261217
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080

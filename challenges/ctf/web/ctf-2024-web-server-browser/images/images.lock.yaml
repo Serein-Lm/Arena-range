@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: ctf-2024-web-server-browser
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: ctf-2024-web-server-browser
   acr_repo_suffix: ctf-2024-web-server-browser
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/ctf-2024-web-server-browser:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/ctf-2024-web-server-browser:v20261217
   tag: v20261217
   digest: sha256:675de9eec726d5831c26def610f8aaf53ed5df839b8f7b88bc7b926469e2b98e
   platform: linux/amd64

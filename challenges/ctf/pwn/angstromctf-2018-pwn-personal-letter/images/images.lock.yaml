@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: angstromctf-2018-pwn-personal-letter
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: angstromctf-2018-pwn-personal-letter
   acr_repo_suffix: angstromctf-2018-pwn-personal-letter
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/angstromctf-2018-pwn-personal-letter:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/angstromctf-2018-pwn-personal-letter:v20261217
   tag: v20261217
   digest: sha256:51a17faab0c594c8cbdaa8b3d9a19edcffeb0d8f168ad53759a25a10b02287ea
   platform: linux/amd64

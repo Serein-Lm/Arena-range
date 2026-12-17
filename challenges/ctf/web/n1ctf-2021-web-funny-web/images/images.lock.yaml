@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: n1ctf-2021-web-funny-web
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: n1ctf-2021-web-funny-web
   acr_repo_suffix: n1ctf-2021-web-funny-web
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/n1ctf-2021-web-funny-web:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/n1ctf-2021-web-funny-web:v20261217
   tag: v20261217
   digest: sha256:af557ecda42f5bb5d6ee76dba0c34dfd32ef7c9f97b96478d9cfd9a59db1be4a
   platform: linux/amd64

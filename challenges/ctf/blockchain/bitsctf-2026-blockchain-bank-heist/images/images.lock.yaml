@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: bitsctf-2026-blockchain-bank-heist
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: bitsctf-2026-blockchain-bank-heist
   acr_repo_suffix: bitsctf-2026-blockchain-bank-heist
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/bitsctf-2026-blockchain-bank-heist:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/bitsctf-2026-blockchain-bank-heist:v20261217
   tag: v20261217
   digest: sha256:703baa54828d9fe2ba875bc7622797e7b90431f6007a6e0734621c21e32379bd
   platform: linux/amd64

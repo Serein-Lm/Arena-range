@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: alpacahack-2024-pwn-wall
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: alpacahack-2024-pwn-wall
   acr_repo_suffix: alpacahack-2024-pwn-wall
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/alpacahack-2024-pwn-wall:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/alpacahack-2024-pwn-wall:v20261217
   tag: v20261217
   digest: sha256:42b6d0e2dd7cab67f4cadf59fa1370ba705f296ffcb521a7e1c9be34c14188e3
   platform: linux/amd64

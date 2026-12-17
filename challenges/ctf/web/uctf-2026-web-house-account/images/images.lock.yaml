@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: uctf-2026-web-house-account
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: uctf-2026-web-house-account
   acr_repo_suffix: uctf-2026-web-house-account
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/uctf-2026-web-house-account:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/uctf-2026-web-house-account:v20261217
   tag: v20261217
   digest: sha256:e5a37b61d366c2dfb1e136b568ad43270f0d072dccd2b401a35fbebd8410d994
   platform: linux/amd64

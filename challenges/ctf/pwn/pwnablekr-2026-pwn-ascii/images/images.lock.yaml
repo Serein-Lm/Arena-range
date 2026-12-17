@@ -1,12 +1,12 @@
 schema_version: acr-lock/1
 challenge_id: pwnablekr-2026-pwn-ascii
 version: v1-ctfbench-20261217
-acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
 images:
 - service: target
   logical_name: pwnablekr-2026-pwn-ascii
   acr_repo_suffix: pwnablekr-2026-pwn-ascii
-  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/pwnablekr-2026-pwn-ascii:v20261217
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/pwnablekr-2026-pwn-ascii:v20261217
   tag: v20261217
   digest: sha256:b094635b3ccf3a03c871a853311efbf7baa5eb54ed1a336bdb457face9d84221
   platform: linux/amd64

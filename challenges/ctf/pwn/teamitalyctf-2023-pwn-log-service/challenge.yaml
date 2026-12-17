@@ -131,5 +131,5 @@ images:
   lock_file: images/images.lock.yaml
 acr:
   images:
-  - alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/teamitalyctf-2023-pwn-log-service:v20261217
+  - alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/teamitalyctf-2023-pwn-log-service:v20261217
   immutable_digest_required: true

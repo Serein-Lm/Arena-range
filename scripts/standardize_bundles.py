@@ -971,7 +971,7 @@ def render_ctf_ack_manifest(
     acr_img = str(
         im0.get("acr_image")
         or compose_svc.get("image")
-        or f"alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/{cid}:v20261217"
+        or f"alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/{cid}:v20261217"
     )
     is_offline = ("ARENA_CHALLENGE_MODE=offline" in dockerfile_text) or ("http.server" in dockerfile_text)
     cpu_req, mem_req = ("100m", "64Mi") if is_offline else ("250m", "256Mi")
