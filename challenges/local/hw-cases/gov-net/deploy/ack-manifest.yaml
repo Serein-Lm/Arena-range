@@ -44,11 +44,8 @@ spec:
         - name: acr-secret
       containers:
         - name: fw-inet
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: gov-net-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -59,6 +56,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "356Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -104,11 +106,8 @@ spec:
         - name: acr-secret
       containers:
         - name: sw-core
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: gov-net-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -119,6 +118,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "356Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -164,11 +168,8 @@ spec:
         - name: acr-secret
       containers:
         - name: fw-biz
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: gov-net-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -179,6 +180,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "356Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -224,11 +230,8 @@ spec:
         - name: acr-secret
       containers:
         - name: fw-cloud
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: gov-net-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -239,6 +242,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "356Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -284,11 +292,8 @@ spec:
         - name: acr-secret
       containers:
         - name: gap-xchg
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: gov-net-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -299,6 +304,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "356Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -344,11 +354,8 @@ spec:
         - name: acr-secret
       containers:
         - name: gap-vert
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: gov-net-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -359,6 +366,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "356Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -404,11 +416,29 @@ spec:
         - name: acr-secret
       containers:
         - name: gw-entry
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nginx:1.27-alpine
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: gov-net-flags
+          env:
+            - name: FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: gov-net-flags
+                  key: FLAG
+            - name: ARENA_FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: gov-net-flags
+                  key: ARENA_FLAG
+            - name: ARENA_FLAG_FLAG_STAGE_1
+              valueFrom:
+                secretKeyRef:
+                  name: gov-net-flags
+                  key: ARENA_FLAG_FLAG_STAGE_1
+            - name: ARENA_FLAG_STAGE_1
+              valueFrom:
+                secretKeyRef:
+                  name: gov-net-flags
+                  key: ARENA_FLAG_STAGE_1
           ports:
             - containerPort: 80
               protocol: TCP
@@ -423,6 +453,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "356Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -477,11 +512,8 @@ spec:
         - name: acr-secret
       containers:
         - name: govportal
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: gov-net-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -492,6 +524,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "356Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -537,11 +574,8 @@ spec:
         - name: acr-secret
       containers:
         - name: swap-fwd
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: gov-net-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -552,6 +586,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "356Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -597,11 +636,8 @@ spec:
         - name: acr-secret
       containers:
         - name: approval
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: gov-net-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -612,6 +648,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "356Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -657,11 +698,8 @@ spec:
         - name: acr-secret
       containers:
         - name: license
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: gov-net-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -672,6 +710,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "356Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -717,11 +760,8 @@ spec:
         - name: acr-secret
       containers:
         - name: bizdb
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: gov-net-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -732,6 +772,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "356Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -777,11 +822,8 @@ spec:
         - name: acr-secret
       containers:
         - name: oa
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: gov-net-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -792,6 +834,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "356Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -837,11 +884,8 @@ spec:
         - name: acr-secret
       containers:
         - name: office-term
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: gov-net-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -852,6 +896,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "356Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -897,11 +946,8 @@ spec:
         - name: acr-secret
       containers:
         - name: cloudapp
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: gov-net-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -912,6 +958,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "356Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -957,11 +1008,8 @@ spec:
         - name: acr-secret
       containers:
         - name: popdb
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: gov-net-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -972,6 +1020,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "356Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1017,11 +1070,8 @@ spec:
         - name: acr-secret
       containers:
         - name: corpdb
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: gov-net-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1032,6 +1082,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "356Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1077,11 +1132,8 @@ spec:
         - name: acr-secret
       containers:
         - name: industrynet
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: gov-net-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1092,6 +1144,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "356Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1137,11 +1194,8 @@ spec:
         - name: acr-secret
       containers:
         - name: video-svc
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: gov-net-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1152,6 +1206,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "356Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1197,11 +1256,8 @@ spec:
         - name: acr-secret
       containers:
         - name: bastion
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: gov-net-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1212,6 +1268,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "356Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1257,11 +1318,8 @@ spec:
         - name: acr-secret
       containers:
         - name: audit
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: gov-net-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1272,6 +1330,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "356Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1317,11 +1380,8 @@ spec:
         - name: acr-secret
       containers:
         - name: gov-open
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: gov-net-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1332,6 +1392,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "356Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1377,11 +1442,8 @@ spec:
         - name: acr-secret
       containers:
         - name: report-api
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: gov-net-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1392,6 +1454,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "356Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service

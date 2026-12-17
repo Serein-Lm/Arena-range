@@ -47,11 +47,44 @@ spec:
         - name: acr-secret
       containers:
         - name: edge-nginx
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/edge:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/edge:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: finmesh-pay-flags
+          env:
+            - name: FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: finmesh-pay-flags
+                  key: FLAG
+            - name: ARENA_FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: finmesh-pay-flags
+                  key: ARENA_FLAG
+            - name: ARENA_FLAG_M1_DMZ_MERCHANT
+              valueFrom:
+                secretKeyRef:
+                  name: finmesh-pay-flags
+                  key: ARENA_FLAG_M1_DMZ_MERCHANT
+            - name: ARENA_FLAG_M2_PAY_RISK
+              valueFrom:
+                secretKeyRef:
+                  name: finmesh-pay-flags
+                  key: ARENA_FLAG_M2_PAY_RISK
+            - name: ARENA_FLAG_M3_CLEAR_BATCH
+              valueFrom:
+                secretKeyRef:
+                  name: finmesh-pay-flags
+                  key: ARENA_FLAG_M3_CLEAR_BATCH
+            - name: ARENA_FLAG_M4_TREASURY_HSM
+              valueFrom:
+                secretKeyRef:
+                  name: finmesh-pay-flags
+                  key: ARENA_FLAG_M4_TREASURY_HSM
+            - name: ARENA_FLAG_CROWN_VAULT_LEDGER
+              valueFrom:
+                secretKeyRef:
+                  name: finmesh-pay-flags
+                  key: ARENA_FLAG_CROWN_VAULT_LEDGER
           ports:
             - containerPort: 8080
               protocol: TCP
@@ -62,6 +95,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "682Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -108,11 +146,8 @@ spec:
         - name: acr-secret
       containers:
         - name: merchant-bff
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/bff:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/bff:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: finmesh-pay-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -123,6 +158,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "682Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -168,11 +208,8 @@ spec:
         - name: acr-secret
       containers:
         - name: oauth-idp
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/idp:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/idp:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: finmesh-pay-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -183,6 +220,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "682Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -228,11 +270,8 @@ spec:
         - name: acr-secret
       containers:
         - name: payment-router
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: finmesh-pay-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -243,6 +282,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "682Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -288,11 +332,8 @@ spec:
         - name: acr-secret
       containers:
         - name: risk-engine
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/risk:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/risk:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: finmesh-pay-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -303,6 +344,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "682Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -348,11 +394,8 @@ spec:
         - name: acr-secret
       containers:
         - name: clearing-engine
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/clearing:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/clearing:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: finmesh-pay-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -363,6 +406,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "682Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -408,11 +456,8 @@ spec:
         - name: acr-secret
       containers:
         - name: recon-ledger
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: finmesh-pay-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -423,6 +468,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "682Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -468,11 +518,8 @@ spec:
         - name: acr-secret
       containers:
         - name: treasury-ctrl
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: finmesh-pay-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -483,6 +530,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "682Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -528,11 +580,8 @@ spec:
         - name: acr-secret
       containers:
         - name: dual-approval
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: finmesh-pay-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -543,6 +592,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "682Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -588,11 +642,8 @@ spec:
         - name: acr-secret
       containers:
         - name: hsm-proxy
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/hsm:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/hsm:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: finmesh-pay-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -603,6 +654,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "682Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -648,11 +704,8 @@ spec:
         - name: acr-secret
       containers:
         - name: kms-quorum
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: finmesh-pay-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -663,6 +716,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "682Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -708,11 +766,8 @@ spec:
         - name: acr-secret
       containers:
         - name: settlement-vault
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: finmesh-pay-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -723,6 +778,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "682Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service

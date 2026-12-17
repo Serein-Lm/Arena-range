@@ -232,7 +232,6 @@ basic:
     cost_points: 25
     content: 逐项核对材料对应的业务环节，避免重复提交同一项结果。
   briefing_file: docs/briefing.md
-  writeup_file: docs/writeup.md
   tags:
   - 单点
   - 校园靶场

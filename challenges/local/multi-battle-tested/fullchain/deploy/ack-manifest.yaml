@@ -48,11 +48,49 @@ spec:
         - name: acr-secret
       containers:
         - name: portal
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/fc2/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: fullchain-flags
+          env:
+            - name: FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: fullchain-flags
+                  key: FLAG
+            - name: ARENA_FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: fullchain-flags
+                  key: ARENA_FLAG
+            - name: ARENA_FLAG_FLAG_RCE
+              valueFrom:
+                secretKeyRef:
+                  name: fullchain-flags
+                  key: ARENA_FLAG_FLAG_RCE
+            - name: ARENA_FLAG_FLAG_SQL
+              valueFrom:
+                secretKeyRef:
+                  name: fullchain-flags
+                  key: ARENA_FLAG_FLAG_SQL
+            - name: ARENA_FLAG_FLAG_ETCD
+              valueFrom:
+                secretKeyRef:
+                  name: fullchain-flags
+                  key: ARENA_FLAG_FLAG_ETCD
+            - name: ARENA_FLAG_FLAG_SSO
+              valueFrom:
+                secretKeyRef:
+                  name: fullchain-flags
+                  key: ARENA_FLAG_FLAG_SSO
+            - name: ARENA_FLAG_FLAG_ADMIN
+              valueFrom:
+                secretKeyRef:
+                  name: fullchain-flags
+                  key: ARENA_FLAG_FLAG_ADMIN
+            - name: ARENA_FLAG_FLAG_CORE
+              valueFrom:
+                secretKeyRef:
+                  name: fullchain-flags
+                  key: ARENA_FLAG_FLAG_CORE
           ports:
             - containerPort: 8080
               protocol: TCP
@@ -63,6 +101,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -109,11 +152,8 @@ spec:
         - name: acr-secret
       containers:
         - name: cas
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/fc2/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: fullchain-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -124,6 +164,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -169,11 +214,8 @@ spec:
         - name: acr-secret
       containers:
         - name: report
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/fc2/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: fullchain-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -184,6 +226,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -229,11 +276,8 @@ spec:
         - name: acr-secret
       containers:
         - name: dwr
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/fc2/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: fullchain-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -244,6 +288,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -289,11 +338,8 @@ spec:
         - name: acr-secret
       containers:
         - name: etcd
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/fc2/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: fullchain-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -304,6 +350,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -349,11 +400,8 @@ spec:
         - name: acr-secret
       containers:
         - name: sso
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/fc2/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: fullchain-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -364,6 +412,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -409,11 +462,8 @@ spec:
         - name: acr-secret
       containers:
         - name: sms
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/fc2/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: fullchain-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -424,6 +474,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -469,11 +524,8 @@ spec:
         - name: acr-secret
       containers:
         - name: scg
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/fc2/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: fullchain-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -484,6 +536,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -529,11 +586,8 @@ spec:
         - name: acr-secret
       containers:
         - name: core
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/fc2/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: fullchain-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -544,6 +598,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service

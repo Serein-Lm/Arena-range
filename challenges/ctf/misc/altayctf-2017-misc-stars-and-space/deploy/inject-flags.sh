@@ -92,7 +92,7 @@ for idx, fid, var, dyn_key in specs:
             runtime_env_lines.append(f"{k}={val}")
 
     # Write read-only mode 0444 per-stage flag files so non-root container UIDs can read mounted :ro flags
-    for fname in (f"flag{idx}.txt", f"flag-{fid}.txt"):
+    for fname in ("flag" + str(idx) + ".txt", "flag-" + str(fid) + ".txt"):
         fp = flag_dir / fname
         if fp.exists():
             os.chmod(fp, 0o644)

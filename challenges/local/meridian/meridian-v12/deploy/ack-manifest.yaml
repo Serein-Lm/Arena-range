@@ -46,11 +46,8 @@ spec:
         - name: acr-secret
       containers:
         - name: benefits-web
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/benefits-web
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/benefits-web
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -61,6 +58,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -106,11 +108,8 @@ spec:
         - name: acr-secret
       containers:
         - name: cirrus-meta
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/cirrus-meta
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/cirrus-meta
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -121,6 +120,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -166,11 +170,8 @@ spec:
         - name: acr-secret
       containers:
         - name: cirrus-oss
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/cirrus-oss
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/cirrus-oss
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -181,6 +182,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -226,11 +232,8 @@ spec:
         - name: acr-secret
       containers:
         - name: cirrus-runner
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/cirrus-runner
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/cirrus-runner
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -241,6 +244,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -286,11 +294,8 @@ spec:
         - name: acr-secret
       containers:
         - name: clearing-house
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/clearing-house
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/clearing-house
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -301,6 +306,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -346,11 +356,8 @@ spec:
         - name: acr-secret
       containers:
         - name: cloud-iam
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/cloud-iam
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/cloud-iam
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -361,6 +368,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -406,11 +418,8 @@ spec:
         - name: acr-secret
       containers:
         - name: cloud-kms
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/cloud-kms
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/cloud-kms
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -421,6 +430,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -466,11 +480,8 @@ spec:
         - name: acr-secret
       containers:
         - name: cloud-meta
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/cloud-meta
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/cloud-meta
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -481,6 +492,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -526,11 +542,8 @@ spec:
         - name: acr-secret
       containers:
         - name: cloud-oss
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/cloud-oss
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/cloud-oss
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -541,6 +554,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -586,11 +604,8 @@ spec:
         - name: acr-secret
       containers:
         - name: desk-web
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/desk-web
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/desk-web
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -601,6 +616,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -646,11 +666,8 @@ spec:
         - name: acr-secret
       containers:
         - name: flow-api
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/flow-api
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/flow-api
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -661,6 +678,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -706,11 +728,8 @@ spec:
         - name: acr-secret
       containers:
         - name: flow-diag
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/flow-diag
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/flow-diag
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -721,6 +740,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -766,11 +790,39 @@ spec:
         - name: acr-secret
       containers:
         - name: gateway
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nginx:1.27-alpine
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
+          env:
+            - name: FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: meridian-v12-flags
+                  key: FLAG
+            - name: ARENA_FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: meridian-v12-flags
+                  key: ARENA_FLAG
+            - name: ARENA_FLAG_FLAG1
+              valueFrom:
+                secretKeyRef:
+                  name: meridian-v12-flags
+                  key: ARENA_FLAG_FLAG1
+            - name: ARENA_FLAG_FLAG2
+              valueFrom:
+                secretKeyRef:
+                  name: meridian-v12-flags
+                  key: ARENA_FLAG_FLAG2
+            - name: ARENA_FLAG_FLAG3
+              valueFrom:
+                secretKeyRef:
+                  name: meridian-v12-flags
+                  key: ARENA_FLAG_FLAG3
+            - name: ARENA_FLAG_FLAG4
+              valueFrom:
+                secretKeyRef:
+                  name: meridian-v12-flags
+                  key: ARENA_FLAG_FLAG4
           ports:
             - containerPort: 80
               protocol: TCP
@@ -781,6 +833,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -827,11 +884,8 @@ spec:
         - name: acr-secret
       containers:
         - name: group-registry
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/group-registry
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/group-registry
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -842,6 +896,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -887,11 +946,8 @@ spec:
         - name: acr-secret
       containers:
         - name: log-ledger
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/log-ledger
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/log-ledger
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -902,6 +958,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -947,11 +1008,8 @@ spec:
         - name: acr-secret
       containers:
         - name: log-portal
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/log-portal
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/log-portal
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -962,6 +1020,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1007,11 +1070,8 @@ spec:
         - name: acr-secret
       containers:
         - name: log-vault
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/log-vault
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/log-vault
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1022,6 +1082,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1067,11 +1132,8 @@ spec:
         - name: acr-secret
       containers:
         - name: mall-analytics
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-analytics
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/mall-analytics
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1082,6 +1144,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1127,11 +1194,8 @@ spec:
         - name: acr-secret
       containers:
         - name: mall-cache
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-cache
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/mall-cache
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1142,6 +1206,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1187,11 +1256,8 @@ spec:
         - name: acr-secret
       containers:
         - name: mall-catalog
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-catalog
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/mall-catalog
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1202,6 +1268,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1247,11 +1318,8 @@ spec:
         - name: acr-secret
       containers:
         - name: mall-cicd
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-cicd
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/mall-cicd
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1262,6 +1330,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1307,11 +1380,8 @@ spec:
         - name: acr-secret
       containers:
         - name: mall-config
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-config
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/mall-config
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1322,6 +1392,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1367,11 +1442,8 @@ spec:
         - name: acr-secret
       containers:
         - name: mall-es
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-es
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/mall-es
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1382,6 +1454,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1427,11 +1504,8 @@ spec:
         - name: acr-secret
       containers:
         - name: mall-gateway
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-gateway
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/mall-gateway
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1442,6 +1516,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1487,11 +1566,8 @@ spec:
         - name: acr-secret
       containers:
         - name: mall-k8s
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-k8s
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/mall-k8s
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1502,6 +1578,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1547,11 +1628,8 @@ spec:
         - name: acr-secret
       containers:
         - name: mall-merchant
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-merchant
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/mall-merchant
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1562,6 +1640,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1607,11 +1690,8 @@ spec:
         - name: acr-secret
       containers:
         - name: mall-mq
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-mq
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/mall-mq
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1622,6 +1702,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1667,11 +1752,8 @@ spec:
         - name: acr-secret
       containers:
         - name: mall-ops
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-ops
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/mall-ops
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1682,6 +1764,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1727,11 +1814,8 @@ spec:
         - name: acr-secret
       containers:
         - name: mall-orders
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-orders
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/mall-orders
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1742,6 +1826,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1787,11 +1876,8 @@ spec:
         - name: acr-secret
       containers:
         - name: mall-registry
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-registry
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/mall-registry
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1802,6 +1888,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1847,11 +1938,8 @@ spec:
         - name: acr-secret
       containers:
         - name: mall-risk
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-risk
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/mall-risk
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1862,6 +1950,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1907,11 +2000,8 @@ spec:
         - name: acr-secret
       containers:
         - name: market-supplier
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/market-supplier
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/market-supplier
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1922,6 +2012,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1967,11 +2062,8 @@ spec:
         - name: acr-secret
       containers:
         - name: market-web
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/market-web
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/market-web
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1982,6 +2074,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2027,11 +2124,8 @@ spec:
         - name: acr-secret
       containers:
         - name: notice-web
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/notice-web
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/notice-web
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -2042,6 +2136,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2087,11 +2186,8 @@ spec:
         - name: acr-secret
       containers:
         - name: ops-console
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/ops-console
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/ops-console
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -2102,6 +2198,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2147,11 +2248,8 @@ spec:
         - name: acr-secret
       containers:
         - name: pay-settle
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/pay-settle
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/pay-settle
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -2162,6 +2260,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2207,11 +2310,8 @@ spec:
         - name: acr-secret
       containers:
         - name: pay-web
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/pay-web
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/pay-web
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -2222,6 +2322,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2267,11 +2372,8 @@ spec:
         - name: acr-secret
       containers:
         - name: people-web
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/people-web
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/people-web
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -2282,6 +2384,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2327,11 +2434,8 @@ spec:
         - name: acr-secret
       containers:
         - name: procure-web
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/procure-web
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/procure-web
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -2342,6 +2446,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2387,11 +2496,8 @@ spec:
         - name: acr-secret
       containers:
         - name: sso
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/sso
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/sso
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -2402,6 +2508,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2447,11 +2558,8 @@ spec:
         - name: acr-secret
       containers:
         - name: travel-web
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/travel-web
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab/travel-web
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: meridian-v12-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -2462,6 +2570,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "256Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service

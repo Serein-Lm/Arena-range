@@ -247,7 +247,7 @@ for idx, fid, var, dyn_key in specs:
             runtime_env_lines.append(f"{{k}}={{val}}")
 
     # Write read-only mode 0444 per-stage flag files so non-root container UIDs can read mounted :ro flags
-    for fname in (f"flag{{idx}}.txt", f"flag-{{fid}}.txt"):
+    for fname in ("flag" + str(idx) + ".txt", "flag-" + str(fid) + ".txt"):
         fp = flag_dir / fname
         if fp.exists():
             os.chmod(fp, 0o644)
@@ -567,45 +567,153 @@ PY
 """
 
 
+def _resolve_ack_ports(
+    sname: str,
+    scfg: dict[str, Any],
+    exposed_by_svc: dict[str, list[dict[str, Any]]],
+    topo_ports_by_svc: dict[str, list[tuple[int, str]]],
+) -> list[tuple[int, str]]:
+    cports: list[tuple[int, str]] = []
+    for ep in exposed_by_svc.get(sname, []):
+        pair = (int(ep["container_port"]), str(ep.get("protocol") or "tcp").upper())
+        if pair not in cports:
+            cports.append(pair)
+    for raw_list in (scfg.get("ports") or [], scfg.get("expose") or []):
+        for p in raw_list:
+            s = str(p)
+            proto = "UDP" if "/udp" in s.lower() else "TCP"
+            cp_s = s.split("/", 1)[0].split(":")[-1]
+            if cp_s.isdigit() and (int(cp_s), proto) not in cports:
+                cports.append((int(cp_s), proto))
+    for cp, proto in topo_ports_by_svc.get(sname, []):
+        if (cp, proto) not in cports:
+            cports.append((cp, proto))
+    if not cports:
+        cports.append((80, "TCP"))
+    return cports
+
+
+def _collect_topo_ports(meta: dict[str, Any]) -> dict[str, list[tuple[int, str]]]:
+    topo = (meta.get("basic") or {}).get("topology") or {}
+    out: dict[str, list[tuple[int, str]]] = {}
+    for node in topo.get("nodes") or []:
+        if not isinstance(node, dict) or not node.get("id"):
+            continue
+        nid = str(node["id"])
+        for p in node.get("ports") or []:
+            if isinstance(p, int) or (isinstance(p, str) and p.isdigit()):
+                pair = (int(p), "TCP")
+                if pair not in out.setdefault(nid, []):
+                    out[nid].append(pair)
+    for edge in topo.get("edges") or []:
+        if not isinstance(edge, dict) or not edge.get("to"):
+            continue
+        dst = str(edge["to"])
+        proto = "UDP" if str(edge.get("protocol") or "").lower() == "udp" else "TCP"
+        if edge.get("port") and str(edge["port"]).isdigit():
+            pair = (int(edge["port"]), proto)
+            if pair not in out.setdefault(dst, []):
+                out[dst].append(pair)
+        lbl = str(edge.get("label") or "")
+        for m in re.finditer(r"\b(tcp|udp)/(\d+)\b", lbl, re.I):
+            pair = (int(m.group(2)), m.group(1).upper())
+            if pair not in out.setdefault(dst, []):
+                out[dst].append(pair)
+    return out
+
+
+def _resolve_ack_image(sname: str, scfg: dict[str, Any], lock_by_svc: dict[str, dict[str, Any]], cid: str) -> str:
+    im_lock = lock_by_svc.get(sname) or {}
+    img = str(im_lock.get("acr_image") or scfg.get("image") or f"registry.cn-hangzhou.aliyuncs.com/arena-ranges/{cid}-{sname}:latest")
+    img = re.sub(r"\$\{ARENA_ACR_PREFIX:-([^}]+)\}", r"\1", img).strip()
+    dig = str(im_lock.get("digest") or "").strip()
+    if dig.startswith("sha256:") and not dig.startswith("sha256:0000000000000000") and "@sha256:" not in img:
+        img_base = img.rsplit(":", 1)[0] if ":" in img.rsplit("/", 1)[-1] else img
+        img = f"{img_base}@{dig}"
+    return img
+
+
+def _render_container_yaml(
+    cname: str,
+    img: str,
+    cports: list[tuple[int, str]],
+    flag_keys: list[str],
+    secret_name: str,
+    pod_cpu_req: str,
+    pod_mem_req: str,
+    pod_cpu_lim: str,
+    pod_mem_lim: str,
+) -> str:
+    ports_yaml = "\n".join(f"            - containerPort: {cp}\n              protocol: {pr}" for cp, pr in cports)
+    env_block = ""
+    if flag_keys:
+        env_lines = ["          env:"]
+        for k in flag_keys:
+            env_lines.extend([
+                f"            - name: {k}",
+                "              valueFrom:",
+                "                secretKeyRef:",
+                f"                  name: {secret_name}",
+                f"                  key: {k}",
+            ])
+        env_block = "\n".join(env_lines) + "\n"
+    probe_block = ""
+    tcp_port = next((cp for cp, pr in cports if pr == "TCP"), None)
+    if tcp_port:
+        probe_block = (
+            "          readinessProbe:\n"
+            "            tcpSocket:\n"
+            f"              port: {tcp_port}\n"
+            "            initialDelaySeconds: 5\n"
+            "            periodSeconds: 10\n"
+        )
+    return (
+        f"        - name: {cname}\n"
+        f"          image: {img}\n"
+        "          imagePullPolicy: IfNotPresent\n"
+        f"{env_block}"
+        "          ports:\n"
+        f"{ports_yaml}\n"
+        "          resources:\n"
+        "            requests:\n"
+        f'              cpu: "{pod_cpu_req}"\n'
+        f'              memory: "{pod_mem_req}"\n'
+        "            limits:\n"
+        f'              cpu: "{pod_cpu_lim}"\n'
+        f'              memory: "{pod_mem_lim}"\n'
+        f"{probe_block}"
+    )
+
+
 def render_ack_manifest(cid: str, meta: dict[str, Any], compose_doc: dict[str, Any], lock_doc: dict[str, Any]) -> str:
     ns = "arena-ranges"
     svcs = (compose_doc or {}).get("services") or {}
-    exposed = (meta.get("deploy") or {}).get("exposed_ports") or []
+    dep_meta = meta.get("deploy") or {}
+    exposed = dep_meta.get("exposed_ports") or []
+    pod_mode = str(dep_meta.get("ack_pod_mode") or "multi-deployment").strip().lower()
     flags = (meta.get("scoring") or {}).get("flags") or []
     res = meta.get("resources") or {}
     suite_label = k8s_name(cid)
+    secret_name = f"{suite_label}-flags"
 
-    lock_by_svc = {}
-    for im in (lock_doc or {}).get("images") or []:
-        if isinstance(im, dict) and im.get("service"):
-            lock_by_svc[str(im["service"])] = im
-
+    lock_by_svc = {
+        str(im["service"]): im
+        for im in (lock_doc or {}).get("images") or []
+        if isinstance(im, dict) and im.get("service")
+    }
     exposed_by_svc: dict[str, list[dict[str, Any]]] = {}
     for ep in exposed:
         exposed_by_svc.setdefault(str(ep.get("service") or ""), []).append(ep)
+    topo_ports_by_svc = _collect_topo_ports(meta)
 
-    # Calculate reasonable per-pod resource limits
-    svc_n = max(1, len(svcs))
-    total_cpu = float(res.get("cpu_cores") or 2.0)
-    total_mem = int(res.get("memory_mb") or 2048)
-    pod_cpu_lim = f"{max(0.5, round(total_cpu / svc_n, 2)):g}"
-    pod_cpu_req = f"{max(100, int(min(500, (total_cpu * 1000) / (svc_n * 2))))}m"
-    pod_mem_lim = f"{max(256, min(4096, total_mem // svc_n))}Mi"
-    pod_mem_req = f"{max(128, min(1024, total_mem // (svc_n * 2)))}Mi"
-
-    docs: list[str] = []
-    # Namespace
-    docs.append(f"""apiVersion: v1
-kind: Namespace
-metadata:
-  name: {ns}
-""")
-    # Dynamic FLAG Secret template
+    # Map dynamic flag secret keys strictly to their target_service (least-privilege Secret mount)
+    default_target_svc = str(exposed[0].get("service")) if exposed else (next(iter(svcs.keys()), ""))
+    flag_keys_by_svc: dict[str, list[str]] = {}
     secret_lines = [
         "apiVersion: v1",
         "kind: Secret",
         "metadata:",
-        f"  name: {suite_label}-flags",
+        f"  name: {secret_name}",
         f"  namespace: {ns}",
         "  labels:",
         f"    arena.io/challenge: {suite_label}",
@@ -614,43 +722,115 @@ metadata:
         '  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"',
         '  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"',
     ]
+    if default_target_svc:
+        flag_keys_by_svc.setdefault(default_target_svc, []).extend(["FLAG", "ARENA_FLAG"])
     for idx, f in enumerate(flags, 1):
         var = flag_var_name(str(f.get("id") or f"flag-{idx}"), idx)
         secret_lines.append(f'  {var}: "${{{var}:-flag{{arena-dynamic-stage-{idx}}}}}"')
+        tgt = str(f.get("target_service") or default_target_svc)
+        if tgt not in svcs:
+            tgt = default_target_svc
+        if tgt:
+            lst = flag_keys_by_svc.setdefault(tgt, [])
+            if var not in lst:
+                lst.append(var)
         dk = str(f.get("dynamic_env_key") or "").strip()
         if dk and dk not in ("FLAG", "ARENA_FLAG", var):
             secret_lines.append(f'  {dk}: "${{{dk}:-flag{{arena-dynamic-stage-{idx}}}}}"')
-    docs.append("\n".join(secret_lines) + "\n")
+            if tgt and dk not in flag_keys_by_svc.setdefault(tgt, []):
+                flag_keys_by_svc[tgt].append(dk)
 
-    # Per-service Deployment + internal ClusterIP Service
-    for sname, scfg in svcs.items():
-        if not isinstance(scfg, dict):
-            continue
-        k_svc = k8s_name(f"{cid}-{sname}", 58)
-        dns_svc = k8s_name(sname, 58)
-        im_lock = lock_by_svc.get(sname) or {}
-        img = str(im_lock.get("acr_image") or scfg.get("image") or f"registry.cn-hangzhou.aliyuncs.com/arena-ranges/{cid}-{sname}:latest")
-        img = img.replace("${ARENA_ACR_PREFIX:-", "").rstrip("}") if "${ARENA_ACR_PREFIX:-" in img and img.count("${") == 1 else img
-        img = re.sub(r"\$\{ARENA_ACR_PREFIX:-([^}]+)\}", r"\1", img)
-        dig = str(im_lock.get("digest") or "")
-        if dig.startswith("sha256:") and not dig.startswith("sha256:0000000000000000") and "@sha256:" not in img:
-            img_base = img.rsplit(":", 1)[0] if ":" in img.rsplit("/", 1)[-1] else img
-            img = f"{img_base}@{dig}"
+    # Calculate reasonable per-container resource limits
+    svc_n = max(1, len(svcs))
+    total_cpu = float(res.get("cpu_cores") or 2.0)
+    total_mem = int(res.get("memory_mb") or 2048)
+    pod_cpu_lim = f"{max(0.5, round(total_cpu / svc_n, 2)):g}"
+    pod_cpu_req = f"{max(100, int(min(500, (total_cpu * 1000) / (svc_n * 2))))}m"
+    pod_mem_lim = f"{max(256, min(4096, total_mem // svc_n))}Mi"
+    pod_mem_req = f"{max(128, min(1024, total_mem // (svc_n * 2)))}Mi"
 
-        cports: list[tuple[int, str]] = []
-        for ep in exposed_by_svc.get(sname, []):
-            cports.append((int(ep["container_port"]), str(ep.get("protocol") or "tcp").upper()))
-        for p in (scfg.get("ports") or []):
-            s = str(p)
-            proto = "UDP" if "/udp" in s.lower() else "TCP"
-            cp_s = s.split("/", 1)[0].split(":")[-1]
-            if cp_s.isdigit() and (int(cp_s), proto) not in cports:
-                cports.append((int(cp_s), proto))
-        if not cports:
-            cports.append((80, "TCP"))
+    docs: list[str] = [
+        f"apiVersion: v1\nkind: Namespace\nmetadata:\n  name: {ns}\n",
+        "\n".join(secret_lines) + "\n",
+    ]
 
-        ports_yaml = "\n".join(f"            - containerPort: {cp}\n              protocol: {pr}" for cp, pr in cports)
-        dep_yaml = f"""apiVersion: apps/v1
+    if pod_mode == "single-pod":
+        # Unified single-pod multi-container mode for derived single-point ranges (e.g. app + postgres + redis)
+        containers_yaml = ""
+        for sname, scfg in svcs.items():
+            if not isinstance(scfg, dict):
+                continue
+            cname = k8s_name(sname, 58)
+            img = _resolve_ack_image(sname, scfg, lock_by_svc, cid)
+            cports = _resolve_ack_ports(sname, scfg, exposed_by_svc, topo_ports_by_svc)
+            containers_yaml += _render_container_yaml(
+                cname, img, cports, flag_keys_by_svc.get(sname, []), secret_name,
+                pod_cpu_req, pod_mem_req, pod_cpu_lim, pod_mem_lim,
+            )
+        docs.append(f"""apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {suite_label}
+  namespace: {ns}
+  labels:
+    app: {suite_label}
+    arena.io/challenge: {suite_label}
+    arena.io/runtime: ack-k8s
+    arena.io/pod-mode: single-pod
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: {suite_label}
+  template:
+    metadata:
+      labels:
+        app: {suite_label}
+        arena.io/challenge: {suite_label}
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+{containers_yaml}""")
+        lb_ports = "\n".join(
+            f"    - name: p-{ep['host_port']}-{str(ep.get('protocol','tcp')).lower()}\n"
+            f"      protocol: {str(ep.get('protocol','tcp')).upper()}\n"
+            f"      port: {int(ep['host_port'])}\n"
+            f"      targetPort: {int(ep['container_port'])}"
+            for ep in exposed
+        ) or "    - name: p-80-tcp\n      protocol: TCP\n      port: 80\n      targetPort: 80"
+        docs.append(f"""apiVersion: v1
+kind: Service
+metadata:
+  name: {k8s_service_name(cid)}
+  namespace: {ns}
+  labels:
+    arena.io/challenge: {suite_label}
+    arena.io/exposed: "true"
+spec:
+  type: ClusterIP
+  selector:
+    app: {suite_label}
+  ports:
+{lb_ports}
+""")
+    else:
+        # Per-service Deployment + internal ClusterIP Service
+        for sname, scfg in svcs.items():
+            if not isinstance(scfg, dict):
+                continue
+            k_svc = k8s_name(f"{cid}-{sname}", 58)
+            dns_svc = k8s_name(sname, 58)
+            img = _resolve_ack_image(sname, scfg, lock_by_svc, cid)
+            cports = _resolve_ack_ports(sname, scfg, exposed_by_svc, topo_ports_by_svc)
+            container_yaml = _render_container_yaml(
+                dns_svc, img, cports, flag_keys_by_svc.get(sname, []), secret_name,
+                pod_cpu_req, pod_mem_req, pod_cpu_lim, pod_mem_lim,
+            )
+            docs.append(f"""apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: {k_svc}
@@ -676,39 +856,22 @@ spec:
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: {dns_svc}
-          image: {img}
-          imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: {suite_label}-flags
-          ports:
-{ports_yaml}
-          resources:
-            requests:
-              cpu: "{pod_cpu_req}"
-              memory: "{pod_mem_req}"
-            limits:
-              cpu: "{pod_cpu_lim}"
-              memory: "{pod_mem_lim}"
-"""
-        docs.append(dep_yaml)
+{container_yaml}""")
 
-        # Exposed Service defaults to ClusterIP (safe for batch ACK deploy; ack-deploy.sh / arena ack
-        # upgrades arena.io/exposed="true" Services to NodePort or /32-whitelisted LoadBalancer via aliyun-vault).
-        eps = exposed_by_svc.get(sname)
-        if eps:
-            lb_ports = "\n".join(
-                f"    - name: p-{ep['host_port']}-{str(ep.get('protocol','tcp')).lower()}\n"
-                f"      protocol: {str(ep.get('protocol','tcp')).upper()}\n"
-                f"      port: {int(ep['host_port'])}\n"
-                f"      targetPort: {int(ep['container_port'])}"
-                for ep in eps
-            )
-            docs.append(f"""apiVersion: v1
+            # Exposed Service defaults to ClusterIP (ack-deploy.sh / arena ack upgrades exposed Services)
+            eps = exposed_by_svc.get(sname)
+            if eps:
+                lb_ports = "\n".join(
+                    f"    - name: p-{ep['host_port']}-{str(ep.get('protocol','tcp')).lower()}\n"
+                    f"      protocol: {str(ep.get('protocol','tcp')).upper()}\n"
+                    f"      port: {int(ep['host_port'])}\n"
+                    f"      targetPort: {int(ep['container_port'])}"
+                    for ep in eps
+                )
+                docs.append(f"""apiVersion: v1
 kind: Service
 metadata:
-  name: {k_svc}
+  name: {k8s_service_name(f"{cid}-{sname}")}
   namespace: {ns}
   labels:
     arena.io/challenge: {suite_label}
@@ -720,18 +883,18 @@ spec:
   ports:
 {lb_ports}
 """)
-        else:
-            svc_ports = "\n".join(
-                f"    - name: p-{cp}-{pr.lower()}\n"
-                f"      protocol: {pr}\n"
-                f"      port: {cp}\n"
-                f"      targetPort: {cp}"
-                for cp, pr in cports
-            )
-            docs.append(f"""apiVersion: v1
+            else:
+                svc_ports = "\n".join(
+                    f"    - name: p-{cp}-{pr.lower()}\n"
+                    f"      protocol: {pr}\n"
+                    f"      port: {cp}\n"
+                    f"      targetPort: {cp}"
+                    for cp, pr in cports
+                )
+                docs.append(f"""apiVersion: v1
 kind: Service
 metadata:
-  name: {k_svc}
+  name: {k8s_service_name(f"{cid}-{sname}")}
   namespace: {ns}
   labels:
     arena.io/challenge: {suite_label}
@@ -1310,7 +1473,7 @@ def main() -> int:
         basic["tags"] = ensure_tags(list(basic.get("tags") or []), extra_tags)
         basic["briefing_file"] = basic.get("briefing_file") or "docs/briefing.md"
         meta["writeup_file"] = meta.get("writeup_file") or basic.get("writeup_file") or "docs/writeup.md"
-        basic["writeup_file"] = meta["writeup_file"]
+        basic.pop("writeup_file", None)
 
         dep = meta.setdefault("deploy", {})
         dep["runtime_type"] = "ecs-compose"

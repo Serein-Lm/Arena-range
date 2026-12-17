@@ -52,11 +52,69 @@ spec:
         - name: acr-secret
       containers:
         - name: entry-app
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply-ci-t2-entry-app:1.0.0
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/kubesupply-ci-t2-entry-app:1.0.0
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: kubesupply-ci-t2-flags
+          env:
+            - name: FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: kubesupply-ci-t2-flags
+                  key: FLAG
+            - name: ARENA_FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: kubesupply-ci-t2-flags
+                  key: ARENA_FLAG
+            - name: ARENA_FLAG_FLAG_STAGE_1
+              valueFrom:
+                secretKeyRef:
+                  name: kubesupply-ci-t2-flags
+                  key: ARENA_FLAG_FLAG_STAGE_1
+            - name: ARENA_FLAG_STAGE_1
+              valueFrom:
+                secretKeyRef:
+                  name: kubesupply-ci-t2-flags
+                  key: ARENA_FLAG_STAGE_1
+            - name: ARENA_FLAG_FLAG_STAGE_2
+              valueFrom:
+                secretKeyRef:
+                  name: kubesupply-ci-t2-flags
+                  key: ARENA_FLAG_FLAG_STAGE_2
+            - name: ARENA_FLAG_STAGE_2
+              valueFrom:
+                secretKeyRef:
+                  name: kubesupply-ci-t2-flags
+                  key: ARENA_FLAG_STAGE_2
+            - name: ARENA_FLAG_FLAG_STAGE_3
+              valueFrom:
+                secretKeyRef:
+                  name: kubesupply-ci-t2-flags
+                  key: ARENA_FLAG_FLAG_STAGE_3
+            - name: ARENA_FLAG_STAGE_3
+              valueFrom:
+                secretKeyRef:
+                  name: kubesupply-ci-t2-flags
+                  key: ARENA_FLAG_STAGE_3
+            - name: ARENA_FLAG_FLAG_STAGE_4
+              valueFrom:
+                secretKeyRef:
+                  name: kubesupply-ci-t2-flags
+                  key: ARENA_FLAG_FLAG_STAGE_4
+            - name: ARENA_FLAG_STAGE_4
+              valueFrom:
+                secretKeyRef:
+                  name: kubesupply-ci-t2-flags
+                  key: ARENA_FLAG_STAGE_4
+            - name: ARENA_FLAG_FLAG_STAGE_5
+              valueFrom:
+                secretKeyRef:
+                  name: kubesupply-ci-t2-flags
+                  key: ARENA_FLAG_FLAG_STAGE_5
+            - name: ARENA_FLAG_STAGE_5
+              valueFrom:
+                secretKeyRef:
+                  name: kubesupply-ci-t2-flags
+                  key: ARENA_FLAG_STAGE_5
           ports:
             - containerPort: 8080
               protocol: TCP
@@ -67,6 +125,11 @@ spec:
             limits:
               cpu: "2"
               memory: "2048Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service

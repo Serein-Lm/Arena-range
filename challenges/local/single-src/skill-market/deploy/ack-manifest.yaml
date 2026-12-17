@@ -44,11 +44,29 @@ spec:
         - name: acr-secret
       containers:
         - name: skillmart
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/skillmart/node:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/skillmart/node:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: skill-market-flags
+          env:
+            - name: FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: skill-market-flags
+                  key: FLAG
+            - name: ARENA_FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: skill-market-flags
+                  key: ARENA_FLAG
+            - name: ARENA_FLAG_FLAG_STAGE_1
+              valueFrom:
+                secretKeyRef:
+                  name: skill-market-flags
+                  key: ARENA_FLAG_FLAG_STAGE_1
+            - name: ARENA_FLAG_STAGE_1
+              valueFrom:
+                secretKeyRef:
+                  name: skill-market-flags
+                  key: ARENA_FLAG_STAGE_1
           ports:
             - containerPort: 8080
               protocol: TCP
@@ -59,6 +77,11 @@ spec:
             limits:
               cpu: "2"
               memory: "2048Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service

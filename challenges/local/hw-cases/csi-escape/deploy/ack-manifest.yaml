@@ -44,11 +44,29 @@ spec:
         - name: acr-secret
       containers:
         - name: tenant
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/csiescape/tenant:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/csiescape/tenant:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: csi-escape-flags
+          env:
+            - name: FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: csi-escape-flags
+                  key: FLAG
+            - name: ARENA_FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: csi-escape-flags
+                  key: ARENA_FLAG
+            - name: ARENA_FLAG_FLAG_STAGE_1
+              valueFrom:
+                secretKeyRef:
+                  name: csi-escape-flags
+                  key: ARENA_FLAG_FLAG_STAGE_1
+            - name: ARENA_FLAG_STAGE_1
+              valueFrom:
+                secretKeyRef:
+                  name: csi-escape-flags
+                  key: ARENA_FLAG_STAGE_1
           ports:
             - containerPort: 8080
               protocol: TCP
@@ -59,6 +77,11 @@ spec:
             limits:
               cpu: "1"
               memory: "1024Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -105,11 +128,8 @@ spec:
         - name: acr-secret
       containers:
         - name: csi-plugin
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/csiescape/plugin:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/csiescape/plugin:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: csi-escape-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -120,6 +140,11 @@ spec:
             limits:
               cpu: "1"
               memory: "1024Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service

@@ -47,13 +47,16 @@ spec:
         - name: acr-secret
       containers:
         - name: audit01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/audit01:x3ad92dcd19-g1.u7
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-chengheng/audit01:x3ad92dcd19-g1.u7
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-chengheng-flags
+          env:
+            - name: ARENA_FLAG_STAGE4_AUDIT_CONSOLE
+              valueFrom:
+                secretKeyRef:
+                  name: asi-chengheng-flags
+                  key: ARENA_FLAG_STAGE4_AUDIT_CONSOLE
           ports:
-            - containerPort: 80
+            - containerPort: 443
               protocol: TCP
           resources:
             requests:
@@ -62,6 +65,11 @@ spec:
             limits:
               cpu: "0.67"
               memory: "1365Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 443
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -75,10 +83,10 @@ spec:
   selector:
     app: asi-chengheng-audit01
   ports:
-    - name: p-80-tcp
+    - name: p-443-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 443
+      targetPort: 443
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -107,14 +115,11 @@ spec:
         - name: acr-secret
       containers:
         - name: dns01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/dns01:x3ad92dcd19-g1.u7
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-chengheng/dns01:x3ad92dcd19-g1.u7
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-chengheng-flags
           ports:
-            - containerPort: 80
-              protocol: TCP
+            - containerPort: 53
+              protocol: UDP
           resources:
             requests:
               cpu: "333m"
@@ -135,10 +140,10 @@ spec:
   selector:
     app: asi-chengheng-dns01
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+    - name: p-53-udp
+      protocol: UDP
+      port: 53
+      targetPort: 53
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -167,13 +172,12 @@ spec:
         - name: acr-secret
       containers:
         - name: ecity01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/ecity01:x3ad92dcd19-g1.u7
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-chengheng/ecity01:x3ad92dcd19-g1.u7
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-chengheng-flags
           ports:
-            - containerPort: 80
+            - containerPort: 9100
+              protocol: TCP
+            - containerPort: 17840
               protocol: TCP
           resources:
             requests:
@@ -182,6 +186,11 @@ spec:
             limits:
               cpu: "0.67"
               memory: "1365Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 9100
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -195,10 +204,14 @@ spec:
   selector:
     app: asi-chengheng-ecity01
   ports:
-    - name: p-80-tcp
+    - name: p-9100-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 9100
+      targetPort: 9100
+    - name: p-17840-tcp
+      protocol: TCP
+      port: 17840
+      targetPort: 17840
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -227,13 +240,10 @@ spec:
         - name: acr-secret
       containers:
         - name: ecounty01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/ecounty01:x3ad92dcd19-g1.u7
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-chengheng/ecounty01:x3ad92dcd19-g1.u7
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-chengheng-flags
           ports:
-            - containerPort: 80
+            - containerPort: 9100
               protocol: TCP
           resources:
             requests:
@@ -242,6 +252,11 @@ spec:
             limits:
               cpu: "0.67"
               memory: "1365Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 9100
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -255,10 +270,10 @@ spec:
   selector:
     app: asi-chengheng-ecounty01
   ports:
-    - name: p-80-tcp
+    - name: p-9100-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 9100
+      targetPort: 9100
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -287,13 +302,18 @@ spec:
         - name: acr-secret
       containers:
         - name: eprov01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/eprov01:x3ad92dcd19-g1.u7
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-chengheng/eprov01:x3ad92dcd19-g1.u7
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-chengheng-flags
+          env:
+            - name: ARENA_FLAG_STAGE3_BRANCH_CASCADE
+              valueFrom:
+                secretKeyRef:
+                  name: asi-chengheng-flags
+                  key: ARENA_FLAG_STAGE3_BRANCH_CASCADE
           ports:
-            - containerPort: 80
+            - containerPort: 9100
+              protocol: TCP
+            - containerPort: 17840
               protocol: TCP
           resources:
             requests:
@@ -302,6 +322,11 @@ spec:
             limits:
               cpu: "0.67"
               memory: "1365Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 9100
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -315,10 +340,14 @@ spec:
   selector:
     app: asi-chengheng-eprov01
   ports:
-    - name: p-80-tcp
+    - name: p-9100-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 9100
+      targetPort: 9100
+    - name: p-17840-tcp
+      protocol: TCP
+      port: 17840
+      targetPort: 17840
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -347,13 +376,20 @@ spec:
         - name: acr-secret
       containers:
         - name: hub01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/hub01:x3ad92dcd19-g1.u7
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-chengheng/hub01:x3ad92dcd19-g1.u7
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-chengheng-flags
+          env:
+            - name: ARENA_FLAG_STAGE2_EXCHANGE_HUB
+              valueFrom:
+                secretKeyRef:
+                  name: asi-chengheng-flags
+                  key: ARENA_FLAG_STAGE2_EXCHANGE_HUB
           ports:
-            - containerPort: 80
+            - containerPort: 9100
+              protocol: TCP
+            - containerPort: 17840
+              protocol: TCP
+            - containerPort: 18443
               protocol: TCP
           resources:
             requests:
@@ -362,6 +398,11 @@ spec:
             limits:
               cpu: "0.67"
               memory: "1365Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 9100
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -375,10 +416,18 @@ spec:
   selector:
     app: asi-chengheng-hub01
   ports:
-    - name: p-80-tcp
+    - name: p-9100-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 9100
+      targetPort: 9100
+    - name: p-17840-tcp
+      protocol: TCP
+      port: 17840
+      targetPort: 17840
+    - name: p-18443-tcp
+      protocol: TCP
+      port: 18443
+      targetPort: 18443
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -407,13 +456,22 @@ spec:
         - name: acr-secret
       containers:
         - name: ledgerdb01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/ledgerdb01:x3ad92dcd19-g1.u7
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-chengheng/ledgerdb01:x3ad92dcd19-g1.u7
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-chengheng-flags
+          env:
+            - name: ARENA_FLAG_STAGE5_ARCHIVE_LEDGER
+              valueFrom:
+                secretKeyRef:
+                  name: asi-chengheng-flags
+                  key: ARENA_FLAG_STAGE5_ARCHIVE_LEDGER
           ports:
-            - containerPort: 80
+            - containerPort: 5432
+              protocol: TCP
+            - containerPort: 7070
+              protocol: TCP
+            - containerPort: 9100
+              protocol: TCP
+            - containerPort: 6379
               protocol: TCP
           resources:
             requests:
@@ -422,6 +480,11 @@ spec:
             limits:
               cpu: "0.67"
               memory: "1365Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 5432
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -435,10 +498,22 @@ spec:
   selector:
     app: asi-chengheng-ledgerdb01
   ports:
-    - name: p-80-tcp
+    - name: p-5432-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 5432
+      targetPort: 5432
+    - name: p-7070-tcp
+      protocol: TCP
+      port: 7070
+      targetPort: 7070
+    - name: p-9100-tcp
+      protocol: TCP
+      port: 9100
+      targetPort: 9100
+    - name: p-6379-tcp
+      protocol: TCP
+      port: 6379
+      targetPort: 6379
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -467,13 +542,12 @@ spec:
         - name: acr-secret
       containers:
         - name: min01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/min01:x3ad92dcd19-g1.u7
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-chengheng/min01:x3ad92dcd19-g1.u7
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-chengheng-flags
           ports:
-            - containerPort: 80
+            - containerPort: 9100
+              protocol: TCP
+            - containerPort: 17840
               protocol: TCP
           resources:
             requests:
@@ -482,6 +556,11 @@ spec:
             limits:
               cpu: "0.67"
               memory: "1365Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 9100
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -495,10 +574,14 @@ spec:
   selector:
     app: asi-chengheng-min01
   ports:
-    - name: p-80-tcp
+    - name: p-9100-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 9100
+      targetPort: 9100
+    - name: p-17840-tcp
+      protocol: TCP
+      port: 17840
+      targetPort: 17840
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -527,15 +610,30 @@ spec:
         - name: acr-secret
       containers:
         - name: portal01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/portal01:x3ad92dcd19-g1.u7
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-chengheng/portal01:x3ad92dcd19-g1.u7
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-chengheng-flags
+          env:
+            - name: FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: asi-chengheng-flags
+                  key: FLAG
+            - name: ARENA_FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: asi-chengheng-flags
+                  key: ARENA_FLAG
+            - name: ARENA_FLAG_STAGE1_DMZ_BFF
+              valueFrom:
+                secretKeyRef:
+                  name: asi-chengheng-flags
+                  key: ARENA_FLAG_STAGE1_DMZ_BFF
           ports:
             - containerPort: 80
               protocol: TCP
             - containerPort: 443
+              protocol: TCP
+            - containerPort: 9100
               protocol: TCP
           resources:
             requests:
@@ -544,6 +642,11 @@ spec:
             limits:
               cpu: "0.67"
               memory: "1365Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -594,13 +697,12 @@ spec:
         - name: acr-secret
       containers:
         - name: wcity01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/wcity01:x3ad92dcd19-g1.u7
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-chengheng/wcity01:x3ad92dcd19-g1.u7
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-chengheng-flags
           ports:
-            - containerPort: 80
+            - containerPort: 9100
+              protocol: TCP
+            - containerPort: 17840
               protocol: TCP
           resources:
             requests:
@@ -609,6 +711,11 @@ spec:
             limits:
               cpu: "0.67"
               memory: "1365Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 9100
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -622,10 +729,14 @@ spec:
   selector:
     app: asi-chengheng-wcity01
   ports:
-    - name: p-80-tcp
+    - name: p-9100-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 9100
+      targetPort: 9100
+    - name: p-17840-tcp
+      protocol: TCP
+      port: 17840
+      targetPort: 17840
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -654,13 +765,10 @@ spec:
         - name: acr-secret
       containers:
         - name: wcounty01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/wcounty01:x3ad92dcd19-g1.u7
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-chengheng/wcounty01:x3ad92dcd19-g1.u7
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-chengheng-flags
           ports:
-            - containerPort: 80
+            - containerPort: 9100
               protocol: TCP
           resources:
             requests:
@@ -669,6 +777,11 @@ spec:
             limits:
               cpu: "0.67"
               memory: "1365Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 9100
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -682,10 +795,10 @@ spec:
   selector:
     app: asi-chengheng-wcounty01
   ports:
-    - name: p-80-tcp
+    - name: p-9100-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 9100
+      targetPort: 9100
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -714,13 +827,12 @@ spec:
         - name: acr-secret
       containers:
         - name: wprov01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/wprov01:x3ad92dcd19-g1.u7
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-chengheng/wprov01:x3ad92dcd19-g1.u7
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-chengheng-flags
           ports:
-            - containerPort: 80
+            - containerPort: 9100
+              protocol: TCP
+            - containerPort: 17840
               protocol: TCP
           resources:
             requests:
@@ -729,6 +841,11 @@ spec:
             limits:
               cpu: "0.67"
               memory: "1365Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 9100
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -742,10 +859,14 @@ spec:
   selector:
     app: asi-chengheng-wprov01
   ports:
-    - name: p-80-tcp
+    - name: p-9100-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 9100
+      targetPort: 9100
+    - name: p-17840-tcp
+      protocol: TCP
+      port: 17840
+      targetPort: 17840
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy

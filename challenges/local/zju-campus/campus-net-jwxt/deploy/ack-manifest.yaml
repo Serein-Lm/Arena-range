@@ -44,11 +44,8 @@ spec:
         - name: acr-secret
       containers:
         - name: sw-campus
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: campus-net-jwxt-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -59,6 +56,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "682Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -104,11 +106,8 @@ spec:
         - name: acr-secret
       containers:
         - name: fw-dc
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: campus-net-jwxt-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -119,6 +118,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "682Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -164,11 +168,29 @@ spec:
         - name: acr-secret
       containers:
         - name: gw-entry
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nginx:1.27-alpine
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: campus-net-jwxt-flags
+          env:
+            - name: FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: campus-net-jwxt-flags
+                  key: FLAG
+            - name: ARENA_FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: campus-net-jwxt-flags
+                  key: ARENA_FLAG
+            - name: ARENA_FLAG_FLAG_STAGE_1
+              valueFrom:
+                secretKeyRef:
+                  name: campus-net-jwxt-flags
+                  key: ARENA_FLAG_FLAG_STAGE_1
+            - name: ARENA_FLAG_STAGE_1
+              valueFrom:
+                secretKeyRef:
+                  name: campus-net-jwxt-flags
+                  key: ARENA_FLAG_STAGE_1
           ports:
             - containerPort: 80
               protocol: TCP
@@ -183,6 +205,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "682Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -237,11 +264,8 @@ spec:
         - name: acr-secret
       containers:
         - name: jw-db
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:10.11
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mariadb:10.11
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: campus-net-jwxt-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -252,6 +276,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "682Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -297,11 +326,8 @@ spec:
         - name: acr-secret
       containers:
         - name: zjuam-db
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:10.11
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mariadb:10.11
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: campus-net-jwxt-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -312,6 +338,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "682Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -357,11 +388,8 @@ spec:
         - name: acr-secret
       containers:
         - name: zjuam
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: campus-net-jwxt-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -372,6 +400,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "682Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -417,11 +450,8 @@ spec:
         - name: acr-secret
       containers:
         - name: jwxt
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: campus-net-jwxt-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -432,6 +462,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "682Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -477,11 +512,8 @@ spec:
         - name: acr-secret
       containers:
         - name: classroom
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: campus-net-jwxt-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -492,6 +524,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "682Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -537,11 +574,8 @@ spec:
         - name: acr-secret
       containers:
         - name: grs
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: campus-net-jwxt-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -552,6 +586,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "682Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -597,11 +636,8 @@ spec:
         - name: acr-secret
       containers:
         - name: dorm-host
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: campus-net-jwxt-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -612,6 +648,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "682Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -657,11 +698,8 @@ spec:
         - name: acr-secret
       containers:
         - name: office-term
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: campus-net-jwxt-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -672,6 +710,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "682Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -717,11 +760,8 @@ spec:
         - name: acr-secret
       containers:
         - name: bastion
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/bastion:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/bastion:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: campus-net-jwxt-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -732,6 +772,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "682Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service

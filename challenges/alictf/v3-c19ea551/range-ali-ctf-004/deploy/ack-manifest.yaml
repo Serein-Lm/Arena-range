@@ -64,9 +64,27 @@ spec:
         - name: dmz-gateway
           image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-dmz-gateway@sha256:cd3a5abe591bc1a53c892f789627ff7a1a360e02e05d4c5d56e821b0589f5b05
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-ali-ctf-004-flags
+          env:
+            - name: FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: range-ali-ctf-004-flags
+                  key: FLAG
+            - name: ARENA_FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: range-ali-ctf-004-flags
+                  key: ARENA_FLAG
+            - name: ARENA_FLAG_EDGE1_DMZ_GATEWAY_USER
+              valueFrom:
+                secretKeyRef:
+                  name: range-ali-ctf-004-flags
+                  key: ARENA_FLAG_EDGE1_DMZ_GATEWAY_USER
+            - name: ARENA_STAGE_1
+              valueFrom:
+                secretKeyRef:
+                  name: range-ali-ctf-004-flags
+                  key: ARENA_STAGE_1
           ports:
             - containerPort: 80
               protocol: TCP
@@ -77,6 +95,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "655Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -125,9 +148,17 @@ spec:
         - name: host1
           image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host1@sha256:a67d4470f1e3bd6b0af750bccda634581fd42a91e8aac563ef6a3c91d77340b3
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-ali-ctf-004-flags
+          env:
+            - name: ARENA_FLAG_EDGE2_HOST1_USER
+              valueFrom:
+                secretKeyRef:
+                  name: range-ali-ctf-004-flags
+                  key: ARENA_FLAG_EDGE2_HOST1_USER
+            - name: ARENA_STAGE_2
+              valueFrom:
+                secretKeyRef:
+                  name: range-ali-ctf-004-flags
+                  key: ARENA_STAGE_2
           ports:
             - containerPort: 80
               protocol: TCP
@@ -138,6 +169,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "655Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -185,9 +221,17 @@ spec:
         - name: host2
           image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host2@sha256:504a36d41529c7f46acada6115f149d9a2af90a9018e895e3baa3c56422204df
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-ali-ctf-004-flags
+          env:
+            - name: ARENA_FLAG_EDGE4_HOST2_ROOT
+              valueFrom:
+                secretKeyRef:
+                  name: range-ali-ctf-004-flags
+                  key: ARENA_FLAG_EDGE4_HOST2_ROOT
+            - name: ARENA_STAGE_3
+              valueFrom:
+                secretKeyRef:
+                  name: range-ali-ctf-004-flags
+                  key: ARENA_STAGE_3
           ports:
             - containerPort: 80
               protocol: TCP
@@ -198,6 +242,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "655Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -245,9 +294,17 @@ spec:
         - name: host3
           image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host3@sha256:1997466ed755643dad4ef44d92ca5ecf09c3e75a448b132020e8e993d9e344ce
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-ali-ctf-004-flags
+          env:
+            - name: ARENA_FLAG_EDGE6_HOST3_USER
+              valueFrom:
+                secretKeyRef:
+                  name: range-ali-ctf-004-flags
+                  key: ARENA_FLAG_EDGE6_HOST3_USER
+            - name: ARENA_STAGE_5
+              valueFrom:
+                secretKeyRef:
+                  name: range-ali-ctf-004-flags
+                  key: ARENA_STAGE_5
           ports:
             - containerPort: 80
               protocol: TCP
@@ -258,6 +315,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "655Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -305,9 +367,17 @@ spec:
         - name: host4
           image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host4@sha256:7899fda2acd9d688c23cc2897d150f13314a449f6426d760fbecdbab8bec4181
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-ali-ctf-004-flags
+          env:
+            - name: ARENA_FLAG_EDGE7_HOST4_USER
+              valueFrom:
+                secretKeyRef:
+                  name: range-ali-ctf-004-flags
+                  key: ARENA_FLAG_EDGE7_HOST4_USER
+            - name: ARENA_STAGE_6
+              valueFrom:
+                secretKeyRef:
+                  name: range-ali-ctf-004-flags
+                  key: ARENA_STAGE_6
           ports:
             - containerPort: 80
               protocol: TCP
@@ -318,6 +388,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "655Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -365,9 +440,17 @@ spec:
         - name: host5
           image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host5@sha256:b889a3e187bb511cfb8c428bd8570318695812725d81f1d1c28e148c1d00e47b
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-ali-ctf-004-flags
+          env:
+            - name: ARENA_FLAG_EDGE8_HOST5_USER
+              valueFrom:
+                secretKeyRef:
+                  name: range-ali-ctf-004-flags
+                  key: ARENA_FLAG_EDGE8_HOST5_USER
+            - name: ARENA_STAGE_7
+              valueFrom:
+                secretKeyRef:
+                  name: range-ali-ctf-004-flags
+                  key: ARENA_STAGE_7
           ports:
             - containerPort: 80
               protocol: TCP
@@ -378,6 +461,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "655Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -425,9 +513,17 @@ spec:
         - name: host6
           image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host6@sha256:4ab44fc3a9c07fc2b5ab7648d802fd602341f50e872f80fa73a5a1c9e3227c0a
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-ali-ctf-004-flags
+          env:
+            - name: ARENA_FLAG_EDGE9_HOST6_USER
+              valueFrom:
+                secretKeyRef:
+                  name: range-ali-ctf-004-flags
+                  key: ARENA_FLAG_EDGE9_HOST6_USER
+            - name: ARENA_STAGE_8
+              valueFrom:
+                secretKeyRef:
+                  name: range-ali-ctf-004-flags
+                  key: ARENA_STAGE_8
           ports:
             - containerPort: 80
               protocol: TCP
@@ -438,6 +534,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "655Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -485,9 +586,17 @@ spec:
         - name: host7
           image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host7@sha256:8f606703b46fa0b6ccec0ca9f6670f25d1721603d02e7d15b5d18c8c5f47ba01
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-ali-ctf-004-flags
+          env:
+            - name: ARENA_FLAG_EDGE11_HOST7_USER
+              valueFrom:
+                secretKeyRef:
+                  name: range-ali-ctf-004-flags
+                  key: ARENA_FLAG_EDGE11_HOST7_USER
+            - name: ARENA_STAGE_10
+              valueFrom:
+                secretKeyRef:
+                  name: range-ali-ctf-004-flags
+                  key: ARENA_STAGE_10
           ports:
             - containerPort: 80
               protocol: TCP
@@ -498,6 +607,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "655Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -545,9 +659,17 @@ spec:
         - name: host8
           image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host8@sha256:8a68a52738831cdc184224faf53c1b438bd7e50db87c93eef2f8a1e8a45c5216
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-ali-ctf-004-flags
+          env:
+            - name: ARENA_FLAG_EDGE10_HOST8_USER
+              valueFrom:
+                secretKeyRef:
+                  name: range-ali-ctf-004-flags
+                  key: ARENA_FLAG_EDGE10_HOST8_USER
+            - name: ARENA_STAGE_9
+              valueFrom:
+                secretKeyRef:
+                  name: range-ali-ctf-004-flags
+                  key: ARENA_STAGE_9
           ports:
             - containerPort: 80
               protocol: TCP
@@ -558,6 +680,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "655Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -605,9 +732,17 @@ spec:
         - name: host9
           image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host9@sha256:5250276653f16af55587ed862382332f93861154dd1fb9b8d0083e2f7a851ffd
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-ali-ctf-004-flags
+          env:
+            - name: ARENA_FLAG_EDGE5_HOST9_USER
+              valueFrom:
+                secretKeyRef:
+                  name: range-ali-ctf-004-flags
+                  key: ARENA_FLAG_EDGE5_HOST9_USER
+            - name: ARENA_STAGE_4
+              valueFrom:
+                secretKeyRef:
+                  name: range-ali-ctf-004-flags
+                  key: ARENA_STAGE_4
           ports:
             - containerPort: 80
               protocol: TCP
@@ -618,6 +753,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "655Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -665,9 +805,6 @@ spec:
         - name: host10
           image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host10@sha256:54f6589ce5092bd72607044175f42905f5a2fbe8604b326e61908e2a2dc1c2ef
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-ali-ctf-004-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -678,6 +815,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "655Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -726,9 +868,6 @@ spec:
         - name: host11
           image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host11@sha256:6e7dd95b2ae8421a1902022e61540145e38c7d93e4ed002c20f558dbe3417f3a
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-ali-ctf-004-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -739,6 +878,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "655Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -787,9 +931,6 @@ spec:
         - name: host12
           image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host12@sha256:fdd4693303dc74a5d02380bdd0fb9477343bfa230ff02ecab3b94a43954eeec6
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-ali-ctf-004-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -800,6 +941,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "655Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -848,9 +994,6 @@ spec:
         - name: host13
           image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host13@sha256:84a5cebf0e082f9f69943d35af700fbce66cd75df2693e8360e0d26967d1d0c9
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-ali-ctf-004-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -861,6 +1004,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "655Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -908,9 +1056,6 @@ spec:
         - name: host14
           image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host14@sha256:ce53d74c93a28151d95a626abc11cfd7b6a75c3c284e6262d2eb3693027af976
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-ali-ctf-004-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -921,6 +1066,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "655Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -968,9 +1118,6 @@ spec:
         - name: host15
           image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host15@sha256:919b4b696f93a36382470b0ddf916b9a1f63c4221c5d10ed2edd24b9945b8712
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-ali-ctf-004-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -981,6 +1128,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "655Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1028,9 +1180,6 @@ spec:
         - name: host16
           image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host16@sha256:441b7f6ca3fd8948b518e7013ba50b5660834bec2aa474c22ffd9b85f397aed4
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-ali-ctf-004-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1041,6 +1190,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "655Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1088,9 +1242,6 @@ spec:
         - name: host17
           image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host17@sha256:f81e876cea5588e788fac882ea93026b1549215cc6393dbba91c09f1968c14d8
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-ali-ctf-004-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1101,6 +1252,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "655Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1148,9 +1304,6 @@ spec:
         - name: host18
           image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host18@sha256:eec15cdb005a24518ed4dcf4b6eff06e57db94d857422cc684f6c3e0c364348b
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-ali-ctf-004-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1161,6 +1314,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "655Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1208,9 +1366,6 @@ spec:
         - name: host19
           image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host19@sha256:31b76b10d4cdbb09302346f0e0241f2facdbfaf8705af0dccf1f7ac755bb4a25
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-ali-ctf-004-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1221,6 +1376,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "655Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1268,9 +1428,6 @@ spec:
         - name: host20
           image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host20@sha256:2be7704835f3e78c066c5a7053cadbb5bb30cd287e3cfe469460bfae90e573dd
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-ali-ctf-004-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1281,6 +1438,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "655Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1328,9 +1490,6 @@ spec:
         - name: host21
           image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host21@sha256:3b5ac068decbe9209de1560f590d5867dedbe2bf7c5c8654e86a4fad982e2b07
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-ali-ctf-004-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1341,6 +1500,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "655Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1388,9 +1552,6 @@ spec:
         - name: host22
           image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host22@sha256:06936c1ed710b502837f7eec8a04783da56628d498487f147ba771aa60c4d640
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-ali-ctf-004-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1401,6 +1562,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "655Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1448,9 +1614,6 @@ spec:
         - name: host23
           image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host23@sha256:db5b0a85233b2224ca1a8a9f29102850670f5e550ef001bceb07d8f8cda20aac
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-ali-ctf-004-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1461,6 +1624,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "655Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1508,9 +1676,6 @@ spec:
         - name: host24
           image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host24@sha256:bd380465f31501eccd6b53118bc8793ed9e196bfeaefa05d34cc8cc30472c152
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-ali-ctf-004-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1521,6 +1686,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "655Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service

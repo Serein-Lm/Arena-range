@@ -218,6 +218,12 @@ def validate_one(cdir: Path, docker_check: bool) -> list[str]:
                 elif kind in ("Deployment", "NetworkPolicy"):
                     if not dns1123_re.match(name):
                         errs.append(f"{cid}: ACK {kind} name {name!r} violates DNS-1123 (<=63 chars)")
+                    if kind == "Deployment":
+                        containers = (((doc.get("spec") or {}).get("template") or {}).get("spec") or {}).get("containers") or []
+                        for c in containers:
+                            cimg = str((c or {}).get("image") or "")
+                            if not cimg or "}" in cimg or "${" in cimg or any(ch.isspace() for ch in cimg):
+                                errs.append(f"{cid}: invalid ACK container image {cimg!r} in Deployment {name}")
         except Exception as exc:
             errs.append(f"{cid}: invalid deploy/ack-manifest.yaml: {exc}")
 

@@ -47,11 +47,8 @@ spec:
         - name: acr-secret
       containers:
         - name: apppx01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/apppx01:x3651799df0-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xingchi/apppx01:x3651799df0-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-xingchi-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -62,6 +59,11 @@ spec:
             limits:
               cpu: "0.8"
               memory: "2457Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -107,13 +109,12 @@ spec:
         - name: acr-secret
       containers:
         - name: boss01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/boss01:x3651799df0-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xingchi/boss01:x3651799df0-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-xingchi-flags
           ports:
-            - containerPort: 80
+            - containerPort: 8081
+              protocol: TCP
+            - containerPort: 6379
               protocol: TCP
           resources:
             requests:
@@ -122,6 +123,11 @@ spec:
             limits:
               cpu: "0.8"
               memory: "2457Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8081
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -135,10 +141,14 @@ spec:
   selector:
     app: asi-xingchi-boss01
   ports:
-    - name: p-80-tcp
+    - name: p-8081-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 8081
+      targetPort: 8081
+    - name: p-6379-tcp
+      protocol: TCP
+      port: 6379
+      targetPort: 6379
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -167,13 +177,14 @@ spec:
         - name: acr-secret
       containers:
         - name: dns01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/dns01:x3651799df0-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xingchi/dns01:x3651799df0-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-xingchi-flags
           ports:
-            - containerPort: 80
+            - containerPort: 53
+              protocol: UDP
+            - containerPort: 53
+              protocol: TCP
+            - containerPort: 8053
               protocol: TCP
           resources:
             requests:
@@ -182,6 +193,11 @@ spec:
             limits:
               cpu: "0.8"
               memory: "2457Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 53
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -195,10 +211,18 @@ spec:
   selector:
     app: asi-xingchi-dns01
   ports:
-    - name: p-80-tcp
+    - name: p-53-udp
+      protocol: UDP
+      port: 53
+      targetPort: 53
+    - name: p-53-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 53
+      targetPort: 53
+    - name: p-8053-tcp
+      protocol: TCP
+      port: 8053
+      targetPort: 8053
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -227,11 +251,19 @@ spec:
         - name: acr-secret
       containers:
         - name: edge01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/edge01:x3651799df0-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xingchi/edge01:x3651799df0-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-xingchi-flags
+          env:
+            - name: FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: asi-xingchi-flags
+                  key: FLAG
+            - name: ARENA_FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: asi-xingchi-flags
+                  key: ARENA_FLAG
           ports:
             - containerPort: 80
               protocol: TCP
@@ -244,6 +276,11 @@ spec:
             limits:
               cpu: "0.8"
               memory: "2457Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -294,13 +331,16 @@ spec:
         - name: acr-secret
       containers:
         - name: fty01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/fty01:x3651799df0-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xingchi/fty01:x3651799df0-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-xingchi-flags
+          env:
+            - name: ARENA_FLAG_STAGE3_SUPPLY_MES
+              valueFrom:
+                secretKeyRef:
+                  name: asi-xingchi-flags
+                  key: ARENA_FLAG_STAGE3_SUPPLY_MES
           ports:
-            - containerPort: 80
+            - containerPort: 8112
               protocol: TCP
           resources:
             requests:
@@ -309,6 +349,11 @@ spec:
             limits:
               cpu: "0.8"
               memory: "2457Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8112
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -322,10 +367,10 @@ spec:
   selector:
     app: asi-xingchi-fty01
   ports:
-    - name: p-80-tcp
+    - name: p-8112-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 8112
+      targetPort: 8112
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -354,13 +399,18 @@ spec:
         - name: acr-secret
       containers:
         - name: idhub01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/idhub01:x3651799df0-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xingchi/idhub01:x3651799df0-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-xingchi-flags
+          env:
+            - name: ARENA_FLAG_STAGE2_IDHUB_SSO
+              valueFrom:
+                secretKeyRef:
+                  name: asi-xingchi-flags
+                  key: ARENA_FLAG_STAGE2_IDHUB_SSO
           ports:
-            - containerPort: 80
+            - containerPort: 8101
+              protocol: TCP
+            - containerPort: 3306
               protocol: TCP
           resources:
             requests:
@@ -369,6 +419,11 @@ spec:
             limits:
               cpu: "0.8"
               memory: "2457Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8101
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -382,10 +437,14 @@ spec:
   selector:
     app: asi-xingchi-idhub01
   ports:
-    - name: p-80-tcp
+    - name: p-8101-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 8101
+      targetPort: 8101
+    - name: p-3306-tcp
+      protocol: TCP
+      port: 3306
+      targetPort: 3306
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -414,13 +473,18 @@ spec:
         - name: acr-secret
       containers:
         - name: oa01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/oa01:x3651799df0-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xingchi/oa01:x3651799df0-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-xingchi-flags
+          env:
+            - name: ARENA_FLAG_STAGE4_BOSS_OA
+              valueFrom:
+                secretKeyRef:
+                  name: asi-xingchi-flags
+                  key: ARENA_FLAG_STAGE4_BOSS_OA
           ports:
-            - containerPort: 80
+            - containerPort: 8120
+              protocol: TCP
+            - containerPort: 5432
               protocol: TCP
           resources:
             requests:
@@ -429,6 +493,11 @@ spec:
             limits:
               cpu: "0.8"
               memory: "2457Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8120
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -442,10 +511,14 @@ spec:
   selector:
     app: asi-xingchi-oa01
   ports:
-    - name: p-80-tcp
+    - name: p-8120-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 8120
+      targetPort: 8120
+    - name: p-5432-tcp
+      protocol: TCP
+      port: 5432
+      targetPort: 5432
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -474,13 +547,20 @@ spec:
         - name: acr-secret
       containers:
         - name: obs01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/obs01:x3651799df0-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xingchi/obs01:x3651799df0-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-xingchi-flags
+          env:
+            - name: ARENA_FLAG_STAGE5_OBS_GITEA
+              valueFrom:
+                secretKeyRef:
+                  name: asi-xingchi-flags
+                  key: ARENA_FLAG_STAGE5_OBS_GITEA
           ports:
-            - containerPort: 80
+            - containerPort: 3000
+              protocol: TCP
+            - containerPort: 3001
+              protocol: TCP
+            - containerPort: 3100
               protocol: TCP
           resources:
             requests:
@@ -489,6 +569,11 @@ spec:
             limits:
               cpu: "0.8"
               memory: "2457Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -502,10 +587,18 @@ spec:
   selector:
     app: asi-xingchi-obs01
   ports:
-    - name: p-80-tcp
+    - name: p-3000-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 3000
+      targetPort: 3000
+    - name: p-3001-tcp
+      protocol: TCP
+      port: 3001
+      targetPort: 3001
+    - name: p-3100-tcp
+      protocol: TCP
+      port: 3100
+      targetPort: 3100
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -534,11 +627,14 @@ spec:
         - name: acr-secret
       containers:
         - name: portal01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/portal01:x3651799df0-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xingchi/portal01:x3651799df0-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-xingchi-flags
+          env:
+            - name: ARENA_FLAG_STAGE1_EDGE_PORTAL
+              valueFrom:
+                secretKeyRef:
+                  name: asi-xingchi-flags
+                  key: ARENA_FLAG_STAGE1_EDGE_PORTAL
           ports:
             - containerPort: 80
               protocol: TCP
@@ -549,6 +645,11 @@ spec:
             limits:
               cpu: "0.8"
               memory: "2457Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -594,13 +695,10 @@ spec:
         - name: acr-secret
       containers:
         - name: yht01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/yht01:x3651799df0-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xingchi/yht01:x3651799df0-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-xingchi-flags
           ports:
-            - containerPort: 80
+            - containerPort: 8080
               protocol: TCP
           resources:
             requests:
@@ -609,6 +707,11 @@ spec:
             limits:
               cpu: "0.8"
               memory: "2457Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -622,10 +725,10 @@ spec:
   selector:
     app: asi-xingchi-yht01
   ports:
-    - name: p-80-tcp
+    - name: p-8080-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 8080
+      targetPort: 8080
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy

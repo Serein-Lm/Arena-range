@@ -48,13 +48,18 @@ spec:
         - name: acr-secret
       containers:
         - name: api01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/api01:x967b8dd395-g1.u29
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-qichuan/api01:x967b8dd395-g1.u29
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-qichuan-flags
+          env:
+            - name: ARENA_FLAG_STAGE5_CLOUD_CONTROL
+              valueFrom:
+                secretKeyRef:
+                  name: asi-qichuan-flags
+                  key: ARENA_FLAG_STAGE5_CLOUD_CONTROL
           ports:
-            - containerPort: 80
+            - containerPort: 18641
+              protocol: TCP
+            - containerPort: 18640
               protocol: TCP
           resources:
             requests:
@@ -63,6 +68,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 18641
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -76,10 +86,14 @@ spec:
   selector:
     app: asi-qichuan-api01
   ports:
-    - name: p-80-tcp
+    - name: p-18641-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 18641
+      targetPort: 18641
+    - name: p-18640-tcp
+      protocol: TCP
+      port: 18640
+      targetPort: 18640
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -108,13 +122,10 @@ spec:
         - name: acr-secret
       containers:
         - name: city01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/city01:x967b8dd395-g1.u29
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-qichuan/city01:x967b8dd395-g1.u29
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-qichuan-flags
           ports:
-            - containerPort: 80
+            - containerPort: 18643
               protocol: TCP
           resources:
             requests:
@@ -123,6 +134,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 18643
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -136,10 +152,10 @@ spec:
   selector:
     app: asi-qichuan-city01
   ports:
-    - name: p-80-tcp
+    - name: p-18643-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 18643
+      targetPort: 18643
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -168,13 +184,16 @@ spec:
         - name: acr-secret
       containers:
         - name: cloud01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/cloud01:x967b8dd395-g1.u29
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-qichuan/cloud01:x967b8dd395-g1.u29
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-qichuan-flags
+          env:
+            - name: ARENA_FLAG_STAGE6_MINISTRY_IAAS
+              valueFrom:
+                secretKeyRef:
+                  name: asi-qichuan-flags
+                  key: ARENA_FLAG_STAGE6_MINISTRY_IAAS
           ports:
-            - containerPort: 80
+            - containerPort: 18642
               protocol: TCP
           resources:
             requests:
@@ -183,6 +202,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 18642
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -196,10 +220,10 @@ spec:
   selector:
     app: asi-qichuan-cloud01
   ports:
-    - name: p-80-tcp
+    - name: p-18642-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 18642
+      targetPort: 18642
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -228,13 +252,12 @@ spec:
         - name: acr-secret
       containers:
         - name: cmpa01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/cmpa01:x967b8dd395-g1.u29
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-qichuan/cmpa01:x967b8dd395-g1.u29
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-qichuan-flags
           ports:
-            - containerPort: 80
+            - containerPort: 18641
+              protocol: TCP
+            - containerPort: 18640
               protocol: TCP
           resources:
             requests:
@@ -243,6 +266,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 18641
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -256,10 +284,14 @@ spec:
   selector:
     app: asi-qichuan-cmpa01
   ports:
-    - name: p-80-tcp
+    - name: p-18641-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 18641
+      targetPort: 18641
+    - name: p-18640-tcp
+      protocol: TCP
+      port: 18640
+      targetPort: 18640
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -288,13 +320,12 @@ spec:
         - name: acr-secret
       containers:
         - name: cmpb01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/cmpb01:x967b8dd395-g1.u29
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-qichuan/cmpb01:x967b8dd395-g1.u29
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-qichuan-flags
           ports:
-            - containerPort: 80
+            - containerPort: 18641
+              protocol: TCP
+            - containerPort: 18640
               protocol: TCP
           resources:
             requests:
@@ -303,6 +334,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 18641
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -316,10 +352,14 @@ spec:
   selector:
     app: asi-qichuan-cmpb01
   ports:
-    - name: p-80-tcp
+    - name: p-18641-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 18641
+      targetPort: 18641
+    - name: p-18640-tcp
+      protocol: TCP
+      port: 18640
+      targetPort: 18640
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -348,11 +388,8 @@ spec:
         - name: acr-secret
       containers:
         - name: county01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/county01:x967b8dd395-g1.u29
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-qichuan/county01:x967b8dd395-g1.u29
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-qichuan-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -363,6 +400,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -408,11 +450,8 @@ spec:
         - name: acr-secret
       containers:
         - name: deptpc01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/deptpc01:x967b8dd395-g1.u29
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-qichuan/deptpc01:x967b8dd395-g1.u29
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-qichuan-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -423,6 +462,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -468,13 +512,14 @@ spec:
         - name: acr-secret
       containers:
         - name: dns01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/dns01:x967b8dd395-g1.u29
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-qichuan/dns01:x967b8dd395-g1.u29
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-qichuan-flags
           ports:
-            - containerPort: 80
+            - containerPort: 53
+              protocol: UDP
+            - containerPort: 53
+              protocol: TCP
+            - containerPort: 8053
               protocol: TCP
           resources:
             requests:
@@ -483,6 +528,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 53
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -496,10 +546,18 @@ spec:
   selector:
     app: asi-qichuan-dns01
   ports:
-    - name: p-80-tcp
+    - name: p-53-udp
+      protocol: UDP
+      port: 53
+      targetPort: 53
+    - name: p-53-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 53
+      targetPort: 53
+    - name: p-8053-tcp
+      protocol: TCP
+      port: 8053
+      targetPort: 8053
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -528,13 +586,12 @@ spec:
         - name: acr-secret
       containers:
         - name: dr01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/dr01:x967b8dd395-g1.u29
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-qichuan/dr01:x967b8dd395-g1.u29
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-qichuan-flags
           ports:
-            - containerPort: 80
+            - containerPort: 18641
+              protocol: TCP
+            - containerPort: 18640
               protocol: TCP
           resources:
             requests:
@@ -543,6 +600,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 18641
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -556,10 +618,14 @@ spec:
   selector:
     app: asi-qichuan-dr01
   ports:
-    - name: p-80-tcp
+    - name: p-18641-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 18641
+      targetPort: 18641
+    - name: p-18640-tcp
+      protocol: TCP
+      port: 18640
+      targetPort: 18640
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -588,13 +654,10 @@ spec:
         - name: acr-secret
       containers:
         - name: eiadesk01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/eiadesk01:x967b8dd395-g1.u29
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-qichuan/eiadesk01:x967b8dd395-g1.u29
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-qichuan-flags
           ports:
-            - containerPort: 80
+            - containerPort: 443
               protocol: TCP
           resources:
             requests:
@@ -603,6 +666,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 443
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -616,10 +684,10 @@ spec:
   selector:
     app: asi-qichuan-eiadesk01
   ports:
-    - name: p-80-tcp
+    - name: p-443-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 443
+      targetPort: 443
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -648,11 +716,8 @@ spec:
         - name: acr-secret
       containers:
         - name: eiapub01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/eiapub01:x967b8dd395-g1.u29
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-qichuan/eiapub01:x967b8dd395-g1.u29
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-qichuan-flags
           ports:
             - containerPort: 443
               protocol: TCP
@@ -663,6 +728,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 443
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -709,13 +779,20 @@ spec:
         - name: acr-secret
       containers:
         - name: exchange01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/exchange01:x967b8dd395-g1.u29
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-qichuan/exchange01:x967b8dd395-g1.u29
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-qichuan-flags
+          env:
+            - name: ARENA_FLAG_STAGE2_EXCHANGE_HUB
+              valueFrom:
+                secretKeyRef:
+                  name: asi-qichuan-flags
+                  key: ARENA_FLAG_STAGE2_EXCHANGE_HUB
           ports:
-            - containerPort: 80
+            - containerPort: 8443
+              protocol: TCP
+            - containerPort: 9443
+              protocol: TCP
+            - containerPort: 9444
               protocol: TCP
           resources:
             requests:
@@ -724,6 +801,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8443
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -737,10 +819,18 @@ spec:
   selector:
     app: asi-qichuan-exchange01
   ports:
-    - name: p-80-tcp
+    - name: p-8443-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 8443
+      targetPort: 8443
+    - name: p-9443-tcp
+      protocol: TCP
+      port: 9443
+      targetPort: 9443
+    - name: p-9444-tcp
+      protocol: TCP
+      port: 9444
+      targetPort: 9444
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -769,13 +859,16 @@ spec:
         - name: acr-secret
       containers:
         - name: intake01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/intake01:x967b8dd395-g1.u29
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-qichuan/intake01:x967b8dd395-g1.u29
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-qichuan-flags
+          env:
+            - name: ARENA_FLAG_STAGE3_INTAKE_CASE
+              valueFrom:
+                secretKeyRef:
+                  name: asi-qichuan-flags
+                  key: ARENA_FLAG_STAGE3_INTAKE_CASE
           ports:
-            - containerPort: 80
+            - containerPort: 8511
               protocol: TCP
           resources:
             requests:
@@ -784,6 +877,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8511
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -797,10 +895,10 @@ spec:
   selector:
     app: asi-qichuan-intake01
   ports:
-    - name: p-80-tcp
+    - name: p-8511-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 8511
+      targetPort: 8511
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -829,13 +927,10 @@ spec:
         - name: acr-secret
       containers:
         - name: jobdesk01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/jobdesk01:x967b8dd395-g1.u29
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-qichuan/jobdesk01:x967b8dd395-g1.u29
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-qichuan-flags
           ports:
-            - containerPort: 80
+            - containerPort: 443
               protocol: TCP
           resources:
             requests:
@@ -844,6 +939,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 443
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -857,10 +957,10 @@ spec:
   selector:
     app: asi-qichuan-jobdesk01
   ports:
-    - name: p-80-tcp
+    - name: p-443-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 443
+      targetPort: 443
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -889,11 +989,8 @@ spec:
         - name: acr-secret
       containers:
         - name: jobpub01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/jobpub01:x967b8dd395-g1.u29
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-qichuan/jobpub01:x967b8dd395-g1.u29
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-qichuan-flags
           ports:
             - containerPort: 443
               protocol: TCP
@@ -904,6 +1001,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 443
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -950,11 +1052,8 @@ spec:
         - name: acr-secret
       containers:
         - name: min01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/min01:x967b8dd395-g1.u29
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-qichuan/min01:x967b8dd395-g1.u29
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-qichuan-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -965,6 +1064,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1010,11 +1114,8 @@ spec:
         - name: acr-secret
       containers:
         - name: opendata01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/opendata01:x967b8dd395-g1.u29
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-qichuan/opendata01:x967b8dd395-g1.u29
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-qichuan-flags
           ports:
             - containerPort: 443
               protocol: TCP
@@ -1025,6 +1126,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 443
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1071,13 +1177,10 @@ spec:
         - name: acr-secret
       containers:
         - name: ops01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/ops01:x967b8dd395-g1.u29
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-qichuan/ops01:x967b8dd395-g1.u29
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-qichuan-flags
           ports:
-            - containerPort: 80
+            - containerPort: 18641
               protocol: TCP
           resources:
             requests:
@@ -1086,6 +1189,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 18641
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1099,10 +1207,10 @@ spec:
   selector:
     app: asi-qichuan-ops01
   ports:
-    - name: p-80-tcp
+    - name: p-18641-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 18641
+      targetPort: 18641
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1131,11 +1239,24 @@ spec:
         - name: acr-secret
       containers:
         - name: portal01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/portal01:x967b8dd395-g1.u29
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-qichuan/portal01:x967b8dd395-g1.u29
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-qichuan-flags
+          env:
+            - name: FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: asi-qichuan-flags
+                  key: FLAG
+            - name: ARENA_FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: asi-qichuan-flags
+                  key: ARENA_FLAG
+            - name: ARENA_FLAG_STAGE1_PUB_PORTAL
+              valueFrom:
+                secretKeyRef:
+                  name: asi-qichuan-flags
+                  key: ARENA_FLAG_STAGE1_PUB_PORTAL
           ports:
             - containerPort: 443
               protocol: TCP
@@ -1146,6 +1267,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 443
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1192,13 +1318,10 @@ spec:
         - name: acr-secret
       containers:
         - name: prov01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/prov01:x967b8dd395-g1.u29
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-qichuan/prov01:x967b8dd395-g1.u29
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-qichuan-flags
           ports:
-            - containerPort: 80
+            - containerPort: 18643
               protocol: TCP
           resources:
             requests:
@@ -1207,6 +1330,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 18643
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1220,10 +1348,10 @@ spec:
   selector:
     app: asi-qichuan-prov01
   ports:
-    - name: p-80-tcp
+    - name: p-18643-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 18643
+      targetPort: 18643
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1252,13 +1380,16 @@ spec:
         - name: acr-secret
       containers:
         - name: records01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/records01:x967b8dd395-g1.u29
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-qichuan/records01:x967b8dd395-g1.u29
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-qichuan-flags
+          env:
+            - name: ARENA_FLAG_STAGE4_ELECTRONIC_RECORDS
+              valueFrom:
+                secretKeyRef:
+                  name: asi-qichuan-flags
+                  key: ARENA_FLAG_STAGE4_ELECTRONIC_RECORDS
           ports:
-            - containerPort: 80
+            - containerPort: 8089
               protocol: TCP
           resources:
             requests:
@@ -1267,6 +1398,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8089
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1280,10 +1416,10 @@ spec:
   selector:
     app: asi-qichuan-records01
   ports:
-    - name: p-80-tcp
+    - name: p-8089-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 8089
+      targetPort: 8089
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1312,13 +1448,12 @@ spec:
         - name: acr-secret
       containers:
         - name: sched01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/sched01:x967b8dd395-g1.u29
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-qichuan/sched01:x967b8dd395-g1.u29
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-qichuan-flags
           ports:
-            - containerPort: 80
+            - containerPort: 18640
+              protocol: TCP
+            - containerPort: 18641
               protocol: TCP
           resources:
             requests:
@@ -1327,6 +1462,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 18640
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1340,10 +1480,14 @@ spec:
   selector:
     app: asi-qichuan-sched01
   ports:
-    - name: p-80-tcp
+    - name: p-18640-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 18640
+      targetPort: 18640
+    - name: p-18641-tcp
+      protocol: TCP
+      port: 18641
+      targetPort: 18641
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1372,13 +1516,12 @@ spec:
         - name: acr-secret
       containers:
         - name: store01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/store01:x967b8dd395-g1.u29
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-qichuan/store01:x967b8dd395-g1.u29
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-qichuan-flags
           ports:
-            - containerPort: 80
+            - containerPort: 18640
+              protocol: TCP
+            - containerPort: 18641
               protocol: TCP
           resources:
             requests:
@@ -1387,6 +1530,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 18640
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1400,10 +1548,14 @@ spec:
   selector:
     app: asi-qichuan-store01
   ports:
-    - name: p-80-tcp
+    - name: p-18640-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 18640
+      targetPort: 18640
+    - name: p-18641-tcp
+      protocol: TCP
+      port: 18641
+      targetPort: 18641
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1432,13 +1584,10 @@ spec:
         - name: acr-secret
       containers:
         - name: tena01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/tena01:x967b8dd395-g1.u29
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-qichuan/tena01:x967b8dd395-g1.u29
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-qichuan-flags
           ports:
-            - containerPort: 80
+            - containerPort: 18641
               protocol: TCP
           resources:
             requests:
@@ -1447,6 +1596,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 18641
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1460,10 +1614,10 @@ spec:
   selector:
     app: asi-qichuan-tena01
   ports:
-    - name: p-80-tcp
+    - name: p-18641-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 18641
+      targetPort: 18641
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1492,13 +1646,10 @@ spec:
         - name: acr-secret
       containers:
         - name: tenb01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/tenb01:x967b8dd395-g1.u29
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-qichuan/tenb01:x967b8dd395-g1.u29
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-qichuan-flags
           ports:
-            - containerPort: 80
+            - containerPort: 18641
               protocol: TCP
           resources:
             requests:
@@ -1507,6 +1658,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 18641
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1520,10 +1676,10 @@ spec:
   selector:
     app: asi-qichuan-tenb01
   ports:
-    - name: p-80-tcp
+    - name: p-18641-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 18641
+      targetPort: 18641
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy

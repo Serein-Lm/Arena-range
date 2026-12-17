@@ -47,13 +47,48 @@ spec:
         - name: acr-secret
       containers:
         - name: portal
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: atlas-airport-flags
+          env:
+            - name: FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: atlas-airport-flags
+                  key: FLAG
+            - name: ARENA_FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: atlas-airport-flags
+                  key: ARENA_FLAG
+            - name: ARENA_FLAG_FLAG1
+              valueFrom:
+                secretKeyRef:
+                  name: atlas-airport-flags
+                  key: ARENA_FLAG_FLAG1
+            - name: ARENA_FLAG_FLAG2
+              valueFrom:
+                secretKeyRef:
+                  name: atlas-airport-flags
+                  key: ARENA_FLAG_FLAG2
+            - name: ARENA_FLAG_FLAG3
+              valueFrom:
+                secretKeyRef:
+                  name: atlas-airport-flags
+                  key: ARENA_FLAG_FLAG3
+            - name: ARENA_FLAG_FLAG4
+              valueFrom:
+                secretKeyRef:
+                  name: atlas-airport-flags
+                  key: ARENA_FLAG_FLAG4
+            - name: ARENA_FLAG_FLAG5
+              valueFrom:
+                secretKeyRef:
+                  name: atlas-airport-flags
+                  key: ARENA_FLAG_FLAG5
           ports:
             - containerPort: 80
+              protocol: TCP
+            - containerPort: 8080
               protocol: TCP
           resources:
             requests:
@@ -62,6 +97,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -108,13 +148,10 @@ spec:
         - name: acr-secret
       containers:
         - name: integration-java
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-integration-java@sha256:d837b9bb4c349d7288d9c5999e3aedf574851a679a7a6a5764e7f1941d454247
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/labimg/atlas-integration-java@sha256:d837b9bb4c349d7288d9c5999e3aedf574851a679a7a6a5764e7f1941d454247
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: atlas-airport-flags
           ports:
-            - containerPort: 80
+            - containerPort: 8080
               protocol: TCP
           resources:
             requests:
@@ -123,6 +160,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -136,10 +178,10 @@ spec:
   selector:
     app: atlas-airport-integration-java
   ports:
-    - name: p-80-tcp
+    - name: p-8080-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 8080
+      targetPort: 8080
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -168,13 +210,10 @@ spec:
         - name: acr-secret
       containers:
         - name: oa
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: atlas-airport-flags
           ports:
-            - containerPort: 80
+            - containerPort: 8080
               protocol: TCP
           resources:
             requests:
@@ -183,6 +222,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -196,10 +240,10 @@ spec:
   selector:
     app: atlas-airport-oa
   ports:
-    - name: p-80-tcp
+    - name: p-8080-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 8080
+      targetPort: 8080
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -228,13 +272,10 @@ spec:
         - name: acr-secret
       containers:
         - name: jump
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: atlas-airport-flags
           ports:
-            - containerPort: 80
+            - containerPort: 8080
               protocol: TCP
           resources:
             requests:
@@ -243,6 +284,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -256,10 +302,10 @@ spec:
   selector:
     app: atlas-airport-jump
   ports:
-    - name: p-80-tcp
+    - name: p-8080-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 8080
+      targetPort: 8080
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -288,13 +334,10 @@ spec:
         - name: acr-secret
       containers:
         - name: vip
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: atlas-airport-flags
           ports:
-            - containerPort: 80
+            - containerPort: 8080
               protocol: TCP
           resources:
             requests:
@@ -303,6 +346,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -316,10 +364,10 @@ spec:
   selector:
     app: atlas-airport-vip
   ports:
-    - name: p-80-tcp
+    - name: p-8080-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 8080
+      targetPort: 8080
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -348,13 +396,10 @@ spec:
         - name: acr-secret
       containers:
         - name: dcs
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: atlas-airport-flags
           ports:
-            - containerPort: 80
+            - containerPort: 8080
               protocol: TCP
           resources:
             requests:
@@ -363,6 +408,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -376,10 +426,10 @@ spec:
   selector:
     app: atlas-airport-dcs
   ports:
-    - name: p-80-tcp
+    - name: p-8080-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 8080
+      targetPort: 8080
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -408,13 +458,10 @@ spec:
         - name: acr-secret
       containers:
         - name: edr-ops
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: atlas-airport-flags
           ports:
-            - containerPort: 80
+            - containerPort: 8080
               protocol: TCP
           resources:
             requests:
@@ -423,6 +470,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -436,10 +488,10 @@ spec:
   selector:
     app: atlas-airport-edr-ops
   ports:
-    - name: p-80-tcp
+    - name: p-8080-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 8080
+      targetPort: 8080
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -468,13 +520,10 @@ spec:
         - name: acr-secret
       containers:
         - name: core
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: atlas-airport-flags
           ports:
-            - containerPort: 80
+            - containerPort: 8080
               protocol: TCP
           resources:
             requests:
@@ -483,6 +532,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -496,10 +550,10 @@ spec:
   selector:
     app: atlas-airport-core
   ports:
-    - name: p-80-tcp
+    - name: p-8080-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 8080
+      targetPort: 8080
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -528,13 +582,10 @@ spec:
         - name: acr-secret
       containers:
         - name: aocc
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: atlas-airport-flags
           ports:
-            - containerPort: 80
+            - containerPort: 8080
               protocol: TCP
           resources:
             requests:
@@ -543,6 +594,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -556,10 +612,10 @@ spec:
   selector:
     app: atlas-airport-aocc
   ports:
-    - name: p-80-tcp
+    - name: p-8080-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 8080
+      targetPort: 8080
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy

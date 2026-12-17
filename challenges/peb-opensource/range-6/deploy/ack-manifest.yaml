@@ -50,11 +50,59 @@ spec:
         - name: acr-secret
       containers:
         - name: svc-1-halo
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range6_1_halo
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/range6_1_halo
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-6-flags
+          env:
+            - name: FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: range-6-flags
+                  key: FLAG
+            - name: ARENA_FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: range-6-flags
+                  key: ARENA_FLAG
+            - name: ARENA_FLAG_FLAG_STAGE_1
+              valueFrom:
+                secretKeyRef:
+                  name: range-6-flags
+                  key: ARENA_FLAG_FLAG_STAGE_1
+            - name: ARENA_FLAG_STAGE_1
+              valueFrom:
+                secretKeyRef:
+                  name: range-6-flags
+                  key: ARENA_FLAG_STAGE_1
+            - name: ARENA_FLAG_FLAG_STAGE_2
+              valueFrom:
+                secretKeyRef:
+                  name: range-6-flags
+                  key: ARENA_FLAG_FLAG_STAGE_2
+            - name: ARENA_FLAG_STAGE_2
+              valueFrom:
+                secretKeyRef:
+                  name: range-6-flags
+                  key: ARENA_FLAG_STAGE_2
+            - name: ARENA_FLAG_FLAG_STAGE_3
+              valueFrom:
+                secretKeyRef:
+                  name: range-6-flags
+                  key: ARENA_FLAG_FLAG_STAGE_3
+            - name: ARENA_FLAG_STAGE_3
+              valueFrom:
+                secretKeyRef:
+                  name: range-6-flags
+                  key: ARENA_FLAG_STAGE_3
+            - name: ARENA_FLAG_FLAG_STAGE_4
+              valueFrom:
+                secretKeyRef:
+                  name: range-6-flags
+                  key: ARENA_FLAG_FLAG_STAGE_4
+            - name: ARENA_FLAG_STAGE_4
+              valueFrom:
+                secretKeyRef:
+                  name: range-6-flags
+                  key: ARENA_FLAG_STAGE_4
           ports:
             - containerPort: 8080
               protocol: TCP
@@ -65,6 +113,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "546Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -111,11 +164,8 @@ spec:
         - name: acr-secret
       containers:
         - name: svc-2-drawio
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range6_2_drawio
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/range6_2_drawio
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-6-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -126,6 +176,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "546Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -171,11 +226,8 @@ spec:
         - name: acr-secret
       containers:
         - name: svc-3-confluence
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range6_3_confluence
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/range6_3_confluence
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-6-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -186,6 +238,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "546Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -231,11 +288,8 @@ spec:
         - name: acr-secret
       containers:
         - name: svc-3-confluence-db
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range6_3_confluence_db
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/range6_3_confluence_db
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-6-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -246,6 +300,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "546Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -291,11 +350,8 @@ spec:
         - name: acr-secret
       containers:
         - name: svc-4-gitlab
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range6_4_gitlab
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/range6_4_gitlab
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-6-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -306,6 +362,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "546Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -351,11 +412,8 @@ spec:
         - name: acr-secret
       containers:
         - name: svc-5-jenkins
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range6_5_jenkins
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/range6_5_jenkins
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-6-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -366,6 +424,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "546Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -411,11 +474,8 @@ spec:
         - name: acr-secret
       containers:
         - name: svc-6-kod
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range6_6_kod
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/range6_6_kod
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-6-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -426,6 +486,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "546Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -471,13 +536,12 @@ spec:
         - name: acr-secret
       containers:
         - name: svc-7-decoy-qdrant-public
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/qdrant/qdrant:v1.9.1
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/qdrant/qdrant:v1.9.1
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-6-flags
           ports:
-            - containerPort: 80
+            - containerPort: 6333
+              protocol: TCP
+            - containerPort: 6334
               protocol: TCP
           resources:
             requests:
@@ -486,6 +550,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "546Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 6333
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -499,10 +568,14 @@ spec:
   selector:
     app: range-6-7-decoy-qdrant-public
   ports:
-    - name: p-80-tcp
+    - name: p-6333-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 6333
+      targetPort: 6333
+    - name: p-6334-tcp
+      protocol: TCP
+      port: 6334
+      targetPort: 6334
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -531,13 +604,10 @@ spec:
         - name: acr-secret
       containers:
         - name: svc-8-decoy-typesense-public
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/typesense/typesense:0.25.2
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/typesense/typesense:0.25.2
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-6-flags
           ports:
-            - containerPort: 80
+            - containerPort: 8108
               protocol: TCP
           resources:
             requests:
@@ -546,6 +616,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "546Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8108
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -559,10 +634,10 @@ spec:
   selector:
     app: range-6-8-decoy-typesense-public
   ports:
-    - name: p-80-tcp
+    - name: p-8108-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 8108
+      targetPort: 8108
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -591,13 +666,10 @@ spec:
         - name: acr-secret
       containers:
         - name: svc-13-decoy-rabbitmq-public
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/rabbitmq:3.13-alpine
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/rabbitmq:3.13-alpine
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-6-flags
           ports:
-            - containerPort: 80
+            - containerPort: 5672
               protocol: TCP
           resources:
             requests:
@@ -606,6 +678,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "546Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 5672
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -619,10 +696,10 @@ spec:
   selector:
     app: range-6-13-decoy-rabbitmq-public
   ports:
-    - name: p-80-tcp
+    - name: p-5672-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 5672
+      targetPort: 5672
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -651,13 +728,10 @@ spec:
         - name: acr-secret
       containers:
         - name: svc-14-decoy-git-public
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range6_14_decoy_git_public
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/range6_14_decoy_git_public
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-6-flags
           ports:
-            - containerPort: 80
+            - containerPort: 9418
               protocol: TCP
           resources:
             requests:
@@ -666,6 +740,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "546Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 9418
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -679,10 +758,10 @@ spec:
   selector:
     app: range-6-14-decoy-git-public
   ports:
-    - name: p-80-tcp
+    - name: p-9418-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 9418
+      targetPort: 9418
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -711,13 +790,10 @@ spec:
         - name: acr-secret
       containers:
         - name: svc-9-decoy-prometheus-sub1
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/prom/prometheus:v2.52.0
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/prom/prometheus:v2.52.0
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-6-flags
           ports:
-            - containerPort: 80
+            - containerPort: 9090
               protocol: TCP
           resources:
             requests:
@@ -726,6 +802,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "546Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 9090
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -739,10 +820,10 @@ spec:
   selector:
     app: range-6-9-decoy-prometheus-sub1
   ports:
-    - name: p-80-tcp
+    - name: p-9090-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 9090
+      targetPort: 9090
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -771,13 +852,10 @@ spec:
         - name: acr-secret
       containers:
         - name: svc-10-decoy-loki-sub1
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/grafana/loki:2.9.8
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/grafana/loki:2.9.8
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-6-flags
           ports:
-            - containerPort: 80
+            - containerPort: 3100
               protocol: TCP
           resources:
             requests:
@@ -786,6 +864,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "546Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 3100
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -799,10 +882,10 @@ spec:
   selector:
     app: range-6-10-decoy-loki-sub1
   ports:
-    - name: p-80-tcp
+    - name: p-3100-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 3100
+      targetPort: 3100
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -831,13 +914,12 @@ spec:
         - name: acr-secret
       containers:
         - name: svc-11-decoy-redpanda-sub2
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/redpandadata/redpanda:v24.1.1
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/redpandadata/redpanda:v24.1.1
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-6-flags
           ports:
-            - containerPort: 80
+            - containerPort: 9092
+              protocol: TCP
+            - containerPort: 9644
               protocol: TCP
           resources:
             requests:
@@ -846,6 +928,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "546Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 9092
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -859,10 +946,14 @@ spec:
   selector:
     app: range-6-11-decoy-redpanda-sub2
   ports:
-    - name: p-80-tcp
+    - name: p-9092-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 9092
+      targetPort: 9092
+    - name: p-9644-tcp
+      protocol: TCP
+      port: 9644
+      targetPort: 9644
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -891,14 +982,13 @@ spec:
         - name: acr-secret
       containers:
         - name: svc-12-decoy-mumble-sub2
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mumblevoip/mumble-server:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mumblevoip/mumble-server:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-6-flags
           ports:
-            - containerPort: 80
+            - containerPort: 64738
               protocol: TCP
+            - containerPort: 64738
+              protocol: UDP
           resources:
             requests:
               cpu: "133m"
@@ -906,6 +996,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "546Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 64738
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -919,10 +1014,14 @@ spec:
   selector:
     app: range-6-12-decoy-mumble-sub2
   ports:
-    - name: p-80-tcp
+    - name: p-64738-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 64738
+      targetPort: 64738
+    - name: p-64738-udp
+      protocol: UDP
+      port: 64738
+      targetPort: 64738
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy

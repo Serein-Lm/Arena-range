@@ -881,7 +881,6 @@ basic:
   - AI与Agent安全
   - 云原生与IAM
   - ASI世界
-  writeup_file: docs/writeup.md
 deploy:
   runtime_type: ecs-compose
   deployment_standard: arena-ecs-compose/1

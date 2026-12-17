@@ -44,11 +44,8 @@ spec:
         - name: acr-secret
       containers:
         - name: iam
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/bizworld/portflow-harbor:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/bizworld/portflow-harbor:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: portflow-harbor-vuln-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -59,6 +56,11 @@ spec:
             limits:
               cpu: "0.57"
               memory: "585Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -104,11 +106,8 @@ spec:
         - name: acr-secret
       containers:
         - name: berth
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/bizworld/portflow-harbor:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/bizworld/portflow-harbor:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: portflow-harbor-vuln-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -119,6 +118,11 @@ spec:
             limits:
               cpu: "0.57"
               memory: "585Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -164,11 +168,8 @@ spec:
         - name: acr-secret
       containers:
         - name: tally
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/bizworld/portflow-harbor:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/bizworld/portflow-harbor:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: portflow-harbor-vuln-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -179,6 +180,11 @@ spec:
             limits:
               cpu: "0.57"
               memory: "585Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -224,11 +230,8 @@ spec:
         - name: acr-secret
       containers:
         - name: billing
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/bizworld/portflow-harbor:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/bizworld/portflow-harbor:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: portflow-harbor-vuln-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -239,6 +242,11 @@ spec:
             limits:
               cpu: "0.57"
               memory: "585Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -284,11 +292,8 @@ spec:
         - name: acr-secret
       containers:
         - name: gatepass
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/bizworld/portflow-harbor:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/bizworld/portflow-harbor:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: portflow-harbor-vuln-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -299,6 +304,11 @@ spec:
             limits:
               cpu: "0.57"
               memory: "585Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -344,11 +354,8 @@ spec:
         - name: acr-secret
       containers:
         - name: inspect
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/bizworld/portflow-harbor:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/bizworld/portflow-harbor:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: portflow-harbor-vuln-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -359,6 +366,11 @@ spec:
             limits:
               cpu: "0.57"
               memory: "585Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -404,11 +416,29 @@ spec:
         - name: acr-secret
       containers:
         - name: gateway
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/bizworld/portflow-harbor:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/bizworld/portflow-harbor:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: portflow-harbor-vuln-flags
+          env:
+            - name: FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: portflow-harbor-vuln-flags
+                  key: FLAG
+            - name: ARENA_FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: portflow-harbor-vuln-flags
+                  key: ARENA_FLAG
+            - name: ARENA_FLAG_FLAG_STAGE_1
+              valueFrom:
+                secretKeyRef:
+                  name: portflow-harbor-vuln-flags
+                  key: ARENA_FLAG_FLAG_STAGE_1
+            - name: ARENA_FLAG_STAGE_1
+              valueFrom:
+                secretKeyRef:
+                  name: portflow-harbor-vuln-flags
+                  key: ARENA_FLAG_STAGE_1
           ports:
             - containerPort: 8080
               protocol: TCP
@@ -419,6 +449,11 @@ spec:
             limits:
               cpu: "0.57"
               memory: "585Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service

@@ -17,7 +17,6 @@ basic:
   category: pwn
   flag_count: 1
   briefing_file: docs/briefing.md
-  writeup_file: docs/writeup.md
   tags:
   - 单点
   - 固定赛题

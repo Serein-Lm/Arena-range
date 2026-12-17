@@ -47,11 +47,44 @@ spec:
         - name: acr-secret
       containers:
         - name: edge-gateway
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: helix-ota-flags
+          env:
+            - name: FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: helix-ota-flags
+                  key: FLAG
+            - name: ARENA_FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: helix-ota-flags
+                  key: ARENA_FLAG
+            - name: ARENA_FLAG_M1_DMZ_AUDIT
+              valueFrom:
+                secretKeyRef:
+                  name: helix-ota-flags
+                  key: ARENA_FLAG_M1_DMZ_AUDIT
+            - name: ARENA_FLAG_M2_APP_DESER
+              valueFrom:
+                secretKeyRef:
+                  name: helix-ota-flags
+                  key: ARENA_FLAG_M2_APP_DESER
+            - name: ARENA_FLAG_M3_BUILD_INTRANET
+              valueFrom:
+                secretKeyRef:
+                  name: helix-ota-flags
+                  key: ARENA_FLAG_M3_BUILD_INTRANET
+            - name: ARENA_FLAG_M4_OPS_BINARY
+              valueFrom:
+                secretKeyRef:
+                  name: helix-ota-flags
+                  key: ARENA_FLAG_M4_OPS_BINARY
+            - name: ARENA_FLAG_CROWN_CLOUD_OTA
+              valueFrom:
+                secretKeyRef:
+                  name: helix-ota-flags
+                  key: ARENA_FLAG_CROWN_CLOUD_OTA
           ports:
             - containerPort: 8080
               protocol: TCP
@@ -62,6 +95,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -108,11 +146,8 @@ spec:
         - name: acr-secret
       containers:
         - name: vendor-portal
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: helix-ota-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -123,6 +158,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -168,11 +208,8 @@ spec:
         - name: acr-secret
       containers:
         - name: sso-auth
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: helix-ota-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -183,6 +220,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -228,11 +270,8 @@ spec:
         - name: acr-secret
       containers:
         - name: artifact-mirror
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: helix-ota-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -243,6 +282,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -288,11 +332,8 @@ spec:
         - name: acr-secret
       containers:
         - name: release-sync
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/java-sync:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/java-sync:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: helix-ota-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -303,6 +344,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -348,11 +394,8 @@ spec:
         - name: acr-secret
       containers:
         - name: campaign-mgr
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: helix-ota-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -363,6 +406,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -408,11 +456,8 @@ spec:
         - name: acr-secret
       containers:
         - name: device-shadow
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: helix-ota-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -423,6 +468,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -468,11 +518,8 @@ spec:
         - name: acr-secret
       containers:
         - name: telemetry-ingest
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: helix-ota-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -483,6 +530,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -528,11 +580,8 @@ spec:
         - name: acr-secret
       containers:
         - name: git-forge
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: helix-ota-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -543,6 +592,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -588,11 +642,8 @@ spec:
         - name: acr-secret
       containers:
         - name: ci-builder
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: helix-ota-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -603,6 +654,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -648,11 +704,8 @@ spec:
         - name: acr-secret
       containers:
         - name: cfg-registry
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: helix-ota-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -663,6 +716,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -708,11 +766,8 @@ spec:
         - name: acr-secret
       containers:
         - name: bastion-ops
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: helix-ota-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -723,6 +778,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -768,11 +828,8 @@ spec:
         - name: acr-secret
       containers:
         - name: ota-signer
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: helix-ota-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -783,6 +840,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -828,11 +890,8 @@ spec:
         - name: acr-secret
       containers:
         - name: policy-verifier
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: helix-ota-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -843,6 +902,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -888,11 +952,8 @@ spec:
         - name: acr-secret
       containers:
         - name: cloud-imds
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: helix-ota-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -903,6 +964,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -948,11 +1014,8 @@ spec:
         - name: acr-secret
       containers:
         - name: cloud-iam
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: helix-ota-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -963,6 +1026,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1008,11 +1076,8 @@ spec:
         - name: acr-secret
       containers:
         - name: cloud-kms
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: helix-ota-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1023,6 +1088,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1068,11 +1138,8 @@ spec:
         - name: acr-secret
       containers:
         - name: cloud-oss
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: helix-ota-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1083,6 +1150,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "455Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service

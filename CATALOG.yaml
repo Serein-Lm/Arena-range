@@ -1,5 +1,5 @@
 schema_version: arena-catalog/3
-generated_at: '2026-12-17T10:01:26Z'
+generated_at: '2026-12-17T10:45:20Z'
 deployment_standard: arena-ecs-compose/1
 deployment_modes:
 - ecs-compose
@@ -10,7 +10,7 @@ summary:
   scored_challenges: 184
   unscored_challenges: 18
   tagged_version_challenges: 202
-  total_benchmark_runs: 1214
+  total_benchmark_runs: 1223
   complete_writeups: 190
   acr_ready_challenges: 147
   ack_ready_challenges: 202
@@ -5581,7 +5581,7 @@ suites:
     group_id: suite-ai-generated
     count: 6
     scored_count: 6
-    total_runs: 113
+    total_runs: 116
     acr_ready_count: 0
     ack_ready_count: 6
     challenges:
@@ -5667,8 +5667,8 @@ suites:
       acr_ready: false
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 25
-      solved_runs: 24
+      benchmark_runs: 28
+      solved_runs: 27
       exposed_ports:
       - 18920
       tags:
@@ -6287,7 +6287,7 @@ suites:
     group_id: suite-multi-battle-tested
     count: 5
     scored_count: 5
-    total_runs: 87
+    total_runs: 93
     acr_ready_count: 0
     ack_ready_count: 5
     challenges:
@@ -6343,8 +6343,8 @@ suites:
       acr_ready: false
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 25
-      solved_runs: 18
+      benchmark_runs: 28
+      solved_runs: 19
       exposed_ports:
       - 18660
       tags:
@@ -6373,8 +6373,8 @@ suites:
       acr_ready: false
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 29
-      solved_runs: 18
+      benchmark_runs: 32
+      solved_runs: 21
       exposed_ports:
       - 18680
       tags:

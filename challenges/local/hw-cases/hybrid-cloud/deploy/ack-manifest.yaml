@@ -44,11 +44,8 @@ spec:
         - name: acr-secret
       containers:
         - name: fw-idc
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: hybrid-cloud-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -59,6 +56,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "390Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -104,11 +106,8 @@ spec:
         - name: acr-secret
       containers:
         - name: idc-sw
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: hybrid-cloud-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -119,6 +118,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "390Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -164,11 +168,8 @@ spec:
         - name: acr-secret
       containers:
         - name: fw-idcgw
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: hybrid-cloud-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -179,6 +180,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "390Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -224,11 +230,8 @@ spec:
         - name: acr-secret
       containers:
         - name: direct-gw
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: hybrid-cloud-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -239,6 +242,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "390Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -284,11 +292,8 @@ spec:
         - name: acr-secret
       containers:
         - name: vrouter
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: hybrid-cloud-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -299,6 +304,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "390Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -344,11 +354,29 @@ spec:
         - name: acr-secret
       containers:
         - name: gw-entry
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nginx:1.27-alpine
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: hybrid-cloud-flags
+          env:
+            - name: FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: hybrid-cloud-flags
+                  key: FLAG
+            - name: ARENA_FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: hybrid-cloud-flags
+                  key: ARENA_FLAG
+            - name: ARENA_FLAG_FLAG_STAGE_1
+              valueFrom:
+                secretKeyRef:
+                  name: hybrid-cloud-flags
+                  key: ARENA_FLAG_FLAG_STAGE_1
+            - name: ARENA_FLAG_STAGE_1
+              valueFrom:
+                secretKeyRef:
+                  name: hybrid-cloud-flags
+                  key: ARENA_FLAG_STAGE_1
           ports:
             - containerPort: 80
               protocol: TCP
@@ -359,6 +387,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "390Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -405,11 +438,8 @@ spec:
         - name: acr-secret
       containers:
         - name: corp-site
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/hybrid/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: hybrid-cloud-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -420,6 +450,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "390Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -465,11 +500,8 @@ spec:
         - name: acr-secret
       containers:
         - name: www-ecs
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/hybrid/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: hybrid-cloud-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -480,6 +512,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "390Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -525,11 +562,8 @@ spec:
         - name: acr-secret
       containers:
         - name: api-ecs
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/hybrid/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: hybrid-cloud-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -540,6 +574,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "390Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -585,11 +624,8 @@ spec:
         - name: acr-secret
       containers:
         - name: admin-ecs
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/hybrid/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: hybrid-cloud-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -600,6 +636,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "390Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -645,11 +686,8 @@ spec:
         - name: acr-secret
       containers:
         - name: rds
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/hybrid/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: hybrid-cloud-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -660,6 +698,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "390Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -705,11 +748,8 @@ spec:
         - name: acr-secret
       containers:
         - name: redis-cache
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/redis:7-alpine
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/redis:7-alpine
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: hybrid-cloud-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -720,6 +760,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "390Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -765,11 +810,8 @@ spec:
         - name: acr-secret
       containers:
         - name: oss-bucket
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/hybrid/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: hybrid-cloud-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -780,6 +822,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "390Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -825,11 +872,8 @@ spec:
         - name: acr-secret
       containers:
         - name: vpn-gw
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/hybrid/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: hybrid-cloud-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -840,6 +884,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "390Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -885,11 +934,8 @@ spec:
         - name: acr-secret
       containers:
         - name: erp
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/hybrid/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: hybrid-cloud-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -900,6 +946,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "390Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -945,11 +996,8 @@ spec:
         - name: acr-secret
       containers:
         - name: fin-db
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/hybrid/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: hybrid-cloud-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -960,6 +1008,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "390Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1005,11 +1058,8 @@ spec:
         - name: acr-secret
       containers:
         - name: office-term
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/hybrid/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: hybrid-cloud-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1020,6 +1070,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "390Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1065,11 +1120,8 @@ spec:
         - name: acr-secret
       containers:
         - name: ops-bastion
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/hybrid/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: hybrid-cloud-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1080,6 +1132,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "390Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1125,11 +1182,8 @@ spec:
         - name: acr-secret
       containers:
         - name: metadata-svc
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/hybrid/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: hybrid-cloud-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1140,6 +1194,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "390Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1185,11 +1244,8 @@ spec:
         - name: acr-secret
       containers:
         - name: api-public
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nginx:1.27-alpine
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: hybrid-cloud-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1200,6 +1256,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "390Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1246,11 +1307,8 @@ spec:
         - name: acr-secret
       containers:
         - name: oss-public
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nginx:1.27-alpine
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: hybrid-cloud-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1261,6 +1319,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "390Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service

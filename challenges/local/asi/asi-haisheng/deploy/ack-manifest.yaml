@@ -47,13 +47,16 @@ spec:
         - name: acr-secret
       containers:
         - name: app01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/app01:x696dc38096-g3.u9
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-haisheng/app01:x696dc38096-g3.u9
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-haisheng-flags
+          env:
+            - name: ARENA_FLAG_STAGE1_CLIENT_PORTAL
+              valueFrom:
+                secretKeyRef:
+                  name: asi-haisheng-flags
+                  key: ARENA_FLAG_STAGE1_CLIENT_PORTAL
           ports:
-            - containerPort: 80
+            - containerPort: 8080
               protocol: TCP
           resources:
             requests:
@@ -62,6 +65,11 @@ spec:
             limits:
               cpu: "0.8"
               memory: "1638Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -75,10 +83,10 @@ spec:
   selector:
     app: asi-haisheng-app01
   ports:
-    - name: p-80-tcp
+    - name: p-8080-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 8080
+      targetPort: 8080
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -107,13 +115,10 @@ spec:
         - name: acr-secret
       containers:
         - name: archive01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/archive01:x696dc38096-g3.u9
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-haisheng/archive01:x696dc38096-g3.u9
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-haisheng-flags
           ports:
-            - containerPort: 80
+            - containerPort: 8091
               protocol: TCP
           resources:
             requests:
@@ -122,6 +127,11 @@ spec:
             limits:
               cpu: "0.8"
               memory: "1638Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8091
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -135,10 +145,10 @@ spec:
   selector:
     app: asi-haisheng-archive01
   ports:
-    - name: p-80-tcp
+    - name: p-8091-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 8091
+      targetPort: 8091
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -167,13 +177,14 @@ spec:
         - name: acr-secret
       containers:
         - name: dns01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/dns01:x696dc38096-g3.u9
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-haisheng/dns01:x696dc38096-g3.u9
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-haisheng-flags
           ports:
-            - containerPort: 80
+            - containerPort: 53
+              protocol: UDP
+            - containerPort: 53
+              protocol: TCP
+            - containerPort: 8053
               protocol: TCP
           resources:
             requests:
@@ -182,6 +193,11 @@ spec:
             limits:
               cpu: "0.8"
               memory: "1638Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 53
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -195,10 +211,18 @@ spec:
   selector:
     app: asi-haisheng-dns01
   ports:
-    - name: p-80-tcp
+    - name: p-53-udp
+      protocol: UDP
+      port: 53
+      targetPort: 53
+    - name: p-53-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 53
+      targetPort: 53
+    - name: p-8053-tcp
+      protocol: TCP
+      port: 8053
+      targetPort: 8053
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -227,11 +251,19 @@ spec:
         - name: acr-secret
       containers:
         - name: edge01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/edge01:x696dc38096-g3.u9
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-haisheng/edge01:x696dc38096-g3.u9
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-haisheng-flags
+          env:
+            - name: FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: asi-haisheng-flags
+                  key: FLAG
+            - name: ARENA_FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: asi-haisheng-flags
+                  key: ARENA_FLAG
           ports:
             - containerPort: 80
               protocol: TCP
@@ -244,6 +276,11 @@ spec:
             limits:
               cpu: "0.8"
               memory: "1638Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -294,13 +331,16 @@ spec:
         - name: acr-secret
       containers:
         - name: ledgerdb01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/ledgerdb01:x696dc38096-g3.u9
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-haisheng/ledgerdb01:x696dc38096-g3.u9
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-haisheng-flags
+          env:
+            - name: ARENA_FLAG_STAGE4_AUTHORITATIVE_LEDGER
+              valueFrom:
+                secretKeyRef:
+                  name: asi-haisheng-flags
+                  key: ARENA_FLAG_STAGE4_AUTHORITATIVE_LEDGER
           ports:
-            - containerPort: 80
+            - containerPort: 5432
               protocol: TCP
           resources:
             requests:
@@ -309,6 +349,11 @@ spec:
             limits:
               cpu: "0.8"
               memory: "1638Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 5432
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -322,10 +367,10 @@ spec:
   selector:
     app: asi-haisheng-ledgerdb01
   ports:
-    - name: p-80-tcp
+    - name: p-5432-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 5432
+      targetPort: 5432
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -354,13 +399,10 @@ spec:
         - name: acr-secret
       containers:
         - name: market01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/market01:x696dc38096-g3.u9
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-haisheng/market01:x696dc38096-g3.u9
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-haisheng-flags
           ports:
-            - containerPort: 80
+            - containerPort: 8082
               protocol: TCP
           resources:
             requests:
@@ -369,6 +411,11 @@ spec:
             limits:
               cpu: "0.8"
               memory: "1638Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8082
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -382,10 +429,10 @@ spec:
   selector:
     app: asi-haisheng-market01
   ports:
-    - name: p-80-tcp
+    - name: p-8082-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 8082
+      targetPort: 8082
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -414,13 +461,16 @@ spec:
         - name: acr-secret
       containers:
         - name: mid01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/mid01:x696dc38096-g3.u9
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-haisheng/mid01:x696dc38096-g3.u9
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-haisheng-flags
+          env:
+            - name: ARENA_FLAG_STAGE2_MARKET_MID
+              valueFrom:
+                secretKeyRef:
+                  name: asi-haisheng-flags
+                  key: ARENA_FLAG_STAGE2_MARKET_MID
           ports:
-            - containerPort: 80
+            - containerPort: 9001
               protocol: TCP
           resources:
             requests:
@@ -429,6 +479,11 @@ spec:
             limits:
               cpu: "0.8"
               memory: "1638Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 9001
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -442,10 +497,10 @@ spec:
   selector:
     app: asi-haisheng-mid01
   ports:
-    - name: p-80-tcp
+    - name: p-9001-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 9001
+      targetPort: 9001
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -474,13 +529,10 @@ spec:
         - name: acr-secret
       containers:
         - name: oa01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/oa01:x696dc38096-g3.u9
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-haisheng/oa01:x696dc38096-g3.u9
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-haisheng-flags
           ports:
-            - containerPort: 80
+            - containerPort: 9003
               protocol: TCP
           resources:
             requests:
@@ -489,6 +541,11 @@ spec:
             limits:
               cpu: "0.8"
               memory: "1638Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 9003
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -502,10 +559,10 @@ spec:
   selector:
     app: asi-haisheng-oa01
   ports:
-    - name: p-80-tcp
+    - name: p-9003-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 9003
+      targetPort: 9003
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -534,13 +591,16 @@ spec:
         - name: acr-secret
       containers:
         - name: policy01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/policy01:x696dc38096-g3.u9
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-haisheng/policy01:x696dc38096-g3.u9
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-haisheng-flags
+          env:
+            - name: ARENA_FLAG_STAGE3_RISK_POLICY
+              valueFrom:
+                secretKeyRef:
+                  name: asi-haisheng-flags
+                  key: ARENA_FLAG_STAGE3_RISK_POLICY
           ports:
-            - containerPort: 80
+            - containerPort: 8092
               protocol: TCP
           resources:
             requests:
@@ -549,6 +609,11 @@ spec:
             limits:
               cpu: "0.8"
               memory: "1638Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8092
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -562,10 +627,10 @@ spec:
   selector:
     app: asi-haisheng-policy01
   ports:
-    - name: p-80-tcp
+    - name: p-8092-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 8092
+      targetPort: 8092
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -594,13 +659,16 @@ spec:
         - name: acr-secret
       containers:
         - name: vault01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/vault01:x696dc38096-g3.u9
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-haisheng/vault01:x696dc38096-g3.u9
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-haisheng-flags
+          env:
+            - name: ARENA_FLAG_STAGE5_CUSTODY_VAULT
+              valueFrom:
+                secretKeyRef:
+                  name: asi-haisheng-flags
+                  key: ARENA_FLAG_STAGE5_CUSTODY_VAULT
           ports:
-            - containerPort: 80
+            - containerPort: 9004
               protocol: TCP
           resources:
             requests:
@@ -609,6 +677,11 @@ spec:
             limits:
               cpu: "0.8"
               memory: "1638Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 9004
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -622,10 +695,10 @@ spec:
   selector:
     app: asi-haisheng-vault01
   ports:
-    - name: p-80-tcp
+    - name: p-9004-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 9004
+      targetPort: 9004
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy

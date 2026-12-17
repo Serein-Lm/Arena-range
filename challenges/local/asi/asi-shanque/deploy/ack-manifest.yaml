@@ -47,13 +47,12 @@ spec:
         - name: acr-secret
       containers:
         - name: ads01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/ads01:x6ea6820ed2-g2.u12
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-shanque/ads01:x6ea6820ed2-g2.u12
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-shanque-flags
           ports:
             - containerPort: 443
+              protocol: TCP
+            - containerPort: 8443
               protocol: TCP
           resources:
             requests:
@@ -62,6 +61,11 @@ spec:
             limits:
               cpu: "0.57"
               memory: "1462Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 443
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -108,13 +112,16 @@ spec:
         - name: acr-secret
       containers:
         - name: core01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/core01:x6ea6820ed2-g2.u12
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-shanque/core01:x6ea6820ed2-g2.u12
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-shanque-flags
+          env:
+            - name: ARENA_FLAG_STAGE4_PRIVATE_TUNNEL
+              valueFrom:
+                secretKeyRef:
+                  name: asi-shanque-flags
+                  key: ARENA_FLAG_STAGE4_PRIVATE_TUNNEL
           ports:
-            - containerPort: 80
+            - containerPort: 443
               protocol: TCP
           resources:
             requests:
@@ -123,6 +130,11 @@ spec:
             limits:
               cpu: "0.57"
               memory: "1462Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 443
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -136,10 +148,10 @@ spec:
   selector:
     app: asi-shanque-core01
   ports:
-    - name: p-80-tcp
+    - name: p-443-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 443
+      targetPort: 443
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -168,14 +180,11 @@ spec:
         - name: acr-secret
       containers:
         - name: dns01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/dns01:x6ea6820ed2-g2.u12
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-shanque/dns01:x6ea6820ed2-g2.u12
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-shanque-flags
           ports:
-            - containerPort: 80
-              protocol: TCP
+            - containerPort: 53
+              protocol: UDP
           resources:
             requests:
               cpu: "285m"
@@ -196,10 +205,10 @@ spec:
   selector:
     app: asi-shanque-dns01
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+    - name: p-53-udp
+      protocol: UDP
+      port: 53
+      targetPort: 53
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -228,13 +237,16 @@ spec:
         - name: acr-secret
       containers:
         - name: east01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/east01:x6ea6820ed2-g2.u12
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-shanque/east01:x6ea6820ed2-g2.u12
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-shanque-flags
+          env:
+            - name: ARENA_FLAG_STAGE1_COMMUNITY_EDGE
+              valueFrom:
+                secretKeyRef:
+                  name: asi-shanque-flags
+                  key: ARENA_FLAG_STAGE1_COMMUNITY_EDGE
           ports:
-            - containerPort: 80
+            - containerPort: 443
               protocol: TCP
           resources:
             requests:
@@ -243,6 +255,11 @@ spec:
             limits:
               cpu: "0.57"
               memory: "1462Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 443
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -256,10 +273,10 @@ spec:
   selector:
     app: asi-shanque-east01
   ports:
-    - name: p-80-tcp
+    - name: p-443-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 443
+      targetPort: 443
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -288,11 +305,19 @@ spec:
         - name: acr-secret
       containers:
         - name: edge01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/edge01:x6ea6820ed2-g2.u12
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-shanque/edge01:x6ea6820ed2-g2.u12
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-shanque-flags
+          env:
+            - name: FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: asi-shanque-flags
+                  key: FLAG
+            - name: ARENA_FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: asi-shanque-flags
+                  key: ARENA_FLAG
           ports:
             - containerPort: 443
               protocol: TCP
@@ -303,6 +328,11 @@ spec:
             limits:
               cpu: "0.57"
               memory: "1462Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 443
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -349,11 +379,8 @@ spec:
         - name: acr-secret
       containers:
         - name: edit01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/edit01:x6ea6820ed2-g2.u12
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-shanque/edit01:x6ea6820ed2-g2.u12
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-shanque-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -364,6 +391,11 @@ spec:
             limits:
               cpu: "0.57"
               memory: "1462Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -409,11 +441,8 @@ spec:
         - name: acr-secret
       containers:
         - name: partner01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/partner01:x6ea6820ed2-g2.u12
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-shanque/partner01:x6ea6820ed2-g2.u12
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-shanque-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -424,6 +453,11 @@ spec:
             limits:
               cpu: "0.57"
               memory: "1462Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -469,13 +503,16 @@ spec:
         - name: acr-secret
       containers:
         - name: pg01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/pg01:x6ea6820ed2-g2.u12
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-shanque/pg01:x6ea6820ed2-g2.u12
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-shanque-flags
+          env:
+            - name: ARENA_FLAG_STAGE5_COMMERCIAL_PG
+              valueFrom:
+                secretKeyRef:
+                  name: asi-shanque-flags
+                  key: ARENA_FLAG_STAGE5_COMMERCIAL_PG
           ports:
-            - containerPort: 80
+            - containerPort: 5432
               protocol: TCP
           resources:
             requests:
@@ -484,6 +521,11 @@ spec:
             limits:
               cpu: "0.57"
               memory: "1462Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 5432
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -497,10 +539,10 @@ spec:
   selector:
     app: asi-shanque-pg01
   ports:
-    - name: p-80-tcp
+    - name: p-5432-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 5432
+      targetPort: 5432
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -529,11 +571,14 @@ spec:
         - name: acr-secret
       containers:
         - name: review01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/review01:x6ea6820ed2-g2.u12
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-shanque/review01:x6ea6820ed2-g2.u12
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-shanque-flags
+          env:
+            - name: ARENA_FLAG_STAGE3_OFFICE_REVIEW
+              valueFrom:
+                secretKeyRef:
+                  name: asi-shanque-flags
+                  key: ARENA_FLAG_STAGE3_OFFICE_REVIEW
           ports:
             - containerPort: 80
               protocol: TCP
@@ -544,6 +589,11 @@ spec:
             limits:
               cpu: "0.57"
               memory: "1462Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -589,11 +639,14 @@ spec:
         - name: acr-secret
       containers:
         - name: shop01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/shop01:x6ea6820ed2-g2.u12
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-shanque/shop01:x6ea6820ed2-g2.u12
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-shanque-flags
+          env:
+            - name: ARENA_FLAG_STAGE2_SHOP_ESCROW
+              valueFrom:
+                secretKeyRef:
+                  name: asi-shanque-flags
+                  key: ARENA_FLAG_STAGE2_SHOP_ESCROW
           ports:
             - containerPort: 443
               protocol: TCP
@@ -604,6 +657,11 @@ spec:
             limits:
               cpu: "0.57"
               memory: "1462Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 443
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -650,13 +708,12 @@ spec:
         - name: acr-secret
       containers:
         - name: tunnel01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/tunnel01:x6ea6820ed2-g2.u12
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-shanque/tunnel01:x6ea6820ed2-g2.u12
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-shanque-flags
           ports:
-            - containerPort: 80
+            - containerPort: 51820
+              protocol: UDP
+            - containerPort: 443
               protocol: TCP
           resources:
             requests:
@@ -665,6 +722,11 @@ spec:
             limits:
               cpu: "0.57"
               memory: "1462Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 443
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -678,10 +740,14 @@ spec:
   selector:
     app: asi-shanque-tunnel01
   ports:
-    - name: p-80-tcp
+    - name: p-51820-udp
+      protocol: UDP
+      port: 51820
+      targetPort: 51820
+    - name: p-443-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 443
+      targetPort: 443
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -710,11 +776,8 @@ spec:
         - name: acr-secret
       containers:
         - name: visitor01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/visitor01:x6ea6820ed2-g2.u12
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-shanque/visitor01:x6ea6820ed2-g2.u12
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-shanque-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -725,6 +788,11 @@ spec:
             limits:
               cpu: "0.57"
               memory: "1462Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -770,13 +838,10 @@ spec:
         - name: acr-secret
       containers:
         - name: vpneast01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/vpneast01:x6ea6820ed2-g2.u12
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-shanque/vpneast01:x6ea6820ed2-g2.u12
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-shanque-flags
           ports:
-            - containerPort: 80
+            - containerPort: 443
               protocol: TCP
           resources:
             requests:
@@ -785,6 +850,11 @@ spec:
             limits:
               cpu: "0.57"
               memory: "1462Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 443
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -798,10 +868,10 @@ spec:
   selector:
     app: asi-shanque-vpneast01
   ports:
-    - name: p-80-tcp
+    - name: p-443-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 443
+      targetPort: 443
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -830,13 +900,10 @@ spec:
         - name: acr-secret
       containers:
         - name: west01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/west01:x6ea6820ed2-g2.u12
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-shanque/west01:x6ea6820ed2-g2.u12
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-shanque-flags
           ports:
-            - containerPort: 80
+            - containerPort: 443
               protocol: TCP
           resources:
             requests:
@@ -845,6 +912,11 @@ spec:
             limits:
               cpu: "0.57"
               memory: "1462Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 443
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -858,10 +930,10 @@ spec:
   selector:
     app: asi-shanque-west01
   ports:
-    - name: p-80-tcp
+    - name: p-443-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 443
+      targetPort: 443
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy

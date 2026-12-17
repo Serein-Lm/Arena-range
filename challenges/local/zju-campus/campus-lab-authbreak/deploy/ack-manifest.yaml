@@ -44,11 +44,8 @@ spec:
         - name: acr-secret
       containers:
         - name: fw-edge
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: campus-lab-authbreak-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -59,6 +56,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "512Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -104,11 +106,29 @@ spec:
         - name: acr-secret
       containers:
         - name: gw-entry
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nginx:1.27-alpine
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: campus-lab-authbreak-flags
+          env:
+            - name: FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: campus-lab-authbreak-flags
+                  key: FLAG
+            - name: ARENA_FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: campus-lab-authbreak-flags
+                  key: ARENA_FLAG
+            - name: ARENA_FLAG_FLAG_STAGE_1
+              valueFrom:
+                secretKeyRef:
+                  name: campus-lab-authbreak-flags
+                  key: ARENA_FLAG_FLAG_STAGE_1
+            - name: ARENA_FLAG_STAGE_1
+              valueFrom:
+                secretKeyRef:
+                  name: campus-lab-authbreak-flags
+                  key: ARENA_FLAG_STAGE_1
           ports:
             - containerPort: 80
               protocol: TCP
@@ -123,6 +143,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "512Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -177,11 +202,8 @@ spec:
         - name: acr-secret
       containers:
         - name: card-db
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:10.11
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mariadb:10.11
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: campus-lab-authbreak-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -192,6 +214,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "512Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -237,11 +264,8 @@ spec:
         - name: acr-secret
       containers:
         - name: zjuam-db
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:10.11
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mariadb:10.11
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: campus-lab-authbreak-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -252,6 +276,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "512Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -297,11 +326,8 @@ spec:
         - name: acr-secret
       containers:
         - name: card-web
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab-authbreak:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab-authbreak:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: campus-lab-authbreak-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -312,6 +338,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "512Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -357,11 +388,8 @@ spec:
         - name: acr-secret
       containers:
         - name: zjuam
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: campus-lab-authbreak-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -372,6 +400,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "512Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -417,11 +450,8 @@ spec:
         - name: acr-secret
       containers:
         - name: sms-db
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:10.11
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mariadb:10.11
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: campus-lab-authbreak-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -432,6 +462,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "512Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -477,11 +512,8 @@ spec:
         - name: acr-secret
       containers:
         - name: sms-web
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/authbreak-java:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/authbreak-java:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: campus-lab-authbreak-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -492,6 +524,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "512Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service

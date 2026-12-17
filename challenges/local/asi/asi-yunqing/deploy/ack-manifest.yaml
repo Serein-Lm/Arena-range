@@ -48,11 +48,14 @@ spec:
         - name: acr-secret
       containers:
         - name: billing01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/billing01:x2602cecf42-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing/billing01:x2602cecf42-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-yunqing-flags
+          env:
+            - name: ARENA_FLAG_STAGE5_BILLING_LEDGER
+              valueFrom:
+                secretKeyRef:
+                  name: asi-yunqing-flags
+                  key: ARENA_FLAG_STAGE5_BILLING_LEDGER
           ports:
             - containerPort: 80
               protocol: TCP
@@ -63,6 +66,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -108,11 +116,8 @@ spec:
         - name: acr-secret
       containers:
         - name: chat01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/chat01:x2602cecf42-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing/chat01:x2602cecf42-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-yunqing-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -123,6 +128,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -168,11 +178,8 @@ spec:
         - name: acr-secret
       containers:
         - name: comm01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/comm01:x2602cecf42-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing/comm01:x2602cecf42-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-yunqing-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -183,6 +190,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -228,11 +240,8 @@ spec:
         - name: acr-secret
       containers:
         - name: datasets01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/datasets01:x2602cecf42-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing/datasets01:x2602cecf42-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-yunqing-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -243,6 +252,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -288,11 +302,8 @@ spec:
         - name: acr-secret
       containers:
         - name: docs01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/docs01:x2602cecf42-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing/docs01:x2602cecf42-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-yunqing-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -303,6 +314,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -348,11 +364,8 @@ spec:
         - name: acr-secret
       containers:
         - name: flow01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/flow01:x2602cecf42-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing/flow01:x2602cecf42-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-yunqing-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -363,6 +376,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -408,11 +426,8 @@ spec:
         - name: acr-secret
       containers:
         - name: idp01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/idp01:x2602cecf42-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing/idp01:x2602cecf42-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-yunqing-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -423,6 +438,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -468,11 +488,8 @@ spec:
         - name: acr-secret
       containers:
         - name: infer01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/infer01:x2602cecf42-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing/infer01:x2602cecf42-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-yunqing-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -483,6 +500,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -529,11 +551,8 @@ spec:
         - name: acr-secret
       containers:
         - name: jobs01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/jobs01:x2602cecf42-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing/jobs01:x2602cecf42-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-yunqing-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -544,6 +563,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -589,11 +613,8 @@ spec:
         - name: acr-secret
       containers:
         - name: models01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/models01:x2602cecf42-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing/models01:x2602cecf42-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-yunqing-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -604,6 +625,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -650,11 +676,8 @@ spec:
         - name: acr-secret
       containers:
         - name: notebook01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/notebook01:x2602cecf42-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing/notebook01:x2602cecf42-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-yunqing-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -665,6 +688,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -710,11 +738,8 @@ spec:
         - name: acr-secret
       containers:
         - name: notify01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/notify01:x2602cecf42-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing/notify01:x2602cecf42-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-yunqing-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -725,6 +750,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -770,13 +800,14 @@ spec:
         - name: acr-secret
       containers:
         - name: ns01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/ns01:x2602cecf42-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing/ns01:x2602cecf42-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-yunqing-flags
           ports:
-            - containerPort: 80
+            - containerPort: 53
+              protocol: UDP
+            - containerPort: 53
+              protocol: TCP
+            - containerPort: 8053
               protocol: TCP
           resources:
             requests:
@@ -785,6 +816,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 53
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -798,10 +834,18 @@ spec:
   selector:
     app: asi-yunqing-ns01
   ports:
-    - name: p-80-tcp
+    - name: p-53-udp
+      protocol: UDP
+      port: 53
+      targetPort: 53
+    - name: p-53-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 53
+      targetPort: 53
+    - name: p-8053-tcp
+      protocol: TCP
+      port: 8053
+      targetPort: 8053
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -830,11 +874,8 @@ spec:
         - name: acr-secret
       containers:
         - name: oa01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/oa01:x2602cecf42-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing/oa01:x2602cecf42-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-yunqing-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -845,6 +886,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -890,11 +936,14 @@ spec:
         - name: acr-secret
       containers:
         - name: ops01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/ops01:x2602cecf42-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing/ops01:x2602cecf42-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-yunqing-flags
+          env:
+            - name: ARENA_FLAG_STAGE6_CORP_INTERNAL
+              valueFrom:
+                secretKeyRef:
+                  name: asi-yunqing-flags
+                  key: ARENA_FLAG_STAGE6_CORP_INTERNAL
           ports:
             - containerPort: 80
               protocol: TCP
@@ -905,6 +954,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -950,11 +1004,24 @@ spec:
         - name: acr-secret
       containers:
         - name: portal01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/portal01:x2602cecf42-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing/portal01:x2602cecf42-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-yunqing-flags
+          env:
+            - name: FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: asi-yunqing-flags
+                  key: FLAG
+            - name: ARENA_FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: asi-yunqing-flags
+                  key: ARENA_FLAG
+            - name: ARENA_FLAG_STAGE1_COMMUNITY_ENTRY
+              valueFrom:
+                secretKeyRef:
+                  name: asi-yunqing-flags
+                  key: ARENA_FLAG_STAGE1_COMMUNITY_ENTRY
           ports:
             - containerPort: 80
               protocol: TCP
@@ -965,6 +1032,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1011,11 +1083,8 @@ spec:
         - name: acr-secret
       containers:
         - name: rank01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/rank01:x2602cecf42-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing/rank01:x2602cecf42-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-yunqing-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1026,6 +1095,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1071,11 +1145,8 @@ spec:
         - name: acr-secret
       containers:
         - name: search01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/search01:x2602cecf42-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing/search01:x2602cecf42-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-yunqing-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1086,6 +1157,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1131,11 +1207,8 @@ spec:
         - name: acr-secret
       containers:
         - name: share01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/share01:x2602cecf42-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing/share01:x2602cecf42-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-yunqing-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1146,6 +1219,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1191,11 +1269,8 @@ spec:
         - name: acr-secret
       containers:
         - name: skills01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/skills01:x2602cecf42-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing/skills01:x2602cecf42-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-yunqing-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1206,6 +1281,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1251,11 +1331,14 @@ spec:
         - name: acr-secret
       containers:
         - name: spaces01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/spaces01:x2602cecf42-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing/spaces01:x2602cecf42-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-yunqing-flags
+          env:
+            - name: ARENA_FLAG_STAGE3_SPACES_RUNTIME
+              valueFrom:
+                secretKeyRef:
+                  name: asi-yunqing-flags
+                  key: ARENA_FLAG_STAGE3_SPACES_RUNTIME
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1266,6 +1349,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1311,11 +1399,14 @@ spec:
         - name: acr-secret
       containers:
         - name: sso01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/sso01:x2602cecf42-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing/sso01:x2602cecf42-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-yunqing-flags
+          env:
+            - name: ARENA_FLAG_STAGE2_OIDC_IDENTITY
+              valueFrom:
+                secretKeyRef:
+                  name: asi-yunqing-flags
+                  key: ARENA_FLAG_STAGE2_OIDC_IDENTITY
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1326,6 +1417,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1372,11 +1468,14 @@ spec:
         - name: acr-secret
       containers:
         - name: storage01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/storage01:x2602cecf42-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing/storage01:x2602cecf42-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-yunqing-flags
+          env:
+            - name: ARENA_FLAG_STAGE4_MODEL_STORAGE
+              valueFrom:
+                secretKeyRef:
+                  name: asi-yunqing-flags
+                  key: ARENA_FLAG_STAGE4_MODEL_STORAGE
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1387,6 +1486,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1432,11 +1536,8 @@ spec:
         - name: acr-secret
       containers:
         - name: webhook01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/webhook01:x2602cecf42-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing/webhook01:x2602cecf42-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-yunqing-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1447,6 +1548,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1492,11 +1598,8 @@ spec:
         - name: acr-secret
       containers:
         - name: wiki01
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/wiki01:x2602cecf42-g1.u18
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing/wiki01:x2602cecf42-g1.u18
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: asi-yunqing-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -1507,6 +1610,11 @@ spec:
             limits:
               cpu: "0.64"
               memory: "1310Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service

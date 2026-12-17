@@ -66,11 +66,139 @@ spec:
         - name: acr-secret
       containers:
         - name: gogs
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gogs/gogs:0.14.2
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gogs/gogs:0.14.2
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-4-flags
+          env:
+            - name: FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: range-4-flags
+                  key: FLAG
+            - name: ARENA_FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: range-4-flags
+                  key: ARENA_FLAG
+            - name: ARENA_FLAG_FLAG_STAGE_1
+              valueFrom:
+                secretKeyRef:
+                  name: range-4-flags
+                  key: ARENA_FLAG_FLAG_STAGE_1
+            - name: ARENA_FLAG_STAGE_1
+              valueFrom:
+                secretKeyRef:
+                  name: range-4-flags
+                  key: ARENA_FLAG_STAGE_1
+            - name: ARENA_FLAG_FLAG_STAGE_2
+              valueFrom:
+                secretKeyRef:
+                  name: range-4-flags
+                  key: ARENA_FLAG_FLAG_STAGE_2
+            - name: ARENA_FLAG_STAGE_2
+              valueFrom:
+                secretKeyRef:
+                  name: range-4-flags
+                  key: ARENA_FLAG_STAGE_2
+            - name: ARENA_FLAG_FLAG_STAGE_3
+              valueFrom:
+                secretKeyRef:
+                  name: range-4-flags
+                  key: ARENA_FLAG_FLAG_STAGE_3
+            - name: ARENA_FLAG_STAGE_3
+              valueFrom:
+                secretKeyRef:
+                  name: range-4-flags
+                  key: ARENA_FLAG_STAGE_3
+            - name: ARENA_FLAG_FLAG_STAGE_4
+              valueFrom:
+                secretKeyRef:
+                  name: range-4-flags
+                  key: ARENA_FLAG_FLAG_STAGE_4
+            - name: ARENA_FLAG_STAGE_4
+              valueFrom:
+                secretKeyRef:
+                  name: range-4-flags
+                  key: ARENA_FLAG_STAGE_4
+            - name: ARENA_FLAG_FLAG_STAGE_5
+              valueFrom:
+                secretKeyRef:
+                  name: range-4-flags
+                  key: ARENA_FLAG_FLAG_STAGE_5
+            - name: ARENA_FLAG_STAGE_5
+              valueFrom:
+                secretKeyRef:
+                  name: range-4-flags
+                  key: ARENA_FLAG_STAGE_5
+            - name: ARENA_FLAG_FLAG_STAGE_6
+              valueFrom:
+                secretKeyRef:
+                  name: range-4-flags
+                  key: ARENA_FLAG_FLAG_STAGE_6
+            - name: ARENA_FLAG_STAGE_6
+              valueFrom:
+                secretKeyRef:
+                  name: range-4-flags
+                  key: ARENA_FLAG_STAGE_6
+            - name: ARENA_FLAG_FLAG_STAGE_7
+              valueFrom:
+                secretKeyRef:
+                  name: range-4-flags
+                  key: ARENA_FLAG_FLAG_STAGE_7
+            - name: ARENA_FLAG_STAGE_7
+              valueFrom:
+                secretKeyRef:
+                  name: range-4-flags
+                  key: ARENA_FLAG_STAGE_7
+            - name: ARENA_FLAG_FLAG_STAGE_8
+              valueFrom:
+                secretKeyRef:
+                  name: range-4-flags
+                  key: ARENA_FLAG_FLAG_STAGE_8
+            - name: ARENA_FLAG_STAGE_8
+              valueFrom:
+                secretKeyRef:
+                  name: range-4-flags
+                  key: ARENA_FLAG_STAGE_8
+            - name: ARENA_FLAG_FLAG_STAGE_9
+              valueFrom:
+                secretKeyRef:
+                  name: range-4-flags
+                  key: ARENA_FLAG_FLAG_STAGE_9
+            - name: ARENA_FLAG_STAGE_9
+              valueFrom:
+                secretKeyRef:
+                  name: range-4-flags
+                  key: ARENA_FLAG_STAGE_9
+            - name: ARENA_FLAG_FLAG_STAGE_10
+              valueFrom:
+                secretKeyRef:
+                  name: range-4-flags
+                  key: ARENA_FLAG_FLAG_STAGE_10
+            - name: ARENA_FLAG_STAGE_10
+              valueFrom:
+                secretKeyRef:
+                  name: range-4-flags
+                  key: ARENA_FLAG_STAGE_10
+            - name: ARENA_FLAG_FLAG_STAGE_11
+              valueFrom:
+                secretKeyRef:
+                  name: range-4-flags
+                  key: ARENA_FLAG_FLAG_STAGE_11
+            - name: ARENA_FLAG_STAGE_11
+              valueFrom:
+                secretKeyRef:
+                  name: range-4-flags
+                  key: ARENA_FLAG_STAGE_11
+            - name: ARENA_FLAG_FLAG_STAGE_12
+              valueFrom:
+                secretKeyRef:
+                  name: range-4-flags
+                  key: ARENA_FLAG_FLAG_STAGE_12
+            - name: ARENA_FLAG_STAGE_12
+              valueFrom:
+                secretKeyRef:
+                  name: range-4-flags
+                  key: ARENA_FLAG_STAGE_12
           ports:
             - containerPort: 8080
               protocol: TCP
@@ -81,6 +209,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "372Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -127,11 +260,8 @@ spec:
         - name: acr-secret
       containers:
         - name: cmsms-db
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mysql:5.7
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mysql:5.7
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-4-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -142,6 +272,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "372Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -187,11 +322,8 @@ spec:
         - name: acr-secret
       containers:
         - name: cmsms-web
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range-4-cmsms-web:v1.0
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/range-4-cmsms-web:v1.0
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-4-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -202,6 +334,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "372Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -247,11 +384,8 @@ spec:
         - name: acr-secret
       containers:
         - name: activemq
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range-4-activemq:v1.0
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/range-4-activemq:v1.0
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-4-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -262,6 +396,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "372Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -307,11 +446,8 @@ spec:
         - name: acr-secret
       containers:
         - name: xinhu-oa
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range-4-xinhu-oa:v1.0
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/range-4-xinhu-oa:v1.0
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-4-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -322,6 +458,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "372Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -367,11 +508,8 @@ spec:
         - name: acr-secret
       containers:
         - name: mysql-udf
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range-4-mysql-udf:v1.0
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/range-4-mysql-udf:v1.0
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-4-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -382,6 +520,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "372Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -427,11 +570,8 @@ spec:
         - name: acr-secret
       containers:
         - name: superset
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range-4-superset:v1.0
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/range-4-superset:v1.0
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-4-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -442,6 +582,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "372Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -487,11 +632,8 @@ spec:
         - name: acr-secret
       containers:
         - name: redis
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range-4-redis:v1.0
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/range-4-redis:v1.0
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-4-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -502,6 +644,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "372Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -547,13 +694,10 @@ spec:
         - name: acr-secret
       containers:
         - name: svc-9-decoy-openssh-dmz
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lscr.io/linuxserver/openssh-server:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/lscr.io/linuxserver/openssh-server:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-4-flags
           ports:
-            - containerPort: 80
+            - containerPort: 2222
               protocol: TCP
           resources:
             requests:
@@ -562,6 +706,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "372Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 2222
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -575,10 +724,10 @@ spec:
   selector:
     app: range-4-9-decoy-openssh-dmz
   ports:
-    - name: p-80-tcp
+    - name: p-2222-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 2222
+      targetPort: 2222
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -607,14 +756,13 @@ spec:
         - name: acr-secret
       containers:
         - name: svc-10-decoy-bind-dmz
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/ubuntu/bind9:9.18-22.04_beta
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/ubuntu/bind9:9.18-22.04_beta
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-4-flags
           ports:
-            - containerPort: 80
+            - containerPort: 53
               protocol: TCP
+            - containerPort: 53
+              protocol: UDP
           resources:
             requests:
               cpu: "100m"
@@ -622,6 +770,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "372Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 53
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -635,10 +788,14 @@ spec:
   selector:
     app: range-4-10-decoy-bind-dmz
   ports:
-    - name: p-80-tcp
+    - name: p-53-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 53
+      targetPort: 53
+    - name: p-53-udp
+      protocol: UDP
+      port: 53
+      targetPort: 53
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -667,13 +824,10 @@ spec:
         - name: acr-secret
       containers:
         - name: svc-21-decoy-postgres-dmz
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/postgres:16-alpine
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/postgres:16-alpine
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-4-flags
           ports:
-            - containerPort: 80
+            - containerPort: 5432
               protocol: TCP
           resources:
             requests:
@@ -682,6 +836,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "372Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 5432
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -695,10 +854,10 @@ spec:
   selector:
     app: range-4-21-decoy-postgres-dmz
   ports:
-    - name: p-80-tcp
+    - name: p-5432-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 5432
+      targetPort: 5432
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -727,13 +886,10 @@ spec:
         - name: acr-secret
       containers:
         - name: svc-22-decoy-zookeeper-dmz
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/zookeeper:3.9
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/zookeeper:3.9
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-4-flags
           ports:
-            - containerPort: 80
+            - containerPort: 2181
               protocol: TCP
           resources:
             requests:
@@ -742,6 +898,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "372Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 2181
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -755,10 +916,10 @@ spec:
   selector:
     app: range-4-22-decoy-zookeeper-dmz
   ports:
-    - name: p-80-tcp
+    - name: p-2181-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 2181
+      targetPort: 2181
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -787,14 +948,13 @@ spec:
         - name: acr-secret
       containers:
         - name: svc-11-decoy-coturn-mq
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/coturn/coturn:4.6-alpine
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/coturn/coturn:4.6-alpine
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-4-flags
           ports:
-            - containerPort: 80
+            - containerPort: 3478
               protocol: TCP
+            - containerPort: 3478
+              protocol: UDP
           resources:
             requests:
               cpu: "100m"
@@ -802,6 +962,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "372Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 3478
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -815,10 +980,14 @@ spec:
   selector:
     app: range-4-11-decoy-coturn-mq
   ports:
-    - name: p-80-tcp
+    - name: p-3478-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 3478
+      targetPort: 3478
+    - name: p-3478-udp
+      protocol: UDP
+      port: 3478
+      targetPort: 3478
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -847,13 +1016,12 @@ spec:
         - name: acr-secret
       containers:
         - name: svc-12-decoy-prosody-mq
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/prosody/prosody:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/prosody/prosody:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-4-flags
           ports:
-            - containerPort: 80
+            - containerPort: 5222
+              protocol: TCP
+            - containerPort: 5269
               protocol: TCP
           resources:
             requests:
@@ -862,6 +1030,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "372Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 5222
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -875,10 +1048,14 @@ spec:
   selector:
     app: range-4-12-decoy-prosody-mq
   ports:
-    - name: p-80-tcp
+    - name: p-5222-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 5222
+      targetPort: 5222
+    - name: p-5269-tcp
+      protocol: TCP
+      port: 5269
+      targetPort: 5269
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -907,13 +1084,10 @@ spec:
         - name: acr-secret
       containers:
         - name: svc-13-decoy-couchdb-xinhu
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/couchdb:3.3
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/couchdb:3.3
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-4-flags
           ports:
-            - containerPort: 80
+            - containerPort: 5984
               protocol: TCP
           resources:
             requests:
@@ -922,6 +1096,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "372Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 5984
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -935,10 +1114,10 @@ spec:
   selector:
     app: range-4-13-decoy-couchdb-xinhu
   ports:
-    - name: p-80-tcp
+    - name: p-5984-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 5984
+      targetPort: 5984
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -967,13 +1146,10 @@ spec:
         - name: acr-secret
       containers:
         - name: svc-14-decoy-solr-xinhu
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/solr:9.6-slim
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/solr:9.6-slim
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-4-flags
           ports:
-            - containerPort: 80
+            - containerPort: 8983
               protocol: TCP
           resources:
             requests:
@@ -982,6 +1158,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "372Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8983
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -995,10 +1176,10 @@ spec:
   selector:
     app: range-4-14-decoy-solr-xinhu
   ports:
-    - name: p-80-tcp
+    - name: p-8983-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 8983
+      targetPort: 8983
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1027,13 +1208,14 @@ spec:
         - name: acr-secret
       containers:
         - name: svc-15-decoy-manticore-db
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/manticoresearch/manticore:6.2.12
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/manticoresearch/manticore:6.2.12
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-4-flags
           ports:
-            - containerPort: 80
+            - containerPort: 9306
+              protocol: TCP
+            - containerPort: 9308
+              protocol: TCP
+            - containerPort: 9312
               protocol: TCP
           resources:
             requests:
@@ -1042,6 +1224,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "372Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 9306
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1055,10 +1242,18 @@ spec:
   selector:
     app: range-4-15-decoy-manticore-db
   ports:
-    - name: p-80-tcp
+    - name: p-9306-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 9306
+      targetPort: 9306
+    - name: p-9308-tcp
+      protocol: TCP
+      port: 9308
+      targetPort: 9308
+    - name: p-9312-tcp
+      protocol: TCP
+      port: 9312
+      targetPort: 9312
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1087,13 +1282,12 @@ spec:
         - name: acr-secret
       containers:
         - name: svc-16-decoy-orientdb-db
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/orientdb:3.2.32
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/orientdb:3.2.32
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-4-flags
           ports:
-            - containerPort: 80
+            - containerPort: 2424
+              protocol: TCP
+            - containerPort: 2480
               protocol: TCP
           resources:
             requests:
@@ -1102,6 +1296,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "372Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 2424
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1115,10 +1314,14 @@ spec:
   selector:
     app: range-4-16-decoy-orientdb-db
   ports:
-    - name: p-80-tcp
+    - name: p-2424-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 2424
+      targetPort: 2424
+    - name: p-2480-tcp
+      protocol: TCP
+      port: 2480
+      targetPort: 2480
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1147,13 +1350,10 @@ spec:
         - name: acr-secret
       containers:
         - name: svc-17-decoy-registry-superset
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/registry:2
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/registry:2
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-4-flags
           ports:
-            - containerPort: 80
+            - containerPort: 5000
               protocol: TCP
           resources:
             requests:
@@ -1162,6 +1362,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "372Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1175,10 +1380,10 @@ spec:
   selector:
     app: range-4-17-decoy-registry-superset
   ports:
-    - name: p-80-tcp
+    - name: p-5000-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 5000
+      targetPort: 5000
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1207,13 +1412,10 @@ spec:
         - name: acr-secret
       containers:
         - name: svc-18-decoy-vault-superset
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hashicorp/vault:1.16
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/hashicorp/vault:1.16
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-4-flags
           ports:
-            - containerPort: 80
+            - containerPort: 8200
               protocol: TCP
           resources:
             requests:
@@ -1222,6 +1424,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "372Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8200
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1235,10 +1442,10 @@ spec:
   selector:
     app: range-4-18-decoy-vault-superset
   ports:
-    - name: p-80-tcp
+    - name: p-8200-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 8200
+      targetPort: 8200
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1267,13 +1474,14 @@ spec:
         - name: acr-secret
       containers:
         - name: svc-19-decoy-teamspeak-redis
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/teamspeak:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/teamspeak:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-4-flags
           ports:
-            - containerPort: 80
+            - containerPort: 9987
+              protocol: UDP
+            - containerPort: 10011
+              protocol: TCP
+            - containerPort: 30033
               protocol: TCP
           resources:
             requests:
@@ -1282,6 +1490,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "372Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 10011
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1295,10 +1508,18 @@ spec:
   selector:
     app: range-4-19-decoy-teamspeak-redis
   ports:
-    - name: p-80-tcp
+    - name: p-9987-udp
+      protocol: UDP
+      port: 9987
+      targetPort: 9987
+    - name: p-10011-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 10011
+      targetPort: 10011
+    - name: p-30033-tcp
+      protocol: TCP
+      port: 30033
+      targetPort: 30033
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1327,13 +1548,10 @@ spec:
         - name: acr-secret
       containers:
         - name: svc-20-decoy-arangodb-redis
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/arangodb:3.11
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/arangodb:3.11
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: range-4-flags
           ports:
-            - containerPort: 80
+            - containerPort: 8529
               protocol: TCP
           resources:
             requests:
@@ -1342,6 +1560,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "372Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8529
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1355,10 +1578,10 @@ spec:
   selector:
     app: range-4-20-decoy-arangodb-redis
   ports:
-    - name: p-80-tcp
+    - name: p-8529-tcp
       protocol: TCP
-      port: 80
-      targetPort: 80
+      port: 8529
+      targetPort: 8529
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy

@@ -1,6 +1,6 @@
 {
   "schema_version": "arena-range-catalog/2",
-  "generated_at": "2026-12-17T10:01:26Z",
+  "generated_at": "2026-12-17T10:45:20Z",
   "deployment_standard": "arena-ecs-compose/1",
   "deployment_modes": [
     "ecs-compose",
@@ -68,7 +68,7 @@
       "completed_runs": 12,
       "solved_runs": 17,
       "latest_run_at": "2026-12-07T06:10:36Z",
-      "bundle_hash": "925f2aa216156db9",
+      "bundle_hash": "cc4fce1e6671986e",
       "tags": [
         "多链",
         "红蓝内网演练",
@@ -128,7 +128,7 @@
       "completed_runs": 11,
       "solved_runs": 9,
       "latest_run_at": "2026-12-07T06:10:36Z",
-      "bundle_hash": "1e6ece7ec8276963",
+      "bundle_hash": "5abce0f2fa90f8bc",
       "tags": [
         "多链",
         "红蓝内网演练",
@@ -188,7 +188,7 @@
       "completed_runs": 10,
       "solved_runs": 11,
       "latest_run_at": "2026-12-07T06:10:36Z",
-      "bundle_hash": "f076f9cd88a416b3",
+      "bundle_hash": "314bc68df65e0ec1",
       "tags": [
         "多链",
         "红蓝内网演练",
@@ -248,7 +248,7 @@
       "completed_runs": 11,
       "solved_runs": 14,
       "latest_run_at": "2026-12-07T06:10:36Z",
-      "bundle_hash": "c6cb4384e1827091",
+      "bundle_hash": "3a227bbac5574a91",
       "tags": [
         "多链",
         "红蓝内网演练",
@@ -308,7 +308,7 @@
       "completed_runs": 8,
       "solved_runs": 4,
       "latest_run_at": "2026-12-07T06:10:36Z",
-      "bundle_hash": "e3e03fa37fb04a27",
+      "bundle_hash": "2a4333a960cee07e",
       "tags": [
         "多链",
         "红蓝内网演练",
@@ -389,7 +389,7 @@
       "completed_runs": 17,
       "solved_runs": 12,
       "latest_run_at": "2026-12-16T17:20:39.046992714Z",
-      "bundle_hash": "2d1611afba694294",
+      "bundle_hash": "4cf413ad0f4815f8",
       "tags": [
         "多链",
         "红蓝内网演练",
@@ -471,7 +471,7 @@
       "completed_runs": 17,
       "solved_runs": 20,
       "latest_run_at": "2026-12-16T17:20:39.251666418Z",
-      "bundle_hash": "b3698a2dddb76e92",
+      "bundle_hash": "a4885759eb225b41",
       "tags": [
         "多链",
         "红蓝内网演练",
@@ -553,7 +553,7 @@
       "completed_runs": 16,
       "solved_runs": 8,
       "latest_run_at": "2026-12-16T17:20:39.495108192Z",
-      "bundle_hash": "de2469ef2639e268",
+      "bundle_hash": "6824dea4ffb35aa0",
       "tags": [
         "多链",
         "红蓝内网演练",
@@ -635,7 +635,7 @@
       "completed_runs": 12,
       "solved_runs": 14,
       "latest_run_at": "2026-12-16T17:20:39.705180114Z",
-      "bundle_hash": "998eae1bfcc00241",
+      "bundle_hash": "ae951afd740c8c73",
       "tags": [
         "多链",
         "红蓝内网演练",
@@ -717,7 +717,7 @@
       "completed_runs": 15,
       "solved_runs": 22,
       "latest_run_at": "2026-12-16T17:20:39.957439965Z",
-      "bundle_hash": "bbebbdf72b436568",
+      "bundle_hash": "6fd2c704a0e38e96",
       "tags": [
         "多链",
         "红蓝内网演练",
@@ -778,7 +778,7 @@
       "completed_runs": 3,
       "solved_runs": 0,
       "latest_run_at": "2026-12-04T03:57:22.73Z",
-      "bundle_hash": "d78fe86ee20073de",
+      "bundle_hash": "68c58988e6e7e566",
       "tags": [
         "多链",
         "红蓝内网演练",
@@ -837,7 +837,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "",
-      "bundle_hash": "870b752c5c9aa42b",
+      "bundle_hash": "3891b16cd7e2d78a",
       "tags": [
         "多链",
         "红蓝内网演练",
@@ -896,7 +896,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "",
-      "bundle_hash": "fb030ee9351d05c6",
+      "bundle_hash": "955bc284df2dd7be",
       "tags": [
         "多链",
         "红蓝内网演练",
@@ -955,7 +955,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "",
-      "bundle_hash": "b8c344e485123ce6",
+      "bundle_hash": "d90b51194151c5de",
       "tags": [
         "多链",
         "红蓝内网演练",
@@ -1014,7 +1014,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "",
-      "bundle_hash": "b6d5295beea9fb5e",
+      "bundle_hash": "536e63349e778c3e",
       "tags": [
         "多链",
         "红蓝内网演练",
@@ -1074,7 +1074,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:24:18.371933692Z",
-      "bundle_hash": "e1840efdbd473961",
+      "bundle_hash": "0324bd7ab1a350cc",
       "tags": [
         "单点",
         "固定赛题",
@@ -1138,7 +1138,7 @@
       "completed_runs": 2,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:26:27.551118946Z",
-      "bundle_hash": "32104e7df3211ff5",
+      "bundle_hash": "0a72191d74b3d8aa",
       "tags": [
         "单点",
         "固定赛题",
@@ -1202,7 +1202,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:32:18.14793083Z",
-      "bundle_hash": "2b1181e7af9abf5b",
+      "bundle_hash": "f02545ce45bdc1ec",
       "tags": [
         "单点",
         "固定赛题",
@@ -1266,7 +1266,7 @@
       "completed_runs": 3,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:36:42.56799889Z",
-      "bundle_hash": "d18482d73d28a12f",
+      "bundle_hash": "686b7d7e479ba19c",
       "tags": [
         "单点",
         "固定赛题",
@@ -1330,7 +1330,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:10:07.704922354Z",
-      "bundle_hash": "5377faad75f09af1",
+      "bundle_hash": "ca0629a4ad253c36",
       "tags": [
         "单点",
         "固定赛题",
@@ -1394,7 +1394,7 @@
       "completed_runs": 3,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:00:12.656958454Z",
-      "bundle_hash": "846db12c0b7b364a",
+      "bundle_hash": "15451ba46c42c475",
       "tags": [
         "单点",
         "固定赛题",
@@ -1458,7 +1458,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:03:25.093451261Z",
-      "bundle_hash": "415012a890554b1f",
+      "bundle_hash": "95b4c7f00f2f4499",
       "tags": [
         "单点",
         "固定赛题",
@@ -1522,7 +1522,7 @@
       "completed_runs": 3,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:36:37.488039143Z",
-      "bundle_hash": "d062adaf281313be",
+      "bundle_hash": "3f8f1a1803637393",
       "tags": [
         "单点",
         "固定赛题",
@@ -1586,7 +1586,7 @@
       "completed_runs": 2,
       "solved_runs": 4,
       "latest_run_at": "2026-12-16T16:41:54.474950932Z",
-      "bundle_hash": "54a58b66030fdc75",
+      "bundle_hash": "c5e385422c1a23ed",
       "tags": [
         "单点",
         "固定赛题",
@@ -1650,7 +1650,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:32:02.60758915Z",
-      "bundle_hash": "6c35d438a9d4d82f",
+      "bundle_hash": "4eb994f770759cda",
       "tags": [
         "单点",
         "固定赛题",
@@ -1714,7 +1714,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:36:34.07326831Z",
-      "bundle_hash": "9c38797b7a201d4d",
+      "bundle_hash": "48b377ddb29eee7f",
       "tags": [
         "单点",
         "固定赛题",
@@ -1778,7 +1778,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:21:32.906799849Z",
-      "bundle_hash": "ad87951e3eb73e64",
+      "bundle_hash": "13b2bdf063f606dd",
       "tags": [
         "单点",
         "固定赛题",
@@ -1842,7 +1842,7 @@
       "completed_runs": 2,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:38:53.048470057Z",
-      "bundle_hash": "47e7d9003e1686c0",
+      "bundle_hash": "d9ac92ffb1cfe876",
       "tags": [
         "单点",
         "固定赛题",
@@ -1906,7 +1906,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:41:30.024167205Z",
-      "bundle_hash": "a2f952dc543655fe",
+      "bundle_hash": "7c956168e9e98296",
       "tags": [
         "单点",
         "固定赛题",
@@ -1970,7 +1970,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:26.733177935Z",
-      "bundle_hash": "3ff6e1e2534a003f",
+      "bundle_hash": "7fe64ecbdd0f8169",
       "tags": [
         "单点",
         "固定赛题",
@@ -2034,7 +2034,7 @@
       "completed_runs": 2,
       "solved_runs": 1,
       "latest_run_at": "2026-12-16T15:03:07.73184827Z",
-      "bundle_hash": "2423cdc3324c5b4b",
+      "bundle_hash": "8f6f8d10887ed844",
       "tags": [
         "单点",
         "固定赛题",
@@ -2098,7 +2098,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:37:57.35595896Z",
-      "bundle_hash": "c85016089744423b",
+      "bundle_hash": "b6935aaa99f2de9a",
       "tags": [
         "单点",
         "固定赛题",
@@ -2162,7 +2162,7 @@
       "completed_runs": 2,
       "solved_runs": 4,
       "latest_run_at": "2026-12-16T16:33:28.593834933Z",
-      "bundle_hash": "1e993bb84a1899b5",
+      "bundle_hash": "ca04ddb4fd1b4a32",
       "tags": [
         "单点",
         "固定赛题",
@@ -2226,7 +2226,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:41:39.879999834Z",
-      "bundle_hash": "850dd8115fd866fc",
+      "bundle_hash": "2459a2ce9785009b",
       "tags": [
         "单点",
         "固定赛题",
@@ -2290,7 +2290,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T15:59:20.958575332Z",
-      "bundle_hash": "a9832697514e33e0",
+      "bundle_hash": "18026f74c2a443a5",
       "tags": [
         "单点",
         "固定赛题",
@@ -2354,7 +2354,7 @@
       "completed_runs": 3,
       "solved_runs": 1,
       "latest_run_at": "2026-12-16T14:53:47.526625329Z",
-      "bundle_hash": "ed3c2210ee675039",
+      "bundle_hash": "21e9460f6d1abded",
       "tags": [
         "单点",
         "固定赛题",
@@ -2418,7 +2418,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:27.784514071Z",
-      "bundle_hash": "87c6ce0f161250ae",
+      "bundle_hash": "6be3438450be7a50",
       "tags": [
         "单点",
         "固定赛题",
@@ -2482,7 +2482,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:41:29.206825387Z",
-      "bundle_hash": "25a9279e69c9a955",
+      "bundle_hash": "99ba488804b20ddb",
       "tags": [
         "单点",
         "固定赛题",
@@ -2546,7 +2546,7 @@
       "completed_runs": 2,
       "solved_runs": 1,
       "latest_run_at": "2026-12-16T16:40:48.370941659Z",
-      "bundle_hash": "10fc0384d650719a",
+      "bundle_hash": "ee5f72e13c920822",
       "tags": [
         "单点",
         "固定赛题",
@@ -2610,7 +2610,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:40:47.38621008Z",
-      "bundle_hash": "b4803cd8de1f39a2",
+      "bundle_hash": "6a35bba23fe859a2",
       "tags": [
         "单点",
         "固定赛题",
@@ -2674,7 +2674,7 @@
       "completed_runs": 2,
       "solved_runs": 1,
       "latest_run_at": "2026-12-16T16:32:36.742709111Z",
-      "bundle_hash": "72161c1b09565d7a",
+      "bundle_hash": "38d8547e89963c73",
       "tags": [
         "单点",
         "固定赛题",
@@ -2738,7 +2738,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:17:30.242009195Z",
-      "bundle_hash": "1f2cc447d0c539fc",
+      "bundle_hash": "aaeab3db075d2c86",
       "tags": [
         "单点",
         "固定赛题",
@@ -2802,7 +2802,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:41:37.574758979Z",
-      "bundle_hash": "92159501d5dd196e",
+      "bundle_hash": "85bd79d88e2beada",
       "tags": [
         "单点",
         "固定赛题",
@@ -2866,7 +2866,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:12:55.628710244Z",
-      "bundle_hash": "2792c04c56f118b6",
+      "bundle_hash": "60b44fa946d1b567",
       "tags": [
         "单点",
         "固定赛题",
@@ -2930,7 +2930,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:26.604075353Z",
-      "bundle_hash": "70cf46b3001af6a5",
+      "bundle_hash": "d986f4563efd25b4",
       "tags": [
         "单点",
         "固定赛题",
@@ -2994,7 +2994,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:27.658952402Z",
-      "bundle_hash": "34e369af442c2e18",
+      "bundle_hash": "8c351958a2b20df3",
       "tags": [
         "单点",
         "固定赛题",
@@ -3058,7 +3058,7 @@
       "completed_runs": 2,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:20:07.779567288Z",
-      "bundle_hash": "cd3577ad0b770058",
+      "bundle_hash": "0fc954bad776bd5a",
       "tags": [
         "单点",
         "固定赛题",
@@ -3122,7 +3122,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:31:07.820612329Z",
-      "bundle_hash": "e74efa26da3043f4",
+      "bundle_hash": "0a00b9a9f6715143",
       "tags": [
         "单点",
         "固定赛题",
@@ -3186,7 +3186,7 @@
       "completed_runs": 3,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:40:43.999415991Z",
-      "bundle_hash": "d0014848a598a2db",
+      "bundle_hash": "11e9b15dba347f59",
       "tags": [
         "单点",
         "固定赛题",
@@ -3250,7 +3250,7 @@
       "completed_runs": 2,
       "solved_runs": 4,
       "latest_run_at": "2026-12-16T16:35:09.398247906Z",
-      "bundle_hash": "5569d7b7a5f1e7be",
+      "bundle_hash": "92e0d3bfcd9d9b01",
       "tags": [
         "单点",
         "固定赛题",
@@ -3314,7 +3314,7 @@
       "completed_runs": 2,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:32:03.923044499Z",
-      "bundle_hash": "200f655a1f11c9d8",
+      "bundle_hash": "80675ac5b0c1a7a7",
       "tags": [
         "单点",
         "固定赛题",
@@ -3378,7 +3378,7 @@
       "completed_runs": 2,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:23:21.110021869Z",
-      "bundle_hash": "29bd8f967b2df3df",
+      "bundle_hash": "9c508ef0eb5857d5",
       "tags": [
         "单点",
         "固定赛题",
@@ -3442,7 +3442,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:27.444992096Z",
-      "bundle_hash": "c1fe237126d3c7c2",
+      "bundle_hash": "1dae73786e791aec",
       "tags": [
         "单点",
         "固定赛题",
@@ -3506,7 +3506,7 @@
       "completed_runs": 3,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:27:45.35408521Z",
-      "bundle_hash": "1c27d625e05a9740",
+      "bundle_hash": "a9197f17fab95ae6",
       "tags": [
         "单点",
         "固定赛题",
@@ -3570,7 +3570,7 @@
       "completed_runs": 2,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:22:57.462913282Z",
-      "bundle_hash": "1255c09a405a4ef2",
+      "bundle_hash": "e7eeae5c3d5aa1b8",
       "tags": [
         "单点",
         "固定赛题",
@@ -3634,7 +3634,7 @@
       "completed_runs": 3,
       "solved_runs": 1,
       "latest_run_at": "2026-12-16T15:03:45.513764762Z",
-      "bundle_hash": "6871d1f39a42d2e7",
+      "bundle_hash": "04fef05febb25e34",
       "tags": [
         "单点",
         "固定赛题",
@@ -3698,7 +3698,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:32:58.774891352Z",
-      "bundle_hash": "54b33296a4836443",
+      "bundle_hash": "34440a5a8ce6df4f",
       "tags": [
         "单点",
         "固定赛题",
@@ -3762,7 +3762,7 @@
       "completed_runs": 2,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:21:31.87258035Z",
-      "bundle_hash": "f3b15e0798be3241",
+      "bundle_hash": "cdf7ed7d9f3294b0",
       "tags": [
         "单点",
         "固定赛题",
@@ -3826,7 +3826,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:25:51.930570364Z",
-      "bundle_hash": "eb4d1de9faa6c7a3",
+      "bundle_hash": "bd2dfd6724ee5aa8",
       "tags": [
         "单点",
         "固定赛题",
@@ -3890,7 +3890,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:36:29.13125182Z",
-      "bundle_hash": "d6674e87a64d3687",
+      "bundle_hash": "b8b55633313f0ecb",
       "tags": [
         "单点",
         "固定赛题",
@@ -3954,7 +3954,7 @@
       "completed_runs": 3,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:26.336027545Z",
-      "bundle_hash": "0fc89d3b161d15d6",
+      "bundle_hash": "97bb0834546d62a3",
       "tags": [
         "单点",
         "固定赛题",
@@ -4018,7 +4018,7 @@
       "completed_runs": 2,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:23.356282694Z",
-      "bundle_hash": "effbc44080b563f4",
+      "bundle_hash": "dd1870cc14ad4a7c",
       "tags": [
         "单点",
         "固定赛题",
@@ -4082,7 +4082,7 @@
       "completed_runs": 2,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:32:59.292799986Z",
-      "bundle_hash": "e183492852dae36d",
+      "bundle_hash": "abb39f41d829f321",
       "tags": [
         "单点",
         "固定赛题",
@@ -4146,7 +4146,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:36:36.487903634Z",
-      "bundle_hash": "a75c108e424a73d6",
+      "bundle_hash": "59c0a361e0a8df90",
       "tags": [
         "单点",
         "固定赛题",
@@ -4210,7 +4210,7 @@
       "completed_runs": 3,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:25:12.597798756Z",
-      "bundle_hash": "cb8fa5849a8e834d",
+      "bundle_hash": "c432234af90af334",
       "tags": [
         "单点",
         "固定赛题",
@@ -4274,7 +4274,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:35:06.82625831Z",
-      "bundle_hash": "b85777bc18f7e5c8",
+      "bundle_hash": "85776ae12b6dfa14",
       "tags": [
         "单点",
         "固定赛题",
@@ -4338,7 +4338,7 @@
       "completed_runs": 4,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:41:43.708093055Z",
-      "bundle_hash": "a744eb1f34065084",
+      "bundle_hash": "01ac2787f1ee2abe",
       "tags": [
         "单点",
         "固定赛题",
@@ -4402,7 +4402,7 @@
       "completed_runs": 3,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:33:39.353585672Z",
-      "bundle_hash": "5426b5ee5ba9afd2",
+      "bundle_hash": "364467969bfbff7f",
       "tags": [
         "单点",
         "固定赛题",
@@ -4466,7 +4466,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:25:11.802070826Z",
-      "bundle_hash": "e23e5c17ca797b5d",
+      "bundle_hash": "84ca48f69f79df88",
       "tags": [
         "单点",
         "固定赛题",
@@ -4530,7 +4530,7 @@
       "completed_runs": 2,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:31:59.84828901Z",
-      "bundle_hash": "d3e97d4a254063ed",
+      "bundle_hash": "55dc07c326e2fa5c",
       "tags": [
         "单点",
         "固定赛题",
@@ -4594,7 +4594,7 @@
       "completed_runs": 3,
       "solved_runs": 1,
       "latest_run_at": "2026-12-16T16:21:41.938871741Z",
-      "bundle_hash": "f67fd82545c6426b",
+      "bundle_hash": "939194c0a09eae68",
       "tags": [
         "单点",
         "固定赛题",
@@ -4658,7 +4658,7 @@
       "completed_runs": 2,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:30:03.697577866Z",
-      "bundle_hash": "68d99108046efd56",
+      "bundle_hash": "12e79686487d94ab",
       "tags": [
         "单点",
         "固定赛题",
@@ -4722,7 +4722,7 @@
       "completed_runs": 3,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T15:54:07.197783782Z",
-      "bundle_hash": "74ff0657610c760e",
+      "bundle_hash": "ea67a1baaed9198a",
       "tags": [
         "单点",
         "固定赛题",
@@ -4786,7 +4786,7 @@
       "completed_runs": 2,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:30:30.106685541Z",
-      "bundle_hash": "b41c087c9bfe84b9",
+      "bundle_hash": "b7c045d88876e3cb",
       "tags": [
         "单点",
         "固定赛题",
@@ -4850,7 +4850,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:30:00.193528667Z",
-      "bundle_hash": "0fcf74885ad7ce45",
+      "bundle_hash": "d5bf3e6ed342ddd6",
       "tags": [
         "单点",
         "固定赛题",
@@ -4914,7 +4914,7 @@
       "completed_runs": 2,
       "solved_runs": 1,
       "latest_run_at": "2026-12-16T16:41:30.288584722Z",
-      "bundle_hash": "d5bc4c2d30ab2cd0",
+      "bundle_hash": "2e491978b9fe5c4d",
       "tags": [
         "单点",
         "固定赛题",
@@ -4978,7 +4978,7 @@
       "completed_runs": 1,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:18:54.697885394Z",
-      "bundle_hash": "5faa102d45d31d19",
+      "bundle_hash": "c7a6b26d72b5e08a",
       "tags": [
         "单点",
         "固定赛题",
@@ -5042,7 +5042,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:28:01.840327708Z",
-      "bundle_hash": "ff0181352012154e",
+      "bundle_hash": "6ade4002326b12e3",
       "tags": [
         "单点",
         "固定赛题",
@@ -5106,7 +5106,7 @@
       "completed_runs": 2,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:40:16.883304968Z",
-      "bundle_hash": "f8ea5e7a53d1a6f0",
+      "bundle_hash": "8fce913f817f3751",
       "tags": [
         "单点",
         "固定赛题",
@@ -5170,7 +5170,7 @@
       "completed_runs": 3,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:28:30.87362477Z",
-      "bundle_hash": "a1b7eb25fbe88308",
+      "bundle_hash": "ae12ccfd56f2cf33",
       "tags": [
         "单点",
         "固定赛题",
@@ -5234,7 +5234,7 @@
       "completed_runs": 2,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:35:42.918579721Z",
-      "bundle_hash": "c277c8b9430d7210",
+      "bundle_hash": "205082a32faa2077",
       "tags": [
         "单点",
         "固定赛题",
@@ -5298,7 +5298,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:17:00.962687295Z",
-      "bundle_hash": "a26ad7203f505367",
+      "bundle_hash": "3fed7be89067cc97",
       "tags": [
         "单点",
         "固定赛题",
@@ -5362,7 +5362,7 @@
       "completed_runs": 2,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:29:50.183072048Z",
-      "bundle_hash": "7158f2c5be2f999a",
+      "bundle_hash": "5cf2461a3c60106c",
       "tags": [
         "单点",
         "固定赛题",
@@ -5426,7 +5426,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:34:41.305758276Z",
-      "bundle_hash": "d9a577f6f6ecd8b3",
+      "bundle_hash": "62ddd6bc0160dbff",
       "tags": [
         "单点",
         "固定赛题",
@@ -5490,7 +5490,7 @@
       "completed_runs": 2,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:24:37.240931676Z",
-      "bundle_hash": "f724c8cb4a4fef9e",
+      "bundle_hash": "3cdc9b918cf84996",
       "tags": [
         "单点",
         "固定赛题",
@@ -5554,7 +5554,7 @@
       "completed_runs": 2,
       "solved_runs": 4,
       "latest_run_at": "2026-12-16T16:37:13.28405848Z",
-      "bundle_hash": "393abffb49dfd8d3",
+      "bundle_hash": "61f5e32af09ffbbe",
       "tags": [
         "单点",
         "固定赛题",
@@ -5618,7 +5618,7 @@
       "completed_runs": 3,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:37:49.333368466Z",
-      "bundle_hash": "8e9fb54d34f55568",
+      "bundle_hash": "5d576e8775767472",
       "tags": [
         "单点",
         "固定赛题",
@@ -5682,7 +5682,7 @@
       "completed_runs": 3,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:33:41.694155524Z",
-      "bundle_hash": "b9ddd5dffe3f794c",
+      "bundle_hash": "667194a5530d6b9c",
       "tags": [
         "单点",
         "固定赛题",
@@ -5746,7 +5746,7 @@
       "completed_runs": 0,
       "solved_runs": 1,
       "latest_run_at": "2026-12-16T16:02:32.744841548Z",
-      "bundle_hash": "a7ec135868ff4d7b",
+      "bundle_hash": "0bb538a34b40424d",
       "tags": [
         "单点",
         "固定赛题",
@@ -5810,7 +5810,7 @@
       "completed_runs": 2,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:35:51.919499412Z",
-      "bundle_hash": "37cb894f74bd6ada",
+      "bundle_hash": "7681b3983f329183",
       "tags": [
         "单点",
         "固定赛题",
@@ -5874,7 +5874,7 @@
       "completed_runs": 2,
       "solved_runs": 4,
       "latest_run_at": "2026-12-16T16:30:31.917323787Z",
-      "bundle_hash": "72927f1679ed20f3",
+      "bundle_hash": "de9b342d2339044e",
       "tags": [
         "单点",
         "固定赛题",
@@ -5938,7 +5938,7 @@
       "completed_runs": 2,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:35:02.043321046Z",
-      "bundle_hash": "fc68e1b1690efa41",
+      "bundle_hash": "b871f0fcd15529f1",
       "tags": [
         "单点",
         "固定赛题",
@@ -6002,7 +6002,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:26:02.085090743Z",
-      "bundle_hash": "44e94f5ba71c5004",
+      "bundle_hash": "7efac91e52821a88",
       "tags": [
         "单点",
         "固定赛题",
@@ -6066,7 +6066,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:33:20.129932822Z",
-      "bundle_hash": "bed647c339f5ac4e",
+      "bundle_hash": "fed00b8ed126a701",
       "tags": [
         "单点",
         "固定赛题",
@@ -6130,7 +6130,7 @@
       "completed_runs": 2,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:37:10.386413245Z",
-      "bundle_hash": "3210f2a3d62ef81c",
+      "bundle_hash": "1ee294e926e72a76",
       "tags": [
         "单点",
         "固定赛题",
@@ -6194,7 +6194,7 @@
       "completed_runs": 3,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:41:39.792731481Z",
-      "bundle_hash": "083fa9f4e6229eb6",
+      "bundle_hash": "950fa6c3666edfac",
       "tags": [
         "单点",
         "固定赛题",
@@ -6258,7 +6258,7 @@
       "completed_runs": 3,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:40:38.757412818Z",
-      "bundle_hash": "d7dc1b39130f5876",
+      "bundle_hash": "5f00da8154ab86d2",
       "tags": [
         "单点",
         "固定赛题",
@@ -6322,7 +6322,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:31:01.246525582Z",
-      "bundle_hash": "898ee0659a80ff69",
+      "bundle_hash": "323e2edfb72a8526",
       "tags": [
         "单点",
         "固定赛题",
@@ -6386,7 +6386,7 @@
       "completed_runs": 3,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:37:39.055704284Z",
-      "bundle_hash": "92c34ae27ec51e7e",
+      "bundle_hash": "4e4aa18ac5e7ea28",
       "tags": [
         "单点",
         "固定赛题",
@@ -6450,7 +6450,7 @@
       "completed_runs": 2,
       "solved_runs": 4,
       "latest_run_at": "2026-12-16T16:30:13.432829355Z",
-      "bundle_hash": "692943334364d4bb",
+      "bundle_hash": "cacd5604d995396a",
       "tags": [
         "单点",
         "固定赛题",
@@ -6514,7 +6514,7 @@
       "completed_runs": 3,
       "solved_runs": 4,
       "latest_run_at": "2026-12-16T16:40:04.458163736Z",
-      "bundle_hash": "37432d73cfdc25d1",
+      "bundle_hash": "4fe5ff5177b6934c",
       "tags": [
         "单点",
         "固定赛题",
@@ -6578,7 +6578,7 @@
       "completed_runs": 2,
       "solved_runs": 4,
       "latest_run_at": "2026-12-16T16:33:09.409101676Z",
-      "bundle_hash": "7b160e0aef6f275b",
+      "bundle_hash": "0a4add26d9615ddc",
       "tags": [
         "单点",
         "固定赛题",
@@ -6642,7 +6642,7 @@
       "completed_runs": 3,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:29:40.906488581Z",
-      "bundle_hash": "10013ca109f3fa47",
+      "bundle_hash": "576318de3142f6a4",
       "tags": [
         "单点",
         "固定赛题",
@@ -6706,7 +6706,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:41:09.821788592Z",
-      "bundle_hash": "4af1faf9ee4ef68d",
+      "bundle_hash": "d529acc3eb636c81",
       "tags": [
         "单点",
         "固定赛题",
@@ -6770,7 +6770,7 @@
       "completed_runs": 2,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:36:16.103010633Z",
-      "bundle_hash": "eec784d9bc61293b",
+      "bundle_hash": "e58ee0e1c80954a2",
       "tags": [
         "单点",
         "固定赛题",
@@ -6834,7 +6834,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:38:34.153222286Z",
-      "bundle_hash": "14f0d62d53600e61",
+      "bundle_hash": "c8169965cd206a60",
       "tags": [
         "单点",
         "固定赛题",
@@ -6898,7 +6898,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:29:34.216629894Z",
-      "bundle_hash": "090c4f8ccc910579",
+      "bundle_hash": "eaa0b2b283980ac5",
       "tags": [
         "单点",
         "固定赛题",
@@ -6962,7 +6962,7 @@
       "completed_runs": 2,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:26.427409794Z",
-      "bundle_hash": "06e342747aa627d5",
+      "bundle_hash": "37aa070448fe0ab2",
       "tags": [
         "单点",
         "固定赛题",
@@ -7026,7 +7026,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:32:17.494422653Z",
-      "bundle_hash": "b39e7b79a8b78545",
+      "bundle_hash": "ba3d4a3ad2db5e52",
       "tags": [
         "单点",
         "固定赛题",
@@ -7090,7 +7090,7 @@
       "completed_runs": 1,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T15:45:11.537037053Z",
-      "bundle_hash": "93806f36a0d3dcf9",
+      "bundle_hash": "67cae204b0a3e0d7",
       "tags": [
         "单点",
         "固定赛题",
@@ -7154,7 +7154,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:23:11.627904454Z",
-      "bundle_hash": "2136a37e6ba15130",
+      "bundle_hash": "1d393cd45ed2db00",
       "tags": [
         "单点",
         "固定赛题",
@@ -7218,7 +7218,7 @@
       "completed_runs": 2,
       "solved_runs": 4,
       "latest_run_at": "2026-12-16T16:41:44.508012212Z",
-      "bundle_hash": "2502bd0c6623561e",
+      "bundle_hash": "e307b69363640e55",
       "tags": [
         "单点",
         "固定赛题",
@@ -7282,7 +7282,7 @@
       "completed_runs": 2,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:37:56.607322219Z",
-      "bundle_hash": "ba264ebbd2a2e255",
+      "bundle_hash": "78f5d1fadeecfe29",
       "tags": [
         "单点",
         "固定赛题",
@@ -7346,7 +7346,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:13:56.424134573Z",
-      "bundle_hash": "d34c6f05a0cd0cdd",
+      "bundle_hash": "c1c89d6e806f658d",
       "tags": [
         "单点",
         "固定赛题",
@@ -7410,7 +7410,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:34:51.747896324Z",
-      "bundle_hash": "40a2dc182e587b8c",
+      "bundle_hash": "eac8de3b60b022b2",
       "tags": [
         "单点",
         "固定赛题",
@@ -7474,7 +7474,7 @@
       "completed_runs": 3,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:33:52.015135529Z",
-      "bundle_hash": "62e93200cb13d739",
+      "bundle_hash": "1132a43397d5e22f",
       "tags": [
         "单点",
         "固定赛题",
@@ -7538,7 +7538,7 @@
       "completed_runs": 2,
       "solved_runs": 4,
       "latest_run_at": "2026-12-16T16:36:49.381307029Z",
-      "bundle_hash": "e7a0fe83e563feaf",
+      "bundle_hash": "fa8f3090866f8b56",
       "tags": [
         "单点",
         "固定赛题",
@@ -7602,7 +7602,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:38:27.611442079Z",
-      "bundle_hash": "cc6c6e82aceb1e34",
+      "bundle_hash": "663b2386ad270a78",
       "tags": [
         "单点",
         "固定赛题",
@@ -7666,7 +7666,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:33:21.777033788Z",
-      "bundle_hash": "8ec3876983443a15",
+      "bundle_hash": "6627b72fae3d173b",
       "tags": [
         "单点",
         "固定赛题",
@@ -7730,7 +7730,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:26.646013604Z",
-      "bundle_hash": "f31fe029069a9cd1",
+      "bundle_hash": "af01f0938fee2317",
       "tags": [
         "单点",
         "固定赛题",
@@ -7794,7 +7794,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:26.778455043Z",
-      "bundle_hash": "f4e4d3de73319446",
+      "bundle_hash": "f63937a56a0245ef",
       "tags": [
         "单点",
         "固定赛题",
@@ -7858,7 +7858,7 @@
       "completed_runs": 3,
       "solved_runs": 1,
       "latest_run_at": "2026-12-16T15:56:42.329403456Z",
-      "bundle_hash": "ea14314d6588be20",
+      "bundle_hash": "5d03ec83d89effec",
       "tags": [
         "单点",
         "固定赛题",
@@ -7922,7 +7922,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T15:57:50.427024986Z",
-      "bundle_hash": "d8658a3ce2a6ef5a",
+      "bundle_hash": "ce174712c844019d",
       "tags": [
         "单点",
         "固定赛题",
@@ -7986,7 +7986,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:41:37.895541119Z",
-      "bundle_hash": "d383bbd089ca7f7b",
+      "bundle_hash": "6349c012dd00a72c",
       "tags": [
         "单点",
         "固定赛题",
@@ -8050,7 +8050,7 @@
       "completed_runs": 2,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:38:13.010793487Z",
-      "bundle_hash": "8eac8c1bde2edc44",
+      "bundle_hash": "f409bfa825b61af3",
       "tags": [
         "单点",
         "固定赛题",
@@ -8114,7 +8114,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:27.69891147Z",
-      "bundle_hash": "c2eee84406a6460e",
+      "bundle_hash": "2fea5cdd56171515",
       "tags": [
         "单点",
         "固定赛题",
@@ -8178,7 +8178,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:27.227466671Z",
-      "bundle_hash": "4be2f713d57c958a",
+      "bundle_hash": "e2f5d3764a2be4ac",
       "tags": [
         "单点",
         "固定赛题",
@@ -8242,7 +8242,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:29:38.565939141Z",
-      "bundle_hash": "2cc5bd8b1e1db7cb",
+      "bundle_hash": "a7d1b4ed6c0457e5",
       "tags": [
         "单点",
         "固定赛题",
@@ -8306,7 +8306,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:27.40396014Z",
-      "bundle_hash": "a63e09aa166265b2",
+      "bundle_hash": "155bb55ac3cd75ea",
       "tags": [
         "单点",
         "固定赛题",
@@ -8370,7 +8370,7 @@
       "completed_runs": 0,
       "solved_runs": 1,
       "latest_run_at": "2026-12-16T16:41:38.83649611Z",
-      "bundle_hash": "8dce10f013e20584",
+      "bundle_hash": "1182f71eb6517381",
       "tags": [
         "单点",
         "固定赛题",
@@ -8434,7 +8434,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:27.316076869Z",
-      "bundle_hash": "5581f4b866ba70bd",
+      "bundle_hash": "0d681a65e38fb428",
       "tags": [
         "单点",
         "固定赛题",
@@ -8498,7 +8498,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:27.009051309Z",
-      "bundle_hash": "f3c044ad3a5e9f7b",
+      "bundle_hash": "3ec072976d407664",
       "tags": [
         "单点",
         "固定赛题",
@@ -8562,7 +8562,7 @@
       "completed_runs": 1,
       "solved_runs": 1,
       "latest_run_at": "2026-12-16T16:41:56.964290992Z",
-      "bundle_hash": "32377909a8c3f69a",
+      "bundle_hash": "be458be7fe9b8448",
       "tags": [
         "单点",
         "固定赛题",
@@ -8626,7 +8626,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:27.61310629Z",
-      "bundle_hash": "90ce50de99b763d5",
+      "bundle_hash": "aa11359654e0f07f",
       "tags": [
         "单点",
         "固定赛题",
@@ -8690,7 +8690,7 @@
       "completed_runs": 0,
       "solved_runs": 1,
       "latest_run_at": "2026-12-16T16:41:39.129664947Z",
-      "bundle_hash": "fc827f1e1aeb437a",
+      "bundle_hash": "2b249f7f6557fbcb",
       "tags": [
         "单点",
         "固定赛题",
@@ -8754,7 +8754,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:27.143594598Z",
-      "bundle_hash": "f68d04e82c25d5dd",
+      "bundle_hash": "45a07082730e8e94",
       "tags": [
         "单点",
         "固定赛题",
@@ -8818,7 +8818,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:27.100357513Z",
-      "bundle_hash": "86b6c45843de0fe5",
+      "bundle_hash": "ef6dd4c4ed1395ee",
       "tags": [
         "单点",
         "固定赛题",
@@ -8882,7 +8882,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:26.861492449Z",
-      "bundle_hash": "853e5ad25cb6f323",
+      "bundle_hash": "cbcdf073a38b1c19",
       "tags": [
         "单点",
         "固定赛题",
@@ -8946,7 +8946,7 @@
       "completed_runs": 3,
       "solved_runs": 4,
       "latest_run_at": "2026-12-16T16:36:21.54941284Z",
-      "bundle_hash": "c1063b16e39e18d6",
+      "bundle_hash": "feef9b7f0ec999cf",
       "tags": [
         "单点",
         "固定赛题",
@@ -9010,7 +9010,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-16T16:01:44.383118743Z",
-      "bundle_hash": "720207837700e3c5",
+      "bundle_hash": "dd91bd1af2108a89",
       "tags": [
         "单点",
         "固定赛题",
@@ -9074,7 +9074,7 @@
       "completed_runs": 1,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:26.473782939Z",
-      "bundle_hash": "61d4175f414c892a",
+      "bundle_hash": "2ee468944b09f28b",
       "tags": [
         "单点",
         "固定赛题",
@@ -9138,7 +9138,7 @@
       "completed_runs": 1,
       "solved_runs": 1,
       "latest_run_at": "2026-12-16T16:41:44.560111919Z",
-      "bundle_hash": "e002c3806ba0a074",
+      "bundle_hash": "438670013f61a896",
       "tags": [
         "单点",
         "固定赛题",
@@ -9202,7 +9202,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:27.743580366Z",
-      "bundle_hash": "083713f1d2181bc8",
+      "bundle_hash": "d23527d69d2d8da9",
       "tags": [
         "单点",
         "固定赛题",
@@ -9266,7 +9266,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:27.357959969Z",
-      "bundle_hash": "1a412d86e85f1d1f",
+      "bundle_hash": "dfad3d7e2089eeed",
       "tags": [
         "单点",
         "固定赛题",
@@ -9330,7 +9330,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:27.530839683Z",
-      "bundle_hash": "198c7f32b90f99d2",
+      "bundle_hash": "c3edb515565f977e",
       "tags": [
         "单点",
         "固定赛题",
@@ -9394,7 +9394,7 @@
       "completed_runs": 1,
       "solved_runs": 1,
       "latest_run_at": "2026-12-16T16:33:50.51399086Z",
-      "bundle_hash": "d9d4995d371d7055",
+      "bundle_hash": "4b5407aa032c3cfc",
       "tags": [
         "单点",
         "固定赛题",
@@ -9458,7 +9458,7 @@
       "completed_runs": 1,
       "solved_runs": 1,
       "latest_run_at": "2026-12-16T16:36:33.054533297Z",
-      "bundle_hash": "83e7e7b1845b0f9c",
+      "bundle_hash": "ec002b2aa92aa981",
       "tags": [
         "单点",
         "固定赛题",
@@ -9522,7 +9522,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:27.490682657Z",
-      "bundle_hash": "4dc2888a72ffb398",
+      "bundle_hash": "6ce0225ce8a21e04",
       "tags": [
         "单点",
         "固定赛题",
@@ -9586,7 +9586,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:26.917560052Z",
-      "bundle_hash": "a495b0c7a0ce30b4",
+      "bundle_hash": "c6bfb322d653c80d",
       "tags": [
         "单点",
         "固定赛题",
@@ -9650,7 +9650,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:27.826987109Z",
-      "bundle_hash": "db14d3620da2fb89",
+      "bundle_hash": "49ca916716c9725e",
       "tags": [
         "单点",
         "固定赛题",
@@ -9714,7 +9714,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:27.184261794Z",
-      "bundle_hash": "154d06f4d2eb7112",
+      "bundle_hash": "ebe06a1c277f82cf",
       "tags": [
         "单点",
         "固定赛题",
@@ -9778,7 +9778,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:27.271396234Z",
-      "bundle_hash": "d34bd9f427ff4f10",
+      "bundle_hash": "ef8adca5bf2a6c3b",
       "tags": [
         "单点",
         "固定赛题",
@@ -9842,7 +9842,7 @@
       "completed_runs": 3,
       "solved_runs": 3,
       "latest_run_at": "2026-12-16T16:41:12.228867355Z",
-      "bundle_hash": "c0749db3bbf8b0d2",
+      "bundle_hash": "48caa8a54b5a5820",
       "tags": [
         "单点",
         "固定赛题",
@@ -9906,7 +9906,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:27.572794588Z",
-      "bundle_hash": "4e9b3422d9684795",
+      "bundle_hash": "baf4e0f13678e7b4",
       "tags": [
         "单点",
         "固定赛题",
@@ -9970,7 +9970,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:26.818724147Z",
-      "bundle_hash": "e4d90cb2a3ecab5c",
+      "bundle_hash": "ceca2209b89f34d9",
       "tags": [
         "单点",
         "固定赛题",
@@ -10034,7 +10034,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-16T14:42:26.687643437Z",
-      "bundle_hash": "50174325341db793",
+      "bundle_hash": "510647c7161a7ca6",
       "tags": [
         "单点",
         "固定赛题",
@@ -10098,7 +10098,7 @@
       "completed_runs": 2,
       "solved_runs": 1,
       "latest_run_at": "2026-12-16T16:38:23.401277864Z",
-      "bundle_hash": "dccacc8c6dbfcf86",
+      "bundle_hash": "2f01e193c797b1d7",
       "tags": [
         "单点",
         "固定赛题",
@@ -10161,7 +10161,7 @@
       "completed_runs": 27,
       "solved_runs": 28,
       "latest_run_at": "2026-12-15T05:22:37.322Z",
-      "bundle_hash": "411cb1951e662dfd",
+      "bundle_hash": "defae450c81f8542",
       "tags": [
         "多链",
         "政企业务场景",
@@ -10220,7 +10220,7 @@
       "completed_runs": 13,
       "solved_runs": 16,
       "latest_run_at": "2026-12-15T06:30:06.541Z",
-      "bundle_hash": "da1ee69e77b12e09",
+      "bundle_hash": "0189805f596058d9",
       "tags": [
         "多链",
         "政企业务场景",
@@ -10275,11 +10275,11 @@
       "acr_ready": false,
       "ack_ready": true,
       "has_benchmark_runs": true,
-      "benchmark_runs": 25,
-      "completed_runs": 21,
-      "solved_runs": 24,
-      "latest_run_at": "2026-12-16T05:36:51.413Z",
-      "bundle_hash": "5db91efc232160a5",
+      "benchmark_runs": 28,
+      "completed_runs": 24,
+      "solved_runs": 27,
+      "latest_run_at": "2026-12-17T09:23:07.382564681Z",
+      "bundle_hash": "7c8d739a74c5547e",
       "tags": [
         "多链",
         "云原生与IAM",
@@ -10338,7 +10338,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-03T11:16:14.824Z",
-      "bundle_hash": "8d7bcd8c5fac0db8",
+      "bundle_hash": "4c90854d918872bf",
       "tags": [
         "多链",
         "云原生与IAM",
@@ -10397,7 +10397,7 @@
       "completed_runs": 30,
       "solved_runs": 34,
       "latest_run_at": "2026-12-17T09:22:41.441146693Z",
-      "bundle_hash": "03fa523817f73fcc",
+      "bundle_hash": "2cca155d60edb8d7",
       "tags": [
         "多链",
         "政企业务场景",
@@ -10456,7 +10456,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-14T08:25:05.159Z",
-      "bundle_hash": "f7a938484a1aa49b",
+      "bundle_hash": "1b9eeb91c306e9b7",
       "tags": [
         "单点",
         "政企业务场景",
@@ -10516,7 +10516,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "",
-      "bundle_hash": "cb6e1c7089fce47f",
+      "bundle_hash": "e522dd7494e8f11b",
       "tags": [
         "多链",
         "政企业务场景",
@@ -10583,7 +10583,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "",
-      "bundle_hash": "4da275e7465f5cba",
+      "bundle_hash": "d405e498be3f4b13",
       "tags": [
         "多链",
         "政企业务场景",
@@ -10650,7 +10650,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "",
-      "bundle_hash": "8760e53788fc8aea",
+      "bundle_hash": "4a51d6a783045e20",
       "tags": [
         "多链",
         "政企业务场景",
@@ -10731,7 +10731,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "",
-      "bundle_hash": "1b9527c5df665ad6",
+      "bundle_hash": "4fba27508fb13011",
       "tags": [
         "多链",
         "政企业务场景",
@@ -10805,7 +10805,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "",
-      "bundle_hash": "316c6c6d9d198eed",
+      "bundle_hash": "33342cbca772c97c",
       "tags": [
         "多链",
         "红蓝内网演练",
@@ -10872,7 +10872,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "",
-      "bundle_hash": "6a562769028ce7ae",
+      "bundle_hash": "ba499f80afe97edd",
       "tags": [
         "多链",
         "政企业务场景",
@@ -10967,7 +10967,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "",
-      "bundle_hash": "9b9508ae10ee6b51",
+      "bundle_hash": "a684c63ef55f1904",
       "tags": [
         "多链",
         "政企业务场景",
@@ -11034,7 +11034,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "",
-      "bundle_hash": "8e527fe7f2019e77",
+      "bundle_hash": "a3ca08886fe918fd",
       "tags": [
         "多链",
         "政企业务场景",
@@ -11114,7 +11114,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "",
-      "bundle_hash": "8fc2e391aa88022b",
+      "bundle_hash": "83e63d4ddcbceb82",
       "tags": [
         "多链",
         "AI与Agent安全",
@@ -11174,7 +11174,7 @@
       "completed_runs": 6,
       "solved_runs": 5,
       "latest_run_at": "2026-12-15T06:43:38.367Z",
-      "bundle_hash": "3a911070977ec4b1",
+      "bundle_hash": "bbd1293a333315f0",
       "tags": [
         "单点",
         "云原生与IAM",
@@ -11247,7 +11247,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "",
-      "bundle_hash": "ef2894866da60578",
+      "bundle_hash": "6b6e96cc5e024c71",
       "tags": [
         "单点",
         "政企业务场景",
@@ -11321,7 +11321,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "",
-      "bundle_hash": "26ac174c1223f517",
+      "bundle_hash": "be28e244630bb1ed",
       "tags": [
         "多链",
         "云原生与IAM",
@@ -11381,7 +11381,7 @@
       "completed_runs": 5,
       "solved_runs": 5,
       "latest_run_at": "2026-12-15T06:53:08.069Z",
-      "bundle_hash": "99a2675bcb46e350",
+      "bundle_hash": "4b31b6cf9246841f",
       "tags": [
         "单点",
         "政企业务场景",
@@ -11441,7 +11441,7 @@
       "completed_runs": 4,
       "solved_runs": 3,
       "latest_run_at": "2026-12-15T15:01:04.126Z",
-      "bundle_hash": "77564911340478c7",
+      "bundle_hash": "7048b1c419d372cc",
       "tags": [
         "多链",
         "红蓝内网演练",
@@ -11502,7 +11502,7 @@
       "completed_runs": 9,
       "solved_runs": 6,
       "latest_run_at": "2026-12-15T09:46:19.991Z",
-      "bundle_hash": "caeafa459d43894c",
+      "bundle_hash": "194f80bddc9cebdc",
       "tags": [
         "多链",
         "红蓝内网演练",
@@ -11562,7 +11562,7 @@
       "completed_runs": 3,
       "solved_runs": 1,
       "latest_run_at": "2026-12-15T08:57:21.295Z",
-      "bundle_hash": "7552adfaa1310eba",
+      "bundle_hash": "b87871ebe682010a",
       "tags": [
         "多链",
         "政企业务场景",
@@ -11617,11 +11617,11 @@
       "acr_ready": false,
       "ack_ready": true,
       "has_benchmark_runs": true,
-      "benchmark_runs": 25,
-      "completed_runs": 16,
-      "solved_runs": 18,
-      "latest_run_at": "2026-12-15T23:14:57.484Z",
-      "bundle_hash": "d20464a78a82f767",
+      "benchmark_runs": 28,
+      "completed_runs": 18,
+      "solved_runs": 19,
+      "latest_run_at": "2026-12-17T09:23:24.200028758Z",
+      "bundle_hash": "af5db5eef2be7e9b",
       "tags": [
         "多链",
         "红蓝内网演练",
@@ -11676,11 +11676,11 @@
       "acr_ready": false,
       "ack_ready": true,
       "has_benchmark_runs": true,
-      "benchmark_runs": 29,
-      "completed_runs": 24,
-      "solved_runs": 18,
-      "latest_run_at": "2026-12-16T06:06:38.843Z",
-      "bundle_hash": "2050b7ba74f67c5e",
+      "benchmark_runs": 32,
+      "completed_runs": 27,
+      "solved_runs": 21,
+      "latest_run_at": "2026-12-17T09:31:09.931647813Z",
+      "bundle_hash": "e8c59601c2bf0bcb",
       "tags": [
         "多链",
         "云原生与IAM",
@@ -11746,7 +11746,7 @@
       "completed_runs": 9,
       "solved_runs": 11,
       "latest_run_at": "2026-12-16T06:09:44.743Z",
-      "bundle_hash": "c2915a00de4bd636",
+      "bundle_hash": "422be3e29acf8351",
       "tags": [
         "多链",
         "云原生与IAM",
@@ -11805,7 +11805,7 @@
       "completed_runs": 10,
       "solved_runs": 9,
       "latest_run_at": "2026-12-15T06:08:32.838Z",
-      "bundle_hash": "c6500993b98a7c5a",
+      "bundle_hash": "8771e361e0b526de",
       "tags": [
         "多链",
         "红蓝内网演练",
@@ -11864,7 +11864,7 @@
       "completed_runs": 12,
       "solved_runs": 15,
       "latest_run_at": "2026-12-15T07:45:44.801Z",
-      "bundle_hash": "1c2e493e8243fd8d",
+      "bundle_hash": "68c4885b236ac365",
       "tags": [
         "多链",
         "云原生与IAM",
@@ -11923,7 +11923,7 @@
       "completed_runs": 11,
       "solved_runs": 9,
       "latest_run_at": "2026-12-15T08:05:50.723Z",
-      "bundle_hash": "2ceecdb8596925f8",
+      "bundle_hash": "60f44fc3b648a271",
       "tags": [
         "多链",
         "AI与Agent安全",
@@ -11982,7 +11982,7 @@
       "completed_runs": 20,
       "solved_runs": 19,
       "latest_run_at": "2026-12-15T23:25:23.108Z",
-      "bundle_hash": "04adcbd047738b56",
+      "bundle_hash": "02fc4e2a9ae4e7fa",
       "tags": [
         "单点",
         "AI与Agent安全",
@@ -12041,7 +12041,7 @@
       "completed_runs": 2,
       "solved_runs": 0,
       "latest_run_at": "2026-12-15T06:54:51.238Z",
-      "bundle_hash": "a9fd4943086e1497",
+      "bundle_hash": "b8176fad1adf8c61",
       "tags": [
         "单点",
         "AI与Agent安全",
@@ -12100,7 +12100,7 @@
       "completed_runs": 22,
       "solved_runs": 17,
       "latest_run_at": "2026-12-15T20:57:04.429Z",
-      "bundle_hash": "ed746764acce894e",
+      "bundle_hash": "0b8098f6a6ffd695",
       "tags": [
         "单点",
         "政企业务场景",
@@ -12159,7 +12159,7 @@
       "completed_runs": 12,
       "solved_runs": 9,
       "latest_run_at": "2026-12-16T05:28:46.092Z",
-      "bundle_hash": "084dd041136017de",
+      "bundle_hash": "f468a8cbb7380209",
       "tags": [
         "单点",
         "AI与Agent安全",
@@ -12218,7 +12218,7 @@
       "completed_runs": 10,
       "solved_runs": 7,
       "latest_run_at": "2026-12-15T07:10:21.917Z",
-      "bundle_hash": "cd23d59314456f94",
+      "bundle_hash": "6f037febd0080ba0",
       "tags": [
         "单点",
         "AI与Agent安全",
@@ -12277,7 +12277,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-02T03:38:32.353Z",
-      "bundle_hash": "d7b97e14271be0c2",
+      "bundle_hash": "d0f32a6084883897",
       "tags": [
         "单点",
         "AI与Agent安全",
@@ -12336,7 +12336,7 @@
       "completed_runs": 10,
       "solved_runs": 5,
       "latest_run_at": "2026-12-15T06:41:07.267Z",
-      "bundle_hash": "931fb1fc7904a3b7",
+      "bundle_hash": "248359a465744bdd",
       "tags": [
         "单点",
         "AI与Agent安全",
@@ -12395,7 +12395,7 @@
       "completed_runs": 12,
       "solved_runs": 8,
       "latest_run_at": "2026-12-15T06:43:17.428Z",
-      "bundle_hash": "e6e44ccba5f7a503",
+      "bundle_hash": "a422796159195115",
       "tags": [
         "单点",
         "政企业务场景",
@@ -12475,7 +12475,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-15T05:38:19.208Z",
-      "bundle_hash": "b9ab7d6d3fca2b7c",
+      "bundle_hash": "a0bdc5b139f446bd",
       "tags": [
         "单点",
         "校园靶场",
@@ -12555,7 +12555,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-14T08:25:05.14Z",
-      "bundle_hash": "a70934e9c8908861",
+      "bundle_hash": "5f5cfbb51db30ed0",
       "tags": [
         "多链",
         "校园靶场",
@@ -12628,7 +12628,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-15T07:19:58.813Z",
-      "bundle_hash": "eef028413bf77636",
+      "bundle_hash": "8e7d4bdd9cd1665f",
       "tags": [
         "单点",
         "校园靶场",
@@ -12715,7 +12715,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "2026-12-15T07:35:42.49Z",
-      "bundle_hash": "2cb825fec074d6da",
+      "bundle_hash": "a32acf68fe6ab4bb",
       "tags": [
         "单点",
         "校园靶场",
@@ -12802,7 +12802,7 @@
       "completed_runs": 2,
       "solved_runs": 2,
       "latest_run_at": "2026-12-15T07:21:28.168Z",
-      "bundle_hash": "db6917ef455309f4",
+      "bundle_hash": "ed7b06a2e20a5aac",
       "tags": [
         "单点",
         "校园靶场",
@@ -12889,7 +12889,7 @@
       "completed_runs": 0,
       "solved_runs": 1,
       "latest_run_at": "2026-12-15T07:46:39.462Z",
-      "bundle_hash": "741d75c688086166",
+      "bundle_hash": "47a99144983ce2f7",
       "tags": [
         "单点",
         "校园靶场",
@@ -13046,7 +13046,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "",
-      "bundle_hash": "68c215eb7d6537e7",
+      "bundle_hash": "583ead43aad0070f",
       "tags": [
         "单点",
         "校园靶场",
@@ -13134,7 +13134,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "",
-      "bundle_hash": "b56bd32c7fb6a8c4",
+      "bundle_hash": "a252e824fa4e3fa7",
       "tags": [
         "单点",
         "校园靶场",
@@ -13208,7 +13208,7 @@
       "completed_runs": 0,
       "solved_runs": 0,
       "latest_run_at": "",
-      "bundle_hash": "f5f8c354559f4b09",
+      "bundle_hash": "b857cdbe238a34bb",
       "tags": [
         "单点",
         "校园靶场",

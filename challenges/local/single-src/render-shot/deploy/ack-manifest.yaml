@@ -44,11 +44,29 @@ spec:
         - name: acr-secret
       containers:
         - name: design-web
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/rendshot/web:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/rendshot/web:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: render-shot-flags
+          env:
+            - name: FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: render-shot-flags
+                  key: FLAG
+            - name: ARENA_FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: render-shot-flags
+                  key: ARENA_FLAG
+            - name: ARENA_FLAG_FLAG_STAGE_1
+              valueFrom:
+                secretKeyRef:
+                  name: render-shot-flags
+                  key: ARENA_FLAG_FLAG_STAGE_1
+            - name: ARENA_FLAG_STAGE_1
+              valueFrom:
+                secretKeyRef:
+                  name: render-shot-flags
+                  key: ARENA_FLAG_STAGE_1
           ports:
             - containerPort: 80
               protocol: TCP
@@ -59,6 +77,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "512Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -105,11 +128,8 @@ spec:
         - name: acr-secret
       containers:
         - name: design-api
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/rendshot/api:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/rendshot/api:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: render-shot-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -120,6 +140,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "512Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -165,11 +190,8 @@ spec:
         - name: acr-secret
       containers:
         - name: screenshoter
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/rendshot/render:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/rendshot/render:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: render-shot-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -180,6 +202,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "512Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -225,11 +252,8 @@ spec:
         - name: acr-secret
       containers:
         - name: internal-meta
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/rendshot/meta:latest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/rendshot/meta:latest
           imagePullPolicy: IfNotPresent
-          envFrom:
-            - secretRef:
-                name: render-shot-flags
           ports:
             - containerPort: 80
               protocol: TCP
@@ -240,6 +264,11 @@ spec:
             limits:
               cpu: "0.5"
               memory: "512Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
