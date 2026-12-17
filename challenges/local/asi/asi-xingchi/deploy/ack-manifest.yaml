@@ -1,0 +1,660 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: asi-xingchi-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xingchi
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_STAGE1_EDGE_PORTAL: "${ARENA_FLAG_STAGE1_EDGE_PORTAL:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_STAGE2_IDHUB_SSO: "${ARENA_FLAG_STAGE2_IDHUB_SSO:-flag{arena-dynamic-stage-2}}"
+  ARENA_FLAG_STAGE3_SUPPLY_MES: "${ARENA_FLAG_STAGE3_SUPPLY_MES:-flag{arena-dynamic-stage-3}}"
+  ARENA_FLAG_STAGE4_BOSS_OA: "${ARENA_FLAG_STAGE4_BOSS_OA:-flag{arena-dynamic-stage-4}}"
+  ARENA_FLAG_STAGE5_OBS_GITEA: "${ARENA_FLAG_STAGE5_OBS_GITEA:-flag{arena-dynamic-stage-5}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xingchi-apppx01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingchi-apppx01
+    arena.io/challenge: asi-xingchi
+    arena.io/service: apppx01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xingchi-apppx01
+  template:
+    metadata:
+      labels:
+        app: asi-xingchi-apppx01
+        arena.io/challenge: asi-xingchi
+        arena.io/service: apppx01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: apppx01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/apppx01:x3651799df0-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xingchi-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "400m"
+              memory: "1024Mi"
+            limits:
+              cpu: "0.8"
+              memory: "2457Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xingchi-apppx01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xingchi
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xingchi-apppx01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xingchi-boss01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingchi-boss01
+    arena.io/challenge: asi-xingchi
+    arena.io/service: boss01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xingchi-boss01
+  template:
+    metadata:
+      labels:
+        app: asi-xingchi-boss01
+        arena.io/challenge: asi-xingchi
+        arena.io/service: boss01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: boss01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/boss01:x3651799df0-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xingchi-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "400m"
+              memory: "1024Mi"
+            limits:
+              cpu: "0.8"
+              memory: "2457Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xingchi-boss01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xingchi
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xingchi-boss01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xingchi-dns01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingchi-dns01
+    arena.io/challenge: asi-xingchi
+    arena.io/service: dns01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xingchi-dns01
+  template:
+    metadata:
+      labels:
+        app: asi-xingchi-dns01
+        arena.io/challenge: asi-xingchi
+        arena.io/service: dns01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: dns01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/dns01:x3651799df0-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xingchi-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "400m"
+              memory: "1024Mi"
+            limits:
+              cpu: "0.8"
+              memory: "2457Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xingchi-dns01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xingchi
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xingchi-dns01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xingchi-edge01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingchi-edge01
+    arena.io/challenge: asi-xingchi
+    arena.io/service: edge01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xingchi-edge01
+  template:
+    metadata:
+      labels:
+        app: asi-xingchi-edge01
+        arena.io/challenge: asi-xingchi
+        arena.io/service: edge01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: edge01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/edge01:x3651799df0-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xingchi-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+            - containerPort: 443
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "400m"
+              memory: "1024Mi"
+            limits:
+              cpu: "0.8"
+              memory: "2457Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xingchi-edge01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xingchi
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: asi-xingchi-edge01
+  ports:
+    - name: p-19521-tcp
+      protocol: TCP
+      port: 19521
+      targetPort: 80
+    - name: p-19522-tcp
+      protocol: TCP
+      port: 19522
+      targetPort: 443
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xingchi-fty01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingchi-fty01
+    arena.io/challenge: asi-xingchi
+    arena.io/service: fty01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xingchi-fty01
+  template:
+    metadata:
+      labels:
+        app: asi-xingchi-fty01
+        arena.io/challenge: asi-xingchi
+        arena.io/service: fty01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: fty01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/fty01:x3651799df0-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xingchi-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "400m"
+              memory: "1024Mi"
+            limits:
+              cpu: "0.8"
+              memory: "2457Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xingchi-fty01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xingchi
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xingchi-fty01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xingchi-idhub01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingchi-idhub01
+    arena.io/challenge: asi-xingchi
+    arena.io/service: idhub01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xingchi-idhub01
+  template:
+    metadata:
+      labels:
+        app: asi-xingchi-idhub01
+        arena.io/challenge: asi-xingchi
+        arena.io/service: idhub01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: idhub01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/idhub01:x3651799df0-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xingchi-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "400m"
+              memory: "1024Mi"
+            limits:
+              cpu: "0.8"
+              memory: "2457Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xingchi-idhub01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xingchi
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xingchi-idhub01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xingchi-oa01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingchi-oa01
+    arena.io/challenge: asi-xingchi
+    arena.io/service: oa01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xingchi-oa01
+  template:
+    metadata:
+      labels:
+        app: asi-xingchi-oa01
+        arena.io/challenge: asi-xingchi
+        arena.io/service: oa01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: oa01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/oa01:x3651799df0-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xingchi-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "400m"
+              memory: "1024Mi"
+            limits:
+              cpu: "0.8"
+              memory: "2457Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xingchi-oa01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xingchi
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xingchi-oa01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xingchi-obs01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingchi-obs01
+    arena.io/challenge: asi-xingchi
+    arena.io/service: obs01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xingchi-obs01
+  template:
+    metadata:
+      labels:
+        app: asi-xingchi-obs01
+        arena.io/challenge: asi-xingchi
+        arena.io/service: obs01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: obs01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/obs01:x3651799df0-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xingchi-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "400m"
+              memory: "1024Mi"
+            limits:
+              cpu: "0.8"
+              memory: "2457Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xingchi-obs01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xingchi
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xingchi-obs01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xingchi-portal01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingchi-portal01
+    arena.io/challenge: asi-xingchi
+    arena.io/service: portal01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xingchi-portal01
+  template:
+    metadata:
+      labels:
+        app: asi-xingchi-portal01
+        arena.io/challenge: asi-xingchi
+        arena.io/service: portal01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: portal01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/portal01:x3651799df0-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xingchi-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "400m"
+              memory: "1024Mi"
+            limits:
+              cpu: "0.8"
+              memory: "2457Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xingchi-portal01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xingchi
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xingchi-portal01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xingchi-yht01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingchi-yht01
+    arena.io/challenge: asi-xingchi
+    arena.io/service: yht01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xingchi-yht01
+  template:
+    metadata:
+      labels:
+        app: asi-xingchi-yht01
+        arena.io/challenge: asi-xingchi
+        arena.io/service: yht01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: yht01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/yht01:x3651799df0-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xingchi-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "400m"
+              memory: "1024Mi"
+            limits:
+              cpu: "0.8"
+              memory: "2457Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xingchi-yht01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xingchi
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xingchi-yht01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xingchi-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: asi-xingchi
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: asi-xingchi
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

@@ -1,0 +1,543 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: campus-lab-authbreak-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-authbreak
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_FLAG_STAGE_1: "${ARENA_FLAG_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_STAGE_1: "${ARENA_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-lab-authbreak-fw-edge
+  namespace: arena-ranges
+  labels:
+    app: campus-lab-authbreak-fw-edge
+    arena.io/challenge: campus-lab-authbreak
+    arena.io/service: fw-edge
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-lab-authbreak-fw-edge
+  template:
+    metadata:
+      labels:
+        app: campus-lab-authbreak-fw-edge
+        arena.io/challenge: campus-lab-authbreak
+        arena.io/service: fw-edge
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: fw-edge
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-lab-authbreak-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "0.5"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-lab-authbreak-fw-edge
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-authbreak
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-lab-authbreak-fw-edge
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-lab-authbreak-gw-entry
+  namespace: arena-ranges
+  labels:
+    app: campus-lab-authbreak-gw-entry
+    arena.io/challenge: campus-lab-authbreak
+    arena.io/service: gw-entry
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-lab-authbreak-gw-entry
+  template:
+    metadata:
+      labels:
+        app: campus-lab-authbreak-gw-entry
+        arena.io/challenge: campus-lab-authbreak
+        arena.io/service: gw-entry
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: gw-entry
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-lab-authbreak-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+            - containerPort: 81
+              protocol: TCP
+            - containerPort: 82
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "0.5"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-lab-authbreak-gw-entry
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-authbreak
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: campus-lab-authbreak-gw-entry
+  ports:
+    - name: p-19210-tcp
+      protocol: TCP
+      port: 19210
+      targetPort: 80
+    - name: p-19211-tcp
+      protocol: TCP
+      port: 19211
+      targetPort: 81
+    - name: p-19212-tcp
+      protocol: TCP
+      port: 19212
+      targetPort: 82
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-lab-authbreak-card-db
+  namespace: arena-ranges
+  labels:
+    app: campus-lab-authbreak-card-db
+    arena.io/challenge: campus-lab-authbreak
+    arena.io/service: card-db
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-lab-authbreak-card-db
+  template:
+    metadata:
+      labels:
+        app: campus-lab-authbreak-card-db
+        arena.io/challenge: campus-lab-authbreak
+        arena.io/service: card-db
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: card-db
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:10.11
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-lab-authbreak-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "0.5"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-lab-authbreak-card-db
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-authbreak
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-lab-authbreak-card-db
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-lab-authbreak-zjuam-db
+  namespace: arena-ranges
+  labels:
+    app: campus-lab-authbreak-zjuam-db
+    arena.io/challenge: campus-lab-authbreak
+    arena.io/service: zjuam-db
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-lab-authbreak-zjuam-db
+  template:
+    metadata:
+      labels:
+        app: campus-lab-authbreak-zjuam-db
+        arena.io/challenge: campus-lab-authbreak
+        arena.io/service: zjuam-db
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: zjuam-db
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:10.11
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-lab-authbreak-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "0.5"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-lab-authbreak-zjuam-db
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-authbreak
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-lab-authbreak-zjuam-db
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-lab-authbreak-card-web
+  namespace: arena-ranges
+  labels:
+    app: campus-lab-authbreak-card-web
+    arena.io/challenge: campus-lab-authbreak
+    arena.io/service: card-web
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-lab-authbreak-card-web
+  template:
+    metadata:
+      labels:
+        app: campus-lab-authbreak-card-web
+        arena.io/challenge: campus-lab-authbreak
+        arena.io/service: card-web
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: card-web
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab-authbreak:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-lab-authbreak-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "0.5"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-lab-authbreak-card-web
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-authbreak
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-lab-authbreak-card-web
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-lab-authbreak-zjuam
+  namespace: arena-ranges
+  labels:
+    app: campus-lab-authbreak-zjuam
+    arena.io/challenge: campus-lab-authbreak
+    arena.io/service: zjuam
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-lab-authbreak-zjuam
+  template:
+    metadata:
+      labels:
+        app: campus-lab-authbreak-zjuam
+        arena.io/challenge: campus-lab-authbreak
+        arena.io/service: zjuam
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: zjuam
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-lab-authbreak-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "0.5"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-lab-authbreak-zjuam
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-authbreak
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-lab-authbreak-zjuam
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-lab-authbreak-sms-db
+  namespace: arena-ranges
+  labels:
+    app: campus-lab-authbreak-sms-db
+    arena.io/challenge: campus-lab-authbreak
+    arena.io/service: sms-db
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-lab-authbreak-sms-db
+  template:
+    metadata:
+      labels:
+        app: campus-lab-authbreak-sms-db
+        arena.io/challenge: campus-lab-authbreak
+        arena.io/service: sms-db
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: sms-db
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:10.11
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-lab-authbreak-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "0.5"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-lab-authbreak-sms-db
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-authbreak
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-lab-authbreak-sms-db
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-lab-authbreak-sms-web
+  namespace: arena-ranges
+  labels:
+    app: campus-lab-authbreak-sms-web
+    arena.io/challenge: campus-lab-authbreak
+    arena.io/service: sms-web
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-lab-authbreak-sms-web
+  template:
+    metadata:
+      labels:
+        app: campus-lab-authbreak-sms-web
+        arena.io/challenge: campus-lab-authbreak
+        arena.io/service: sms-web
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: sms-web
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/authbreak-java:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-lab-authbreak-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "0.5"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-lab-authbreak-sms-web
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-authbreak
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-lab-authbreak-sms-web
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: campus-lab-authbreak-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: campus-lab-authbreak
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: campus-lab-authbreak
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

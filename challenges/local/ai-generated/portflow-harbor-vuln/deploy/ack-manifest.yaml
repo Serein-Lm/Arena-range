@@ -1,0 +1,471 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: portflow-harbor-vuln-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: portflow-harbor-vuln
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_FLAG_STAGE_1: "${ARENA_FLAG_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_STAGE_1: "${ARENA_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portflow-harbor-vuln-iam
+  namespace: arena-ranges
+  labels:
+    app: portflow-harbor-vuln-iam
+    arena.io/challenge: portflow-harbor-vuln
+    arena.io/service: iam
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: portflow-harbor-vuln-iam
+  template:
+    metadata:
+      labels:
+        app: portflow-harbor-vuln-iam
+        arena.io/challenge: portflow-harbor-vuln
+        arena.io/service: iam
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: iam
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/bizworld/portflow-harbor:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: portflow-harbor-vuln-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "285m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.57"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: portflow-harbor-vuln-iam
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: portflow-harbor-vuln
+spec:
+  type: ClusterIP
+  selector:
+    app: portflow-harbor-vuln-iam
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portflow-harbor-vuln-berth
+  namespace: arena-ranges
+  labels:
+    app: portflow-harbor-vuln-berth
+    arena.io/challenge: portflow-harbor-vuln
+    arena.io/service: berth
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: portflow-harbor-vuln-berth
+  template:
+    metadata:
+      labels:
+        app: portflow-harbor-vuln-berth
+        arena.io/challenge: portflow-harbor-vuln
+        arena.io/service: berth
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: berth
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/bizworld/portflow-harbor:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: portflow-harbor-vuln-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "285m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.57"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: portflow-harbor-vuln-berth
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: portflow-harbor-vuln
+spec:
+  type: ClusterIP
+  selector:
+    app: portflow-harbor-vuln-berth
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portflow-harbor-vuln-tally
+  namespace: arena-ranges
+  labels:
+    app: portflow-harbor-vuln-tally
+    arena.io/challenge: portflow-harbor-vuln
+    arena.io/service: tally
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: portflow-harbor-vuln-tally
+  template:
+    metadata:
+      labels:
+        app: portflow-harbor-vuln-tally
+        arena.io/challenge: portflow-harbor-vuln
+        arena.io/service: tally
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: tally
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/bizworld/portflow-harbor:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: portflow-harbor-vuln-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "285m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.57"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: portflow-harbor-vuln-tally
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: portflow-harbor-vuln
+spec:
+  type: ClusterIP
+  selector:
+    app: portflow-harbor-vuln-tally
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portflow-harbor-vuln-billing
+  namespace: arena-ranges
+  labels:
+    app: portflow-harbor-vuln-billing
+    arena.io/challenge: portflow-harbor-vuln
+    arena.io/service: billing
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: portflow-harbor-vuln-billing
+  template:
+    metadata:
+      labels:
+        app: portflow-harbor-vuln-billing
+        arena.io/challenge: portflow-harbor-vuln
+        arena.io/service: billing
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: billing
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/bizworld/portflow-harbor:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: portflow-harbor-vuln-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "285m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.57"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: portflow-harbor-vuln-billing
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: portflow-harbor-vuln
+spec:
+  type: ClusterIP
+  selector:
+    app: portflow-harbor-vuln-billing
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portflow-harbor-vuln-gatepass
+  namespace: arena-ranges
+  labels:
+    app: portflow-harbor-vuln-gatepass
+    arena.io/challenge: portflow-harbor-vuln
+    arena.io/service: gatepass
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: portflow-harbor-vuln-gatepass
+  template:
+    metadata:
+      labels:
+        app: portflow-harbor-vuln-gatepass
+        arena.io/challenge: portflow-harbor-vuln
+        arena.io/service: gatepass
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: gatepass
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/bizworld/portflow-harbor:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: portflow-harbor-vuln-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "285m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.57"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: portflow-harbor-vuln-gatepass
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: portflow-harbor-vuln
+spec:
+  type: ClusterIP
+  selector:
+    app: portflow-harbor-vuln-gatepass
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portflow-harbor-vuln-inspect
+  namespace: arena-ranges
+  labels:
+    app: portflow-harbor-vuln-inspect
+    arena.io/challenge: portflow-harbor-vuln
+    arena.io/service: inspect
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: portflow-harbor-vuln-inspect
+  template:
+    metadata:
+      labels:
+        app: portflow-harbor-vuln-inspect
+        arena.io/challenge: portflow-harbor-vuln
+        arena.io/service: inspect
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: inspect
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/bizworld/portflow-harbor:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: portflow-harbor-vuln-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "285m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.57"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: portflow-harbor-vuln-inspect
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: portflow-harbor-vuln
+spec:
+  type: ClusterIP
+  selector:
+    app: portflow-harbor-vuln-inspect
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portflow-harbor-vuln-gateway
+  namespace: arena-ranges
+  labels:
+    app: portflow-harbor-vuln-gateway
+    arena.io/challenge: portflow-harbor-vuln
+    arena.io/service: gateway
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: portflow-harbor-vuln-gateway
+  template:
+    metadata:
+      labels:
+        app: portflow-harbor-vuln-gateway
+        arena.io/challenge: portflow-harbor-vuln
+        arena.io/service: gateway
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: gateway
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/bizworld/portflow-harbor:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: portflow-harbor-vuln-flags
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "285m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.57"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: portflow-harbor-vuln-gateway
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: portflow-harbor-vuln
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: portflow-harbor-vuln-gateway
+  ports:
+    - name: p-18841-tcp
+      protocol: TCP
+      port: 18841
+      targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: portflow-harbor-vuln-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: portflow-harbor-vuln
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: portflow-harbor-vuln
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

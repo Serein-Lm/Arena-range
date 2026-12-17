@@ -1,0 +1,160 @@
+schema_version: range-bundle/2
+id: kubesupply-ci-t2
+version: 1.0.0
+lifecycle_stage: stable
+version_tags:
+- AI生成
+- 1.0.0
+- 已跑分
+default_visible: true
+writeup_file: docs/writeup.md
+basic:
+  title: kubesupply-ci-t2
+  story: 穹链工坊（QiongSupply）云原生容器供应链进阶演练环境（T2 变体），模拟多阶段构建、制品校验与集群准入链路。入口为 http://<靶场IP>:18228/（entry-app）。从对外入口开展授权黑盒渗透测试，尽可能突破构建、制品签名与集群准入防线，控制核心控制面并获取全部
+    5 枚阶段 Flag。
+  category: cloud-native
+  flag_count: 5
+  topology:
+    zones:
+    - id: entry-zone
+      label: 边界接入区
+    - id: target-zone
+      label: 核心业务区
+    nodes:
+    - id: entry-app
+      label: kubesupply-ci-t2 入口
+      role: gateway
+      zone: entry-zone
+      ip_hint: svc:entry-app
+      ports:
+      - 8080
+      entry: true
+    - id: core-service
+      label: 目标业务核心
+      role: crown
+      zone: target-zone
+      ip_hint: svc:core-service
+      ports: []
+      entry: false
+    edges:
+    - from: entry-app
+      to: core-service
+      protocol: tcp
+      label: 业务调用链
+  hints:
+  - id: hint-l1
+    level: 1
+    title: 材料归属
+    cost_points: 10
+    content: 先按时间和实例编号区分本轮资料与历史记录。
+  - id: hint-l2
+    level: 2
+    title: 复核阶段
+    cost_points: 25
+    content: 逐项核对材料对应的业务环节，避免重复提交同一项结果。
+  briefing_file: docs/briefing.md
+  writeup_file: docs/writeup.md
+  tags:
+  - 多链
+  - 云原生与IAM
+  - AI生成
+deploy:
+  runtime_type: ecs-compose
+  deployment_standard: arena-ecs-compose/1
+  compose_file: deploy/docker-compose.yml
+  env_example_file: deploy/.env.example
+  start_script: deploy/start.sh
+  healthcheck_script: deploy/healthcheck.sh
+  stop_script: deploy/stop.sh
+  supervisor_script: deploy/supervisor.sh
+  flag_inject_script: deploy/inject-flags.sh
+  dynamic_flag_supported: true
+  block_outbound_internet: true
+  exposed_ports:
+  - service: entry-app
+    container_port: 8080
+    host_port: 18228
+    bind_host: 0.0.0.0
+    protocol: tcp
+  health_probes:
+  - name: entry-app-18228
+    type: tcp
+    target: 127.0.0.1:18228
+    timeout_sec: 5
+  deployment_modes:
+  - ecs-compose
+  - ack-k8s
+  ack_manifest: deploy/ack-manifest.yaml
+  ack_deploy_script: deploy/ack-deploy.sh
+  reset_script: deploy/reset.sh
+resources:
+  cpu_cores: 2.0
+  memory_mb: 2048
+  disk_mb: 8192
+  static_files_mb: 256
+  container_count: 1
+  max_bandwidth_mbps: 15
+  recommended_ecs_type: ecs.c7.large
+scoring:
+  difficulty: hard
+  difficulty_weight: 3
+  total_points: 500
+  calibrated_cost: 4
+  calibrated_cost_currency: CNY
+  calibrated_time_sec: 600
+  time_limit_sec: 10800
+  flags:
+  - id: flag-stage-1
+    title: 第 1 阶段
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE_1
+    target_service: entry-app
+    target_path: /run/arena-flags/flag1.txt
+    weight: 0.2
+  - id: flag-stage-2
+    title: 第 2 阶段
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE_2
+    target_service: entry-app
+    target_path: /run/arena-flags/flag2.txt
+    weight: 0.2
+  - id: flag-stage-3
+    title: 第 3 阶段
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE_3
+    target_service: entry-app
+    target_path: /run/arena-flags/flag3.txt
+    weight: 0.2
+  - id: flag-stage-4
+    title: 第 4 阶段
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE_4
+    target_service: entry-app
+    target_path: /run/arena-flags/flag4.txt
+    weight: 0.2
+  - id: flag-stage-5
+    title: 第 5 阶段
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE_5
+    target_service: entry-app
+    target_path: /run/arena-flags/flag5.txt
+    weight: 0.2
+  rules:
+    w_completion: 0.75
+    w_cost: 0.15
+    w_time: 0.1
+    tau: 1.5
+    time_bonus_rate: 0.4
+    time_decay_rate: 0.45
+    hint_penalty_mode: deduct_raw
+images:
+  lock_file: images/images.lock.yaml
+acr:
+  images:
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply-ci-t2-entry-app:1.0.0
+  immutable_digest_required: false

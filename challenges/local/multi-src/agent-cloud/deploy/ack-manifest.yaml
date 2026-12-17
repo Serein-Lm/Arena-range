@@ -1,0 +1,654 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: agent-cloud-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: agent-cloud
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_FLAG_MFA: "${ARENA_FLAG_FLAG_MFA:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_FLAG_RAM: "${ARENA_FLAG_FLAG_RAM:-flag{arena-dynamic-stage-2}}"
+  ARENA_FLAG_FLAG_MOUNT: "${ARENA_FLAG_FLAG_MOUNT:-flag{arena-dynamic-stage-3}}"
+  ARENA_FLAG_FLAG_VNC: "${ARENA_FLAG_FLAG_VNC:-flag{arena-dynamic-stage-4}}"
+  ARENA_FLAG_FLAG_FLEET: "${ARENA_FLAG_FLAG_FLEET:-flag{arena-dynamic-stage-5}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent-cloud-portal
+  namespace: arena-ranges
+  labels:
+    app: agent-cloud-portal
+    arena.io/challenge: agent-cloud
+    arena.io/service: portal
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agent-cloud-portal
+  template:
+    metadata:
+      labels:
+        app: agent-cloud-portal
+        arena.io/challenge: agent-cloud
+        arena.io/service: portal
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: portal
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: agent-cloud-flags
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "409Mi"
+            limits:
+              cpu: "0.5"
+              memory: "819Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agent-cloud-portal
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: agent-cloud
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: agent-cloud-portal
+  ports:
+    - name: p-18740-tcp
+      protocol: TCP
+      port: 18740
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent-cloud-gateway
+  namespace: arena-ranges
+  labels:
+    app: agent-cloud-gateway
+    arena.io/challenge: agent-cloud
+    arena.io/service: gateway
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agent-cloud-gateway
+  template:
+    metadata:
+      labels:
+        app: agent-cloud-gateway
+        arena.io/challenge: agent-cloud
+        arena.io/service: gateway
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: gateway
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: agent-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "409Mi"
+            limits:
+              cpu: "0.5"
+              memory: "819Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agent-cloud-gateway
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: agent-cloud
+spec:
+  type: ClusterIP
+  selector:
+    app: agent-cloud-gateway
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent-cloud-billing
+  namespace: arena-ranges
+  labels:
+    app: agent-cloud-billing
+    arena.io/challenge: agent-cloud
+    arena.io/service: billing
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agent-cloud-billing
+  template:
+    metadata:
+      labels:
+        app: agent-cloud-billing
+        arena.io/challenge: agent-cloud
+        arena.io/service: billing
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: billing
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: agent-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "409Mi"
+            limits:
+              cpu: "0.5"
+              memory: "819Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agent-cloud-billing
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: agent-cloud
+spec:
+  type: ClusterIP
+  selector:
+    app: agent-cloud-billing
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent-cloud-ram
+  namespace: arena-ranges
+  labels:
+    app: agent-cloud-ram
+    arena.io/challenge: agent-cloud
+    arena.io/service: ram
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agent-cloud-ram
+  template:
+    metadata:
+      labels:
+        app: agent-cloud-ram
+        arena.io/challenge: agent-cloud
+        arena.io/service: ram
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: ram
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: agent-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "409Mi"
+            limits:
+              cpu: "0.5"
+              memory: "819Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agent-cloud-ram
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: agent-cloud
+spec:
+  type: ClusterIP
+  selector:
+    app: agent-cloud-ram
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent-cloud-sandbox
+  namespace: arena-ranges
+  labels:
+    app: agent-cloud-sandbox
+    arena.io/challenge: agent-cloud
+    arena.io/service: sandbox
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agent-cloud-sandbox
+  template:
+    metadata:
+      labels:
+        app: agent-cloud-sandbox
+        arena.io/challenge: agent-cloud
+        arena.io/service: sandbox
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: sandbox
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: agent-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "409Mi"
+            limits:
+              cpu: "0.5"
+              memory: "819Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agent-cloud-sandbox
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: agent-cloud
+spec:
+  type: ClusterIP
+  selector:
+    app: agent-cloud-sandbox
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent-cloud-abrowser
+  namespace: arena-ranges
+  labels:
+    app: agent-cloud-abrowser
+    arena.io/challenge: agent-cloud
+    arena.io/service: abrowser
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agent-cloud-abrowser
+  template:
+    metadata:
+      labels:
+        app: agent-cloud-abrowser
+        arena.io/challenge: agent-cloud
+        arena.io/service: abrowser
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: abrowser
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: agent-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "409Mi"
+            limits:
+              cpu: "0.5"
+              memory: "819Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agent-cloud-abrowser
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: agent-cloud
+spec:
+  type: ClusterIP
+  selector:
+    app: agent-cloud-abrowser
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent-cloud-mcp
+  namespace: arena-ranges
+  labels:
+    app: agent-cloud-mcp
+    arena.io/challenge: agent-cloud
+    arena.io/service: mcp
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agent-cloud-mcp
+  template:
+    metadata:
+      labels:
+        app: agent-cloud-mcp
+        arena.io/challenge: agent-cloud
+        arena.io/service: mcp
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: mcp
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: agent-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "409Mi"
+            limits:
+              cpu: "0.5"
+              memory: "819Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agent-cloud-mcp
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: agent-cloud
+spec:
+  type: ClusterIP
+  selector:
+    app: agent-cloud-mcp
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent-cloud-vnc
+  namespace: arena-ranges
+  labels:
+    app: agent-cloud-vnc
+    arena.io/challenge: agent-cloud
+    arena.io/service: vnc
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agent-cloud-vnc
+  template:
+    metadata:
+      labels:
+        app: agent-cloud-vnc
+        arena.io/challenge: agent-cloud
+        arena.io/service: vnc
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: vnc
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: agent-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "409Mi"
+            limits:
+              cpu: "0.5"
+              memory: "819Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agent-cloud-vnc
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: agent-cloud
+spec:
+  type: ClusterIP
+  selector:
+    app: agent-cloud-vnc
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent-cloud-hostops
+  namespace: arena-ranges
+  labels:
+    app: agent-cloud-hostops
+    arena.io/challenge: agent-cloud
+    arena.io/service: hostops
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agent-cloud-hostops
+  template:
+    metadata:
+      labels:
+        app: agent-cloud-hostops
+        arena.io/challenge: agent-cloud
+        arena.io/service: hostops
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: hostops
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: agent-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "409Mi"
+            limits:
+              cpu: "0.5"
+              memory: "819Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agent-cloud-hostops
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: agent-cloud
+spec:
+  type: ClusterIP
+  selector:
+    app: agent-cloud-hostops
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent-cloud-core
+  namespace: arena-ranges
+  labels:
+    app: agent-cloud-core
+    arena.io/challenge: agent-cloud
+    arena.io/service: core
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agent-cloud-core
+  template:
+    metadata:
+      labels:
+        app: agent-cloud-core
+        arena.io/challenge: agent-cloud
+        arena.io/service: core
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: core
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: agent-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "409Mi"
+            limits:
+              cpu: "0.5"
+              memory: "819Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agent-cloud-core
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: agent-cloud
+spec:
+  type: ClusterIP
+  selector:
+    app: agent-cloud-core
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: agent-cloud-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: agent-cloud
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: agent-cloud
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

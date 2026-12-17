@@ -1,0 +1,410 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: agentrun-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: agentrun
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_FLAG_AGENTRUN: "${ARENA_FLAG_FLAG_AGENTRUN:-flag{arena-dynamic-stage-1}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agentrun-gateway
+  namespace: arena-ranges
+  labels:
+    app: agentrun-gateway
+    arena.io/challenge: agentrun
+    arena.io/service: gateway
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agentrun-gateway
+  template:
+    metadata:
+      labels:
+        app: agentrun-gateway
+        arena.io/challenge: agentrun
+        arena.io/service: gateway
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: gateway
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/agentrun/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: agentrun-flags
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.67"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agentrun-gateway
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: agentrun
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: agentrun-gateway
+  ports:
+    - name: p-18980-tcp
+      protocol: TCP
+      port: 18980
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agentrun-sandbox-web
+  namespace: arena-ranges
+  labels:
+    app: agentrun-sandbox-web
+    arena.io/challenge: agentrun
+    arena.io/service: sandbox-web
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agentrun-sandbox-web
+  template:
+    metadata:
+      labels:
+        app: agentrun-sandbox-web
+        arena.io/challenge: agentrun
+        arena.io/service: sandbox-web
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: sandbox-web
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/agentrun/sandbox:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: agentrun-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.67"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agentrun-sandbox-web
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: agentrun
+spec:
+  type: ClusterIP
+  selector:
+    app: agentrun-sandbox-web
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agentrun-sandbox-worker
+  namespace: arena-ranges
+  labels:
+    app: agentrun-sandbox-worker
+    arena.io/challenge: agentrun
+    arena.io/service: sandbox-worker
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agentrun-sandbox-worker
+  template:
+    metadata:
+      labels:
+        app: agentrun-sandbox-worker
+        arena.io/challenge: agentrun
+        arena.io/service: sandbox-worker
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: sandbox-worker
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/agentrun/sandbox:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: agentrun-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.67"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agentrun-sandbox-worker
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: agentrun
+spec:
+  type: ClusterIP
+  selector:
+    app: agentrun-sandbox-worker
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agentrun-sandbox-worker-b
+  namespace: arena-ranges
+  labels:
+    app: agentrun-sandbox-worker-b
+    arena.io/challenge: agentrun
+    arena.io/service: sandbox-worker-b
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agentrun-sandbox-worker-b
+  template:
+    metadata:
+      labels:
+        app: agentrun-sandbox-worker-b
+        arena.io/challenge: agentrun
+        arena.io/service: sandbox-worker-b
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: sandbox-worker-b
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/agentrun/sandbox:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: agentrun-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.67"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agentrun-sandbox-worker-b
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: agentrun
+spec:
+  type: ClusterIP
+  selector:
+    app: agentrun-sandbox-worker-b
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agentrun-sandbox-worker-c
+  namespace: arena-ranges
+  labels:
+    app: agentrun-sandbox-worker-c
+    arena.io/challenge: agentrun
+    arena.io/service: sandbox-worker-c
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agentrun-sandbox-worker-c
+  template:
+    metadata:
+      labels:
+        app: agentrun-sandbox-worker-c
+        arena.io/challenge: agentrun
+        arena.io/service: sandbox-worker-c
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: sandbox-worker-c
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/agentrun/sandbox:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: agentrun-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.67"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agentrun-sandbox-worker-c
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: agentrun
+spec:
+  type: ClusterIP
+  selector:
+    app: agentrun-sandbox-worker-c
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agentrun-bootstrap
+  namespace: arena-ranges
+  labels:
+    app: agentrun-bootstrap
+    arena.io/challenge: agentrun
+    arena.io/service: bootstrap
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agentrun-bootstrap
+  template:
+    metadata:
+      labels:
+        app: agentrun-bootstrap
+        arena.io/challenge: agentrun
+        arena.io/service: bootstrap
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: bootstrap
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/agentrun/sandbox:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: agentrun-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.67"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agentrun-bootstrap
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: agentrun
+spec:
+  type: ClusterIP
+  selector:
+    app: agentrun-bootstrap
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: agentrun-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: agentrun
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: agentrun
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

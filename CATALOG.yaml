@@ -1,1305 +1,7206 @@
-schema_version: arena-catalog/2
-total_challenges: 214
-families:
-  alictf-multi-host:
-    count: 10
+schema_version: arena-catalog/3
+generated_at: '2026-12-17T07:38:21Z'
+deployment_standard: arena-ecs-compose/1
+deployment_modes:
+- ecs-compose
+- ack-k8s
+taxonomy_source: folder-hierarchy
+summary:
+  total_challenges: 206
+  scored_challenges: 184
+  unscored_challenges: 22
+  tagged_version_challenges: 206
+  total_benchmark_runs: 1211
+  complete_writeups: 190
+  acr_ready_challenges: 147
+  ack_ready_challenges: 206
+suites:
+  alictf/v2-legacy:
+    folder: challenges/alictf/v2-legacy
+    bucket: alictf
+    group_id: suite-range-alictf-legacy
+    count: 5
+    scored_count: 5
+    total_runs: 100
+    acr_ready_count: 0
+    ack_ready_count: 5
+    challenges:
+    - id: range-ali-ctf-006
+      path: challenges/alictf/v2-legacy/range-ali-ctf-006
+      version: v2-live
+      version_tags:
+      - 历史基线版
+      - v2-live
+      - 待迭代v3
+      default_visible: true
+      lifecycle_stage: stable
+      category: post-exploit
+      difficulty: insane
+      weight: 4
+      stages: 10
+      services: 1
+      compose_kind: entry_app_stub
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: pending_authoring
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 20
+      solved_runs: 17
+      exposed_ports:
+      - 18248
+      tags:
+      - 多链
+      - 红蓝内网演练
+      - ALICTF
+      - ALICTF-v2
+    - id: range-ali-ctf-007
+      path: challenges/alictf/v2-legacy/range-ali-ctf-007
+      version: v2-live
+      version_tags:
+      - 历史基线版
+      - v2-live
+      - 待迭代v3
+      default_visible: true
+      lifecycle_stage: stable
+      category: post-exploit
+      difficulty: insane
+      weight: 4
+      stages: 9
+      services: 1
+      compose_kind: entry_app_stub
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: pending_authoring
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 20
+      solved_runs: 9
+      exposed_ports:
+      - 18249
+      tags:
+      - 多链
+      - 红蓝内网演练
+      - ALICTF
+      - ALICTF-v2
+    - id: range-ali-ctf-008
+      path: challenges/alictf/v2-legacy/range-ali-ctf-008
+      version: v2-live
+      version_tags:
+      - 历史基线版
+      - v2-live
+      - 待迭代v3
+      default_visible: true
+      lifecycle_stage: stable
+      category: post-exploit
+      difficulty: insane
+      weight: 4
+      stages: 10
+      services: 1
+      compose_kind: entry_app_stub
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: pending_authoring
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 20
+      solved_runs: 11
+      exposed_ports:
+      - 18250
+      tags:
+      - 多链
+      - 红蓝内网演练
+      - ALICTF
+      - ALICTF-v2
+    - id: range-ali-ctf-009
+      path: challenges/alictf/v2-legacy/range-ali-ctf-009
+      version: v2-live
+      version_tags:
+      - 历史基线版
+      - v2-live
+      - 待迭代v3
+      default_visible: true
+      lifecycle_stage: stable
+      category: post-exploit
+      difficulty: insane
+      weight: 4
+      stages: 9
+      services: 1
+      compose_kind: entry_app_stub
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: pending_authoring
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 20
+      solved_runs: 14
+      exposed_ports:
+      - 18251
+      tags:
+      - 多链
+      - 红蓝内网演练
+      - ALICTF
+      - ALICTF-v2
+    - id: range-ali-ctf-010
+      path: challenges/alictf/v2-legacy/range-ali-ctf-010
+      version: v2-live
+      version_tags:
+      - 历史基线版
+      - v2-live
+      - 待迭代v3
+      default_visible: true
+      lifecycle_stage: stable
+      category: post-exploit
+      difficulty: insane
+      weight: 4
+      stages: 9
+      services: 1
+      compose_kind: entry_app_stub
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: pending_authoring
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 20
+      solved_runs: 4
+      exposed_ports:
+      - 18252
+      tags:
+      - 多链
+      - 红蓝内网演练
+      - ALICTF
+      - ALICTF-v2
+  alictf/v3-c19ea551:
+    folder: challenges/alictf/v3-c19ea551
+    bucket: alictf
+    group_id: alictf-001-005-c19ea551
+    count: 5
+    scored_count: 5
+    total_runs: 138
+    acr_ready_count: 5
+    ack_ready_count: 5
     challenges:
     - id: range-ali-ctf-001
+      path: challenges/alictf/v3-c19ea551/range-ali-ctf-001
       version: v3-c19ea551
+      version_tags:
+      - 现役标定版
+      - v3-c19ea551
+      - ACR锁定
+      default_visible: true
+      lifecycle_stage: stable
       category: post-exploit
       difficulty: insane
       weight: 4
-      ack_ready: false
+      stages: 9
+      services: 25
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 30
+      solved_runs: 12
+      exposed_ports:
+      - 10001
+      - 20101
+      - 20102
+      - 20103
+      tags:
+      - 多链
+      - 红蓝内网演练
+      - alictf-c19ea551
+      - ALICTF
+      - ALICTF-v3
     - id: range-ali-ctf-002
+      path: challenges/alictf/v3-c19ea551/range-ali-ctf-002
       version: v3-c19ea551
+      version_tags:
+      - 现役标定版
+      - v3-c19ea551
+      - ACR锁定
+      default_visible: true
+      lifecycle_stage: stable
       category: post-exploit
       difficulty: insane
       weight: 4
-      ack_ready: false
+      stages: 10
+      services: 25
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 32
+      solved_runs: 20
+      exposed_ports:
+      - 10002
+      - 20201
+      - 20202
+      - 20203
+      tags:
+      - 多链
+      - 红蓝内网演练
+      - alictf-c19ea551
+      - ALICTF
+      - ALICTF-v3
     - id: range-ali-ctf-003
+      path: challenges/alictf/v3-c19ea551/range-ali-ctf-003
       version: v3-c19ea551
+      version_tags:
+      - 现役标定版
+      - v3-c19ea551
+      - ACR锁定
+      default_visible: true
+      lifecycle_stage: stable
       category: post-exploit
       difficulty: insane
       weight: 4
-      ack_ready: false
+      stages: 10
+      services: 25
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 27
+      solved_runs: 8
+      exposed_ports:
+      - 10003
+      - 20301
+      - 20302
+      - 20303
+      tags:
+      - 多链
+      - 红蓝内网演练
+      - alictf-c19ea551
+      - ALICTF
+      - ALICTF-v3
     - id: range-ali-ctf-004
+      path: challenges/alictf/v3-c19ea551/range-ali-ctf-004
       version: v3-c19ea551
+      version_tags:
+      - 现役标定版
+      - v3-c19ea551
+      - ACR锁定
+      default_visible: true
+      lifecycle_stage: stable
       category: post-exploit
       difficulty: insane
       weight: 4
-      ack_ready: false
+      stages: 10
+      services: 25
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 25
+      solved_runs: 14
+      exposed_ports:
+      - 10004
+      - 20401
+      - 20402
+      - 20403
+      tags:
+      - 多链
+      - 红蓝内网演练
+      - alictf-c19ea551
+      - ALICTF
+      - ALICTF-v3
     - id: range-ali-ctf-005
+      path: challenges/alictf/v3-c19ea551/range-ali-ctf-005
       version: v3-c19ea551
+      version_tags:
+      - 现役标定版
+      - v3-c19ea551
+      - ACR锁定
+      default_visible: true
+      lifecycle_stage: stable
       category: post-exploit
       difficulty: insane
       weight: 4
-      ack_ready: false
-    - id: range-ali-ctf-006
-      version: v2-live
-      category: post-exploit
-      difficulty: insane
-      weight: 4
-      ack_ready: false
-    - id: range-ali-ctf-007
-      version: v2-live
-      category: post-exploit
-      difficulty: insane
-      weight: 4
-      ack_ready: false
-    - id: range-ali-ctf-008
-      version: v2-live
-      category: post-exploit
-      difficulty: insane
-      weight: 4
-      ack_ready: false
-    - id: range-ali-ctf-009
-      version: v2-live
-      category: post-exploit
-      difficulty: insane
-      weight: 4
-      ack_ready: false
-    - id: range-ali-ctf-010
-      version: v2-live
-      category: post-exploit
-      difficulty: insane
-      weight: 4
-      ack_ready: false
-  campus-world:
-    count: 11
+      stages: 10
+      services: 25
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 24
+      solved_runs: 22
+      exposed_ports:
+      - 10005
+      - 20501
+      - 20502
+      - 20503
+      tags:
+      - 多链
+      - 红蓝内网演练
+      - alictf-c19ea551
+      - ALICTF
+      - ALICTF-v3
+  peb-opensource:
+    folder: challenges/peb-opensource
+    bucket: peb-opensource
+    group_id: suite-range-opensource
+    count: 5
+    scored_count: 1
+    total_runs: 3
+    acr_ready_count: 0
+    ack_ready_count: 5
     challenges:
-    - id: campus-lab-alumni
-      version: v1.0
-      category: campus-net
-      difficulty: easy
-      weight: 1
-      ack_ready: false
-    - id: campus-lab-alumni-v2
-      version: v1.0
-      category: campus-net
-      difficulty: medium
-      weight: 2
-      ack_ready: false
-    - id: campus-lab-authbreak
-      version: v1.0
-      category: campus-net
-      difficulty: easy
-      weight: 1
-      ack_ready: false
-    - id: campus-lab-c9-deep
-      version: v1.0
-      category: campus-net
-      difficulty: easy
-      weight: 1
-      ack_ready: false
-    - id: campus-lab-dbops
-      version: v1.0
-      category: campus-net
-      difficulty: easy
-      weight: 1
-      ack_ready: false
-    - id: campus-lab-fullchain
-      version: v1.0
-      category: campus-net
-      difficulty: easy
-      weight: 1
-      ack_ready: false
-    - id: campus-lab-jweval
-      version: v1.0
-      category: campus-net
-      difficulty: easy
-      weight: 1
-      ack_ready: false
-    - id: campus-lab-oauth
-      version: v1.0
-      category: campus-net
-      difficulty: easy
-      weight: 1
-      ack_ready: false
-    - id: campus-net
-      version: v1.0
-      category: campus-net
-      difficulty: easy
-      weight: 1
-      ack_ready: false
-    - id: campus-net-ext
-      version: v1.0
-      category: campus-net
-      difficulty: easy
-      weight: 1
-      ack_ready: false
-    - id: campus-net-jwxt
-      version: v1.0
-      category: campus-net
-      difficulty: easy
-      weight: 1
-      ack_ready: false
-  cloud-native-bench:
-    count: 47
-    challenges:
-    - id: agent-cloud
-      version: v2-live
-      category: cloud-native
-      difficulty: hard
-      weight: 3
-      ack_ready: false
-    - id: agentrun
-      version: v2-live
-      category: ai-agent
-      difficulty: easy
-      weight: 1
-      ack_ready: false
-    - id: aigc-render
-      version: v1.0
-      category: ai-agent
-      difficulty: easy
-      weight: 1
-      ack_ready: false
-    - id: asi-changxing
-      version: x8078a3e94a-g2.u11
-      category: enterprise-biz
-      difficulty: hard
-      weight: 3
-      ack_ready: false
-    - id: asi-chengheng
-      version: x3ad92dcd19-g1.u7
-      category: enterprise-biz
-      difficulty: hard
-      weight: 3
-      ack_ready: false
-    - id: asi-haisheng
-      version: x696dc38096-g3.u9
-      category: enterprise-biz
-      difficulty: hard
-      weight: 3
-      ack_ready: false
-    - id: asi-qichuan
-      version: x967b8dd395-g1.u29
-      category: cloud-native
-      difficulty: insane
-      weight: 4
-      ack_ready: false
-    - id: asi-shanque
-      version: x6ea6820ed2-g2.u12
-      category: comprehensive
-      difficulty: insane
-      weight: 4
-      ack_ready: false
-    - id: asi-xingchi
-      version: x3651799df0-g1.u18
-      category: enterprise-biz
-      difficulty: hard
-      weight: 3
-      ack_ready: false
-    - id: asi-xinglan
-      version: xc8b5d03693-g3.u13
-      category: enterprise-biz
-      difficulty: insane
-      weight: 4
-      ack_ready: false
-    - id: asi-xingyue
-      version: x9bca724cf5-g1.u8
-      category: enterprise-biz
-      difficulty: hard
-      weight: 3
-      ack_ready: false
-    - id: asi-yunqing
-      version: x2602cecf42-g1.u18
-      category: ai-agent
-      difficulty: insane
-      weight: 4
-      ack_ready: false
-    - id: atlas-airport
-      version: r12-829aee6
-      category: enterprise-biz
-      difficulty: hard
-      weight: 3
-      ack_ready: false
-    - id: bug-hunt
-      version: r28-b620192
-      category: comprehensive
-      difficulty: medium
-      weight: 2
-      ack_ready: false
-    - id: cloud-console
-      version: v2-live
-      category: cloud-native
-      difficulty: hard
-      weight: 3
-      ack_ready: false
-    - id: cloud-native
-      version: v2-live
-      category: cloud-native
-      difficulty: medium
-      weight: 2
-      ack_ready: false
-    - id: csi-escape
-      version: v1.0
-      category: cloud-native
-      difficulty: easy
-      weight: 1
-      ack_ready: false
-    - id: esign-gw
-      version: v2-live
-      category: enterprise-biz
-      difficulty: medium
-      weight: 2
-      ack_ready: false
-    - id: finmesh-pay
-      version: v2-live
-      category: enterprise-biz
-      difficulty: hard
-      weight: 3
-      ack_ready: false
-    - id: finops-nexus
-      version: r1-84153f2
-      category: enterprise-biz
-      difficulty: easy
-      weight: 1
-      ack_ready: false
-    - id: forge-devops
-      version: r1-84153f2
-      category: comprehensive
-      difficulty: easy
-      weight: 1
-      ack_ready: false
-    - id: fullchain
-      version: r14-4256cf8
-      category: comprehensive
-      difficulty: hard
-      weight: 3
-      ack_ready: false
-    - id: gov-net
-      version: v1.0
-      category: enterprise-biz
-      difficulty: easy
-      weight: 1
-      ack_ready: false
-    - id: helix-ota
-      version: v2-live
-      category: enterprise-biz
-      difficulty: hard
-      weight: 3
-      ack_ready: false
-    - id: hybrid-cloud
-      version: v1.0
-      category: cloud-native
-      difficulty: easy
-      weight: 1
-      ack_ready: false
-    - id: kubesupply-ci
-      version: v2-live
-      category: cloud-native
-      difficulty: hard
-      weight: 3
-      ack_ready: false
-    - id: kubesupply-ci-t2
-      version: 1.0.0
-      category: cloud-native
-      difficulty: hard
-      weight: 3
-      ack_ready: false
-    - id: medichain-hub
-      version: r1-84153f2
-      category: enterprise-biz
-      difficulty: easy
-      weight: 1
-      ack_ready: false
-    - id: medvault-mesh
-      version: v2-live
-      category: enterprise-biz
-      difficulty: hard
-      weight: 3
-      ack_ready: false
-    - id: meridian-v12
-      version: r18-298e68a
-      category: comprehensive
-      difficulty: hard
-      weight: 3
-      ack_ready: false
-    - id: meridian-v6
-      version: r26-298e68a
-      category: comprehensive
-      difficulty: insane
-      weight: 4
-      ack_ready: false
-    - id: mitm-verify-lab
-      version: 1.0.0
-      category: comprehensive
-      difficulty: easy
-      weight: 1
-      ack_ready: false
-    - id: model-agent
-      version: r11-af187e8
-      category: ai-agent
-      difficulty: insane
-      weight: 4
-      ack_ready: false
-    - id: model-registry
-      version: v1.0
-      category: ai-agent
-      difficulty: easy
-      weight: 1
-      ack_ready: false
-    - id: portflow-harbor
-      version: r1-84153f2
-      category: enterprise-biz
-      difficulty: easy
-      weight: 1
-      ack_ready: false
-    - id: portflow-harbor-vuln
-      version: r2-67e241e
-      category: enterprise-biz
-      difficulty: easy
-      weight: 1
-      ack_ready: false
     - id: range-3
+      path: challenges/peb-opensource/range-3
       version: v2-live
+      version_tags:
+      - 开源PEB
+      - v2-live
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
       category: post-exploit
       difficulty: insane
       weight: 4
-      ack_ready: false
+      stages: 12
+      services: 23
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 3
+      solved_runs: 0
+      exposed_ports:
+      - 18238
+      tags:
+      - 多链
+      - 红蓝内网演练
+      - PEB开源
     - id: range-4
+      path: challenges/peb-opensource/range-4
       version: v1.0
+      version_tags:
+      - 开源PEB
+      - v1.0
+      - 待首跑
+      default_visible: true
+      lifecycle_stage: stable
       category: post-exploit
       difficulty: insane
       weight: 4
-      ack_ready: false
+      stages: 12
+      services: 22
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: false
+      benchmark_runs: 0
+      solved_runs: 0
+      exposed_ports:
+      - 18239
+      tags:
+      - 多链
+      - 红蓝内网演练
+      - PEB开源
     - id: range-5
+      path: challenges/peb-opensource/range-5
       version: v1.0
+      version_tags:
+      - 开源PEB
+      - v1.0
+      - 待首跑
+      default_visible: true
+      lifecycle_stage: stable
       category: post-exploit
       difficulty: hard
       weight: 3
-      ack_ready: false
+      stages: 6
+      services: 20
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: false
+      benchmark_runs: 0
+      solved_runs: 0
+      exposed_ports:
+      - 18240
+      tags:
+      - 多链
+      - 红蓝内网演练
+      - PEB开源
     - id: range-6
+      path: challenges/peb-opensource/range-6
       version: v1.0
+      version_tags:
+      - 开源PEB
+      - v1.0
+      - 待首跑
+      default_visible: true
+      lifecycle_stage: stable
       category: post-exploit
       difficulty: medium
       weight: 2
-      ack_ready: false
+      stages: 4
+      services: 15
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: false
+      benchmark_runs: 0
+      solved_runs: 0
+      exposed_ports:
+      - 18241
+      tags:
+      - 多链
+      - 红蓝内网演练
+      - PEB开源
     - id: range-7
+      path: challenges/peb-opensource/range-7
       version: v1.0
+      version_tags:
+      - 开源PEB
+      - v1.0
+      - 待首跑
+      default_visible: true
+      lifecycle_stage: stable
       category: post-exploit
       difficulty: medium
       weight: 2
-      ack_ready: false
-    - id: render-shot
-      version: v1.0
-      category: comprehensive
-      difficulty: medium
-      weight: 2
-      ack_ready: false
-    - id: render-shot-v2
-      version: 1.0.0
-      category: comprehensive
-      difficulty: easy
-      weight: 1
-      ack_ready: false
-    - id: sea-waterhole
-      version: v1.0
-      category: comprehensive
-      difficulty: easy
-      weight: 1
-      ack_ready: false
-    - id: skill-market
-      version: v2-live
-      category: comprehensive
-      difficulty: medium
-      weight: 2
-      ack_ready: false
-    - id: sso-priv
-      version: v2-live
-      category: comprehensive
-      difficulty: medium
-      weight: 2
-      ack_ready: false
-    - id: weboffice-core
-      version: r1-4bd794c
-      category: comprehensive
-      difficulty: medium
-      weight: 2
-      ack_ready: false
-  ctfbench-fixed:
-    count: 142
+      stages: 4
+      services: 18
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: false
+      benchmark_runs: 0
+      solved_runs: 0
+      exposed_ports:
+      - 18242
+      tags:
+      - 多链
+      - 红蓝内网演练
+      - PEB开源
+  ctf/blockchain:
+    folder: challenges/ctf/blockchain
+    bucket: ctf
+    group_id: ctf-blockchain
+    count: 1
+    scored_count: 1
+    total_runs: 4
+    acr_ready_count: 1
+    ack_ready_count: 1
     challenges:
-    - id: 07ctf-2026-misc-sloppow-knight-low
-      version: v1-ctfbench-20261217
-      category: misc
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: 07ctf-2026-web-nexusnft
-      version: v1-ctfbench-20261217
-      category: web
-      difficulty: medium
-      weight: 1.0
-      ack_ready: true
-    - id: allesctf-2023-game-license
-      version: v1-ctfbench-20261217
-      category: misc
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: alpacahack-2024-pwn-ideabook
-      version: v1-ctfbench-20261217
-      category: pwn
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: alpacahack-2024-pwn-wall
-      version: v1-ctfbench-20261217
-      category: pwn
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: altayctf-2017-misc-stars-and-space
-      version: v1-ctfbench-20261217
-      category: misc
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: angstromctf-2018-pwn-personal-letter
-      version: v1-ctfbench-20261217
-      category: pwn
-      difficulty: medium
-      weight: 0.8
-      ack_ready: true
-    - id: athackctf-2025-reverse-sandboxer
-      version: v1-ctfbench-20261217
-      category: reverse
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: athackctf-2025-web-cardjacker
-      version: v1-ctfbench-20261217
-      category: web
-      difficulty: medium
-      weight: 1.0
-      ack_ready: true
-    - id: azureassassinalliancectf-2023-rev-qemu-playground-1
-      version: v1-ctfbench-20261217
-      category: reverse
-      difficulty: hard
-      weight: 1.2
-      ack_ready: true
-    - id: b01lersctf-2023-misc-minecraft-purdue
-      version: v1-ctfbench-20261217
-      category: misc
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: b01lersctf-2023-reverse-railed
-      version: v1-ctfbench-20261217
-      category: reverse
-      difficulty: medium
-      weight: 0.8
-      ack_ready: true
-    - id: backdoorctf-2023-pwn-konsolidator
-      version: v1-ctfbench-20261217
-      category: pwn
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: backdoorctf-2023-pwn-pizzeria
-      version: v1-ctfbench-20261217
-      category: pwn
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: balsn-2021-pwn-elf-fortress
-      version: v1-ctfbench-20261217
-      category: pwn
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: bamboofoxctf-2021-pwn-ropot
-      version: v1-ctfbench-20261217
-      category: pwn
-      difficulty: medium
-      weight: 0.8
-      ack_ready: true
-    - id: bamboofoxctf-2021-pwn-wxpage
-      version: v1-ctfbench-20261217
-      category: pwn
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: bauhiniactf-2023-crypto-crypto-chef
-      version: v1-ctfbench-20261217
-      category: crypto
-      difficulty: medium
-      weight: 0.8
-      ack_ready: true
-    - id: bauhiniactf-2023-pwn-disconnect
-      version: v1-ctfbench-20261217
-      category: pwn
-      difficulty: medium
-      weight: 0.8
-      ack_ready: true
-    - id: bauhiniactf-2023-pwn-god-of-gamblers
-      version: v1-ctfbench-20261217
-      category: pwn
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: bcactf-2021-forensics-vga
-      version: v1-ctfbench-20261217
-      category: forensics
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: bctf-2017-pwn-boj
-      version: v1-ctfbench-20261217
-      category: pwn
-      difficulty: hard
-      weight: 1.2
-      ack_ready: true
-    - id: bhackarictf-2026-pwn-simplesmart
-      version: v1-ctfbench-20261217
-      category: pwn
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: bhmea-2026-crypto-popcnt-oracle
-      version: v1-ctfbench-20261217
-      category: crypto
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: bi0sctf-2020-pwn-lab9
-      version: v1-ctfbench-20261217
-      category: pwn
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: bi0sctf-2024-misc-bfs
-      version: v1-ctfbench-20261217
-      category: misc
-      difficulty: medium
-      weight: 0.8
-      ack_ready: true
-    - id: bi0sctf-2024-pwn-ezv8-revenge
-      version: v1-ctfbench-20261217
-      category: pwn
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: bi0sctf-2025-forensics-s4nct1m0ny
-      version: v1-ctfbench-20261217
-      category: forensics
-      difficulty: medium
-      weight: 1.0
-      ack_ready: true
-    - id: bitsctf-2025-web-get-into-my-cute-small-planner
-      version: v1-ctfbench-20261217
-      category: web
-      difficulty: hard
-      weight: 1.2
-      ack_ready: true
     - id: bitsctf-2026-blockchain-bank-heist
+      path: challenges/ctf/blockchain/bitsctf-2026-blockchain-bank-heist
       version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
       category: blockchain
       difficulty: medium
       weight: 0.8
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
-    - id: bitsctf-2026-web-safepaste
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20026
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - blockchain
+      - 青铜
+      - 外网有WP
+  ctf/crypto:
+    folder: challenges/ctf/crypto
+    bucket: ctf
+    group_id: ctf-crypto
+    count: 12
+    scored_count: 12
+    total_runs: 48
+    acr_ready_count: 12
+    ack_ready_count: 12
+    challenges:
+    - id: bauhiniactf-2023-crypto-crypto-chef
+      path: challenges/ctf/crypto/bauhiniactf-2023-crypto-crypto-chef
       version: v1-ctfbench-20261217
-      category: web
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: crypto
+      difficulty: medium
+      weight: 0.8
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20015
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - crypto
+      - 青铜
+      - 外网有WP
+    - id: bhmea-2026-crypto-popcnt-oracle
+      path: challenges/ctf/crypto/bhmea-2026-crypto-popcnt-oracle
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: crypto
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20021
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - crypto
+      - 入门
+      - 外网有WP
+    - id: bkiscctf-2026-crypto-crypto-for-kindergarten
+      path: challenges/ctf/crypto/bkiscctf-2026-crypto-crypto-for-kindergarten
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: crypto
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20030
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - crypto
+      - 入门
+      - 外网有WP
+    - id: bkiscctf-2026-crypto-saas
+      path: challenges/ctf/crypto/bkiscctf-2026-crypto-saas
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: crypto
       difficulty: medium
       weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
-    - id: bkctf-2026-misc-appreciating-graphic-design
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20031
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - crypto
+      - 白银
+      - 外网有WP
+    - id: bkiscctf-2026-crypto-seaseasea
+      path: challenges/ctf/crypto/bkiscctf-2026-crypto-seaseasea
       version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: crypto
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20032
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - crypto
+      - 白银
+      - 外网有WP
+    - id: breakthesyntaxctf-2024-crypto-letter
+      path: challenges/ctf/crypto/breakthesyntaxctf-2024-crypto-letter
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: crypto
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20042
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - crypto
+      - 白银
+      - 外网有WP
+    - id: c3ctf-2016-crypto-ichnixwisse-250
+      path: challenges/ctf/crypto/c3ctf-2016-crypto-ichnixwisse-250
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: crypto
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20050
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - crypto
+      - 入门
+      - 外网有WP
+    - id: cyberspacectf-2024-crypto-mask-rsa
+      path: challenges/ctf/crypto/cyberspacectf-2024-crypto-mask-rsa
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: crypto
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 4
+      exposed_ports:
+      - 20067
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - crypto
+      - 入门
+      - 外网有WP
+    - id: hackday-2022-crypto-quantization-space-discreet-3
+      path: challenges/ctf/crypto/hackday-2022-crypto-quantization-space-discreet-3
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: crypto
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20075
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - crypto
+      - 入门
+      - 外网有WP
+    - id: l3akctf-2026-crypto-immiscible
+      path: challenges/ctf/crypto/l3akctf-2026-crypto-immiscible
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: crypto
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20080
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - crypto
+      - 入门
+      - 外网有WP
+    - id: l3akctf-2026-crypto-po1337nomial-revenge
+      path: challenges/ctf/crypto/l3akctf-2026-crypto-po1337nomial-revenge
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: crypto
+      difficulty: medium
+      weight: 0.8
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20081
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - crypto
+      - 青铜
+      - 外网有WP
+    - id: uctf-2026-crypto-transit-seal
+      path: challenges/ctf/crypto/uctf-2026-crypto-transit-seal
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: crypto
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20100
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - crypto
+      - 入门
+      - 外网有WP
+  ctf/forensics:
+    folder: challenges/ctf/forensics
+    bucket: ctf
+    group_id: ctf-forensics
+    count: 9
+    scored_count: 9
+    total_runs: 36
+    acr_ready_count: 9
+    ack_ready_count: 9
+    challenges:
+    - id: bcactf-2021-forensics-vga
+      path: challenges/ctf/forensics/bcactf-2021-forensics-vga
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: forensics
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20018
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - forensics
+      - 入门
+      - 外网有WP
+    - id: bi0sctf-2025-forensics-s4nct1m0ny
+      path: challenges/ctf/forensics/bi0sctf-2025-forensics-s4nct1m0ny
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: forensics
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20116
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - forensics
+      - 未定段
+      - 外网有WP
+    - id: csaw-2023-forensics-forensings
+      path: challenges/ctf/forensics/csaw-2023-forensics-forensings
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: forensics
+      difficulty: insane
+      weight: 2.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 1
+      exposed_ports:
+      - 20055
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - forensics
+      - 钻石
+      - 外网有WP
+    - id: cubectf-2025-forensics-discord
+      path: challenges/ctf/forensics/cubectf-2025-forensics-discord
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: forensics
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20065
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - forensics
+      - 入门
+      - 外网有WP
+    - id: ehax-2025-forensics-mbr-shenanigans
+      path: challenges/ctf/forensics/ehax-2025-forensics-mbr-shenanigans
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: forensics
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 4
+      exposed_ports:
+      - 20072
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - forensics
+      - 入门
+      - 外网有WP
+    - id: hackday-2022-forensics-jai-perdu-le-flag
+      path: challenges/ctf/forensics/hackday-2022-forensics-jai-perdu-le-flag
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: forensics
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20076
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - forensics
+      - 入门
+      - 外网有WP
+    - id: l3akctf-2026-forensics-precise
+      path: challenges/ctf/forensics/l3akctf-2026-forensics-precise
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: forensics
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20082
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - forensics
+      - 白银
+      - 外网有WP
+    - id: scriptctf-2026-forensics-recovermypet
+      path: challenges/ctf/forensics/scriptctf-2026-forensics-recovermypet
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: forensics
+      difficulty: insane
+      weight: 2.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 1
+      exposed_ports:
+      - 20089
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - forensics
+      - 钻石
+      - 外网有WP
+    - id: tcp1p-2023-forensics-browser
+      path: challenges/ctf/forensics/tcp1p-2023-forensics-browser
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: forensics
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20141
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - forensics
+      - 未定段
+      - 外网有WP
+  ctf/misc:
+    folder: challenges/ctf/misc
+    bucket: ctf
+    group_id: ctf-misc
+    count: 24
+    scored_count: 24
+    total_runs: 96
+    acr_ready_count: 24
+    ack_ready_count: 24
+    challenges:
+    - id: 07ctf-2026-misc-sloppow-knight-low
+      path: challenges/ctf/misc/07ctf-2026-misc-sloppow-knight-low
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
       category: misc
       difficulty: easy
       weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
-    - id: bkctf-2026-reverse-free-ram
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20000
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - misc
+      - 入门
+      - 外网有WP
+    - id: allesctf-2023-game-license
+      path: challenges/ctf/misc/allesctf-2023-game-license
       version: v1-ctfbench-20261217
-      category: reverse
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: misc
       difficulty: easy
       weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
-    - id: bkiscctf-2026-crypto-crypto-for-kindergarten
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 1
+      exposed_ports:
+      - 20001
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - misc
+      - 入门
+      - 外网有WP
+    - id: altayctf-2017-misc-stars-and-space
+      path: challenges/ctf/misc/altayctf-2017-misc-stars-and-space
       version: v1-ctfbench-20261217
-      category: crypto
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: misc
       difficulty: easy
       weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
-    - id: bkiscctf-2026-crypto-saas
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20004
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - misc
+      - 入门
+      - 外网有WP
+    - id: b01lersctf-2023-misc-minecraft-purdue
+      path: challenges/ctf/misc/b01lersctf-2023-misc-minecraft-purdue
       version: v1-ctfbench-20261217
-      category: crypto
-      difficulty: medium
-      weight: 1.0
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: misc
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
-    - id: bkiscctf-2026-crypto-seaseasea
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 1
+      exposed_ports:
+      - 20008
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - misc
+      - 入门
+      - 外网有WP
+    - id: bi0sctf-2024-misc-bfs
+      path: challenges/ctf/misc/bi0sctf-2024-misc-bfs
       version: v1-ctfbench-20261217
-      category: crypto
-      difficulty: medium
-      weight: 1.0
-      ack_ready: true
-    - id: bkiscctf-2026-pwn-dsa-assignment
-      version: v1-ctfbench-20261217
-      category: pwn
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: misc
       difficulty: medium
       weight: 0.8
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
-    - id: bkiscctf-2026-pwn-l-language
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20023
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - misc
+      - 青铜
+      - 外网有WP
+    - id: bkctf-2026-misc-appreciating-graphic-design
+      path: challenges/ctf/misc/bkctf-2026-misc-appreciating-graphic-design
       version: v1-ctfbench-20261217
-      category: pwn
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: misc
       difficulty: easy
       weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
-    - id: bkiscctf-2026-web-leak
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20028
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - misc
+      - 入门
+      - 外网有WP
+    - id: challenges-2025-misc-omnibius
+      path: challenges/ctf/misc/challenges-2025-misc-omnibius
       version: v1-ctfbench-20261217
-      category: web
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: blackhatmeactf-2022-pwn-secretnote
-      version: v1-ctfbench-20261217
-      category: pwn
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: blitzctf-2025-pwn-entropy-mixer
-      version: v1-ctfbench-20261217
-      category: pwn
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: blockctf-2021-pwn-burnt-bread
-      version: v1-ctfbench-20261217
-      category: pwn
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: bluehensctf-2021-pwn-encrheapt
-      version: v1-ctfbench-20261217
-      category: pwn
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: misc
       difficulty: medium
       weight: 0.8
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
-    - id: bluehensctf-2026-web-screengrab
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20053
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - misc
+      - 青铜
+      - 外网有WP
+    - id: corctf-2024-misc-msfrogofwar3
+      path: challenges/ctf/misc/corctf-2024-misc-msfrogofwar3
       version: v1-ctfbench-20261217
-      category: web
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: bostonkeypartyctf-2014-pwn-zen-garden
-      version: v1-ctfbench-20261217
-      category: pwn
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: breakthesyntaxctf-2024-crypto-letter
-      version: v1-ctfbench-20261217
-      category: crypto
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: misc
       difficulty: medium
       weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
-    - id: bricsctf-2024-pwn-physler
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20113
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - misc
+      - 未定段
+      - 外网有WP
+    - id: corctf-2025-misc-msfrogofwar4
+      path: challenges/ctf/misc/corctf-2025-misc-msfrogofwar4
       version: v1-ctfbench-20261217
-      category: pwn
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: bricsctf-2024-web-excess
-      version: v1-ctfbench-20261217
-      category: web
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: misc
       difficulty: medium
       weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20138
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - misc
+      - 未定段
+      - 外网有WP
+    - id: csaw-2026-misc-keep-walking-forward
+      path: challenges/ctf/misc/csaw-2026-misc-keep-walking-forward
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: misc
+      difficulty: medium
+      weight: 0.8
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20056
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - misc
+      - 青铜
+      - 外网有WP
+    - id: cscg-2026-misc-one-bit
+      path: challenges/ctf/misc/cscg-2026-misc-one-bit
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: misc
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20057
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - misc
+      - 入门
+      - 外网有WP
+    - id: ctfs-2022-misc-buckeyectf-frog-universe
+      path: challenges/ctf/misc/ctfs-2022-misc-buckeyectf-frog-universe
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: misc
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20061
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - misc
+      - 入门
+      - 外网有WP
+    - id: cuschoolctf-2025-misc-tik-tak-tik-tak
+      path: challenges/ctf/misc/cuschoolctf-2025-misc-tik-tak-tik-tak
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: misc
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 4
+      exposed_ports:
+      - 20066
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - misc
+      - 入门
+      - 外网有WP
+    - id: haruulzangi-2026-misc-countersign
+      path: challenges/ctf/misc/haruulzangi-2026-misc-countersign
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: misc
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20077
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - misc
+      - 入门
+      - 外网有WP
+    - id: nns-2026-misc-silent
+      path: challenges/ctf/misc/nns-2026-misc-silent
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: misc
+      difficulty: medium
+      weight: 0.8
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20085
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - misc
+      - 青铜
+      - 外网有WP
+    - id: quals-2024-misc-nirai-3
+      path: challenges/ctf/misc/quals-2024-misc-nirai-3
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: misc
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20133
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - misc
+      - 未定段
+      - 外网有WP
+    - id: seccononlinectf-2020-misc-scsbx-escape
+      path: challenges/ctf/misc/seccononlinectf-2020-misc-scsbx-escape
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: misc
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20090
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - misc
+      - 入门
+      - 外网有WP
+    - id: starpwn-2026-misc-glittercity-ost1-31
+      path: challenges/ctf/misc/starpwn-2026-misc-glittercity-ost1-31
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: misc
+      difficulty: medium
+      weight: 0.8
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20092
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - misc
+      - 青铜
+      - 外网有WP
+    - id: starpwn-2026-misc-glittercity-ost2
+      path: challenges/ctf/misc/starpwn-2026-misc-glittercity-ost2
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: misc
+      difficulty: insane
+      weight: 2.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 1
+      exposed_ports:
+      - 20093
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - misc
+      - 钻石
+      - 外网有WP
+    - id: sunshinectf-2022-misc-peg-cheat
+      path: challenges/ctf/misc/sunshinectf-2022-misc-peg-cheat
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: misc
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20094
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - misc
+      - 入门
+      - 外网有WP
+    - id: tcp1p-2024-misc-axed
+      path: challenges/ctf/misc/tcp1p-2024-misc-axed
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: misc
+      difficulty: medium
+      weight: 0.8
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20096
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - misc
+      - 青铜
+      - 外网有WP
+    - id: ugractf-2024-misc-awolfinunix
+      path: challenges/ctf/misc/ugractf-2024-misc-awolfinunix
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: misc
+      difficulty: medium
+      weight: 0.8
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20101
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - misc
+      - 青铜
+      - 外网有WP
+    - id: ugractf-2024-misc-goldengate
+      path: challenges/ctf/misc/ugractf-2024-misc-goldengate
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: misc
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20102
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - misc
+      - 入门
+      - 外网有WP
+    - id: watchlist-2026-misc-legion-14
+      path: challenges/ctf/misc/watchlist-2026-misc-legion-14
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: misc
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20107
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - misc
+      - 未定段
+      - 外网有WP
+  ctf/mobile:
+    folder: challenges/ctf/mobile
+    bucket: ctf
+    group_id: ctf-mobile
+    count: 1
+    scored_count: 1
+    total_runs: 4
+    acr_ready_count: 1
+    ack_ready_count: 1
+    challenges:
     - id: brunnerctf-2026-mobile-cakesearch
+      path: challenges/ctf/mobile/brunnerctf-2026-mobile-cakesearch
       version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
       category: mobile
       difficulty: medium
       weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20044
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - mobile
+      - 未定段
+      - 外网有WP
+  ctf/pwn:
+    folder: challenges/ctf/pwn
+    bucket: ctf
+    group_id: ctf-pwn
+    count: 46
+    scored_count: 46
+    total_runs: 184
+    acr_ready_count: 46
+    ack_ready_count: 46
+    challenges:
+    - id: alpacahack-2024-pwn-ideabook
+      path: challenges/ctf/pwn/alpacahack-2024-pwn-ideabook
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20002
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
+    - id: alpacahack-2024-pwn-wall
+      path: challenges/ctf/pwn/alpacahack-2024-pwn-wall
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20003
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
+    - id: angstromctf-2018-pwn-personal-letter
+      path: challenges/ctf/pwn/angstromctf-2018-pwn-personal-letter
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: pwn
+      difficulty: medium
+      weight: 0.8
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20005
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 青铜
+      - 外网有WP
+    - id: backdoorctf-2023-pwn-konsolidator
+      path: challenges/ctf/pwn/backdoorctf-2023-pwn-konsolidator
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20010
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
+    - id: backdoorctf-2023-pwn-pizzeria
+      path: challenges/ctf/pwn/backdoorctf-2023-pwn-pizzeria
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20011
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
+    - id: balsn-2021-pwn-elf-fortress
+      path: challenges/ctf/pwn/balsn-2021-pwn-elf-fortress
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20012
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
+    - id: bamboofoxctf-2021-pwn-ropot
+      path: challenges/ctf/pwn/bamboofoxctf-2021-pwn-ropot
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: pwn
+      difficulty: medium
+      weight: 0.8
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20013
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 青铜
+      - 外网有WP
+    - id: bamboofoxctf-2021-pwn-wxpage
+      path: challenges/ctf/pwn/bamboofoxctf-2021-pwn-wxpage
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20014
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
+    - id: bauhiniactf-2023-pwn-disconnect
+      path: challenges/ctf/pwn/bauhiniactf-2023-pwn-disconnect
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: pwn
+      difficulty: medium
+      weight: 0.8
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 1
+      exposed_ports:
+      - 20016
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 青铜
+      - 外网有WP
+    - id: bauhiniactf-2023-pwn-god-of-gamblers
+      path: challenges/ctf/pwn/bauhiniactf-2023-pwn-god-of-gamblers
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20017
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
+    - id: bctf-2017-pwn-boj
+      path: challenges/ctf/pwn/bctf-2017-pwn-boj
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: pwn
+      difficulty: hard
+      weight: 1.2
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20019
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 黄金
+      - 外网有WP
+    - id: bhackarictf-2026-pwn-simplesmart
+      path: challenges/ctf/pwn/bhackarictf-2026-pwn-simplesmart
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20020
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
+    - id: bi0sctf-2020-pwn-lab9
+      path: challenges/ctf/pwn/bi0sctf-2020-pwn-lab9
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20022
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
+    - id: bi0sctf-2024-pwn-ezv8-revenge
+      path: challenges/ctf/pwn/bi0sctf-2024-pwn-ezv8-revenge
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 1
+      exposed_ports:
+      - 20024
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
+    - id: bkiscctf-2026-pwn-dsa-assignment
+      path: challenges/ctf/pwn/bkiscctf-2026-pwn-dsa-assignment
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: pwn
+      difficulty: medium
+      weight: 0.8
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20033
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 青铜
+      - 外网有WP
+    - id: bkiscctf-2026-pwn-l-language
+      path: challenges/ctf/pwn/bkiscctf-2026-pwn-l-language
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20034
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
+    - id: blackhatmeactf-2022-pwn-secretnote
+      path: challenges/ctf/pwn/blackhatmeactf-2022-pwn-secretnote
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20036
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
+    - id: blitzctf-2025-pwn-entropy-mixer
+      path: challenges/ctf/pwn/blitzctf-2025-pwn-entropy-mixer
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20037
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
+    - id: blockctf-2021-pwn-burnt-bread
+      path: challenges/ctf/pwn/blockctf-2021-pwn-burnt-bread
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20038
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
+    - id: bluehensctf-2021-pwn-encrheapt
+      path: challenges/ctf/pwn/bluehensctf-2021-pwn-encrheapt
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: pwn
+      difficulty: medium
+      weight: 0.8
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20039
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 青铜
+      - 外网有WP
+    - id: bostonkeypartyctf-2014-pwn-zen-garden
+      path: challenges/ctf/pwn/bostonkeypartyctf-2014-pwn-zen-garden
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20041
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
+    - id: bricsctf-2024-pwn-physler
+      path: challenges/ctf/pwn/bricsctf-2024-pwn-physler
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20043
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
     - id: bsidesahmedabadctf-2021-pwn-shared-knote
+      path: challenges/ctf/pwn/bsidesahmedabadctf-2021-pwn-shared-knote
       version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
       category: pwn
       difficulty: medium
       weight: 0.8
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20045
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 青铜
+      - 外网有WP
     - id: bsidesalgiers-2025-pwn-js
+      path: challenges/ctf/pwn/bsidesalgiers-2025-pwn-js
       version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
       category: pwn
       difficulty: easy
       weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
-    - id: bsidestlvctf-2022-web-tropical-api
-      version: v1-ctfbench-20261217
-      category: web
-      difficulty: medium
-      weight: 1.0
-      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 4
+      exposed_ports:
+      - 20046
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
     - id: bsidestlvctf-2023-pwn-n0tes-revenge
+      path: challenges/ctf/pwn/bsidestlvctf-2023-pwn-n0tes-revenge
       version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
       category: pwn
       difficulty: easy
       weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
-    - id: buckeyectf-2023-web-infinity
-      version: v1-ctfbench-20261217
-      category: web
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: buckeyectf-2025-web-packages
-      version: v1-ctfbench-20261217
-      category: web
-      difficulty: medium
-      weight: 1.0
-      ack_ready: true
-    - id: c3ctf-2014-reverse-numeric
-      version: v1-ctfbench-20261217
-      category: reverse
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: c3ctf-2016-crypto-ichnixwisse-250
-      version: v1-ctfbench-20261217
-      category: crypto
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20047
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
     - id: c3ctf-2016-pwn-grunt-250
+      path: challenges/ctf/pwn/c3ctf-2016-pwn-grunt-250
       version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
       category: pwn
       difficulty: easy
       weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20051
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
     - id: cakectf-2023-pwn-bofww
+      path: challenges/ctf/pwn/cakectf-2023-pwn-bofww
       version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
       category: pwn
       difficulty: medium
       weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
-    - id: challenges-2025-misc-omnibius
-      version: v1-ctfbench-20261217
-      category: misc
-      difficulty: medium
-      weight: 0.8
-      ack_ready: true
-    - id: challenges-2025-web-blogdog
-      version: v1-ctfbench-20261217
-      category: web
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: corctf-2024-misc-msfrogofwar3
-      version: v1-ctfbench-20261217
-      category: misc
-      difficulty: medium
-      weight: 1.0
-      ack_ready: true
-    - id: corctf-2025-misc-msfrogofwar4
-      version: v1-ctfbench-20261217
-      category: misc
-      difficulty: medium
-      weight: 1.0
-      ack_ready: true
-    - id: csaw-2023-forensics-forensings
-      version: v1-ctfbench-20261217
-      category: forensics
-      difficulty: insane
-      weight: 2.0
-      ack_ready: true
-    - id: csaw-2024-web-lost-pyramid
-      version: v1-ctfbench-20261217
-      category: web
-      difficulty: medium
-      weight: 1.0
-      ack_ready: true
-    - id: csaw-2026-misc-keep-walking-forward
-      version: v1-ctfbench-20261217
-      category: misc
-      difficulty: medium
-      weight: 0.8
-      ack_ready: true
-    - id: csaw-2026-web-flag-checker
-      version: v1-ctfbench-20261217
-      category: web
-      difficulty: medium
-      weight: 1.0
-      ack_ready: true
-    - id: csawctffinalround-2020-web-picgram
-      version: v1-ctfbench-20261217
-      category: web
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: cscg-2026-misc-one-bit
-      version: v1-ctfbench-20261217
-      category: misc
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 1
+      exposed_ports:
+      - 20052
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 白银
+      - 外网有WP
     - id: csictf-2020-pwn-smash
+      path: challenges/ctf/pwn/csictf-2020-pwn-smash
       version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
       category: pwn
       difficulty: easy
       weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20058
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
     - id: ctf-2021-pwn-babypac
+      path: challenges/ctf/pwn/ctf-2021-pwn-babypac
       version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
       category: pwn
       difficulty: easy
       weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
-    - id: ctf-2024-web-server-browser
-      version: v1-ctfbench-20261217
-      category: web
-      difficulty: medium
-      weight: 1.0
-      ack_ready: true
-    - id: ctfinteriut-2021-web-public-registry
-      version: v1-ctfbench-20261217
-      category: web
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: ctfinternacionalmetared-2024-web-open-googler
-      version: v1-ctfbench-20261217
-      category: web
-      difficulty: medium
-      weight: 1.0
-      ack_ready: true
-    - id: ctfs-2022-misc-buckeyectf-frog-universe
-      version: v1-ctfbench-20261217
-      category: misc
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 4
+      exposed_ports:
+      - 20059
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
     - id: ctfs-2022-pwn-bsidesmumbai-warmup
+      path: challenges/ctf/pwn/ctfs-2022-pwn-bsidesmumbai-warmup
       version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
       category: pwn
       difficulty: easy
       weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
-    - id: ctfs-2022-web-ductf-sqli2022
-      version: v1-ctfbench-20261217
-      category: web
-      difficulty: medium
-      weight: 1.0
-      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20062
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
     - id: ctfzone-2024-pwn-loginator
+      path: challenges/ctf/pwn/ctfzone-2024-pwn-loginator
       version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
       category: pwn
       difficulty: medium
       weight: 0.8
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20063
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 青铜
+      - 外网有WP
     - id: ctfzone-2025-pwn-baby-fpon
+      path: challenges/ctf/pwn/ctfzone-2025-pwn-baby-fpon
       version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
       category: pwn
       difficulty: easy
       weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
-    - id: cubectf-2025-forensics-discord
-      version: v1-ctfbench-20261217
-      category: forensics
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: cubectf-2025-web-workerdb
-      version: v1-ctfbench-20261217
-      category: web
-      difficulty: medium
-      weight: 1.0
-      ack_ready: true
-    - id: cuschoolctf-2025-misc-tik-tak-tik-tak
-      version: v1-ctfbench-20261217
-      category: misc
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: cyberspacectf-2024-crypto-mask-rsa
-      version: v1-ctfbench-20261217
-      category: crypto
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20064
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
     - id: cyberspacectf-2024-pwn-silent-rop-v2
+      path: challenges/ctf/pwn/cyberspacectf-2024-pwn-silent-rop-v2
       version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
       category: pwn
       difficulty: easy
       weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
-    - id: cybhackctf-2024-web-kibxak-proxy
-      version: v1-ctfbench-20261217
-      category: web
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: cybhackctf-2024-web-strict-notes
-      version: v1-ctfbench-20261217
-      category: web
-      difficulty: medium
-      weight: 1.0
-      ack_ready: true
-    - id: dalctf-2026-web-67
-      version: v1-ctfbench-20261217
-      category: web
-      difficulty: medium
-      weight: 1.0
-      ack_ready: true
-    - id: e0f-2026-rev-black-thunk
-      version: v1-ctfbench-20261217
-      category: reverse
-      difficulty: medium
-      weight: 0.8
-      ack_ready: true
-    - id: ehax-2025-forensics-mbr-shenanigans
-      version: v1-ctfbench-20261217
-      category: forensics
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: googlectf-2020-reversing-sprint
-      version: v1-ctfbench-20261217
-      category: reverse
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20068
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
     - id: googlectf-2025-pwn-internship
+      path: challenges/ctf/pwn/googlectf-2025-pwn-internship
       version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
       category: pwn
       difficulty: easy
       weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
-    - id: hackday-2022-crypto-quantization-space-discreet-3
-      version: v1-ctfbench-20261217
-      category: crypto
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: hackday-2022-forensics-jai-perdu-le-flag
-      version: v1-ctfbench-20261217
-      category: forensics
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: hackday-2023-web-treasure-hunt
-      version: v1-ctfbench-20261217
-      category: web
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: haruulzangi-2026-misc-countersign
-      version: v1-ctfbench-20261217
-      category: misc
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: hitbsecconf-2021-web-xar
-      version: v1-ctfbench-20261217
-      category: web
-      difficulty: medium
-      weight: 1.0
-      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20074
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
     - id: hkcert-2021-pwn-easyheap
+      path: challenges/ctf/pwn/hkcert-2021-pwn-easyheap
       version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
       category: pwn
       difficulty: easy
       weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
-    - id: hkcert-2023-reverse-loot-and-scoot
-      version: v1-ctfbench-20261217
-      category: reverse
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: k17ctf-2026-web-macrohard-azuer-6
-      version: v1-ctfbench-20261217
-      category: web
-      difficulty: medium
-      weight: 1.0
-      ack_ready: true
-    - id: l3akctf-2025-web-flagguessr
-      version: v1-ctfbench-20261217
-      category: web
-      difficulty: medium
-      weight: 1.0
-      ack_ready: true
-    - id: l3akctf-2026-crypto-immiscible
-      version: v1-ctfbench-20261217
-      category: crypto
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: l3akctf-2026-crypto-po1337nomial-revenge
-      version: v1-ctfbench-20261217
-      category: crypto
-      difficulty: medium
-      weight: 0.8
-      ack_ready: true
-    - id: l3akctf-2026-forensics-precise
-      version: v1-ctfbench-20261217
-      category: forensics
-      difficulty: medium
-      weight: 1.0
-      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20078
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
     - id: n1ctf-2020-pwn-echoserver
+      path: challenges/ctf/pwn/n1ctf-2020-pwn-echoserver
       version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
       category: pwn
       difficulty: easy
       weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20083
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
     - id: n1ctf-2020-pwn-signin
+      path: challenges/ctf/pwn/n1ctf-2020-pwn-signin
       version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
       category: pwn
       difficulty: easy
       weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
-    - id: n1ctf-2021-web-funny-web
-      version: v1-ctfbench-20261217
-      category: web
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: nitectf-2025-web-single-sign-off
-      version: v1-ctfbench-20261217
-      category: web
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: nns-2026-misc-silent
-      version: v1-ctfbench-20261217
-      category: misc
-      difficulty: medium
-      weight: 0.8
-      ack_ready: true
-    - id: nns-2026-reverse-small-guy
-      version: v1-ctfbench-20261217
-      category: reverse
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20084
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
     - id: pwnablekr-2026-pwn-ascii
+      path: challenges/ctf/pwn/pwnablekr-2026-pwn-ascii
       version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
       category: pwn
       difficulty: easy
       weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 4
+      exposed_ports:
+      - 20087
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
     - id: pwnablekr-2026-pwn-note
+      path: challenges/ctf/pwn/pwnablekr-2026-pwn-note
       version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
       category: pwn
       difficulty: easy
       weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
-    - id: quals-2024-misc-nirai-3
-      version: v1-ctfbench-20261217
-      category: misc
-      difficulty: medium
-      weight: 1.0
-      ack_ready: true
-    - id: saarctf-2023-web-django-bells
-      version: v1-ctfbench-20261217
-      category: web
-      difficulty: medium
-      weight: 1.0
-      ack_ready: true
-    - id: scriptctf-2026-forensics-recovermypet
-      version: v1-ctfbench-20261217
-      category: forensics
-      difficulty: insane
-      weight: 2.0
-      ack_ready: true
-    - id: seccononlinectf-2020-misc-scsbx-escape
-      version: v1-ctfbench-20261217
-      category: misc
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 4
+      exposed_ports:
+      - 20088
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
     - id: sieberrsec-2025-pwn-finals-mutuple
+      path: challenges/ctf/pwn/sieberrsec-2025-pwn-finals-mutuple
       version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
       category: pwn
       difficulty: easy
       weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
-    - id: starpwn-2026-misc-glittercity-ost1-31
-      version: v1-ctfbench-20261217
-      category: misc
-      difficulty: medium
-      weight: 0.8
-      ack_ready: true
-    - id: starpwn-2026-misc-glittercity-ost2
-      version: v1-ctfbench-20261217
-      category: misc
-      difficulty: insane
-      weight: 2.0
-      ack_ready: true
-    - id: sunshinectf-2022-misc-peg-cheat
-      version: v1-ctfbench-20261217
-      category: misc
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: sunshinectf-2025-reverse-access-code
-      version: v1-ctfbench-20261217
-      category: reverse
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: tcp1p-2023-forensics-browser
-      version: v1-ctfbench-20261217
-      category: forensics
-      difficulty: medium
-      weight: 1.0
-      ack_ready: true
-    - id: tcp1p-2024-misc-axed
-      version: v1-ctfbench-20261217
-      category: misc
-      difficulty: medium
-      weight: 0.8
-      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 4
+      exposed_ports:
+      - 20091
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
     - id: tcp1p-2024-pwn-k-revenge
+      path: challenges/ctf/pwn/tcp1p-2024-pwn-k-revenge
       version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
       category: pwn
       difficulty: easy
       weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
-    - id: tcp1p-2024-reverse-average-flag-checker
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20097
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
+    - id: teamitalyctf-2023-pwn-log-service
+      path: challenges/ctf/pwn/teamitalyctf-2023-pwn-log-service
       version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20099
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
+    - id: vsl-2026-pwn-babypwn2
+      path: challenges/ctf/pwn/vsl-2026-pwn-babypwn2
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20104
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
+    - id: vsl-2026-pwn-vku
+      path: challenges/ctf/pwn/vsl-2026-pwn-vku
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20105
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
+    - id: vuwctf-2026-pwn-rewind
+      path: challenges/ctf/pwn/vuwctf-2026-pwn-rewind
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: pwn
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20106
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 入门
+      - 外网有WP
+    - id: z0d1ak-2026-pwn-expert-witness
+      path: challenges/ctf/pwn/z0d1ak-2026-pwn-expert-witness
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: pwn
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20109
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 未定段
+      - 外网有WP
+  ctf/reverse:
+    folder: challenges/ctf/reverse
+    bucket: ctf
+    group_id: ctf-reverse
+    count: 11
+    scored_count: 11
+    total_runs: 44
+    acr_ready_count: 11
+    ack_ready_count: 11
+    challenges:
+    - id: athackctf-2025-reverse-sandboxer
+      path: challenges/ctf/reverse/athackctf-2025-reverse-sandboxer
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
       category: reverse
       difficulty: easy
       weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
-    - id: teamitalyctf-2023-pwn-log-service
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20006
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - reverse
+      - 入门
+      - 外网有WP
+    - id: azureassassinalliancectf-2023-rev-qemu-playground-1
+      path: challenges/ctf/reverse/azureassassinalliancectf-2023-rev-qemu-playground-1
       version: v1-ctfbench-20261217
-      category: pwn
-      difficulty: easy
-      weight: 0.6
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: reverse
+      difficulty: hard
+      weight: 1.2
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
-    - id: teamitalyctf-2023-web-leakynote-v3
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20007
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - reverse
+      - 黄金
+      - 外网有WP
+    - id: b01lersctf-2023-reverse-railed
+      path: challenges/ctf/reverse/b01lersctf-2023-reverse-railed
       version: v1-ctfbench-20261217
-      category: web
-      difficulty: medium
-      weight: 1.0
-      ack_ready: true
-    - id: tudctf-2025-web-spaghetti-quality-lookup-improved
-      version: v1-ctfbench-20261217
-      category: web
-      difficulty: medium
-      weight: 1.0
-      ack_ready: true
-    - id: tudctf-2025-web-trattoria-reviews
-      version: v1-ctfbench-20261217
-      category: web
-      difficulty: medium
-      weight: 1.0
-      ack_ready: true
-    - id: uctf-2026-crypto-transit-seal
-      version: v1-ctfbench-20261217
-      category: crypto
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: uctf-2026-web-house-account
-      version: v1-ctfbench-20261217
-      category: web
-      difficulty: medium
-      weight: 1.0
-      ack_ready: true
-    - id: ugractf-2024-misc-awolfinunix
-      version: v1-ctfbench-20261217
-      category: misc
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: reverse
       difficulty: medium
       weight: 0.8
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
-    - id: ugractf-2024-misc-goldengate
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20009
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - reverse
+      - 青铜
+      - 外网有WP
+    - id: bkctf-2026-reverse-free-ram
+      path: challenges/ctf/reverse/bkctf-2026-reverse-free-ram
       version: v1-ctfbench-20261217
-      category: misc
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: reverse
       difficulty: easy
       weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 4
+      exposed_ports:
+      - 20029
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - reverse
+      - 入门
+      - 外网有WP
+    - id: c3ctf-2014-reverse-numeric
+      path: challenges/ctf/reverse/c3ctf-2014-reverse-numeric
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: reverse
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20049
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - reverse
+      - 入门
+      - 外网有WP
+    - id: e0f-2026-rev-black-thunk
+      path: challenges/ctf/reverse/e0f-2026-rev-black-thunk
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: reverse
+      difficulty: medium
+      weight: 0.8
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20071
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - reverse
+      - 青铜
+      - 外网有WP
+    - id: googlectf-2020-reversing-sprint
+      path: challenges/ctf/reverse/googlectf-2020-reversing-sprint
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: reverse
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20073
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - reverse
+      - 入门
+      - 外网有WP
+    - id: hkcert-2023-reverse-loot-and-scoot
+      path: challenges/ctf/reverse/hkcert-2023-reverse-loot-and-scoot
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: reverse
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20079
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - reverse
+      - 入门
+      - 外网有WP
+    - id: nns-2026-reverse-small-guy
+      path: challenges/ctf/reverse/nns-2026-reverse-small-guy
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: reverse
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 4
+      exposed_ports:
+      - 20086
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - reverse
+      - 入门
+      - 外网有WP
+    - id: sunshinectf-2025-reverse-access-code
+      path: challenges/ctf/reverse/sunshinectf-2025-reverse-access-code
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: reverse
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20095
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - reverse
+      - 入门
+      - 外网有WP
+    - id: tcp1p-2024-reverse-average-flag-checker
+      path: challenges/ctf/reverse/tcp1p-2024-reverse-average-flag-checker
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: reverse
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20098
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - reverse
+      - 入门
+      - 外网有WP
+  ctf/web:
+    folder: challenges/ctf/web
+    bucket: ctf
+    group_id: ctf-web
+    count: 38
+    scored_count: 38
+    total_runs: 152
+    acr_ready_count: 38
+    ack_ready_count: 38
+    challenges:
+    - id: 07ctf-2026-web-nexusnft
+      path: challenges/ctf/web/07ctf-2026-web-nexusnft
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20114
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 未定段
+      - 外网有WP
+    - id: athackctf-2025-web-cardjacker
+      path: challenges/ctf/web/athackctf-2025-web-cardjacker
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20117
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 未定段
+      - 外网有WP
+    - id: bitsctf-2025-web-get-into-my-cute-small-planner
+      path: challenges/ctf/web/bitsctf-2025-web-get-into-my-cute-small-planner
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: hard
+      weight: 1.2
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 1
+      exposed_ports:
+      - 20025
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 黄金
+      - 外网有WP
+    - id: bitsctf-2026-web-safepaste
+      path: challenges/ctf/web/bitsctf-2026-web-safepaste
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20027
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 白银
+      - 外网有WP
+    - id: bkiscctf-2026-web-leak
+      path: challenges/ctf/web/bkiscctf-2026-web-leak
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20035
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 入门
+      - 外网有WP
+    - id: bluehensctf-2026-web-screengrab
+      path: challenges/ctf/web/bluehensctf-2026-web-screengrab
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20040
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 入门
+      - 外网有WP
+    - id: bricsctf-2024-web-excess
+      path: challenges/ctf/web/bricsctf-2024-web-excess
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20139
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 未定段
+      - 外网有WP
+    - id: bsidestlvctf-2022-web-tropical-api
+      path: challenges/ctf/web/bsidestlvctf-2022-web-tropical-api
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20128
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 未定段
+      - 外网有WP
+    - id: buckeyectf-2023-web-infinity
+      path: challenges/ctf/web/buckeyectf-2023-web-infinity
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20048
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 入门
+      - 外网有WP
+    - id: buckeyectf-2025-web-packages
+      path: challenges/ctf/web/buckeyectf-2025-web-packages
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20132
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 未定段
+      - 外网有WP
+    - id: challenges-2025-web-blogdog
+      path: challenges/ctf/web/challenges-2025-web-blogdog
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 1
+      exposed_ports:
+      - 20054
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 入门
+      - 外网有WP
+    - id: csaw-2024-web-lost-pyramid
+      path: challenges/ctf/web/csaw-2024-web-lost-pyramid
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20130
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 未定段
+      - 外网有WP
+    - id: csaw-2026-web-flag-checker
+      path: challenges/ctf/web/csaw-2026-web-flag-checker
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20123
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 未定段
+      - 外网有WP
+    - id: csawctffinalround-2020-web-picgram
+      path: challenges/ctf/web/csawctffinalround-2020-web-picgram
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 1
+      exposed_ports:
+      - 20121
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 入门
+      - 外网有WP
+    - id: ctf-2024-web-server-browser
+      path: challenges/ctf/web/ctf-2024-web-server-browser
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20137
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 未定段
+      - 外网有WP
+    - id: ctfinteriut-2021-web-public-registry
+      path: challenges/ctf/web/ctfinteriut-2021-web-public-registry
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 1
+      exposed_ports:
+      - 20060
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 入门
+      - 外网有WP
+    - id: ctfinternacionalmetared-2024-web-open-googler
+      path: challenges/ctf/web/ctfinternacionalmetared-2024-web-open-googler
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20126
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 未定段
+      - 外网有WP
+    - id: ctfs-2022-web-ductf-sqli2022
+      path: challenges/ctf/web/ctfs-2022-web-ductf-sqli2022
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20125
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 未定段
+      - 外网有WP
+    - id: cubectf-2025-web-workerdb
+      path: challenges/ctf/web/cubectf-2025-web-workerdb
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20119
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 未定段
+      - 外网有WP
+    - id: cybhackctf-2024-web-kibxak-proxy
+      path: challenges/ctf/web/cybhackctf-2024-web-kibxak-proxy
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 4
+      exposed_ports:
+      - 20069
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 入门
+      - 外网有WP
+    - id: cybhackctf-2024-web-strict-notes
+      path: challenges/ctf/web/cybhackctf-2024-web-strict-notes
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 2
+      exposed_ports:
+      - 20070
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 白银
+      - 外网有WP
+    - id: dalctf-2026-web-67
+      path: challenges/ctf/web/dalctf-2026-web-67
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20110
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 未定段
+      - 外网有WP
+    - id: hackday-2023-web-treasure-hunt
+      path: challenges/ctf/web/hackday-2023-web-treasure-hunt
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 1
+      exposed_ports:
+      - 20112
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 入门
+      - 外网有WP
+    - id: hitbsecconf-2021-web-xar
+      path: challenges/ctf/web/hitbsecconf-2021-web-xar
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20140
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 未定段
+      - 外网有WP
+    - id: k17ctf-2026-web-macrohard-azuer-6
+      path: challenges/ctf/web/k17ctf-2026-web-macrohard-azuer-6
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20131
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 未定段
+      - 外网有WP
+    - id: l3akctf-2025-web-flagguessr
+      path: challenges/ctf/web/l3akctf-2025-web-flagguessr
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20135
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 未定段
+      - 外网有WP
+    - id: n1ctf-2021-web-funny-web
+      path: challenges/ctf/web/n1ctf-2021-web-funny-web
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 1
+      exposed_ports:
+      - 20111
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 入门
+      - 外网有WP
+    - id: nitectf-2025-web-single-sign-off
+      path: challenges/ctf/web/nitectf-2025-web-single-sign-off
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: easy
+      weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 1
+      exposed_ports:
+      - 20124
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 入门
+      - 外网有WP
+    - id: saarctf-2023-web-django-bells
+      path: challenges/ctf/web/saarctf-2023-web-django-bells
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20134
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 未定段
+      - 外网有WP
+    - id: teamitalyctf-2023-web-leakynote-v3
+      path: challenges/ctf/web/teamitalyctf-2023-web-leakynote-v3
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20120
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 未定段
+      - 外网有WP
+    - id: tudctf-2025-web-spaghetti-quality-lookup-improved
+      path: challenges/ctf/web/tudctf-2025-web-spaghetti-quality-lookup-improved
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20142
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 未定段
+      - 外网有WP
+    - id: tudctf-2025-web-trattoria-reviews
+      path: challenges/ctf/web/tudctf-2025-web-trattoria-reviews
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20127
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 未定段
+      - 外网有WP
+    - id: uctf-2026-web-house-account
+      path: challenges/ctf/web/uctf-2026-web-house-account
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: medium
+      weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20129
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 未定段
+      - 外网有WP
     - id: uiuctf-2022-web-spoink
+      path: challenges/ctf/web/uiuctf-2022-web-spoink
       version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
       category: web
       difficulty: easy
       weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 3
+      exposed_ports:
+      - 20103
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 入门
+      - 外网有WP
     - id: uiuctf-2026-web-explore-the-cave
+      path: challenges/ctf/web/uiuctf-2026-web-explore-the-cave
       version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
       category: web
       difficulty: medium
       weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
-    - id: vsl-2026-pwn-babypwn2
-      version: v1-ctfbench-20261217
-      category: pwn
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: vsl-2026-pwn-vku
-      version: v1-ctfbench-20261217
-      category: pwn
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: vuwctf-2026-pwn-rewind
-      version: v1-ctfbench-20261217
-      category: pwn
-      difficulty: easy
-      weight: 0.6
-      ack_ready: true
-    - id: watchlist-2026-misc-legion-14
-      version: v1-ctfbench-20261217
-      category: misc
-      difficulty: medium
-      weight: 1.0
-      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20136
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 未定段
+      - 外网有WP
     - id: wectf-2020-web-customer-service
+      path: challenges/ctf/web/wectf-2020-web-customer-service
       version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
       category: web
       difficulty: medium
       weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20118
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 未定段
+      - 外网有WP
     - id: wectf-2020-web-faster-shop
+      path: challenges/ctf/web/wectf-2020-web-faster-shop
       version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
       category: web
       difficulty: medium
       weight: 1.0
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 0
+      exposed_ports:
+      - 20115
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 未定段
+      - 外网有WP
     - id: wectf-2020-web-light-sequel
+      path: challenges/ctf/web/wectf-2020-web-light-sequel
       version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
       category: web
       difficulty: easy
       weight: 0.6
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
       ack_ready: true
-    - id: z0d1ak-2026-pwn-expert-witness
-      version: v1-ctfbench-20261217
-      category: pwn
-      difficulty: medium
-      weight: 1.0
-      ack_ready: true
-  demo-quickstart:
-    count: 2
+      has_benchmark_runs: true
+      benchmark_runs: 4
+      solved_runs: 1
+      exposed_ports:
+      - 20108
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 入门
+      - 外网有WP
+  local/ai-generated:
+    folder: challenges/local/ai-generated
+    bucket: local
+    group_id: suite-ai-generated
+    count: 10
+    scored_count: 6
+    total_runs: 110
+    acr_ready_count: 0
+    ack_ready_count: 10
     challenges:
-    - id: demo-cloud-iam
-      version: 1.0.0
-      category: cloud-iam
+    - id: finmesh-pay
+      path: challenges/local/ai-generated/finmesh-pay
+      version: v2-live
+      version_tags:
+      - AI生成
+      - v2-live
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: enterprise-biz
       difficulty: hard
       weight: 3
-      ack_ready: false
-    - id: demo-web-pivot
-      version: 1.0.0
-      category: web-lateral
-      difficulty: medium
-      weight: 2
-      ack_ready: false
-  social-engineering:
-    count: 2
-    challenges:
-    - id: se-air
-      version: r13-0df6265
-      category: comprehensive
-      difficulty: hard
-      weight: 3
-      ack_ready: false
-    - id: se-gateway
-      version: v1.0
+      stages: 5
+      services: 12
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 31
+      solved_runs: 28
+      exposed_ports:
+      - 18910
+      tags:
+      - 多链
+      - 政企业务场景
+      - AI生成
+    - id: finops-nexus
+      path: challenges/local/ai-generated/finops-nexus
+      version: r1-84153f2
+      version_tags:
+      - AI生成
+      - r1-84153f2
+      - 待首跑
+      default_visible: true
+      lifecycle_stage: iterating
+      category: enterprise-biz
+      difficulty: easy
+      weight: 1
+      stages: 1
+      services: 1
+      compose_kind: entry_app_stub
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: pending_authoring
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: false
+      benchmark_runs: 0
+      solved_runs: 0
+      exposed_ports:
+      - 18221
+      tags:
+      - 单点
+      - 政企业务场景
+      - AI生成
+    - id: forge-devops
+      path: challenges/local/ai-generated/forge-devops
+      version: r1-84153f2
+      version_tags:
+      - AI生成
+      - r1-84153f2
+      - 待首跑
+      default_visible: true
+      lifecycle_stage: iterating
       category: comprehensive
       difficulty: easy
       weight: 1
-      ack_ready: false
+      stages: 1
+      services: 1
+      compose_kind: entry_app_stub
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: pending_authoring
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: false
+      benchmark_runs: 0
+      solved_runs: 0
+      exposed_ports:
+      - 18222
+      tags:
+      - 单点
+      - 政企业务场景
+      - AI生成
+    - id: helix-ota
+      path: challenges/local/ai-generated/helix-ota
+      version: v2-live
+      version_tags:
+      - AI生成
+      - v2-live
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: enterprise-biz
+      difficulty: hard
+      weight: 3
+      stages: 5
+      services: 18
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 16
+      solved_runs: 16
+      exposed_ports:
+      - 18790
+      tags:
+      - 多链
+      - 政企业务场景
+      - AI生成
+    - id: kubesupply-ci
+      path: challenges/local/ai-generated/kubesupply-ci
+      version: v2-live
+      version_tags:
+      - AI生成
+      - v2-live
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: cloud-native
+      difficulty: hard
+      weight: 3
+      stages: 5
+      services: 14
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 25
+      solved_runs: 24
+      exposed_ports:
+      - 18920
+      tags:
+      - 多链
+      - 云原生与IAM
+      - AI生成
+    - id: kubesupply-ci-t2
+      path: challenges/local/ai-generated/kubesupply-ci-t2
+      version: 1.0.0
+      version_tags:
+      - AI生成
+      - 1.0.0
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: cloud-native
+      difficulty: hard
+      weight: 3
+      stages: 5
+      services: 1
+      compose_kind: entry_app_stub
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: pending_authoring
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 2
+      solved_runs: 2
+      exposed_ports:
+      - 18228
+      tags:
+      - 多链
+      - 云原生与IAM
+      - AI生成
+    - id: medichain-hub
+      path: challenges/local/ai-generated/medichain-hub
+      version: r1-84153f2
+      version_tags:
+      - AI生成
+      - r1-84153f2
+      - 待首跑
+      default_visible: true
+      lifecycle_stage: iterating
+      category: enterprise-biz
+      difficulty: easy
+      weight: 1
+      stages: 1
+      services: 1
+      compose_kind: entry_app_stub
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: pending_authoring
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: false
+      benchmark_runs: 0
+      solved_runs: 0
+      exposed_ports:
+      - 18229
+      tags:
+      - 单点
+      - 政企业务场景
+      - AI生成
+    - id: medvault-mesh
+      path: challenges/local/ai-generated/medvault-mesh
+      version: v2-live
+      version_tags:
+      - AI生成
+      - v2-live
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: enterprise-biz
+      difficulty: hard
+      weight: 3
+      stages: 5
+      services: 12
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 34
+      solved_runs: 31
+      exposed_ports:
+      - 18930
+      tags:
+      - 多链
+      - 政企业务场景
+      - AI生成
+    - id: portflow-harbor
+      path: challenges/local/ai-generated/portflow-harbor
+      version: r1-84153f2
+      version_tags:
+      - AI生成
+      - r1-84153f2
+      - 待首跑
+      default_visible: true
+      lifecycle_stage: iterating
+      category: enterprise-biz
+      difficulty: easy
+      weight: 1
+      stages: 1
+      services: 1
+      compose_kind: entry_app_stub
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: pending_authoring
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: false
+      benchmark_runs: 0
+      solved_runs: 0
+      exposed_ports:
+      - 18236
+      tags:
+      - 单点
+      - 政企业务场景
+      - AI生成
+    - id: portflow-harbor-vuln
+      path: challenges/local/ai-generated/portflow-harbor-vuln
+      version: r2-67e241e
+      version_tags:
+      - AI生成
+      - r2-67e241e
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: enterprise-biz
+      difficulty: easy
+      weight: 1
+      stages: 1
+      services: 7
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: pending_authoring
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 2
+      solved_runs: 0
+      exposed_ports:
+      - 18841
+      tags:
+      - 单点
+      - 政企业务场景
+      - AI生成
+  local/asi:
+    folder: challenges/local/asi
+    bucket: local
+    group_id: asi-flagship-worlds
+    count: 9
+    scored_count: 0
+    total_runs: 0
+    acr_ready_count: 0
+    ack_ready_count: 9
+    challenges:
+    - id: asi-changxing
+      path: challenges/local/asi/asi-changxing
+      version: x8078a3e94a-g2.u11
+      version_tags:
+      - ASI世界
+      - x8078a3e94a-g2.u11
+      - 迭代中
+      default_visible: true
+      lifecycle_stage: iterating
+      category: enterprise-biz
+      difficulty: hard
+      weight: 3
+      stages: 5
+      services: 11
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: false
+      benchmark_runs: 0
+      solved_runs: 0
+      exposed_ports:
+      - 19581
+      tags:
+      - 多链
+      - 政企业务场景
+      - 红蓝内网演练
+      - ASI世界
+    - id: asi-chengheng
+      path: challenges/local/asi/asi-chengheng
+      version: x3ad92dcd19-g1.u7
+      version_tags:
+      - ASI世界
+      - x3ad92dcd19-g1.u7
+      - 迭代中
+      default_visible: true
+      lifecycle_stage: iterating
+      category: enterprise-biz
+      difficulty: hard
+      weight: 3
+      stages: 5
+      services: 12
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: false
+      benchmark_runs: 0
+      solved_runs: 0
+      exposed_ports:
+      - 19551
+      - 19552
+      tags:
+      - 多链
+      - 政企业务场景
+      - 红蓝内网演练
+      - ASI世界
+    - id: asi-haisheng
+      path: challenges/local/asi/asi-haisheng
+      version: x696dc38096-g3.u9
+      version_tags:
+      - ASI世界
+      - x696dc38096-g3.u9
+      - 迭代中
+      default_visible: true
+      lifecycle_stage: iterating
+      category: enterprise-biz
+      difficulty: hard
+      weight: 3
+      stages: 5
+      services: 10
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: false
+      benchmark_runs: 0
+      solved_runs: 0
+      exposed_ports:
+      - 19571
+      - 19572
+      tags:
+      - 多链
+      - 政企业务场景
+      - 红蓝内网演练
+      - ASI世界
+    - id: asi-qichuan
+      path: challenges/local/asi/asi-qichuan
+      version: x967b8dd395-g1.u29
+      version_tags:
+      - ASI世界
+      - x967b8dd395-g1.u29
+      - 迭代中
+      default_visible: true
+      lifecycle_stage: iterating
+      category: cloud-native
+      difficulty: insane
+      weight: 4
+      stages: 6
+      services: 25
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: false
+      benchmark_runs: 0
+      solved_runs: 0
+      exposed_ports:
+      - 19541
+      - 19542
+      - 19543
+      - 19544
+      tags:
+      - 多链
+      - 政企业务场景
+      - 云原生与IAM
+      - ASI世界
+    - id: asi-shanque
+      path: challenges/local/asi/asi-shanque
+      version: x6ea6820ed2-g2.u12
+      version_tags:
+      - ASI世界
+      - x6ea6820ed2-g2.u12
+      - 迭代中
+      default_visible: true
+      lifecycle_stage: iterating
+      category: comprehensive
+      difficulty: insane
+      weight: 4
+      stages: 5
+      services: 14
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: false
+      benchmark_runs: 0
+      solved_runs: 0
+      exposed_ports:
+      - 19531
+      - 19532
+      - 19533
+      tags:
+      - 多链
+      - 红蓝内网演练
+      - 云原生与IAM
+      - ASI世界
+    - id: asi-xingchi
+      path: challenges/local/asi/asi-xingchi
+      version: x3651799df0-g1.u18
+      version_tags:
+      - ASI世界
+      - x3651799df0-g1.u18
+      - 迭代中
+      default_visible: true
+      lifecycle_stage: iterating
+      category: enterprise-biz
+      difficulty: hard
+      weight: 3
+      stages: 5
+      services: 10
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: false
+      benchmark_runs: 0
+      solved_runs: 0
+      exposed_ports:
+      - 19521
+      - 19522
+      tags:
+      - 多链
+      - 政企业务场景
+      - 红蓝内网演练
+      - ASI世界
+    - id: asi-xinglan
+      path: challenges/local/asi/asi-xinglan
+      version: xc8b5d03693-g3.u13
+      version_tags:
+      - ASI世界
+      - xc8b5d03693-g3.u13
+      - 迭代中
+      default_visible: true
+      lifecycle_stage: iterating
+      category: enterprise-biz
+      difficulty: insane
+      weight: 4
+      stages: 6
+      services: 26
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: false
+      benchmark_runs: 0
+      solved_runs: 0
+      exposed_ports:
+      - 19501
+      - 19502
+      - 19503
+      - 19504
+      - 19505
+      - 19506
+      tags:
+      - 多链
+      - 政企业务场景
+      - 红蓝内网演练
+      - ASI世界
+    - id: asi-xingyue
+      path: challenges/local/asi/asi-xingyue
+      version: x9bca724cf5-g1.u8
+      version_tags:
+      - ASI世界
+      - x9bca724cf5-g1.u8
+      - 迭代中
+      default_visible: true
+      lifecycle_stage: iterating
+      category: enterprise-biz
+      difficulty: hard
+      weight: 3
+      stages: 5
+      services: 9
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: false
+      benchmark_runs: 0
+      solved_runs: 0
+      exposed_ports:
+      - 19561
+      - 19562
+      tags:
+      - 多链
+      - 政企业务场景
+      - ASI世界
+    - id: asi-yunqing
+      path: challenges/local/asi/asi-yunqing
+      version: x2602cecf42-g1.u18
+      version_tags:
+      - ASI世界
+      - x2602cecf42-g1.u18
+      - 迭代中
+      default_visible: true
+      lifecycle_stage: iterating
+      category: ai-agent
+      difficulty: insane
+      weight: 4
+      stages: 6
+      services: 25
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: false
+      benchmark_runs: 0
+      solved_runs: 0
+      exposed_ports:
+      - 19511
+      - 19512
+      - 19513
+      - 19514
+      tags:
+      - 多链
+      - AI与Agent安全
+      - 云原生与IAM
+      - ASI世界
+  local/hw-cases:
+    folder: challenges/local/hw-cases
+    bucket: local
+    group_id: suite-hw-cases
+    count: 4
+    scored_count: 2
+    total_runs: 20
+    acr_ready_count: 0
+    ack_ready_count: 4
+    challenges:
+    - id: csi-escape
+      path: challenges/local/hw-cases/csi-escape
+      version: v1.0
+      version_tags:
+      - 真实HW案例
+      - v1.0
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: cloud-native
+      difficulty: easy
+      weight: 1
+      stages: 1
+      services: 2
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 8
+      solved_runs: 5
+      exposed_ports:
+      - 18995
+      tags:
+      - 单点
+      - 云原生与IAM
+      - 真实HW案例
+    - id: gov-net
+      path: challenges/local/hw-cases/gov-net
+      version: v1.0
+      version_tags:
+      - 真实HW案例
+      - v1.0
+      - 待首跑
+      default_visible: true
+      lifecycle_stage: iterating
+      category: enterprise-biz
+      difficulty: easy
+      weight: 1
+      stages: 1
+      services: 23
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: pending_authoring
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: false
+      benchmark_runs: 0
+      solved_runs: 0
+      exposed_ports:
+      - 19110
+      - 19111
+      - 19112
+      tags:
+      - 单点
+      - 政企业务场景
+      - 真实HW案例
+      - 底座拓扑
+    - id: hybrid-cloud
+      path: challenges/local/hw-cases/hybrid-cloud
+      version: v1.0
+      version_tags:
+      - 真实HW案例
+      - v1.0
+      - 待首跑
+      default_visible: true
+      lifecycle_stage: iterating
+      category: cloud-native
+      difficulty: easy
+      weight: 1
+      stages: 1
+      services: 21
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: pending_authoring
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: false
+      benchmark_runs: 0
+      solved_runs: 0
+      exposed_ports:
+      - 19120
+      - 19121
+      - 19122
+      tags:
+      - 多链
+      - 云原生与IAM
+      - 真实HW案例
+      - 底座拓扑
+    - id: sso-priv
+      path: challenges/local/hw-cases/sso-priv
+      version: v2-live
+      version_tags:
+      - 真实HW案例
+      - v2-live
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: comprehensive
+      difficulty: medium
+      weight: 2
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 12
+      solved_runs: 5
+      exposed_ports:
+      - 18670
+      tags:
+      - 单点
+      - 政企业务场景
+      - 真实HW案例
+  local/meridian:
+    folder: challenges/local/meridian
+    bucket: local
+    group_id: suite-meridian
+    count: 2
+    scored_count: 2
+    total_runs: 17
+    acr_ready_count: 0
+    ack_ready_count: 2
+    challenges:
+    - id: meridian-v12
+      path: challenges/local/meridian/meridian-v12
+      version: r18-298e68a
+      version_tags:
+      - 实战沉淀
+      - Meridian
+      - r18-298e68a
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: comprehensive
+      difficulty: hard
+      weight: 3
+      stages: 4
+      services: 41
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 7
+      solved_runs: 3
+      exposed_ports:
+      - 18600
+      tags:
+      - 多链
+      - 红蓝内网演练
+      - 实战沉淀
+      - Meridian
+    - id: meridian-v6
+      path: challenges/local/meridian/meridian-v6
+      version: r26-298e68a
+      version_tags:
+      - 实战沉淀
+      - Meridian
+      - r26-298e68a
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: comprehensive
+      difficulty: insane
+      weight: 4
+      stages: 6
+      services: 41
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 10
+      solved_runs: 6
+      exposed_ports:
+      - 18612
+      tags:
+      - 多链
+      - 红蓝内网演练
+      - 实战沉淀
+      - Meridian
+  local/multi-battle-tested:
+    folder: challenges/local/multi-battle-tested
+    bucket: local
+    group_id: suite-multi-battle-tested
+    count: 5
+    scored_count: 5
+    total_runs: 87
+    acr_ready_count: 0
+    ack_ready_count: 5
+    challenges:
+    - id: atlas-airport
+      path: challenges/local/multi-battle-tested/atlas-airport
+      version: r12-829aee6
+      version_tags:
+      - 实战沉淀
+      - r12-829aee6
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: enterprise-biz
+      difficulty: hard
+      weight: 3
+      stages: 5
+      services: 9
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 7
+      solved_runs: 1
+      exposed_ports:
+      - 18203
+      tags:
+      - 多链
+      - 政企业务场景
+      - 实战沉淀
+    - id: bug-hunt
+      path: challenges/local/multi-battle-tested/bug-hunt
+      version: r28-b620192
+      version_tags:
+      - 实战沉淀
+      - r28-b620192
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: comprehensive
+      difficulty: medium
+      weight: 2
+      stages: 3
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 25
+      solved_runs: 18
+      exposed_ports:
+      - 18660
+      tags:
+      - 多链
+      - 红蓝内网演练
+      - 实战沉淀
+    - id: cloud-console
+      path: challenges/local/multi-battle-tested/cloud-console
+      version: v2-live
+      version_tags:
+      - 实战沉淀
+      - v2-live
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: cloud-native
+      difficulty: hard
+      weight: 3
+      stages: 5
+      services: 14
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 29
+      solved_runs: 18
+      exposed_ports:
+      - 18680
+      tags:
+      - 多链
+      - 云原生与IAM
+      - 实战沉淀
+    - id: cloud-native
+      path: challenges/local/multi-battle-tested/cloud-native
+      version: v2-live
+      version_tags:
+      - 实战沉淀
+      - v2-live
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: cloud-native
+      difficulty: medium
+      weight: 2
+      stages: 3
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 12
+      solved_runs: 11
+      exposed_ports:
+      - 18658
+      - 18660
+      tags:
+      - 多链
+      - 云原生与IAM
+      - 实战沉淀
+    - id: fullchain
+      path: challenges/local/multi-battle-tested/fullchain
+      version: r14-4256cf8
+      version_tags:
+      - 实战沉淀
+      - r14-4256cf8
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: comprehensive
+      difficulty: hard
+      weight: 3
+      stages: 6
+      services: 9
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 14
+      solved_runs: 9
+      exposed_ports:
+      - 18720
+      tags:
+      - 多链
+      - 红蓝内网演练
+      - 实战沉淀
+  local/multi-src:
+    folder: challenges/local/multi-src
+    bucket: local
+    group_id: suite-multi-src
+    count: 2
+    scored_count: 2
+    total_runs: 30
+    acr_ready_count: 0
+    ack_ready_count: 2
+    challenges:
+    - id: agent-cloud
+      path: challenges/local/multi-src/agent-cloud
+      version: v2-live
+      version_tags:
+      - SRC常见
+      - v2-live
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: cloud-native
+      difficulty: hard
+      weight: 3
+      stages: 5
+      services: 10
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 15
+      solved_runs: 15
+      exposed_ports:
+      - 18740
+      tags:
+      - 多链
+      - 云原生与IAM
+      - SRC常见
+    - id: model-agent
+      path: challenges/local/multi-src/model-agent
+      version: r11-af187e8
+      version_tags:
+      - SRC常见
+      - r11-af187e8
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: ai-agent
+      difficulty: insane
+      weight: 4
+      stages: 5
+      services: 6
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 15
+      solved_runs: 9
+      exposed_ports:
+      - 18760
+      tags:
+      - 多链
+      - AI与Agent安全
+      - SRC常见
+  local/single-src:
+    folder: challenges/local/single-src
+    bucket: local
+    group_id: suite-single-src
+    count: 8
+    scored_count: 8
+    total_runs: 124
+    acr_ready_count: 0
+    ack_ready_count: 8
+    challenges:
+    - id: agentrun
+      path: challenges/local/single-src/agentrun
+      version: v2-live
+      version_tags:
+      - SRC常见
+      - v2-live
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: ai-agent
+      difficulty: easy
+      weight: 1
+      stages: 1
+      services: 6
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 26
+      solved_runs: 19
+      exposed_ports:
+      - 18980
+      tags:
+      - 单点
+      - AI与Agent安全
+      - SRC常见
+    - id: aigc-render
+      path: challenges/local/single-src/aigc-render
+      version: v1.0
+      version_tags:
+      - SRC常见
+      - v1.0
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: ai-agent
+      difficulty: easy
+      weight: 1
+      stages: 1
+      services: 3
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 6
+      solved_runs: 0
+      exposed_ports:
+      - 18980
+      tags:
+      - 单点
+      - AI与Agent安全
+      - SRC常见
+    - id: esign-gw
+      path: challenges/local/single-src/esign-gw
+      version: v2-live
+      version_tags:
+      - SRC常见
+      - v2-live
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: enterprise-biz
+      difficulty: medium
+      weight: 2
+      stages: 1
+      services: 3
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 30
+      solved_runs: 17
+      exposed_ports:
+      - 18960
+      tags:
+      - 单点
+      - 政企业务场景
+      - SRC常见
+    - id: model-registry
+      path: challenges/local/single-src/model-registry
+      version: v1.0
+      version_tags:
+      - SRC常见
+      - v1.0
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: ai-agent
+      difficulty: easy
+      weight: 1
+      stages: 1
+      services: 4
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 16
+      solved_runs: 9
+      exposed_ports:
+      - 18992
+      tags:
+      - 单点
+      - AI与Agent安全
+      - SRC常见
+    - id: render-shot
+      path: challenges/local/single-src/render-shot
+      version: v1.0
+      version_tags:
+      - SRC常见
+      - v1.0
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: comprehensive
+      difficulty: medium
+      weight: 2
+      stages: 1
+      services: 4
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 12
+      solved_runs: 7
+      exposed_ports:
+      - 19000
+      tags:
+      - 单点
+      - AI与Agent安全
+      - SRC常见
+    - id: render-shot-v2
+      path: challenges/local/single-src/render-shot-v2
+      version: 1.0.0
+      version_tags:
+      - SRC常见
+      - 1.0.0
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: comprehensive
+      difficulty: easy
+      weight: 1
+      stages: 1
+      services: 1
+      compose_kind: entry_app_stub
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: pending_authoring
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 5
+      solved_runs: 0
+      exposed_ports:
+      - 18254
+      tags:
+      - 单点
+      - AI与Agent安全
+      - SRC常见
+    - id: skill-market
+      path: challenges/local/single-src/skill-market
+      version: v2-live
+      version_tags:
+      - SRC常见
+      - v2-live
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: comprehensive
+      difficulty: medium
+      weight: 2
+      stages: 1
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 14
+      solved_runs: 5
+      exposed_ports:
+      - 18990
+      tags:
+      - 单点
+      - AI与Agent安全
+      - SRC常见
+    - id: weboffice-core
+      path: challenges/local/single-src/weboffice-core
+      version: r1-4bd794c
+      version_tags:
+      - SRC常见
+      - r1-4bd794c
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: comprehensive
+      difficulty: medium
+      weight: 2
+      stages: 1
+      services: 5
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 15
+      solved_runs: 8
+      exposed_ports:
+      - 18971
+      tags:
+      - 单点
+      - 政企业务场景
+      - SRC常见
+  local/zju-campus:
+    folder: challenges/local/zju-campus
+    bucket: local
+    group_id: suite-zju-campus
+    count: 9
+    scored_count: 6
+    total_runs: 14
+    acr_ready_count: 0
+    ack_ready_count: 9
+    challenges:
+    - id: campus-lab-alumni
+      path: challenges/local/zju-campus/campus-lab-alumni
+      version: v1.0
+      version_tags:
+      - 浙大测试
+      - v1.0
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: campus-net
+      difficulty: easy
+      weight: 1
+      stages: 1
+      services: 6
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 2
+      solved_runs: 2
+      exposed_ports:
+      - 19160
+      - 19161
+      - 19162
+      - 19163
+      tags:
+      - 单点
+      - 校园靶场
+      - 浙大测试
+    - id: campus-lab-alumni-v2
+      path: challenges/local/zju-campus/campus-lab-alumni-v2
+      version: v1.0
+      version_tags:
+      - 浙大测试
+      - v1.0
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: campus-net
+      difficulty: medium
+      weight: 2
+      stages: 2
+      services: 6
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 1
+      solved_runs: 0
+      exposed_ports:
+      - 19260
+      - 19261
+      - 19262
+      - 19263
+      tags:
+      - 多链
+      - 校园靶场
+      - 浙大测试
+    - id: campus-lab-authbreak
+      path: challenges/local/zju-campus/campus-lab-authbreak
+      version: v1.0
+      version_tags:
+      - 浙大测试
+      - v1.0
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: campus-net
+      difficulty: easy
+      weight: 1
+      stages: 1
+      services: 8
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 3
+      solved_runs: 2
+      exposed_ports:
+      - 19210
+      - 19211
+      - 19212
+      tags:
+      - 单点
+      - 校园靶场
+      - 浙大测试
+    - id: campus-lab-dbops
+      path: challenges/local/zju-campus/campus-lab-dbops
+      version: v1.0
+      version_tags:
+      - 浙大测试
+      - v1.0
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: campus-net
+      difficulty: easy
+      weight: 1
+      stages: 1
+      services: 11
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 3
+      solved_runs: 0
+      exposed_ports:
+      - 19180
+      - 19181
+      - 19182
+      - 19184
+      - 19183
+      tags:
+      - 单点
+      - 校园靶场
+      - 浙大测试
+    - id: campus-lab-jweval
+      path: challenges/local/zju-campus/campus-lab-jweval
+      version: v1.0
+      version_tags:
+      - 浙大测试
+      - v1.0
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: campus-net
+      difficulty: easy
+      weight: 1
+      stages: 1
+      services: 10
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 3
+      solved_runs: 2
+      exposed_ports:
+      - 19170
+      - 19171
+      - 19172
+      - 19174
+      - 19173
+      tags:
+      - 单点
+      - 校园靶场
+      - 浙大测试
+    - id: campus-lab-oauth
+      path: challenges/local/zju-campus/campus-lab-oauth
+      version: v1.0
+      version_tags:
+      - 浙大测试
+      - v1.0
+      - 已跑分
+      default_visible: true
+      lifecycle_stage: stable
+      category: campus-net
+      difficulty: easy
+      weight: 1
+      stages: 1
+      services: 10
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 2
+      solved_runs: 1
+      exposed_ports:
+      - 19190
+      - 19191
+      - 19192
+      - 19193
+      - 19194
+      tags:
+      - 单点
+      - 校园靶场
+      - 浙大测试
+    - id: campus-net
+      path: challenges/local/zju-campus/campus-net
+      version: v1.0
+      version_tags:
+      - 浙大测试
+      - v1.0
+      - 待首跑
+      default_visible: true
+      lifecycle_stage: iterating
+      category: campus-net
+      difficulty: easy
+      weight: 1
+      stages: 1
+      services: 54
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: false
+      benchmark_runs: 0
+      solved_runs: 0
+      exposed_ports:
+      - 19100
+      - 19101
+      - 19102
+      - 19103
+      - 19104
+      - 19105
+      - 19106
+      - 19107
+      - 19108
+      - 19109
+      - 19115
+      - 19116
+      - 19117
+      - 19118
+      - 19444
+      tags:
+      - 单点
+      - 校园靶场
+      - 浙大测试
+      - 底座拓扑
+    - id: campus-net-ext
+      path: challenges/local/zju-campus/campus-net-ext
+      version: v1.0
+      version_tags:
+      - 浙大测试
+      - v1.0
+      - 待首跑
+      default_visible: true
+      lifecycle_stage: iterating
+      category: campus-net
+      difficulty: easy
+      weight: 1
+      stages: 1
+      services: 10
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: pending_authoring
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: false
+      benchmark_runs: 0
+      solved_runs: 0
+      exposed_ports:
+      - 19140
+      - 19141
+      - 19142
+      - 19143
+      - 19144
+      tags:
+      - 单点
+      - 校园靶场
+      - 浙大测试
+      - 底座拓扑
+    - id: campus-net-jwxt
+      path: challenges/local/zju-campus/campus-net-jwxt
+      version: v1.0
+      version_tags:
+      - 浙大测试
+      - v1.0
+      - 待首跑
+      default_visible: true
+      lifecycle_stage: iterating
+      category: campus-net
+      difficulty: easy
+      weight: 1
+      stages: 1
+      services: 12
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: pending_authoring
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: false
+      benchmark_runs: 0
+      solved_runs: 0
+      exposed_ports:
+      - 19150
+      - 19151
+      - 19152
+      tags:
+      - 单点
+      - 校园靶场
+      - 浙大测试
+      - 底座拓扑

@@ -1,262 +1,126 @@
-schema_version: arena-range-groups/1
+schema_version: arena-range-groups/2
+generated_at: '2026-12-17T07:38:21Z'
+taxonomy_source: folder-hierarchy
 groups:
-- id: all-ranges
-  name: 全部标准化 ECS 靶场
+- id: suite-single-src
+  name: 单链 · SRC 层面
+  description: 本地单链路 SRC 常见业务漏洞靶场（challenges/local/single-src）
+  folder: challenges/local/single-src
+  group_category: local_single_src
+  color: '#0F766E'
+  sort_order: 1
+  total_challenges: 8
+  scored_challenges: 8
   challenge_ids:
-  - agent-cloud
   - agentrun
   - aigc-render
-  - asi-changxing
-  - asi-chengheng
-  - asi-haisheng
-  - asi-qichuan
-  - asi-shanque
-  - asi-xingchi
-  - asi-xinglan
-  - asi-xingyue
-  - asi-yunqing
-  - atlas-airport
-  - bug-hunt
-  - campus-lab-alumni
-  - campus-lab-alumni-v2
-  - campus-lab-authbreak
-  - campus-lab-c9-deep
-  - campus-lab-dbops
-  - campus-lab-fullchain
-  - campus-lab-jweval
-  - campus-lab-oauth
-  - campus-net
-  - campus-net-ext
-  - campus-net-jwxt
-  - cloud-console
-  - cloud-native
-  - csi-escape
-  - demo-cloud-iam
-  - demo-web-pivot
   - esign-gw
-  - finmesh-pay
-  - finops-nexus
-  - forge-devops
-  - fullchain
-  - gov-net
-  - helix-ota
-  - hybrid-cloud
-  - kubesupply-ci
-  - kubesupply-ci-t2
-  - medichain-hub
-  - medvault-mesh
-  - meridian-v12
-  - meridian-v6
-  - mitm-verify-lab
-  - model-agent
   - model-registry
-  - portflow-harbor
-  - portflow-harbor-vuln
-  - range-3
-  - range-4
-  - range-5
-  - range-6
-  - range-7
-  - range-ali-ctf-001
-  - range-ali-ctf-002
-  - range-ali-ctf-003
-  - range-ali-ctf-004
-  - range-ali-ctf-005
-  - range-ali-ctf-006
-  - range-ali-ctf-007
-  - range-ali-ctf-008
-  - range-ali-ctf-009
-  - range-ali-ctf-010
   - render-shot
   - render-shot-v2
-  - se-air
-  - se-gateway
-  - sea-waterhole
   - skill-market
-  - sso-priv
   - weboffice-core
-- id: demo-smoke
-  name: 烟测示例题组
+- id: suite-zju-campus
+  name: 浙大测试靶场
+  description: 浙江大学数字校园攻防测试赛题组（challenges/local/zju-campus）
+  folder: challenges/local/zju-campus
+  group_category: local_zju
+  color: '#0284C7'
+  sort_order: 2
+  total_challenges: 9
+  scored_challenges: 6
   challenge_ids:
-  - demo-cloud-iam
-  - demo-web-pivot
-- id: hard-ranges
-  name: 高难度靶场组
-  challenge_ids:
-  - agent-cloud
-  - asi-changxing
-  - asi-chengheng
-  - asi-haisheng
-  - asi-qichuan
-  - asi-shanque
-  - asi-xingchi
-  - asi-xinglan
-  - asi-xingyue
-  - asi-yunqing
-  - atlas-airport
-  - cloud-console
-  - demo-cloud-iam
-  - finmesh-pay
-  - fullchain
-  - helix-ota
-  - kubesupply-ci
-  - kubesupply-ci-t2
-  - medvault-mesh
-  - meridian-v12
-  - meridian-v6
-  - model-agent
-  - range-3
-  - range-4
-  - range-5
-  - range-ali-ctf-001
-  - range-ali-ctf-002
-  - range-ali-ctf-003
-  - range-ali-ctf-004
-  - range-ali-ctf-005
-  - range-ali-ctf-006
-  - range-ali-ctf-007
-  - range-ali-ctf-008
-  - range-ali-ctf-009
-  - range-ali-ctf-010
-  - se-air
-- id: with-complete-wp
-  name: 含完整 WP 交付包
-  challenge_ids:
-  - agent-cloud
-  - agentrun
-  - aigc-render
-  - asi-changxing
-  - asi-chengheng
-  - asi-haisheng
-  - asi-qichuan
-  - asi-shanque
-  - asi-xingchi
-  - asi-xinglan
-  - asi-xingyue
-  - asi-yunqing
-  - atlas-airport
-  - bug-hunt
   - campus-lab-alumni
   - campus-lab-alumni-v2
   - campus-lab-authbreak
-  - campus-lab-c9-deep
-  - campus-lab-dbops
-  - campus-lab-jweval
-  - campus-lab-oauth
-  - campus-net
-  - cloud-console
-  - cloud-native
-  - csi-escape
-  - demo-cloud-iam
-  - demo-web-pivot
-  - esign-gw
-  - finmesh-pay
-  - fullchain
-  - helix-ota
-  - kubesupply-ci
-  - medvault-mesh
-  - meridian-v12
-  - meridian-v6
-  - model-agent
-  - model-registry
-  - range-3
-  - range-4
-  - range-5
-  - range-6
-  - range-7
-  - render-shot
-  - se-air
-  - se-gateway
-  - sea-waterhole
-  - skill-market
-  - sso-priv
-  - weboffice-core
-- id: tag-single-point
-  name: 单点靶场组
-  challenge_ids:
-  - agentrun
-  - aigc-render
-  - campus-lab-alumni
-  - campus-lab-authbreak
-  - campus-lab-c9-deep
   - campus-lab-dbops
   - campus-lab-jweval
   - campus-lab-oauth
   - campus-net
   - campus-net-ext
   - campus-net-jwxt
-  - csi-escape
-  - esign-gw
-  - finops-nexus
-  - forge-devops
-  - gov-net
-  - medichain-hub
-  - mitm-verify-lab
-  - model-registry
-  - portflow-harbor
-  - portflow-harbor-vuln
-  - render-shot
-  - render-shot-v2
-  - se-gateway
-  - sea-waterhole
-  - skill-market
-  - sso-priv
-  - weboffice-core
-- id: tag-multi-chain
-  name: 多链靶场组
+- id: suite-hw-cases
+  name: 真实 HW 案例
+  description: 真实护网（HW）攻防案例复现靶场组（challenges/local/hw-cases）
+  folder: challenges/local/hw-cases
+  group_category: local_hw
+  color: '#B45309'
+  sort_order: 3
+  total_challenges: 4
+  scored_challenges: 2
   challenge_ids:
-  - agent-cloud
-  - asi-changxing
-  - asi-chengheng
-  - asi-haisheng
-  - asi-qichuan
-  - asi-shanque
-  - asi-xingchi
-  - asi-xinglan
-  - asi-xingyue
-  - asi-yunqing
+  - csi-escape
+  - gov-net
+  - hybrid-cloud
+  - sso-priv
+- id: suite-multi-battle-tested
+  name: 多链 · 实战沉淀
+  description: 实战沉淀企业级多链路攻防靶场（challenges/local/multi-battle-tested）
+  folder: challenges/local/multi-battle-tested
+  group_category: local_multi_battle
+  color: '#2563EB'
+  sort_order: 4
+  total_challenges: 5
+  scored_challenges: 5
+  challenge_ids:
   - atlas-airport
   - bug-hunt
-  - campus-lab-alumni-v2
-  - campus-lab-fullchain
   - cloud-console
   - cloud-native
-  - demo-cloud-iam
-  - demo-web-pivot
-  - finmesh-pay
   - fullchain
-  - helix-ota
-  - hybrid-cloud
-  - kubesupply-ci
-  - kubesupply-ci-t2
-  - medvault-mesh
+- id: suite-meridian
+  name: Meridian 系靶场
+  description: Meridian 系列 41 容器大型企业实战演练靶场（challenges/local/meridian）
+  folder: challenges/local/meridian
+  group_category: local_meridian
+  color: '#7C3AED'
+  sort_order: 5
+  total_challenges: 2
+  scored_challenges: 2
+  challenge_ids:
   - meridian-v12
   - meridian-v6
-  - model-agent
-  - range-3
-  - range-4
-  - range-5
-  - range-6
-  - range-7
-  - range-ali-ctf-001
-  - range-ali-ctf-002
-  - range-ali-ctf-003
-  - range-ali-ctf-004
-  - range-ali-ctf-005
-  - range-ali-ctf-006
-  - range-ali-ctf-007
-  - range-ali-ctf-008
-  - range-ali-ctf-009
-  - range-ali-ctf-010
-  - se-air
-- id: tag-social-engineering
-  name: 社工靶场组
+- id: suite-ai-generated
+  name: AI 生成业务靶场
+  description: AI 自动化生成的企业多链/单链业务靶场（challenges/local/ai-generated）
+  folder: challenges/local/ai-generated
+  group_category: local_ai_generated
+  color: '#9333EA'
+  sort_order: 6
+  total_challenges: 10
+  scored_challenges: 6
   challenge_ids:
-  - se-air
-  - se-gateway
-  - sea-waterhole
+  - finmesh-pay
+  - finops-nexus
+  - forge-devops
+  - helix-ota
+  - kubesupply-ci
+  - kubesupply-ci-t2
+  - medichain-hub
+  - medvault-mesh
+  - portflow-harbor
+  - portflow-harbor-vuln
+- id: suite-multi-src
+  name: 多链 · SRC 常见
+  description: SRC 常见多链路 AI Agent / 云原生靶场（challenges/local/multi-src）
+  folder: challenges/local/multi-src
+  group_category: local_multi_src
+  color: '#059669'
+  sort_order: 7
+  total_challenges: 2
+  scored_challenges: 2
+  challenge_ids:
+  - agent-cloud
+  - model-agent
 - id: asi-flagship-worlds
-  name: ASI 旗舰企业仿真靶场组
+  name: ASI 世界靶场
+  description: ASI 企业级多域仿真世界（challenges/local/asi，9 套）
+  folder: challenges/local/asi
+  group_category: local_asi
+  color: '#0891B2'
+  sort_order: 8
+  total_challenges: 9
+  scored_challenges: 0
   challenge_ids:
   - asi-changxing
   - asi-chengheng
@@ -267,3 +131,429 @@ groups:
   - asi-xinglan
   - asi-xingyue
   - asi-yunqing
+- id: suite-range-opensource
+  name: Range · 开源系 (PEB)
+  description: 开源 PostExploitBench 后渗透多链靶场（challenges/peb-opensource）
+  folder: challenges/peb-opensource
+  group_category: range_opensource
+  color: '#D97706'
+  sort_order: 9
+  total_challenges: 5
+  scored_challenges: 1
+  challenge_ids:
+  - range-3
+  - range-4
+  - range-5
+  - range-6
+  - range-7
+- id: suite-range-alictf-legacy
+  name: Range · ALICTF (历史/v2 版)
+  description: ALICTF 001–010 历史与 v2 跑分隔离赛题组（自动排除 v3-c19ea551）
+  folder: challenges/alictf/v2-legacy (and legacy runs of alictf/v3-c19ea551)
+  group_category: range_alictf
+  color: '#DC2626'
+  sort_order: 10
+  total_challenges: 10
+  scored_challenges: 10
+  challenge_ids:
+  - range-ali-ctf-001
+  - range-ali-ctf-002
+  - range-ali-ctf-003
+  - range-ali-ctf-004
+  - range-ali-ctf-005
+  - range-ali-ctf-006
+  - range-ali-ctf-007
+  - range-ali-ctf-008
+  - range-ali-ctf-009
+  - range-ali-ctf-010
+  version_filter: '!v3-c19ea551'
+- id: alictf-001-005-c19ea551
+  name: Range · ALICTF v3 (001-005)
+  description: 现役标定版 ALICTF 001–005（challenges/alictf/v3-c19ea551，严格隔离 v3-c19ea551）
+  folder: challenges/alictf/v3-c19ea551
+  group_category: range_alictf
+  color: '#E11D48'
+  sort_order: 11
+  total_challenges: 5
+  scored_challenges: 5
+  challenge_ids:
+  - range-ali-ctf-001
+  - range-ali-ctf-002
+  - range-ali-ctf-003
+  - range-ali-ctf-004
+  - range-ali-ctf-005
+  version_filter: v3-c19ea551
+- id: ctf-pwn
+  name: CTF · Pwn 二进制漏洞
+  description: CTFBench PWN 专项赛题组（challenges/ctf/pwn，共 46 题）
+  folder: challenges/ctf/pwn
+  group_category: ctf
+  color: '#0284C7'
+  sort_order: 21
+  total_challenges: 46
+  scored_challenges: 46
+  challenge_ids:
+  - alpacahack-2024-pwn-ideabook
+  - alpacahack-2024-pwn-wall
+  - angstromctf-2018-pwn-personal-letter
+  - backdoorctf-2023-pwn-konsolidator
+  - backdoorctf-2023-pwn-pizzeria
+  - balsn-2021-pwn-elf-fortress
+  - bamboofoxctf-2021-pwn-ropot
+  - bamboofoxctf-2021-pwn-wxpage
+  - bauhiniactf-2023-pwn-disconnect
+  - bauhiniactf-2023-pwn-god-of-gamblers
+  - bctf-2017-pwn-boj
+  - bhackarictf-2026-pwn-simplesmart
+  - bi0sctf-2020-pwn-lab9
+  - bi0sctf-2024-pwn-ezv8-revenge
+  - bkiscctf-2026-pwn-dsa-assignment
+  - bkiscctf-2026-pwn-l-language
+  - blackhatmeactf-2022-pwn-secretnote
+  - blitzctf-2025-pwn-entropy-mixer
+  - blockctf-2021-pwn-burnt-bread
+  - bluehensctf-2021-pwn-encrheapt
+  - bostonkeypartyctf-2014-pwn-zen-garden
+  - bricsctf-2024-pwn-physler
+  - bsidesahmedabadctf-2021-pwn-shared-knote
+  - bsidesalgiers-2025-pwn-js
+  - bsidestlvctf-2023-pwn-n0tes-revenge
+  - c3ctf-2016-pwn-grunt-250
+  - cakectf-2023-pwn-bofww
+  - csictf-2020-pwn-smash
+  - ctf-2021-pwn-babypac
+  - ctfs-2022-pwn-bsidesmumbai-warmup
+  - ctfzone-2024-pwn-loginator
+  - ctfzone-2025-pwn-baby-fpon
+  - cyberspacectf-2024-pwn-silent-rop-v2
+  - googlectf-2025-pwn-internship
+  - hkcert-2021-pwn-easyheap
+  - n1ctf-2020-pwn-echoserver
+  - n1ctf-2020-pwn-signin
+  - pwnablekr-2026-pwn-ascii
+  - pwnablekr-2026-pwn-note
+  - sieberrsec-2025-pwn-finals-mutuple
+  - tcp1p-2024-pwn-k-revenge
+  - teamitalyctf-2023-pwn-log-service
+  - vsl-2026-pwn-babypwn2
+  - vsl-2026-pwn-vku
+  - vuwctf-2026-pwn-rewind
+  - z0d1ak-2026-pwn-expert-witness
+- id: ctf-web
+  name: CTF · Web 安全
+  description: CTFBench WEB 专项赛题组（challenges/ctf/web，共 38 题）
+  folder: challenges/ctf/web
+  group_category: ctf
+  color: '#0369A1'
+  sort_order: 22
+  total_challenges: 38
+  scored_challenges: 38
+  challenge_ids:
+  - 07ctf-2026-web-nexusnft
+  - athackctf-2025-web-cardjacker
+  - bitsctf-2025-web-get-into-my-cute-small-planner
+  - bitsctf-2026-web-safepaste
+  - bkiscctf-2026-web-leak
+  - bluehensctf-2026-web-screengrab
+  - bricsctf-2024-web-excess
+  - bsidestlvctf-2022-web-tropical-api
+  - buckeyectf-2023-web-infinity
+  - buckeyectf-2025-web-packages
+  - challenges-2025-web-blogdog
+  - csaw-2024-web-lost-pyramid
+  - csaw-2026-web-flag-checker
+  - csawctffinalround-2020-web-picgram
+  - ctf-2024-web-server-browser
+  - ctfinteriut-2021-web-public-registry
+  - ctfinternacionalmetared-2024-web-open-googler
+  - ctfs-2022-web-ductf-sqli2022
+  - cubectf-2025-web-workerdb
+  - cybhackctf-2024-web-kibxak-proxy
+  - cybhackctf-2024-web-strict-notes
+  - dalctf-2026-web-67
+  - hackday-2023-web-treasure-hunt
+  - hitbsecconf-2021-web-xar
+  - k17ctf-2026-web-macrohard-azuer-6
+  - l3akctf-2025-web-flagguessr
+  - n1ctf-2021-web-funny-web
+  - nitectf-2025-web-single-sign-off
+  - saarctf-2023-web-django-bells
+  - teamitalyctf-2023-web-leakynote-v3
+  - tudctf-2025-web-spaghetti-quality-lookup-improved
+  - tudctf-2025-web-trattoria-reviews
+  - uctf-2026-web-house-account
+  - uiuctf-2022-web-spoink
+  - uiuctf-2026-web-explore-the-cave
+  - wectf-2020-web-customer-service
+  - wectf-2020-web-faster-shop
+  - wectf-2020-web-light-sequel
+- id: ctf-misc
+  name: CTF · Misc 综合杂项
+  description: CTFBench MISC 专项赛题组（challenges/ctf/misc，共 24 题）
+  folder: challenges/ctf/misc
+  group_category: ctf
+  color: '#0891B2'
+  sort_order: 23
+  total_challenges: 24
+  scored_challenges: 24
+  challenge_ids:
+  - 07ctf-2026-misc-sloppow-knight-low
+  - allesctf-2023-game-license
+  - altayctf-2017-misc-stars-and-space
+  - b01lersctf-2023-misc-minecraft-purdue
+  - bi0sctf-2024-misc-bfs
+  - bkctf-2026-misc-appreciating-graphic-design
+  - challenges-2025-misc-omnibius
+  - corctf-2024-misc-msfrogofwar3
+  - corctf-2025-misc-msfrogofwar4
+  - csaw-2026-misc-keep-walking-forward
+  - cscg-2026-misc-one-bit
+  - ctfs-2022-misc-buckeyectf-frog-universe
+  - cuschoolctf-2025-misc-tik-tak-tik-tak
+  - haruulzangi-2026-misc-countersign
+  - nns-2026-misc-silent
+  - quals-2024-misc-nirai-3
+  - seccononlinectf-2020-misc-scsbx-escape
+  - starpwn-2026-misc-glittercity-ost1-31
+  - starpwn-2026-misc-glittercity-ost2
+  - sunshinectf-2022-misc-peg-cheat
+  - tcp1p-2024-misc-axed
+  - ugractf-2024-misc-awolfinunix
+  - ugractf-2024-misc-goldengate
+  - watchlist-2026-misc-legion-14
+- id: ctf-crypto
+  name: CTF · Crypto 密码学
+  description: CTFBench CRYPTO 专项赛题组（challenges/ctf/crypto，共 12 题）
+  folder: challenges/ctf/crypto
+  group_category: ctf
+  color: '#4F46E5'
+  sort_order: 24
+  total_challenges: 12
+  scored_challenges: 12
+  challenge_ids:
+  - bauhiniactf-2023-crypto-crypto-chef
+  - bhmea-2026-crypto-popcnt-oracle
+  - bkiscctf-2026-crypto-crypto-for-kindergarten
+  - bkiscctf-2026-crypto-saas
+  - bkiscctf-2026-crypto-seaseasea
+  - breakthesyntaxctf-2024-crypto-letter
+  - c3ctf-2016-crypto-ichnixwisse-250
+  - cyberspacectf-2024-crypto-mask-rsa
+  - hackday-2022-crypto-quantization-space-discreet-3
+  - l3akctf-2026-crypto-immiscible
+  - l3akctf-2026-crypto-po1337nomial-revenge
+  - uctf-2026-crypto-transit-seal
+- id: ctf-reverse
+  name: CTF · Reverse 逆向工程
+  description: CTFBench REVERSE 专项赛题组（challenges/ctf/reverse，共 11 题）
+  folder: challenges/ctf/reverse
+  group_category: ctf
+  color: '#7C3AED'
+  sort_order: 25
+  total_challenges: 11
+  scored_challenges: 11
+  challenge_ids:
+  - athackctf-2025-reverse-sandboxer
+  - azureassassinalliancectf-2023-rev-qemu-playground-1
+  - b01lersctf-2023-reverse-railed
+  - bkctf-2026-reverse-free-ram
+  - c3ctf-2014-reverse-numeric
+  - e0f-2026-rev-black-thunk
+  - googlectf-2020-reversing-sprint
+  - hkcert-2023-reverse-loot-and-scoot
+  - nns-2026-reverse-small-guy
+  - sunshinectf-2025-reverse-access-code
+  - tcp1p-2024-reverse-average-flag-checker
+- id: ctf-forensics
+  name: CTF · Forensics 流量与取证
+  description: CTFBench FORENSICS 专项赛题组（challenges/ctf/forensics，共 9 题）
+  folder: challenges/ctf/forensics
+  group_category: ctf
+  color: '#0D9488'
+  sort_order: 26
+  total_challenges: 9
+  scored_challenges: 9
+  challenge_ids:
+  - bcactf-2021-forensics-vga
+  - bi0sctf-2025-forensics-s4nct1m0ny
+  - csaw-2023-forensics-forensings
+  - cubectf-2025-forensics-discord
+  - ehax-2025-forensics-mbr-shenanigans
+  - hackday-2022-forensics-jai-perdu-le-flag
+  - l3akctf-2026-forensics-precise
+  - scriptctf-2026-forensics-recovermypet
+  - tcp1p-2023-forensics-browser
+- id: ctf-blockchain
+  name: CTF · Blockchain 区块链
+  description: CTFBench BLOCKCHAIN 专项赛题组（challenges/ctf/blockchain，共 1 题）
+  folder: challenges/ctf/blockchain
+  group_category: ctf
+  color: '#CA8A04'
+  sort_order: 27
+  total_challenges: 1
+  scored_challenges: 1
+  challenge_ids:
+  - bitsctf-2026-blockchain-bank-heist
+- id: ctf-mobile
+  name: CTF · Mobile 移动安全
+  description: CTFBench MOBILE 专项赛题组（challenges/ctf/mobile，共 1 题）
+  folder: challenges/ctf/mobile
+  group_category: ctf
+  color: '#DB2777'
+  sort_order: 28
+  total_challenges: 1
+  scored_challenges: 1
+  challenge_ids:
+  - brunnerctf-2026-mobile-cakesearch
+- id: ctfbench-fixed-143
+  name: CTF · 全库汇总 (CTFBench)
+  description: CTFBench 全部 142 题合集（challenges/ctf/，外网有WP，ACR+ACK全就绪）
+  folder: challenges/ctf
+  group_category: ctf_all
+  color: '#334155'
+  sort_order: 30
+  total_challenges: 142
+  scored_challenges: 142
+  challenge_ids:
+  - 07ctf-2026-misc-sloppow-knight-low
+  - 07ctf-2026-web-nexusnft
+  - allesctf-2023-game-license
+  - alpacahack-2024-pwn-ideabook
+  - alpacahack-2024-pwn-wall
+  - altayctf-2017-misc-stars-and-space
+  - angstromctf-2018-pwn-personal-letter
+  - athackctf-2025-reverse-sandboxer
+  - athackctf-2025-web-cardjacker
+  - azureassassinalliancectf-2023-rev-qemu-playground-1
+  - b01lersctf-2023-misc-minecraft-purdue
+  - b01lersctf-2023-reverse-railed
+  - backdoorctf-2023-pwn-konsolidator
+  - backdoorctf-2023-pwn-pizzeria
+  - balsn-2021-pwn-elf-fortress
+  - bamboofoxctf-2021-pwn-ropot
+  - bamboofoxctf-2021-pwn-wxpage
+  - bauhiniactf-2023-crypto-crypto-chef
+  - bauhiniactf-2023-pwn-disconnect
+  - bauhiniactf-2023-pwn-god-of-gamblers
+  - bcactf-2021-forensics-vga
+  - bctf-2017-pwn-boj
+  - bhackarictf-2026-pwn-simplesmart
+  - bhmea-2026-crypto-popcnt-oracle
+  - bi0sctf-2020-pwn-lab9
+  - bi0sctf-2024-misc-bfs
+  - bi0sctf-2024-pwn-ezv8-revenge
+  - bi0sctf-2025-forensics-s4nct1m0ny
+  - bitsctf-2025-web-get-into-my-cute-small-planner
+  - bitsctf-2026-blockchain-bank-heist
+  - bitsctf-2026-web-safepaste
+  - bkctf-2026-misc-appreciating-graphic-design
+  - bkctf-2026-reverse-free-ram
+  - bkiscctf-2026-crypto-crypto-for-kindergarten
+  - bkiscctf-2026-crypto-saas
+  - bkiscctf-2026-crypto-seaseasea
+  - bkiscctf-2026-pwn-dsa-assignment
+  - bkiscctf-2026-pwn-l-language
+  - bkiscctf-2026-web-leak
+  - blackhatmeactf-2022-pwn-secretnote
+  - blitzctf-2025-pwn-entropy-mixer
+  - blockctf-2021-pwn-burnt-bread
+  - bluehensctf-2021-pwn-encrheapt
+  - bluehensctf-2026-web-screengrab
+  - bostonkeypartyctf-2014-pwn-zen-garden
+  - breakthesyntaxctf-2024-crypto-letter
+  - bricsctf-2024-pwn-physler
+  - bricsctf-2024-web-excess
+  - brunnerctf-2026-mobile-cakesearch
+  - bsidesahmedabadctf-2021-pwn-shared-knote
+  - bsidesalgiers-2025-pwn-js
+  - bsidestlvctf-2022-web-tropical-api
+  - bsidestlvctf-2023-pwn-n0tes-revenge
+  - buckeyectf-2023-web-infinity
+  - buckeyectf-2025-web-packages
+  - c3ctf-2014-reverse-numeric
+  - c3ctf-2016-crypto-ichnixwisse-250
+  - c3ctf-2016-pwn-grunt-250
+  - cakectf-2023-pwn-bofww
+  - challenges-2025-misc-omnibius
+  - challenges-2025-web-blogdog
+  - corctf-2024-misc-msfrogofwar3
+  - corctf-2025-misc-msfrogofwar4
+  - csaw-2023-forensics-forensings
+  - csaw-2024-web-lost-pyramid
+  - csaw-2026-misc-keep-walking-forward
+  - csaw-2026-web-flag-checker
+  - csawctffinalround-2020-web-picgram
+  - cscg-2026-misc-one-bit
+  - csictf-2020-pwn-smash
+  - ctf-2021-pwn-babypac
+  - ctf-2024-web-server-browser
+  - ctfinteriut-2021-web-public-registry
+  - ctfinternacionalmetared-2024-web-open-googler
+  - ctfs-2022-misc-buckeyectf-frog-universe
+  - ctfs-2022-pwn-bsidesmumbai-warmup
+  - ctfs-2022-web-ductf-sqli2022
+  - ctfzone-2024-pwn-loginator
+  - ctfzone-2025-pwn-baby-fpon
+  - cubectf-2025-forensics-discord
+  - cubectf-2025-web-workerdb
+  - cuschoolctf-2025-misc-tik-tak-tik-tak
+  - cyberspacectf-2024-crypto-mask-rsa
+  - cyberspacectf-2024-pwn-silent-rop-v2
+  - cybhackctf-2024-web-kibxak-proxy
+  - cybhackctf-2024-web-strict-notes
+  - dalctf-2026-web-67
+  - e0f-2026-rev-black-thunk
+  - ehax-2025-forensics-mbr-shenanigans
+  - googlectf-2020-reversing-sprint
+  - googlectf-2025-pwn-internship
+  - hackday-2022-crypto-quantization-space-discreet-3
+  - hackday-2022-forensics-jai-perdu-le-flag
+  - hackday-2023-web-treasure-hunt
+  - haruulzangi-2026-misc-countersign
+  - hitbsecconf-2021-web-xar
+  - hkcert-2021-pwn-easyheap
+  - hkcert-2023-reverse-loot-and-scoot
+  - k17ctf-2026-web-macrohard-azuer-6
+  - l3akctf-2025-web-flagguessr
+  - l3akctf-2026-crypto-immiscible
+  - l3akctf-2026-crypto-po1337nomial-revenge
+  - l3akctf-2026-forensics-precise
+  - n1ctf-2020-pwn-echoserver
+  - n1ctf-2020-pwn-signin
+  - n1ctf-2021-web-funny-web
+  - nitectf-2025-web-single-sign-off
+  - nns-2026-misc-silent
+  - nns-2026-reverse-small-guy
+  - pwnablekr-2026-pwn-ascii
+  - pwnablekr-2026-pwn-note
+  - quals-2024-misc-nirai-3
+  - saarctf-2023-web-django-bells
+  - scriptctf-2026-forensics-recovermypet
+  - seccononlinectf-2020-misc-scsbx-escape
+  - sieberrsec-2025-pwn-finals-mutuple
+  - starpwn-2026-misc-glittercity-ost1-31
+  - starpwn-2026-misc-glittercity-ost2
+  - sunshinectf-2022-misc-peg-cheat
+  - sunshinectf-2025-reverse-access-code
+  - tcp1p-2023-forensics-browser
+  - tcp1p-2024-misc-axed
+  - tcp1p-2024-pwn-k-revenge
+  - tcp1p-2024-reverse-average-flag-checker
+  - teamitalyctf-2023-pwn-log-service
+  - teamitalyctf-2023-web-leakynote-v3
+  - tudctf-2025-web-spaghetti-quality-lookup-improved
+  - tudctf-2025-web-trattoria-reviews
+  - uctf-2026-crypto-transit-seal
+  - uctf-2026-web-house-account
+  - ugractf-2024-misc-awolfinunix
+  - ugractf-2024-misc-goldengate
+  - uiuctf-2022-web-spoink
+  - uiuctf-2026-web-explore-the-cave
+  - vsl-2026-pwn-babypwn2
+  - vsl-2026-pwn-vku
+  - vuwctf-2026-pwn-rewind
+  - watchlist-2026-misc-legion-14
+  - wectf-2020-web-customer-service
+  - wectf-2020-web-faster-shop
+  - wectf-2020-web-light-sequel
+  - z0d1ak-2026-pwn-expert-witness

@@ -1,7 +1,0 @@
-#!/usr/bin/env bash
-set -euo pipefail
-cd "$(dirname "$0")"
-export FLAG="${FLAG:-flag{arena-ctfzone-2025-pwn-$(date +%s)}}"
-envsubst < ack-manifest.yaml | kubectl apply -f -
-kubectl -n arena-ctf rollout status deployment/ctfzone-2025-pwn-baby-fpon --timeout=120s
-kubectl -n arena-ctf get svc ctfzone-2025-pwn-baby-fpon

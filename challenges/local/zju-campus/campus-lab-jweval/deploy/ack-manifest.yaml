@@ -1,0 +1,673 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: campus-lab-jweval-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-jweval
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_FLAG_STAGE_1: "${ARENA_FLAG_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_STAGE_1: "${ARENA_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-lab-jweval-fw-edge
+  namespace: arena-ranges
+  labels:
+    app: campus-lab-jweval-fw-edge
+    arena.io/challenge: campus-lab-jweval
+    arena.io/service: fw-edge
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-lab-jweval-fw-edge
+  template:
+    metadata:
+      labels:
+        app: campus-lab-jweval-fw-edge
+        arena.io/challenge: campus-lab-jweval
+        arena.io/service: fw-edge
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: fw-edge
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-lab-jweval-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-lab-jweval-fw-edge
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-jweval
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-lab-jweval-fw-edge
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-lab-jweval-gw-entry
+  namespace: arena-ranges
+  labels:
+    app: campus-lab-jweval-gw-entry
+    arena.io/challenge: campus-lab-jweval
+    arena.io/service: gw-entry
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-lab-jweval-gw-entry
+  template:
+    metadata:
+      labels:
+        app: campus-lab-jweval-gw-entry
+        arena.io/challenge: campus-lab-jweval
+        arena.io/service: gw-entry
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: gw-entry
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-lab-jweval-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+            - containerPort: 81
+              protocol: TCP
+            - containerPort: 82
+              protocol: TCP
+            - containerPort: 84
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-lab-jweval-gw-entry
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-jweval
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: campus-lab-jweval-gw-entry
+  ports:
+    - name: p-19170-tcp
+      protocol: TCP
+      port: 19170
+      targetPort: 80
+    - name: p-19171-tcp
+      protocol: TCP
+      port: 19171
+      targetPort: 81
+    - name: p-19172-tcp
+      protocol: TCP
+      port: 19172
+      targetPort: 82
+    - name: p-19174-tcp
+      protocol: TCP
+      port: 19174
+      targetPort: 84
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-lab-jweval-eval-db
+  namespace: arena-ranges
+  labels:
+    app: campus-lab-jweval-eval-db
+    arena.io/challenge: campus-lab-jweval
+    arena.io/service: eval-db
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-lab-jweval-eval-db
+  template:
+    metadata:
+      labels:
+        app: campus-lab-jweval-eval-db
+        arena.io/challenge: campus-lab-jweval
+        arena.io/service: eval-db
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: eval-db
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:10.11
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-lab-jweval-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-lab-jweval-eval-db
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-jweval
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-lab-jweval-eval-db
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-lab-jweval-jw-db
+  namespace: arena-ranges
+  labels:
+    app: campus-lab-jweval-jw-db
+    arena.io/challenge: campus-lab-jweval
+    arena.io/service: jw-db
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-lab-jweval-jw-db
+  template:
+    metadata:
+      labels:
+        app: campus-lab-jweval-jw-db
+        arena.io/challenge: campus-lab-jweval
+        arena.io/service: jw-db
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: jw-db
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:10.11
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-lab-jweval-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-lab-jweval-jw-db
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-jweval
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-lab-jweval-jw-db
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-lab-jweval-course-eval
+  namespace: arena-ranges
+  labels:
+    app: campus-lab-jweval-course-eval
+    arena.io/challenge: campus-lab-jweval
+    arena.io/service: course-eval
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-lab-jweval-course-eval
+  template:
+    metadata:
+      labels:
+        app: campus-lab-jweval-course-eval
+        arena.io/challenge: campus-lab-jweval
+        arena.io/service: course-eval
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: course-eval
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab-jweval:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-lab-jweval-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-lab-jweval-course-eval
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-jweval
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-lab-jweval-course-eval
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-lab-jweval-zjuam
+  namespace: arena-ranges
+  labels:
+    app: campus-lab-jweval-zjuam
+    arena.io/challenge: campus-lab-jweval
+    arena.io/service: zjuam
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-lab-jweval-zjuam
+  template:
+    metadata:
+      labels:
+        app: campus-lab-jweval-zjuam
+        arena.io/challenge: campus-lab-jweval
+        arena.io/service: zjuam
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: zjuam
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-lab-jweval-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-lab-jweval-zjuam
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-jweval
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-lab-jweval-zjuam
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-lab-jweval-jwxt
+  namespace: arena-ranges
+  labels:
+    app: campus-lab-jweval-jwxt
+    arena.io/challenge: campus-lab-jweval
+    arena.io/service: jwxt
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-lab-jweval-jwxt
+  template:
+    metadata:
+      labels:
+        app: campus-lab-jweval-jwxt
+        arena.io/challenge: campus-lab-jweval
+        arena.io/service: jwxt
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: jwxt
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-lab-jweval-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-lab-jweval-jwxt
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-jweval
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-lab-jweval-jwxt
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-lab-jweval-jw-dba
+  namespace: arena-ranges
+  labels:
+    app: campus-lab-jweval-jw-dba
+    arena.io/challenge: campus-lab-jweval
+    arena.io/service: jw-dba
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-lab-jweval-jw-dba
+  template:
+    metadata:
+      labels:
+        app: campus-lab-jweval-jw-dba
+        arena.io/challenge: campus-lab-jweval
+        arena.io/service: jw-dba
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: jw-dba
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/bastion-jweval:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-lab-jweval-flags
+          ports:
+            - containerPort: 22
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-lab-jweval-jw-dba
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-jweval
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: campus-lab-jweval-jw-dba
+  ports:
+    - name: p-19173-tcp
+      protocol: TCP
+      port: 19173
+      targetPort: 22
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-lab-jweval-sms-db
+  namespace: arena-ranges
+  labels:
+    app: campus-lab-jweval-sms-db
+    arena.io/challenge: campus-lab-jweval
+    arena.io/service: sms-db
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-lab-jweval-sms-db
+  template:
+    metadata:
+      labels:
+        app: campus-lab-jweval-sms-db
+        arena.io/challenge: campus-lab-jweval
+        arena.io/service: sms-db
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: sms-db
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:10.11
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-lab-jweval-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-lab-jweval-sms-db
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-jweval
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-lab-jweval-sms-db
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-lab-jweval-sms-web
+  namespace: arena-ranges
+  labels:
+    app: campus-lab-jweval-sms-web
+    arena.io/challenge: campus-lab-jweval
+    arena.io/service: sms-web
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-lab-jweval-sms-web
+  template:
+    metadata:
+      labels:
+        app: campus-lab-jweval-sms-web
+        arena.io/challenge: campus-lab-jweval
+        arena.io/service: sms-web
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: sms-web
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/jweval-java:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-lab-jweval-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-lab-jweval-sms-web
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-jweval
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-lab-jweval-sms-web
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: campus-lab-jweval-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: campus-lab-jweval
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: campus-lab-jweval
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

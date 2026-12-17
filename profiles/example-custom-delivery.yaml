@@ -1,0 +1,21 @@
+# Example declarative conversion profile for ./scripts/ecs-range.sh export --profile profiles/example-custom-delivery.yaml
+# To export into any new partner/competition delivery format, copy this file and adjust metadata_mapping & exclude_files.
+name: custom-competition-v1
+layout: flat                      # flat | preserve_suite
+metadata_filename: meta.json      # .json or .yaml
+exclude_files:
+  - supervisor.sh
+extra_tags:
+  - 外部交付包
+metadata_mapping:
+  challenge_id: $id
+  title: $basic.title
+  version: $version
+  version_tags: $version_tags
+  category: $basic.category
+  tags: $basic.tags
+  difficulty: $scoring.difficulty
+  total_points: $scoring.total_points
+  deployment_modes: $deploy.deployment_modes
+  exposed_ports: $deploy.exposed_ports
+  dynamic_flag_supported: $deploy.dynamic_flag_supported

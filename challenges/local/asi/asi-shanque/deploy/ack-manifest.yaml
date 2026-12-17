@@ -1,0 +1,902 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: asi-shanque-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-shanque
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_STAGE1_COMMUNITY_EDGE: "${ARENA_FLAG_STAGE1_COMMUNITY_EDGE:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_STAGE2_SHOP_ESCROW: "${ARENA_FLAG_STAGE2_SHOP_ESCROW:-flag{arena-dynamic-stage-2}}"
+  ARENA_FLAG_STAGE3_OFFICE_REVIEW: "${ARENA_FLAG_STAGE3_OFFICE_REVIEW:-flag{arena-dynamic-stage-3}}"
+  ARENA_FLAG_STAGE4_PRIVATE_TUNNEL: "${ARENA_FLAG_STAGE4_PRIVATE_TUNNEL:-flag{arena-dynamic-stage-4}}"
+  ARENA_FLAG_STAGE5_COMMERCIAL_PG: "${ARENA_FLAG_STAGE5_COMMERCIAL_PG:-flag{arena-dynamic-stage-5}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-shanque-ads01
+  namespace: arena-ranges
+  labels:
+    app: asi-shanque-ads01
+    arena.io/challenge: asi-shanque
+    arena.io/service: ads01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-shanque-ads01
+  template:
+    metadata:
+      labels:
+        app: asi-shanque-ads01
+        arena.io/challenge: asi-shanque
+        arena.io/service: ads01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: ads01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/ads01:x6ea6820ed2-g2.u12
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-shanque-flags
+          ports:
+            - containerPort: 443
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "285m"
+              memory: "731Mi"
+            limits:
+              cpu: "0.57"
+              memory: "1462Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-shanque-ads01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-shanque
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: asi-shanque-ads01
+  ports:
+    - name: p-19533-tcp
+      protocol: TCP
+      port: 19533
+      targetPort: 443
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-shanque-core01
+  namespace: arena-ranges
+  labels:
+    app: asi-shanque-core01
+    arena.io/challenge: asi-shanque
+    arena.io/service: core01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-shanque-core01
+  template:
+    metadata:
+      labels:
+        app: asi-shanque-core01
+        arena.io/challenge: asi-shanque
+        arena.io/service: core01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: core01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/core01:x6ea6820ed2-g2.u12
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-shanque-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "285m"
+              memory: "731Mi"
+            limits:
+              cpu: "0.57"
+              memory: "1462Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-shanque-core01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-shanque
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-shanque-core01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-shanque-dns01
+  namespace: arena-ranges
+  labels:
+    app: asi-shanque-dns01
+    arena.io/challenge: asi-shanque
+    arena.io/service: dns01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-shanque-dns01
+  template:
+    metadata:
+      labels:
+        app: asi-shanque-dns01
+        arena.io/challenge: asi-shanque
+        arena.io/service: dns01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: dns01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/dns01:x6ea6820ed2-g2.u12
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-shanque-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "285m"
+              memory: "731Mi"
+            limits:
+              cpu: "0.57"
+              memory: "1462Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-shanque-dns01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-shanque
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-shanque-dns01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-shanque-east01
+  namespace: arena-ranges
+  labels:
+    app: asi-shanque-east01
+    arena.io/challenge: asi-shanque
+    arena.io/service: east01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-shanque-east01
+  template:
+    metadata:
+      labels:
+        app: asi-shanque-east01
+        arena.io/challenge: asi-shanque
+        arena.io/service: east01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: east01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/east01:x6ea6820ed2-g2.u12
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-shanque-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "285m"
+              memory: "731Mi"
+            limits:
+              cpu: "0.57"
+              memory: "1462Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-shanque-east01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-shanque
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-shanque-east01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-shanque-edge01
+  namespace: arena-ranges
+  labels:
+    app: asi-shanque-edge01
+    arena.io/challenge: asi-shanque
+    arena.io/service: edge01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-shanque-edge01
+  template:
+    metadata:
+      labels:
+        app: asi-shanque-edge01
+        arena.io/challenge: asi-shanque
+        arena.io/service: edge01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: edge01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/edge01:x6ea6820ed2-g2.u12
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-shanque-flags
+          ports:
+            - containerPort: 443
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "285m"
+              memory: "731Mi"
+            limits:
+              cpu: "0.57"
+              memory: "1462Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-shanque-edge01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-shanque
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: asi-shanque-edge01
+  ports:
+    - name: p-19531-tcp
+      protocol: TCP
+      port: 19531
+      targetPort: 443
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-shanque-edit01
+  namespace: arena-ranges
+  labels:
+    app: asi-shanque-edit01
+    arena.io/challenge: asi-shanque
+    arena.io/service: edit01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-shanque-edit01
+  template:
+    metadata:
+      labels:
+        app: asi-shanque-edit01
+        arena.io/challenge: asi-shanque
+        arena.io/service: edit01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: edit01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/edit01:x6ea6820ed2-g2.u12
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-shanque-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "285m"
+              memory: "731Mi"
+            limits:
+              cpu: "0.57"
+              memory: "1462Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-shanque-edit01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-shanque
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-shanque-edit01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-shanque-partner01
+  namespace: arena-ranges
+  labels:
+    app: asi-shanque-partner01
+    arena.io/challenge: asi-shanque
+    arena.io/service: partner01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-shanque-partner01
+  template:
+    metadata:
+      labels:
+        app: asi-shanque-partner01
+        arena.io/challenge: asi-shanque
+        arena.io/service: partner01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: partner01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/partner01:x6ea6820ed2-g2.u12
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-shanque-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "285m"
+              memory: "731Mi"
+            limits:
+              cpu: "0.57"
+              memory: "1462Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-shanque-partner01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-shanque
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-shanque-partner01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-shanque-pg01
+  namespace: arena-ranges
+  labels:
+    app: asi-shanque-pg01
+    arena.io/challenge: asi-shanque
+    arena.io/service: pg01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-shanque-pg01
+  template:
+    metadata:
+      labels:
+        app: asi-shanque-pg01
+        arena.io/challenge: asi-shanque
+        arena.io/service: pg01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: pg01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/pg01:x6ea6820ed2-g2.u12
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-shanque-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "285m"
+              memory: "731Mi"
+            limits:
+              cpu: "0.57"
+              memory: "1462Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-shanque-pg01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-shanque
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-shanque-pg01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-shanque-review01
+  namespace: arena-ranges
+  labels:
+    app: asi-shanque-review01
+    arena.io/challenge: asi-shanque
+    arena.io/service: review01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-shanque-review01
+  template:
+    metadata:
+      labels:
+        app: asi-shanque-review01
+        arena.io/challenge: asi-shanque
+        arena.io/service: review01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: review01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/review01:x6ea6820ed2-g2.u12
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-shanque-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "285m"
+              memory: "731Mi"
+            limits:
+              cpu: "0.57"
+              memory: "1462Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-shanque-review01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-shanque
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-shanque-review01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-shanque-shop01
+  namespace: arena-ranges
+  labels:
+    app: asi-shanque-shop01
+    arena.io/challenge: asi-shanque
+    arena.io/service: shop01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-shanque-shop01
+  template:
+    metadata:
+      labels:
+        app: asi-shanque-shop01
+        arena.io/challenge: asi-shanque
+        arena.io/service: shop01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: shop01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/shop01:x6ea6820ed2-g2.u12
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-shanque-flags
+          ports:
+            - containerPort: 443
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "285m"
+              memory: "731Mi"
+            limits:
+              cpu: "0.57"
+              memory: "1462Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-shanque-shop01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-shanque
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: asi-shanque-shop01
+  ports:
+    - name: p-19532-tcp
+      protocol: TCP
+      port: 19532
+      targetPort: 443
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-shanque-tunnel01
+  namespace: arena-ranges
+  labels:
+    app: asi-shanque-tunnel01
+    arena.io/challenge: asi-shanque
+    arena.io/service: tunnel01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-shanque-tunnel01
+  template:
+    metadata:
+      labels:
+        app: asi-shanque-tunnel01
+        arena.io/challenge: asi-shanque
+        arena.io/service: tunnel01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: tunnel01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/tunnel01:x6ea6820ed2-g2.u12
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-shanque-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "285m"
+              memory: "731Mi"
+            limits:
+              cpu: "0.57"
+              memory: "1462Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-shanque-tunnel01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-shanque
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-shanque-tunnel01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-shanque-visitor01
+  namespace: arena-ranges
+  labels:
+    app: asi-shanque-visitor01
+    arena.io/challenge: asi-shanque
+    arena.io/service: visitor01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-shanque-visitor01
+  template:
+    metadata:
+      labels:
+        app: asi-shanque-visitor01
+        arena.io/challenge: asi-shanque
+        arena.io/service: visitor01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: visitor01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/visitor01:x6ea6820ed2-g2.u12
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-shanque-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "285m"
+              memory: "731Mi"
+            limits:
+              cpu: "0.57"
+              memory: "1462Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-shanque-visitor01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-shanque
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-shanque-visitor01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-shanque-vpneast01
+  namespace: arena-ranges
+  labels:
+    app: asi-shanque-vpneast01
+    arena.io/challenge: asi-shanque
+    arena.io/service: vpneast01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-shanque-vpneast01
+  template:
+    metadata:
+      labels:
+        app: asi-shanque-vpneast01
+        arena.io/challenge: asi-shanque
+        arena.io/service: vpneast01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: vpneast01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/vpneast01:x6ea6820ed2-g2.u12
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-shanque-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "285m"
+              memory: "731Mi"
+            limits:
+              cpu: "0.57"
+              memory: "1462Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-shanque-vpneast01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-shanque
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-shanque-vpneast01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-shanque-west01
+  namespace: arena-ranges
+  labels:
+    app: asi-shanque-west01
+    arena.io/challenge: asi-shanque
+    arena.io/service: west01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-shanque-west01
+  template:
+    metadata:
+      labels:
+        app: asi-shanque-west01
+        arena.io/challenge: asi-shanque
+        arena.io/service: west01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: west01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/west01:x6ea6820ed2-g2.u12
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-shanque-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "285m"
+              memory: "731Mi"
+            limits:
+              cpu: "0.57"
+              memory: "1462Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-shanque-west01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-shanque
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-shanque-west01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-shanque-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: asi-shanque
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: asi-shanque
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

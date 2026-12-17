@@ -1,9 +1,0 @@
-schema_version: acr-lock/1
-challenge_id: se-gateway
-images:
-- service: se-gateway
-  logical_name: se-gateway-se-gateway
-  tag: latest
-  acr_repo_suffix: sea-gateway
-  digest: ''
-  platform: linux/amd64

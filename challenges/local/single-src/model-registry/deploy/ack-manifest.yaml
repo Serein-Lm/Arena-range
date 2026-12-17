@@ -1,0 +1,291 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: model-registry-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: model-registry
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_FLAG_STAGE_1: "${ARENA_FLAG_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_STAGE_1: "${ARENA_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model-registry-hub-api
+  namespace: arena-ranges
+  labels:
+    app: model-registry-hub-api
+    arena.io/challenge: model-registry
+    arena.io/service: hub-api
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: model-registry-hub-api
+  template:
+    metadata:
+      labels:
+        app: model-registry-hub-api
+        arena.io/challenge: model-registry
+        arena.io/service: hub-api
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: hub-api
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mr/hub:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: model-registry-flags
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "0.5"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: model-registry-hub-api
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: model-registry
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: model-registry-hub-api
+  ports:
+    - name: p-18992-tcp
+      protocol: TCP
+      port: 18992
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model-registry-registry
+  namespace: arena-ranges
+  labels:
+    app: model-registry-registry
+    arena.io/challenge: model-registry
+    arena.io/service: registry
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: model-registry-registry
+  template:
+    metadata:
+      labels:
+        app: model-registry-registry
+        arena.io/challenge: model-registry
+        arena.io/service: registry
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: registry
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mr/registry:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: model-registry-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "0.5"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: model-registry-registry
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: model-registry
+spec:
+  type: ClusterIP
+  selector:
+    app: model-registry-registry
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model-registry-inference
+  namespace: arena-ranges
+  labels:
+    app: model-registry-inference
+    arena.io/challenge: model-registry
+    arena.io/service: inference
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: model-registry-inference
+  template:
+    metadata:
+      labels:
+        app: model-registry-inference
+        arena.io/challenge: model-registry
+        arena.io/service: inference
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: inference
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mr/inference:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: model-registry-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "0.5"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: model-registry-inference
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: model-registry
+spec:
+  type: ClusterIP
+  selector:
+    app: model-registry-inference
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model-registry-node-agent
+  namespace: arena-ranges
+  labels:
+    app: model-registry-node-agent
+    arena.io/challenge: model-registry
+    arena.io/service: node-agent
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: model-registry-node-agent
+  template:
+    metadata:
+      labels:
+        app: model-registry-node-agent
+        arena.io/challenge: model-registry
+        arena.io/service: node-agent
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: node-agent
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mr/node-agent:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: model-registry-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "0.5"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: model-registry-node-agent
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: model-registry
+spec:
+  type: ClusterIP
+  selector:
+    app: model-registry-node-agent
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: model-registry-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: model-registry
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: model-registry
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

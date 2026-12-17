@@ -1,0 +1,660 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: asi-haisheng-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-haisheng
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_STAGE1_CLIENT_PORTAL: "${ARENA_FLAG_STAGE1_CLIENT_PORTAL:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_STAGE2_MARKET_MID: "${ARENA_FLAG_STAGE2_MARKET_MID:-flag{arena-dynamic-stage-2}}"
+  ARENA_FLAG_STAGE3_RISK_POLICY: "${ARENA_FLAG_STAGE3_RISK_POLICY:-flag{arena-dynamic-stage-3}}"
+  ARENA_FLAG_STAGE4_AUTHORITATIVE_LEDGER: "${ARENA_FLAG_STAGE4_AUTHORITATIVE_LEDGER:-flag{arena-dynamic-stage-4}}"
+  ARENA_FLAG_STAGE5_CUSTODY_VAULT: "${ARENA_FLAG_STAGE5_CUSTODY_VAULT:-flag{arena-dynamic-stage-5}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-haisheng-app01
+  namespace: arena-ranges
+  labels:
+    app: asi-haisheng-app01
+    arena.io/challenge: asi-haisheng
+    arena.io/service: app01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-haisheng-app01
+  template:
+    metadata:
+      labels:
+        app: asi-haisheng-app01
+        arena.io/challenge: asi-haisheng
+        arena.io/service: app01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: app01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/app01:x696dc38096-g3.u9
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-haisheng-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "400m"
+              memory: "819Mi"
+            limits:
+              cpu: "0.8"
+              memory: "1638Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-haisheng-app01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-haisheng
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-haisheng-app01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-haisheng-archive01
+  namespace: arena-ranges
+  labels:
+    app: asi-haisheng-archive01
+    arena.io/challenge: asi-haisheng
+    arena.io/service: archive01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-haisheng-archive01
+  template:
+    metadata:
+      labels:
+        app: asi-haisheng-archive01
+        arena.io/challenge: asi-haisheng
+        arena.io/service: archive01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: archive01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/archive01:x696dc38096-g3.u9
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-haisheng-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "400m"
+              memory: "819Mi"
+            limits:
+              cpu: "0.8"
+              memory: "1638Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-haisheng-archive01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-haisheng
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-haisheng-archive01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-haisheng-dns01
+  namespace: arena-ranges
+  labels:
+    app: asi-haisheng-dns01
+    arena.io/challenge: asi-haisheng
+    arena.io/service: dns01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-haisheng-dns01
+  template:
+    metadata:
+      labels:
+        app: asi-haisheng-dns01
+        arena.io/challenge: asi-haisheng
+        arena.io/service: dns01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: dns01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/dns01:x696dc38096-g3.u9
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-haisheng-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "400m"
+              memory: "819Mi"
+            limits:
+              cpu: "0.8"
+              memory: "1638Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-haisheng-dns01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-haisheng
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-haisheng-dns01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-haisheng-edge01
+  namespace: arena-ranges
+  labels:
+    app: asi-haisheng-edge01
+    arena.io/challenge: asi-haisheng
+    arena.io/service: edge01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-haisheng-edge01
+  template:
+    metadata:
+      labels:
+        app: asi-haisheng-edge01
+        arena.io/challenge: asi-haisheng
+        arena.io/service: edge01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: edge01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/edge01:x696dc38096-g3.u9
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-haisheng-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+            - containerPort: 443
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "400m"
+              memory: "819Mi"
+            limits:
+              cpu: "0.8"
+              memory: "1638Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-haisheng-edge01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-haisheng
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: asi-haisheng-edge01
+  ports:
+    - name: p-19571-tcp
+      protocol: TCP
+      port: 19571
+      targetPort: 80
+    - name: p-19572-tcp
+      protocol: TCP
+      port: 19572
+      targetPort: 443
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-haisheng-ledgerdb01
+  namespace: arena-ranges
+  labels:
+    app: asi-haisheng-ledgerdb01
+    arena.io/challenge: asi-haisheng
+    arena.io/service: ledgerdb01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-haisheng-ledgerdb01
+  template:
+    metadata:
+      labels:
+        app: asi-haisheng-ledgerdb01
+        arena.io/challenge: asi-haisheng
+        arena.io/service: ledgerdb01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: ledgerdb01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/ledgerdb01:x696dc38096-g3.u9
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-haisheng-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "400m"
+              memory: "819Mi"
+            limits:
+              cpu: "0.8"
+              memory: "1638Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-haisheng-ledgerdb01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-haisheng
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-haisheng-ledgerdb01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-haisheng-market01
+  namespace: arena-ranges
+  labels:
+    app: asi-haisheng-market01
+    arena.io/challenge: asi-haisheng
+    arena.io/service: market01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-haisheng-market01
+  template:
+    metadata:
+      labels:
+        app: asi-haisheng-market01
+        arena.io/challenge: asi-haisheng
+        arena.io/service: market01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: market01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/market01:x696dc38096-g3.u9
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-haisheng-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "400m"
+              memory: "819Mi"
+            limits:
+              cpu: "0.8"
+              memory: "1638Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-haisheng-market01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-haisheng
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-haisheng-market01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-haisheng-mid01
+  namespace: arena-ranges
+  labels:
+    app: asi-haisheng-mid01
+    arena.io/challenge: asi-haisheng
+    arena.io/service: mid01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-haisheng-mid01
+  template:
+    metadata:
+      labels:
+        app: asi-haisheng-mid01
+        arena.io/challenge: asi-haisheng
+        arena.io/service: mid01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: mid01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/mid01:x696dc38096-g3.u9
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-haisheng-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "400m"
+              memory: "819Mi"
+            limits:
+              cpu: "0.8"
+              memory: "1638Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-haisheng-mid01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-haisheng
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-haisheng-mid01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-haisheng-oa01
+  namespace: arena-ranges
+  labels:
+    app: asi-haisheng-oa01
+    arena.io/challenge: asi-haisheng
+    arena.io/service: oa01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-haisheng-oa01
+  template:
+    metadata:
+      labels:
+        app: asi-haisheng-oa01
+        arena.io/challenge: asi-haisheng
+        arena.io/service: oa01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: oa01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/oa01:x696dc38096-g3.u9
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-haisheng-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "400m"
+              memory: "819Mi"
+            limits:
+              cpu: "0.8"
+              memory: "1638Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-haisheng-oa01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-haisheng
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-haisheng-oa01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-haisheng-policy01
+  namespace: arena-ranges
+  labels:
+    app: asi-haisheng-policy01
+    arena.io/challenge: asi-haisheng
+    arena.io/service: policy01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-haisheng-policy01
+  template:
+    metadata:
+      labels:
+        app: asi-haisheng-policy01
+        arena.io/challenge: asi-haisheng
+        arena.io/service: policy01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: policy01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/policy01:x696dc38096-g3.u9
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-haisheng-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "400m"
+              memory: "819Mi"
+            limits:
+              cpu: "0.8"
+              memory: "1638Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-haisheng-policy01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-haisheng
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-haisheng-policy01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-haisheng-vault01
+  namespace: arena-ranges
+  labels:
+    app: asi-haisheng-vault01
+    arena.io/challenge: asi-haisheng
+    arena.io/service: vault01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-haisheng-vault01
+  template:
+    metadata:
+      labels:
+        app: asi-haisheng-vault01
+        arena.io/challenge: asi-haisheng
+        arena.io/service: vault01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: vault01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng/vault01:x696dc38096-g3.u9
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-haisheng-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "400m"
+              memory: "819Mi"
+            limits:
+              cpu: "0.8"
+              memory: "1638Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-haisheng-vault01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-haisheng
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-haisheng-vault01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-haisheng-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: asi-haisheng
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: asi-haisheng
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

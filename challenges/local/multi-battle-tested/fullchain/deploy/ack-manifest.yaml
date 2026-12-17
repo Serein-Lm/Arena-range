@@ -1,0 +1,595 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: fullchain-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: fullchain
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_FLAG_RCE: "${ARENA_FLAG_FLAG_RCE:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_FLAG_SQL: "${ARENA_FLAG_FLAG_SQL:-flag{arena-dynamic-stage-2}}"
+  ARENA_FLAG_FLAG_ETCD: "${ARENA_FLAG_FLAG_ETCD:-flag{arena-dynamic-stage-3}}"
+  ARENA_FLAG_FLAG_SSO: "${ARENA_FLAG_FLAG_SSO:-flag{arena-dynamic-stage-4}}"
+  ARENA_FLAG_FLAG_ADMIN: "${ARENA_FLAG_FLAG_ADMIN:-flag{arena-dynamic-stage-5}}"
+  ARENA_FLAG_FLAG_CORE: "${ARENA_FLAG_FLAG_CORE:-flag{arena-dynamic-stage-6}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fullchain-portal
+  namespace: arena-ranges
+  labels:
+    app: fullchain-portal
+    arena.io/challenge: fullchain
+    arena.io/service: portal
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fullchain-portal
+  template:
+    metadata:
+      labels:
+        app: fullchain-portal
+        arena.io/challenge: fullchain
+        arena.io/service: portal
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: portal
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: fullchain-flags
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "222m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fullchain-portal
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: fullchain
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: fullchain-portal
+  ports:
+    - name: p-18720-tcp
+      protocol: TCP
+      port: 18720
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fullchain-cas
+  namespace: arena-ranges
+  labels:
+    app: fullchain-cas
+    arena.io/challenge: fullchain
+    arena.io/service: cas
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fullchain-cas
+  template:
+    metadata:
+      labels:
+        app: fullchain-cas
+        arena.io/challenge: fullchain
+        arena.io/service: cas
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: cas
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: fullchain-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "222m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fullchain-cas
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: fullchain
+spec:
+  type: ClusterIP
+  selector:
+    app: fullchain-cas
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fullchain-report
+  namespace: arena-ranges
+  labels:
+    app: fullchain-report
+    arena.io/challenge: fullchain
+    arena.io/service: report
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fullchain-report
+  template:
+    metadata:
+      labels:
+        app: fullchain-report
+        arena.io/challenge: fullchain
+        arena.io/service: report
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: report
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: fullchain-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "222m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fullchain-report
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: fullchain
+spec:
+  type: ClusterIP
+  selector:
+    app: fullchain-report
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fullchain-dwr
+  namespace: arena-ranges
+  labels:
+    app: fullchain-dwr
+    arena.io/challenge: fullchain
+    arena.io/service: dwr
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fullchain-dwr
+  template:
+    metadata:
+      labels:
+        app: fullchain-dwr
+        arena.io/challenge: fullchain
+        arena.io/service: dwr
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: dwr
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: fullchain-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "222m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fullchain-dwr
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: fullchain
+spec:
+  type: ClusterIP
+  selector:
+    app: fullchain-dwr
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fullchain-etcd
+  namespace: arena-ranges
+  labels:
+    app: fullchain-etcd
+    arena.io/challenge: fullchain
+    arena.io/service: etcd
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fullchain-etcd
+  template:
+    metadata:
+      labels:
+        app: fullchain-etcd
+        arena.io/challenge: fullchain
+        arena.io/service: etcd
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: etcd
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: fullchain-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "222m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fullchain-etcd
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: fullchain
+spec:
+  type: ClusterIP
+  selector:
+    app: fullchain-etcd
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fullchain-sso
+  namespace: arena-ranges
+  labels:
+    app: fullchain-sso
+    arena.io/challenge: fullchain
+    arena.io/service: sso
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fullchain-sso
+  template:
+    metadata:
+      labels:
+        app: fullchain-sso
+        arena.io/challenge: fullchain
+        arena.io/service: sso
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: sso
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: fullchain-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "222m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fullchain-sso
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: fullchain
+spec:
+  type: ClusterIP
+  selector:
+    app: fullchain-sso
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fullchain-sms
+  namespace: arena-ranges
+  labels:
+    app: fullchain-sms
+    arena.io/challenge: fullchain
+    arena.io/service: sms
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fullchain-sms
+  template:
+    metadata:
+      labels:
+        app: fullchain-sms
+        arena.io/challenge: fullchain
+        arena.io/service: sms
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: sms
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: fullchain-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "222m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fullchain-sms
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: fullchain
+spec:
+  type: ClusterIP
+  selector:
+    app: fullchain-sms
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fullchain-scg
+  namespace: arena-ranges
+  labels:
+    app: fullchain-scg
+    arena.io/challenge: fullchain
+    arena.io/service: scg
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fullchain-scg
+  template:
+    metadata:
+      labels:
+        app: fullchain-scg
+        arena.io/challenge: fullchain
+        arena.io/service: scg
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: scg
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: fullchain-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "222m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fullchain-scg
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: fullchain
+spec:
+  type: ClusterIP
+  selector:
+    app: fullchain-scg
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fullchain-core
+  namespace: arena-ranges
+  labels:
+    app: fullchain-core
+    arena.io/challenge: fullchain
+    arena.io/service: core
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fullchain-core
+  template:
+    metadata:
+      labels:
+        app: fullchain-core
+        arena.io/challenge: fullchain
+        arena.io/service: core
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: core
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: fullchain-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "222m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fullchain-core
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: fullchain
+spec:
+  type: ClusterIP
+  selector:
+    app: fullchain-core
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: fullchain-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: fullchain
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: fullchain
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

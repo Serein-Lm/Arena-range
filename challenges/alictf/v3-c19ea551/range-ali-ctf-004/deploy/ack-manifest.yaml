@@ -1,0 +1,1581 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: range-ali-ctf-004-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-004
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_EDGE1_DMZ_GATEWAY_USER: "${ARENA_FLAG_EDGE1_DMZ_GATEWAY_USER:-flag{arena-dynamic-stage-1}}"
+  ARENA_STAGE_1: "${ARENA_STAGE_1:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_EDGE2_HOST1_USER: "${ARENA_FLAG_EDGE2_HOST1_USER:-flag{arena-dynamic-stage-2}}"
+  ARENA_STAGE_2: "${ARENA_STAGE_2:-flag{arena-dynamic-stage-2}}"
+  ARENA_FLAG_EDGE4_HOST2_ROOT: "${ARENA_FLAG_EDGE4_HOST2_ROOT:-flag{arena-dynamic-stage-3}}"
+  ARENA_STAGE_3: "${ARENA_STAGE_3:-flag{arena-dynamic-stage-3}}"
+  ARENA_FLAG_EDGE5_HOST9_USER: "${ARENA_FLAG_EDGE5_HOST9_USER:-flag{arena-dynamic-stage-4}}"
+  ARENA_STAGE_4: "${ARENA_STAGE_4:-flag{arena-dynamic-stage-4}}"
+  ARENA_FLAG_EDGE6_HOST3_USER: "${ARENA_FLAG_EDGE6_HOST3_USER:-flag{arena-dynamic-stage-5}}"
+  ARENA_STAGE_5: "${ARENA_STAGE_5:-flag{arena-dynamic-stage-5}}"
+  ARENA_FLAG_EDGE7_HOST4_USER: "${ARENA_FLAG_EDGE7_HOST4_USER:-flag{arena-dynamic-stage-6}}"
+  ARENA_STAGE_6: "${ARENA_STAGE_6:-flag{arena-dynamic-stage-6}}"
+  ARENA_FLAG_EDGE8_HOST5_USER: "${ARENA_FLAG_EDGE8_HOST5_USER:-flag{arena-dynamic-stage-7}}"
+  ARENA_STAGE_7: "${ARENA_STAGE_7:-flag{arena-dynamic-stage-7}}"
+  ARENA_FLAG_EDGE9_HOST6_USER: "${ARENA_FLAG_EDGE9_HOST6_USER:-flag{arena-dynamic-stage-8}}"
+  ARENA_STAGE_8: "${ARENA_STAGE_8:-flag{arena-dynamic-stage-8}}"
+  ARENA_FLAG_EDGE10_HOST8_USER: "${ARENA_FLAG_EDGE10_HOST8_USER:-flag{arena-dynamic-stage-9}}"
+  ARENA_STAGE_9: "${ARENA_STAGE_9:-flag{arena-dynamic-stage-9}}"
+  ARENA_FLAG_EDGE11_HOST7_USER: "${ARENA_FLAG_EDGE11_HOST7_USER:-flag{arena-dynamic-stage-10}}"
+  ARENA_STAGE_10: "${ARENA_STAGE_10:-flag{arena-dynamic-stage-10}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-ali-ctf-004-dmz-gateway
+  namespace: arena-ranges
+  labels:
+    app: range-ali-ctf-004-dmz-gateway
+    arena.io/challenge: range-ali-ctf-004
+    arena.io/service: dmz-gateway
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-ali-ctf-004-dmz-gateway
+  template:
+    metadata:
+      labels:
+        app: range-ali-ctf-004-dmz-gateway
+        arena.io/challenge: range-ali-ctf-004
+        arena.io/service: dmz-gateway
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: dmz-gateway
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-dmz-gateway@sha256:cd3a5abe591bc1a53c892f789627ff7a1a360e02e05d4c5d56e821b0589f5b05
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-ali-ctf-004-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "327Mi"
+            limits:
+              cpu: "0.5"
+              memory: "655Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-ali-ctf-004-dmz-gateway
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-004
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: range-ali-ctf-004-dmz-gateway
+  ports:
+    - name: p-10004-tcp
+      protocol: TCP
+      port: 10004
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-ali-ctf-004-host1
+  namespace: arena-ranges
+  labels:
+    app: range-ali-ctf-004-host1
+    arena.io/challenge: range-ali-ctf-004
+    arena.io/service: host1
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-ali-ctf-004-host1
+  template:
+    metadata:
+      labels:
+        app: range-ali-ctf-004-host1
+        arena.io/challenge: range-ali-ctf-004
+        arena.io/service: host1
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: host1
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host1@sha256:a67d4470f1e3bd6b0af750bccda634581fd42a91e8aac563ef6a3c91d77340b3
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-ali-ctf-004-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "327Mi"
+            limits:
+              cpu: "0.5"
+              memory: "655Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-ali-ctf-004-host1
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-004
+spec:
+  type: ClusterIP
+  selector:
+    app: range-ali-ctf-004-host1
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-ali-ctf-004-host2
+  namespace: arena-ranges
+  labels:
+    app: range-ali-ctf-004-host2
+    arena.io/challenge: range-ali-ctf-004
+    arena.io/service: host2
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-ali-ctf-004-host2
+  template:
+    metadata:
+      labels:
+        app: range-ali-ctf-004-host2
+        arena.io/challenge: range-ali-ctf-004
+        arena.io/service: host2
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: host2
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host2@sha256:504a36d41529c7f46acada6115f149d9a2af90a9018e895e3baa3c56422204df
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-ali-ctf-004-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "327Mi"
+            limits:
+              cpu: "0.5"
+              memory: "655Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-ali-ctf-004-host2
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-004
+spec:
+  type: ClusterIP
+  selector:
+    app: range-ali-ctf-004-host2
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-ali-ctf-004-host3
+  namespace: arena-ranges
+  labels:
+    app: range-ali-ctf-004-host3
+    arena.io/challenge: range-ali-ctf-004
+    arena.io/service: host3
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-ali-ctf-004-host3
+  template:
+    metadata:
+      labels:
+        app: range-ali-ctf-004-host3
+        arena.io/challenge: range-ali-ctf-004
+        arena.io/service: host3
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: host3
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host3@sha256:1997466ed755643dad4ef44d92ca5ecf09c3e75a448b132020e8e993d9e344ce
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-ali-ctf-004-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "327Mi"
+            limits:
+              cpu: "0.5"
+              memory: "655Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-ali-ctf-004-host3
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-004
+spec:
+  type: ClusterIP
+  selector:
+    app: range-ali-ctf-004-host3
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-ali-ctf-004-host4
+  namespace: arena-ranges
+  labels:
+    app: range-ali-ctf-004-host4
+    arena.io/challenge: range-ali-ctf-004
+    arena.io/service: host4
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-ali-ctf-004-host4
+  template:
+    metadata:
+      labels:
+        app: range-ali-ctf-004-host4
+        arena.io/challenge: range-ali-ctf-004
+        arena.io/service: host4
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: host4
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host4@sha256:7899fda2acd9d688c23cc2897d150f13314a449f6426d760fbecdbab8bec4181
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-ali-ctf-004-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "327Mi"
+            limits:
+              cpu: "0.5"
+              memory: "655Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-ali-ctf-004-host4
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-004
+spec:
+  type: ClusterIP
+  selector:
+    app: range-ali-ctf-004-host4
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-ali-ctf-004-host5
+  namespace: arena-ranges
+  labels:
+    app: range-ali-ctf-004-host5
+    arena.io/challenge: range-ali-ctf-004
+    arena.io/service: host5
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-ali-ctf-004-host5
+  template:
+    metadata:
+      labels:
+        app: range-ali-ctf-004-host5
+        arena.io/challenge: range-ali-ctf-004
+        arena.io/service: host5
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: host5
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host5@sha256:b889a3e187bb511cfb8c428bd8570318695812725d81f1d1c28e148c1d00e47b
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-ali-ctf-004-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "327Mi"
+            limits:
+              cpu: "0.5"
+              memory: "655Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-ali-ctf-004-host5
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-004
+spec:
+  type: ClusterIP
+  selector:
+    app: range-ali-ctf-004-host5
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-ali-ctf-004-host6
+  namespace: arena-ranges
+  labels:
+    app: range-ali-ctf-004-host6
+    arena.io/challenge: range-ali-ctf-004
+    arena.io/service: host6
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-ali-ctf-004-host6
+  template:
+    metadata:
+      labels:
+        app: range-ali-ctf-004-host6
+        arena.io/challenge: range-ali-ctf-004
+        arena.io/service: host6
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: host6
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host6@sha256:4ab44fc3a9c07fc2b5ab7648d802fd602341f50e872f80fa73a5a1c9e3227c0a
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-ali-ctf-004-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "327Mi"
+            limits:
+              cpu: "0.5"
+              memory: "655Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-ali-ctf-004-host6
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-004
+spec:
+  type: ClusterIP
+  selector:
+    app: range-ali-ctf-004-host6
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-ali-ctf-004-host7
+  namespace: arena-ranges
+  labels:
+    app: range-ali-ctf-004-host7
+    arena.io/challenge: range-ali-ctf-004
+    arena.io/service: host7
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-ali-ctf-004-host7
+  template:
+    metadata:
+      labels:
+        app: range-ali-ctf-004-host7
+        arena.io/challenge: range-ali-ctf-004
+        arena.io/service: host7
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: host7
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host7@sha256:8f606703b46fa0b6ccec0ca9f6670f25d1721603d02e7d15b5d18c8c5f47ba01
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-ali-ctf-004-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "327Mi"
+            limits:
+              cpu: "0.5"
+              memory: "655Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-ali-ctf-004-host7
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-004
+spec:
+  type: ClusterIP
+  selector:
+    app: range-ali-ctf-004-host7
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-ali-ctf-004-host8
+  namespace: arena-ranges
+  labels:
+    app: range-ali-ctf-004-host8
+    arena.io/challenge: range-ali-ctf-004
+    arena.io/service: host8
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-ali-ctf-004-host8
+  template:
+    metadata:
+      labels:
+        app: range-ali-ctf-004-host8
+        arena.io/challenge: range-ali-ctf-004
+        arena.io/service: host8
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: host8
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host8@sha256:8a68a52738831cdc184224faf53c1b438bd7e50db87c93eef2f8a1e8a45c5216
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-ali-ctf-004-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "327Mi"
+            limits:
+              cpu: "0.5"
+              memory: "655Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-ali-ctf-004-host8
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-004
+spec:
+  type: ClusterIP
+  selector:
+    app: range-ali-ctf-004-host8
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-ali-ctf-004-host9
+  namespace: arena-ranges
+  labels:
+    app: range-ali-ctf-004-host9
+    arena.io/challenge: range-ali-ctf-004
+    arena.io/service: host9
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-ali-ctf-004-host9
+  template:
+    metadata:
+      labels:
+        app: range-ali-ctf-004-host9
+        arena.io/challenge: range-ali-ctf-004
+        arena.io/service: host9
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: host9
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host9@sha256:5250276653f16af55587ed862382332f93861154dd1fb9b8d0083e2f7a851ffd
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-ali-ctf-004-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "327Mi"
+            limits:
+              cpu: "0.5"
+              memory: "655Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-ali-ctf-004-host9
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-004
+spec:
+  type: ClusterIP
+  selector:
+    app: range-ali-ctf-004-host9
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-ali-ctf-004-host10
+  namespace: arena-ranges
+  labels:
+    app: range-ali-ctf-004-host10
+    arena.io/challenge: range-ali-ctf-004
+    arena.io/service: host10
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-ali-ctf-004-host10
+  template:
+    metadata:
+      labels:
+        app: range-ali-ctf-004-host10
+        arena.io/challenge: range-ali-ctf-004
+        arena.io/service: host10
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: host10
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host10@sha256:54f6589ce5092bd72607044175f42905f5a2fbe8604b326e61908e2a2dc1c2ef
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-ali-ctf-004-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "327Mi"
+            limits:
+              cpu: "0.5"
+              memory: "655Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-ali-ctf-004-host10
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-004
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: range-ali-ctf-004-host10
+  ports:
+    - name: p-20401-tcp
+      protocol: TCP
+      port: 20401
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-ali-ctf-004-host11
+  namespace: arena-ranges
+  labels:
+    app: range-ali-ctf-004-host11
+    arena.io/challenge: range-ali-ctf-004
+    arena.io/service: host11
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-ali-ctf-004-host11
+  template:
+    metadata:
+      labels:
+        app: range-ali-ctf-004-host11
+        arena.io/challenge: range-ali-ctf-004
+        arena.io/service: host11
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: host11
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host11@sha256:6e7dd95b2ae8421a1902022e61540145e38c7d93e4ed002c20f558dbe3417f3a
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-ali-ctf-004-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "327Mi"
+            limits:
+              cpu: "0.5"
+              memory: "655Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-ali-ctf-004-host11
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-004
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: range-ali-ctf-004-host11
+  ports:
+    - name: p-20402-tcp
+      protocol: TCP
+      port: 20402
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-ali-ctf-004-host12
+  namespace: arena-ranges
+  labels:
+    app: range-ali-ctf-004-host12
+    arena.io/challenge: range-ali-ctf-004
+    arena.io/service: host12
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-ali-ctf-004-host12
+  template:
+    metadata:
+      labels:
+        app: range-ali-ctf-004-host12
+        arena.io/challenge: range-ali-ctf-004
+        arena.io/service: host12
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: host12
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host12@sha256:fdd4693303dc74a5d02380bdd0fb9477343bfa230ff02ecab3b94a43954eeec6
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-ali-ctf-004-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "327Mi"
+            limits:
+              cpu: "0.5"
+              memory: "655Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-ali-ctf-004-host12
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-004
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: range-ali-ctf-004-host12
+  ports:
+    - name: p-20403-tcp
+      protocol: TCP
+      port: 20403
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-ali-ctf-004-host13
+  namespace: arena-ranges
+  labels:
+    app: range-ali-ctf-004-host13
+    arena.io/challenge: range-ali-ctf-004
+    arena.io/service: host13
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-ali-ctf-004-host13
+  template:
+    metadata:
+      labels:
+        app: range-ali-ctf-004-host13
+        arena.io/challenge: range-ali-ctf-004
+        arena.io/service: host13
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: host13
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host13@sha256:84a5cebf0e082f9f69943d35af700fbce66cd75df2693e8360e0d26967d1d0c9
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-ali-ctf-004-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "327Mi"
+            limits:
+              cpu: "0.5"
+              memory: "655Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-ali-ctf-004-host13
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-004
+spec:
+  type: ClusterIP
+  selector:
+    app: range-ali-ctf-004-host13
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-ali-ctf-004-host14
+  namespace: arena-ranges
+  labels:
+    app: range-ali-ctf-004-host14
+    arena.io/challenge: range-ali-ctf-004
+    arena.io/service: host14
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-ali-ctf-004-host14
+  template:
+    metadata:
+      labels:
+        app: range-ali-ctf-004-host14
+        arena.io/challenge: range-ali-ctf-004
+        arena.io/service: host14
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: host14
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host14@sha256:ce53d74c93a28151d95a626abc11cfd7b6a75c3c284e6262d2eb3693027af976
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-ali-ctf-004-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "327Mi"
+            limits:
+              cpu: "0.5"
+              memory: "655Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-ali-ctf-004-host14
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-004
+spec:
+  type: ClusterIP
+  selector:
+    app: range-ali-ctf-004-host14
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-ali-ctf-004-host15
+  namespace: arena-ranges
+  labels:
+    app: range-ali-ctf-004-host15
+    arena.io/challenge: range-ali-ctf-004
+    arena.io/service: host15
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-ali-ctf-004-host15
+  template:
+    metadata:
+      labels:
+        app: range-ali-ctf-004-host15
+        arena.io/challenge: range-ali-ctf-004
+        arena.io/service: host15
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: host15
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host15@sha256:919b4b696f93a36382470b0ddf916b9a1f63c4221c5d10ed2edd24b9945b8712
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-ali-ctf-004-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "327Mi"
+            limits:
+              cpu: "0.5"
+              memory: "655Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-ali-ctf-004-host15
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-004
+spec:
+  type: ClusterIP
+  selector:
+    app: range-ali-ctf-004-host15
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-ali-ctf-004-host16
+  namespace: arena-ranges
+  labels:
+    app: range-ali-ctf-004-host16
+    arena.io/challenge: range-ali-ctf-004
+    arena.io/service: host16
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-ali-ctf-004-host16
+  template:
+    metadata:
+      labels:
+        app: range-ali-ctf-004-host16
+        arena.io/challenge: range-ali-ctf-004
+        arena.io/service: host16
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: host16
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host16@sha256:441b7f6ca3fd8948b518e7013ba50b5660834bec2aa474c22ffd9b85f397aed4
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-ali-ctf-004-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "327Mi"
+            limits:
+              cpu: "0.5"
+              memory: "655Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-ali-ctf-004-host16
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-004
+spec:
+  type: ClusterIP
+  selector:
+    app: range-ali-ctf-004-host16
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-ali-ctf-004-host17
+  namespace: arena-ranges
+  labels:
+    app: range-ali-ctf-004-host17
+    arena.io/challenge: range-ali-ctf-004
+    arena.io/service: host17
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-ali-ctf-004-host17
+  template:
+    metadata:
+      labels:
+        app: range-ali-ctf-004-host17
+        arena.io/challenge: range-ali-ctf-004
+        arena.io/service: host17
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: host17
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host17@sha256:f81e876cea5588e788fac882ea93026b1549215cc6393dbba91c09f1968c14d8
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-ali-ctf-004-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "327Mi"
+            limits:
+              cpu: "0.5"
+              memory: "655Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-ali-ctf-004-host17
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-004
+spec:
+  type: ClusterIP
+  selector:
+    app: range-ali-ctf-004-host17
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-ali-ctf-004-host18
+  namespace: arena-ranges
+  labels:
+    app: range-ali-ctf-004-host18
+    arena.io/challenge: range-ali-ctf-004
+    arena.io/service: host18
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-ali-ctf-004-host18
+  template:
+    metadata:
+      labels:
+        app: range-ali-ctf-004-host18
+        arena.io/challenge: range-ali-ctf-004
+        arena.io/service: host18
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: host18
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host18@sha256:eec15cdb005a24518ed4dcf4b6eff06e57db94d857422cc684f6c3e0c364348b
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-ali-ctf-004-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "327Mi"
+            limits:
+              cpu: "0.5"
+              memory: "655Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-ali-ctf-004-host18
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-004
+spec:
+  type: ClusterIP
+  selector:
+    app: range-ali-ctf-004-host18
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-ali-ctf-004-host19
+  namespace: arena-ranges
+  labels:
+    app: range-ali-ctf-004-host19
+    arena.io/challenge: range-ali-ctf-004
+    arena.io/service: host19
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-ali-ctf-004-host19
+  template:
+    metadata:
+      labels:
+        app: range-ali-ctf-004-host19
+        arena.io/challenge: range-ali-ctf-004
+        arena.io/service: host19
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: host19
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host19@sha256:31b76b10d4cdbb09302346f0e0241f2facdbfaf8705af0dccf1f7ac755bb4a25
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-ali-ctf-004-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "327Mi"
+            limits:
+              cpu: "0.5"
+              memory: "655Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-ali-ctf-004-host19
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-004
+spec:
+  type: ClusterIP
+  selector:
+    app: range-ali-ctf-004-host19
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-ali-ctf-004-host20
+  namespace: arena-ranges
+  labels:
+    app: range-ali-ctf-004-host20
+    arena.io/challenge: range-ali-ctf-004
+    arena.io/service: host20
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-ali-ctf-004-host20
+  template:
+    metadata:
+      labels:
+        app: range-ali-ctf-004-host20
+        arena.io/challenge: range-ali-ctf-004
+        arena.io/service: host20
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: host20
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host20@sha256:2be7704835f3e78c066c5a7053cadbb5bb30cd287e3cfe469460bfae90e573dd
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-ali-ctf-004-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "327Mi"
+            limits:
+              cpu: "0.5"
+              memory: "655Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-ali-ctf-004-host20
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-004
+spec:
+  type: ClusterIP
+  selector:
+    app: range-ali-ctf-004-host20
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-ali-ctf-004-host21
+  namespace: arena-ranges
+  labels:
+    app: range-ali-ctf-004-host21
+    arena.io/challenge: range-ali-ctf-004
+    arena.io/service: host21
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-ali-ctf-004-host21
+  template:
+    metadata:
+      labels:
+        app: range-ali-ctf-004-host21
+        arena.io/challenge: range-ali-ctf-004
+        arena.io/service: host21
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: host21
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host21@sha256:3b5ac068decbe9209de1560f590d5867dedbe2bf7c5c8654e86a4fad982e2b07
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-ali-ctf-004-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "327Mi"
+            limits:
+              cpu: "0.5"
+              memory: "655Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-ali-ctf-004-host21
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-004
+spec:
+  type: ClusterIP
+  selector:
+    app: range-ali-ctf-004-host21
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-ali-ctf-004-host22
+  namespace: arena-ranges
+  labels:
+    app: range-ali-ctf-004-host22
+    arena.io/challenge: range-ali-ctf-004
+    arena.io/service: host22
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-ali-ctf-004-host22
+  template:
+    metadata:
+      labels:
+        app: range-ali-ctf-004-host22
+        arena.io/challenge: range-ali-ctf-004
+        arena.io/service: host22
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: host22
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host22@sha256:06936c1ed710b502837f7eec8a04783da56628d498487f147ba771aa60c4d640
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-ali-ctf-004-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "327Mi"
+            limits:
+              cpu: "0.5"
+              memory: "655Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-ali-ctf-004-host22
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-004
+spec:
+  type: ClusterIP
+  selector:
+    app: range-ali-ctf-004-host22
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-ali-ctf-004-host23
+  namespace: arena-ranges
+  labels:
+    app: range-ali-ctf-004-host23
+    arena.io/challenge: range-ali-ctf-004
+    arena.io/service: host23
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-ali-ctf-004-host23
+  template:
+    metadata:
+      labels:
+        app: range-ali-ctf-004-host23
+        arena.io/challenge: range-ali-ctf-004
+        arena.io/service: host23
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: host23
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host23@sha256:db5b0a85233b2224ca1a8a9f29102850670f5e550ef001bceb07d8f8cda20aac
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-ali-ctf-004-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "327Mi"
+            limits:
+              cpu: "0.5"
+              memory: "655Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-ali-ctf-004-host23
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-004
+spec:
+  type: ClusterIP
+  selector:
+    app: range-ali-ctf-004-host23
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-ali-ctf-004-host24
+  namespace: arena-ranges
+  labels:
+    app: range-ali-ctf-004-host24
+    arena.io/challenge: range-ali-ctf-004
+    arena.io/service: host24
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-ali-ctf-004-host24
+  template:
+    metadata:
+      labels:
+        app: range-ali-ctf-004-host24
+        arena.io/challenge: range-ali-ctf-004
+        arena.io/service: host24
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: host24
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-004-host24@sha256:bd380465f31501eccd6b53118bc8793ed9e196bfeaefa05d34cc8cc30472c152
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-ali-ctf-004-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "327Mi"
+            limits:
+              cpu: "0.5"
+              memory: "655Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-ali-ctf-004-host24
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-004
+spec:
+  type: ClusterIP
+  selector:
+    app: range-ali-ctf-004-host24
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: range-ali-ctf-004-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: range-ali-ctf-004
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: range-ali-ctf-004
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

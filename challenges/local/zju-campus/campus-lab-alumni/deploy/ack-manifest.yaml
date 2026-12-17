@@ -1,0 +1,429 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: campus-lab-alumni-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-alumni
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_FLAG_STAGE_1: "${ARENA_FLAG_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_STAGE_1: "${ARENA_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-lab-alumni-fw-edge
+  namespace: arena-ranges
+  labels:
+    app: campus-lab-alumni-fw-edge
+    arena.io/challenge: campus-lab-alumni
+    arena.io/service: fw-edge
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-lab-alumni-fw-edge
+  template:
+    metadata:
+      labels:
+        app: campus-lab-alumni-fw-edge
+        arena.io/challenge: campus-lab-alumni
+        arena.io/service: fw-edge
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: fw-edge
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-lab-alumni-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.67"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-lab-alumni-fw-edge
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-alumni
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-lab-alumni-fw-edge
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-lab-alumni-gw-entry
+  namespace: arena-ranges
+  labels:
+    app: campus-lab-alumni-gw-entry
+    arena.io/challenge: campus-lab-alumni
+    arena.io/service: gw-entry
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-lab-alumni-gw-entry
+  template:
+    metadata:
+      labels:
+        app: campus-lab-alumni-gw-entry
+        arena.io/challenge: campus-lab-alumni
+        arena.io/service: gw-entry
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: gw-entry
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-lab-alumni-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+            - containerPort: 81
+              protocol: TCP
+            - containerPort: 82
+              protocol: TCP
+            - containerPort: 83
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.67"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-lab-alumni-gw-entry
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-alumni
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: campus-lab-alumni-gw-entry
+  ports:
+    - name: p-19160-tcp
+      protocol: TCP
+      port: 19160
+      targetPort: 80
+    - name: p-19161-tcp
+      protocol: TCP
+      port: 19161
+      targetPort: 81
+    - name: p-19162-tcp
+      protocol: TCP
+      port: 19162
+      targetPort: 82
+    - name: p-19163-tcp
+      protocol: TCP
+      port: 19163
+      targetPort: 83
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-lab-alumni-alumni-db
+  namespace: arena-ranges
+  labels:
+    app: campus-lab-alumni-alumni-db
+    arena.io/challenge: campus-lab-alumni
+    arena.io/service: alumni-db
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-lab-alumni-alumni-db
+  template:
+    metadata:
+      labels:
+        app: campus-lab-alumni-alumni-db
+        arena.io/challenge: campus-lab-alumni
+        arena.io/service: alumni-db
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: alumni-db
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:10.11
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-lab-alumni-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.67"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-lab-alumni-alumni-db
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-alumni
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-lab-alumni-alumni-db
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-lab-alumni-zjuam-db
+  namespace: arena-ranges
+  labels:
+    app: campus-lab-alumni-zjuam-db
+    arena.io/challenge: campus-lab-alumni
+    arena.io/service: zjuam-db
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-lab-alumni-zjuam-db
+  template:
+    metadata:
+      labels:
+        app: campus-lab-alumni-zjuam-db
+        arena.io/challenge: campus-lab-alumni
+        arena.io/service: zjuam-db
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: zjuam-db
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:10.11
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-lab-alumni-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.67"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-lab-alumni-zjuam-db
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-alumni
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-lab-alumni-zjuam-db
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-lab-alumni-alumni-web
+  namespace: arena-ranges
+  labels:
+    app: campus-lab-alumni-alumni-web
+    arena.io/challenge: campus-lab-alumni
+    arena.io/service: alumni-web
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-lab-alumni-alumni-web
+  template:
+    metadata:
+      labels:
+        app: campus-lab-alumni-alumni-web
+        arena.io/challenge: campus-lab-alumni
+        arena.io/service: alumni-web
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: alumni-web
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/alumni-java:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-lab-alumni-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.67"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-lab-alumni-alumni-web
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-alumni
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-lab-alumni-alumni-web
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-lab-alumni-zjuam
+  namespace: arena-ranges
+  labels:
+    app: campus-lab-alumni-zjuam
+    arena.io/challenge: campus-lab-alumni
+    arena.io/service: zjuam
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-lab-alumni-zjuam
+  template:
+    metadata:
+      labels:
+        app: campus-lab-alumni-zjuam
+        arena.io/challenge: campus-lab-alumni
+        arena.io/service: zjuam
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: zjuam
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-lab-alumni-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.67"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-lab-alumni-zjuam
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-alumni
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-lab-alumni-zjuam
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: campus-lab-alumni-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: campus-lab-alumni
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: campus-lab-alumni
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

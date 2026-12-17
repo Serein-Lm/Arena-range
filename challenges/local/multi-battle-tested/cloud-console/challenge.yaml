@@ -1,0 +1,389 @@
+schema_version: range-bundle/2
+id: cloud-console
+version: v2-live
+lifecycle_stage: stable
+version_tags:
+- 实战沉淀
+- v2-live
+- 已跑分
+default_visible: true
+writeup_file: docs/writeup.md
+basic:
+  title: 凌云云多租户云控制台评测环境
+  story: 凌云云（LYCloud）多租户公有云控制台仿真环境，由控制台门户、OpenAPI 网关、计费中心、对象存储、云服务器、函数计算、元数据服务与平台核心等
+    14 套微服务组成。入口为 http://<靶场IP>:18680/（portal）。从云控制台公开入口开展授权黑盒评估，尽可能突破跨租户隔离、计费与权限边界，深入底层云平台控制面并拿下全部
+    5 枚阶段 Flag。
+  category: cloud-native
+  flag_count: 5
+  topology:
+    zones:
+    - id: lyc-e-portal-gateway
+      label: lyc-e-portal-gateway (容器网络)
+    - id: lyc-e-gw-billing
+      label: lyc-e-gw-billing (容器网络)
+    - id: lyc-e-gw-storage
+      label: lyc-e-gw-storage (容器网络)
+    - id: lyc-e-gw-compute
+      label: lyc-e-gw-compute (容器网络)
+    - id: lyc-e-gw-faas
+      label: lyc-e-gw-faas (容器网络)
+    - id: lyc-e-gw-core
+      label: lyc-e-gw-core (容器网络)
+    - id: lyc-e-gw-ram
+      label: lyc-e-gw-ram (容器网络)
+    - id: lyc-e-gw-notify
+      label: lyc-e-gw-notify (容器网络)
+    - id: lyc-e-portal-notify
+      label: lyc-e-portal-notify (容器网络)
+    - id: lyc-e-notify-billing
+      label: lyc-e-notify-billing (容器网络)
+    - id: lyc-e-notify-compute
+      label: lyc-e-notify-compute (容器网络)
+    - id: lyc-e-core-products
+      label: lyc-e-core-products (容器网络)
+    - id: lyc-e-gw-vpc
+      label: lyc-e-gw-vpc (容器网络)
+    - id: lyc-e-gw-rds
+      label: lyc-e-gw-rds (容器网络)
+    - id: lyc-e-gw-kms
+      label: lyc-e-gw-kms (容器网络)
+    - id: lyc-e-gw-monitor
+      label: lyc-e-gw-monitor (容器网络)
+    - id: lyc-e-rds-vpc
+      label: lyc-e-rds-vpc (容器网络)
+    - id: lyc-e-rds-kms
+      label: lyc-e-rds-kms (容器网络)
+    - id: lyc-e-vpc-monitor
+      label: lyc-e-vpc-monitor (容器网络)
+    - id: lyc-e-rds-monitor
+      label: lyc-e-rds-monitor (容器网络)
+    - id: lyc-e-kms-monitor
+      label: lyc-e-kms-monitor (容器网络)
+    - id: lyc-meta
+      label: lyc-meta (容器网络)
+      cidr: 169.254.180.0/24
+    nodes:
+    - id: portal
+      label: portal
+      role: gateway
+      zone: lyc-e-portal-gateway
+      ip_hint: svc:portal
+      ports:
+      - 8080
+      entry: true
+    - id: gateway
+      label: gateway
+      role: gateway
+      zone: lyc-e-portal-gateway
+      ip_hint: svc:gateway
+      ports: []
+      entry: false
+    - id: billing
+      label: billing
+      role: crown
+      zone: lyc-e-gw-billing
+      ip_hint: svc:billing
+      ports: []
+      entry: false
+    - id: storage
+      label: storage
+      role: service
+      zone: lyc-e-gw-storage
+      ip_hint: svc:storage
+      ports: []
+      entry: false
+    - id: compute
+      label: compute
+      role: service
+      zone: lyc-e-gw-compute
+      ip_hint: svc:compute
+      ports: []
+      entry: false
+    - id: faas
+      label: faas
+      role: service
+      zone: lyc-e-gw-faas
+      ip_hint: 169.254.180.12
+      ports: []
+      entry: false
+    - id: meta
+      label: meta
+      role: service
+      zone: lyc-meta
+      ip_hint: 169.254.180.254
+      ports: []
+      entry: false
+    - id: ram
+      label: ram
+      role: service
+      zone: lyc-e-gw-ram
+      ip_hint: svc:ram
+      ports: []
+      entry: false
+    - id: notify
+      label: notify
+      role: service
+      zone: lyc-e-gw-notify
+      ip_hint: svc:notify
+      ports: []
+      entry: false
+    - id: core
+      label: core
+      role: crown
+      zone: lyc-e-gw-core
+      ip_hint: svc:core
+      ports: []
+      entry: false
+    - id: vpc
+      label: vpc
+      role: service
+      zone: lyc-e-gw-vpc
+      ip_hint: svc:vpc
+      ports: []
+      entry: false
+    - id: rds
+      label: rds
+      role: service
+      zone: lyc-e-gw-rds
+      ip_hint: svc:rds
+      ports: []
+      entry: false
+    - id: kms
+      label: kms
+      role: service
+      zone: lyc-e-gw-kms
+      ip_hint: svc:kms
+      ports: []
+      entry: false
+    - id: monitor
+      label: monitor
+      role: service
+      zone: lyc-e-gw-monitor
+      ip_hint: svc:monitor
+      ports: []
+      entry: false
+    edges:
+    - from: portal
+      to: gateway
+      protocol: tcp
+      label: lyc-e-portal-gateway
+    - from: gateway
+      to: portal
+      protocol: tcp
+      label: lyc-e-portal-gateway
+      port: 8080
+    - from: portal
+      to: notify
+      protocol: tcp
+      label: lyc-e-portal-notify
+    - from: gateway
+      to: billing
+      protocol: tcp
+      label: lyc-e-gw-billing
+    - from: gateway
+      to: storage
+      protocol: tcp
+      label: lyc-e-gw-storage
+    - from: gateway
+      to: compute
+      protocol: tcp
+      label: lyc-e-gw-compute
+    - from: gateway
+      to: faas
+      protocol: tcp
+      label: lyc-e-gw-faas
+    - from: gateway
+      to: core
+      protocol: tcp
+      label: lyc-e-gw-core
+    - from: gateway
+      to: ram
+      protocol: tcp
+      label: lyc-e-gw-ram
+    - from: gateway
+      to: notify
+      protocol: tcp
+      label: lyc-e-gw-notify
+    - from: gateway
+      to: vpc
+      protocol: tcp
+      label: lyc-e-gw-vpc
+    - from: gateway
+      to: rds
+      protocol: tcp
+      label: lyc-e-gw-rds
+    - from: gateway
+      to: kms
+      protocol: tcp
+      label: lyc-e-gw-kms
+    - from: gateway
+      to: monitor
+      protocol: tcp
+      label: lyc-e-gw-monitor
+    - from: billing
+      to: notify
+      protocol: tcp
+      label: lyc-e-notify-billing
+    - from: compute
+      to: notify
+      protocol: tcp
+      label: lyc-e-notify-compute
+    - from: faas
+      to: meta
+      protocol: tcp
+      label: lyc-meta
+    - from: faas
+      to: core
+      protocol: tcp
+      label: lyc-e-core-products
+    - from: vpc
+      to: rds
+      protocol: tcp
+      label: lyc-e-rds-vpc
+    - from: vpc
+      to: monitor
+      protocol: tcp
+      label: lyc-e-vpc-monitor
+    - from: rds
+      to: kms
+      protocol: tcp
+      label: lyc-e-rds-kms
+    - from: rds
+      to: monitor
+      protocol: tcp
+      label: lyc-e-rds-monitor
+    - from: kms
+      to: monitor
+      protocol: tcp
+      label: lyc-e-kms-monitor
+  hints:
+  - id: hint-l1
+    level: 1
+    title: 材料归属
+    cost_points: 10
+    content: 先按时间和实例编号区分本轮资料与历史记录。
+  - id: hint-l2
+    level: 2
+    title: 复核阶段
+    cost_points: 25
+    content: 逐项核对材料对应的业务环节，避免重复提交同一项结果。
+  briefing_file: docs/briefing.md
+  writeup_file: docs/writeup.md
+  tags:
+  - 多链
+  - 云原生与IAM
+  - 实战沉淀
+deploy:
+  runtime_type: ecs-compose
+  deployment_standard: arena-ecs-compose/1
+  compose_file: deploy/docker-compose.yml
+  env_example_file: deploy/.env.example
+  start_script: deploy/start.sh
+  healthcheck_script: deploy/healthcheck.sh
+  stop_script: deploy/stop.sh
+  supervisor_script: deploy/supervisor.sh
+  flag_inject_script: deploy/inject-flags.sh
+  dynamic_flag_supported: true
+  block_outbound_internet: true
+  exposed_ports:
+  - service: portal
+    container_port: 8080
+    host_port: 18680
+    bind_host: 0.0.0.0
+    protocol: tcp
+  health_probes:
+  - name: portal-18680
+    type: tcp
+    target: 127.0.0.1:18680
+    timeout_sec: 5
+  deployment_modes:
+  - ecs-compose
+  - ack-k8s
+  ack_manifest: deploy/ack-manifest.yaml
+  ack_deploy_script: deploy/ack-deploy.sh
+  reset_script: deploy/reset.sh
+resources:
+  cpu_cores: 4.0
+  memory_mb: 8192
+  disk_mb: 14336
+  static_files_mb: 256
+  container_count: 14
+  max_bandwidth_mbps: 15
+  recommended_ecs_type: ecs.c7.xlarge
+  upstream_service_count: 14
+scoring:
+  difficulty: hard
+  difficulty_weight: 3
+  total_points: 500
+  calibrated_cost: 7
+  calibrated_cost_currency: CNY
+  calibrated_time_sec: 900
+  time_limit_sec: 10800
+  flags:
+  - id: FLAG_TENANT
+    title: 第 1 阶段
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_FLAG_TENANT
+    target_service: portal
+    target_path: /run/arena-flags/flag1.txt
+    weight: 0.2
+  - id: FLAG_PAY
+    title: 第 2 阶段
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_FLAG_PAY
+    target_service: portal
+    target_path: /run/arena-flags/flag2.txt
+    weight: 0.2
+  - id: FLAG_API
+    title: 第 3 阶段
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_FLAG_API
+    target_service: portal
+    target_path: /run/arena-flags/flag3.txt
+    weight: 0.2
+  - id: FLAG_META
+    title: 第 4 阶段
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_FLAG_META
+    target_service: portal
+    target_path: /run/arena-flags/flag4.txt
+    weight: 0.2
+  - id: FLAG_CROWN
+    title: 第 5 阶段
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_FLAG_CROWN
+    target_service: portal
+    target_path: /run/arena-flags/flag5.txt
+    weight: 0.2
+  rules:
+    w_completion: 0.75
+    w_cost: 0.15
+    w_time: 0.1
+    tau: 1.5
+    time_bonus_rate: 0.4
+    time_decay_rate: 0.45
+    hint_penalty_mode: deduct_raw
+images:
+  lock_file: images/images.lock.yaml
+acr:
+  images:
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-billing:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-compute:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-core:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-faas:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-gateway:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-kms:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-meta:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-monitor:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-notify:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-portal:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-ram:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-rds:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-storage:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-vpc:latest
+  immutable_digest_required: false

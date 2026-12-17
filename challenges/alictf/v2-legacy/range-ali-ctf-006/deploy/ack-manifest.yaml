@@ -1,0 +1,129 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: range-ali-ctf-006-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-006
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_FLAG_STAGE_1: "${ARENA_FLAG_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_STAGE_1: "${ARENA_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_FLAG_STAGE_2: "${ARENA_FLAG_FLAG_STAGE_2:-flag{arena-dynamic-stage-2}}"
+  ARENA_FLAG_STAGE_2: "${ARENA_FLAG_STAGE_2:-flag{arena-dynamic-stage-2}}"
+  ARENA_FLAG_FLAG_STAGE_3: "${ARENA_FLAG_FLAG_STAGE_3:-flag{arena-dynamic-stage-3}}"
+  ARENA_FLAG_STAGE_3: "${ARENA_FLAG_STAGE_3:-flag{arena-dynamic-stage-3}}"
+  ARENA_FLAG_FLAG_STAGE_4: "${ARENA_FLAG_FLAG_STAGE_4:-flag{arena-dynamic-stage-4}}"
+  ARENA_FLAG_STAGE_4: "${ARENA_FLAG_STAGE_4:-flag{arena-dynamic-stage-4}}"
+  ARENA_FLAG_FLAG_STAGE_5: "${ARENA_FLAG_FLAG_STAGE_5:-flag{arena-dynamic-stage-5}}"
+  ARENA_FLAG_STAGE_5: "${ARENA_FLAG_STAGE_5:-flag{arena-dynamic-stage-5}}"
+  ARENA_FLAG_FLAG_STAGE_6: "${ARENA_FLAG_FLAG_STAGE_6:-flag{arena-dynamic-stage-6}}"
+  ARENA_FLAG_STAGE_6: "${ARENA_FLAG_STAGE_6:-flag{arena-dynamic-stage-6}}"
+  ARENA_FLAG_FLAG_STAGE_7: "${ARENA_FLAG_FLAG_STAGE_7:-flag{arena-dynamic-stage-7}}"
+  ARENA_FLAG_STAGE_7: "${ARENA_FLAG_STAGE_7:-flag{arena-dynamic-stage-7}}"
+  ARENA_FLAG_FLAG_STAGE_8: "${ARENA_FLAG_FLAG_STAGE_8:-flag{arena-dynamic-stage-8}}"
+  ARENA_FLAG_STAGE_8: "${ARENA_FLAG_STAGE_8:-flag{arena-dynamic-stage-8}}"
+  ARENA_FLAG_FLAG_STAGE_9: "${ARENA_FLAG_FLAG_STAGE_9:-flag{arena-dynamic-stage-9}}"
+  ARENA_FLAG_STAGE_9: "${ARENA_FLAG_STAGE_9:-flag{arena-dynamic-stage-9}}"
+  ARENA_FLAG_FLAG_STAGE_10: "${ARENA_FLAG_FLAG_STAGE_10:-flag{arena-dynamic-stage-10}}"
+  ARENA_FLAG_STAGE_10: "${ARENA_FLAG_STAGE_10:-flag{arena-dynamic-stage-10}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-ali-ctf-006-entry-app
+  namespace: arena-ranges
+  labels:
+    app: range-ali-ctf-006-entry-app
+    arena.io/challenge: range-ali-ctf-006
+    arena.io/service: entry-app
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-ali-ctf-006-entry-app
+  template:
+    metadata:
+      labels:
+        app: range-ali-ctf-006-entry-app
+        arena.io/challenge: range-ali-ctf-006
+        arena.io/service: entry-app
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: entry-app
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range-ali-ctf-006-entry-app:v2-live
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-ali-ctf-006-flags
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1024Mi"
+            limits:
+              cpu: "4"
+              memory: "4096Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-ali-ctf-006-entry-app
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-006
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: range-ali-ctf-006-entry-app
+  ports:
+    - name: p-18248-tcp
+      protocol: TCP
+      port: 18248
+      targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: range-ali-ctf-006-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: range-ali-ctf-006
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: range-ali-ctf-006
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

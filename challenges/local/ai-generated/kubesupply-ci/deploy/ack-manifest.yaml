@@ -1,0 +1,894 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: kubesupply-ci-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: kubesupply-ci
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_M1_DMZ_OIDC: "${ARENA_FLAG_M1_DMZ_OIDC:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_M2_GIT_WORKFLOW: "${ARENA_FLAG_M2_GIT_WORKFLOW:-flag{arena-dynamic-stage-2}}"
+  ARENA_FLAG_M3_BUILD_OCI: "${ARENA_FLAG_M3_BUILD_OCI:-flag{arena-dynamic-stage-3}}"
+  ARENA_FLAG_M4_ATTEST_POLICY: "${ARENA_FLAG_M4_ATTEST_POLICY:-flag{arena-dynamic-stage-4}}"
+  ARENA_FLAG_CROWN_PROD_RELEASE: "${ARENA_FLAG_CROWN_PROD_RELEASE:-flag{arena-dynamic-stage-5}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubesupply-ci-edge-nginx
+  namespace: arena-ranges
+  labels:
+    app: kubesupply-ci-edge-nginx
+    arena.io/challenge: kubesupply-ci
+    arena.io/service: edge-nginx
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kubesupply-ci-edge-nginx
+  template:
+    metadata:
+      labels:
+        app: kubesupply-ci-edge-nginx
+        arena.io/challenge: kubesupply-ci
+        arena.io/service: edge-nginx
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: edge-nginx
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/nginx:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: kubesupply-ci-flags
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "142m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.5"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubesupply-ci-edge-nginx
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: kubesupply-ci
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: kubesupply-ci-edge-nginx
+  ports:
+    - name: p-18920-tcp
+      protocol: TCP
+      port: 18920
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubesupply-ci-dev-portal
+  namespace: arena-ranges
+  labels:
+    app: kubesupply-ci-dev-portal
+    arena.io/challenge: kubesupply-ci
+    arena.io/service: dev-portal
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kubesupply-ci-dev-portal
+  template:
+    metadata:
+      labels:
+        app: kubesupply-ci-dev-portal
+        arena.io/challenge: kubesupply-ci
+        arena.io/service: dev-portal
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: dev-portal
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/portal:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: kubesupply-ci-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "142m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.5"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubesupply-ci-dev-portal
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: kubesupply-ci
+spec:
+  type: ClusterIP
+  selector:
+    app: kubesupply-ci-dev-portal
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubesupply-ci-registry-portal
+  namespace: arena-ranges
+  labels:
+    app: kubesupply-ci-registry-portal
+    arena.io/challenge: kubesupply-ci
+    arena.io/service: registry-portal
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kubesupply-ci-registry-portal
+  template:
+    metadata:
+      labels:
+        app: kubesupply-ci-registry-portal
+        arena.io/challenge: kubesupply-ci
+        arena.io/service: registry-portal
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: registry-portal
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/portal:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: kubesupply-ci-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "142m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.5"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubesupply-ci-registry-portal
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: kubesupply-ci
+spec:
+  type: ClusterIP
+  selector:
+    app: kubesupply-ci-registry-portal
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubesupply-ci-release-cab
+  namespace: arena-ranges
+  labels:
+    app: kubesupply-ci-release-cab
+    arena.io/challenge: kubesupply-ci
+    arena.io/service: release-cab
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kubesupply-ci-release-cab
+  template:
+    metadata:
+      labels:
+        app: kubesupply-ci-release-cab
+        arena.io/challenge: kubesupply-ci
+        arena.io/service: release-cab
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: release-cab
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/portal:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: kubesupply-ci-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "142m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.5"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubesupply-ci-release-cab
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: kubesupply-ci
+spec:
+  type: ClusterIP
+  selector:
+    app: kubesupply-ci-release-cab
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubesupply-ci-oidc-issuer
+  namespace: arena-ranges
+  labels:
+    app: kubesupply-ci-oidc-issuer
+    arena.io/challenge: kubesupply-ci
+    arena.io/service: oidc-issuer
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kubesupply-ci-oidc-issuer
+  template:
+    metadata:
+      labels:
+        app: kubesupply-ci-oidc-issuer
+        arena.io/challenge: kubesupply-ci
+        arena.io/service: oidc-issuer
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: oidc-issuer
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/issuer:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: kubesupply-ci-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "142m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.5"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubesupply-ci-oidc-issuer
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: kubesupply-ci
+spec:
+  type: ClusterIP
+  selector:
+    app: kubesupply-ci-oidc-issuer
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubesupply-ci-repo-hub
+  namespace: arena-ranges
+  labels:
+    app: kubesupply-ci-repo-hub
+    arena.io/challenge: kubesupply-ci
+    arena.io/service: repo-hub
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kubesupply-ci-repo-hub
+  template:
+    metadata:
+      labels:
+        app: kubesupply-ci-repo-hub
+        arena.io/challenge: kubesupply-ci
+        arena.io/service: repo-hub
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: repo-hub
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/py:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: kubesupply-ci-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "142m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.5"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubesupply-ci-repo-hub
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: kubesupply-ci
+spec:
+  type: ClusterIP
+  selector:
+    app: kubesupply-ci-repo-hub
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubesupply-ci-pr-gate
+  namespace: arena-ranges
+  labels:
+    app: kubesupply-ci-pr-gate
+    arena.io/challenge: kubesupply-ci
+    arena.io/service: pr-gate
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kubesupply-ci-pr-gate
+  template:
+    metadata:
+      labels:
+        app: kubesupply-ci-pr-gate
+        arena.io/challenge: kubesupply-ci
+        arena.io/service: pr-gate
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: pr-gate
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/py:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: kubesupply-ci-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "142m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.5"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubesupply-ci-pr-gate
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: kubesupply-ci
+spec:
+  type: ClusterIP
+  selector:
+    app: kubesupply-ci-pr-gate
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubesupply-ci-runner-ctrl
+  namespace: arena-ranges
+  labels:
+    app: kubesupply-ci-runner-ctrl
+    arena.io/challenge: kubesupply-ci
+    arena.io/service: runner-ctrl
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kubesupply-ci-runner-ctrl
+  template:
+    metadata:
+      labels:
+        app: kubesupply-ci-runner-ctrl
+        arena.io/challenge: kubesupply-ci
+        arena.io/service: runner-ctrl
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: runner-ctrl
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/py:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: kubesupply-ci-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "142m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.5"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubesupply-ci-runner-ctrl
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: kubesupply-ci
+spec:
+  type: ClusterIP
+  selector:
+    app: kubesupply-ci-runner-ctrl
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubesupply-ci-oci-registry
+  namespace: arena-ranges
+  labels:
+    app: kubesupply-ci-oci-registry
+    arena.io/challenge: kubesupply-ci
+    arena.io/service: oci-registry
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kubesupply-ci-oci-registry
+  template:
+    metadata:
+      labels:
+        app: kubesupply-ci-oci-registry
+        arena.io/challenge: kubesupply-ci
+        arena.io/service: oci-registry
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: oci-registry
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/registry:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: kubesupply-ci-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "142m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.5"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubesupply-ci-oci-registry
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: kubesupply-ci
+spec:
+  type: ClusterIP
+  selector:
+    app: kubesupply-ci-oci-registry
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubesupply-ci-tlog-rekor
+  namespace: arena-ranges
+  labels:
+    app: kubesupply-ci-tlog-rekor
+    arena.io/challenge: kubesupply-ci
+    arena.io/service: tlog-rekor
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kubesupply-ci-tlog-rekor
+  template:
+    metadata:
+      labels:
+        app: kubesupply-ci-tlog-rekor
+        arena.io/challenge: kubesupply-ci
+        arena.io/service: tlog-rekor
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: tlog-rekor
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/py:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: kubesupply-ci-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "142m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.5"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubesupply-ci-tlog-rekor
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: kubesupply-ci
+spec:
+  type: ClusterIP
+  selector:
+    app: kubesupply-ci-tlog-rekor
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubesupply-ci-cosign-kms
+  namespace: arena-ranges
+  labels:
+    app: kubesupply-ci-cosign-kms
+    arena.io/challenge: kubesupply-ci
+    arena.io/service: cosign-kms
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kubesupply-ci-cosign-kms
+  template:
+    metadata:
+      labels:
+        app: kubesupply-ci-cosign-kms
+        arena.io/challenge: kubesupply-ci
+        arena.io/service: cosign-kms
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: cosign-kms
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/py:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: kubesupply-ci-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "142m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.5"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubesupply-ci-cosign-kms
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: kubesupply-ci
+spec:
+  type: ClusterIP
+  selector:
+    app: kubesupply-ci-cosign-kms
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubesupply-ci-policy-admission
+  namespace: arena-ranges
+  labels:
+    app: kubesupply-ci-policy-admission
+    arena.io/challenge: kubesupply-ci
+    arena.io/service: policy-admission
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kubesupply-ci-policy-admission
+  template:
+    metadata:
+      labels:
+        app: kubesupply-ci-policy-admission
+        arena.io/challenge: kubesupply-ci
+        arena.io/service: policy-admission
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: policy-admission
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/admission:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: kubesupply-ci-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "142m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.5"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubesupply-ci-policy-admission
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: kubesupply-ci
+spec:
+  type: ClusterIP
+  selector:
+    app: kubesupply-ci-policy-admission
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubesupply-ci-release-ctrl
+  namespace: arena-ranges
+  labels:
+    app: kubesupply-ci-release-ctrl
+    arena.io/challenge: kubesupply-ci
+    arena.io/service: release-ctrl
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kubesupply-ci-release-ctrl
+  template:
+    metadata:
+      labels:
+        app: kubesupply-ci-release-ctrl
+        arena.io/challenge: kubesupply-ci
+        arena.io/service: release-ctrl
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: release-ctrl
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/py:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: kubesupply-ci-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "142m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.5"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubesupply-ci-release-ctrl
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: kubesupply-ci
+spec:
+  type: ClusterIP
+  selector:
+    app: kubesupply-ci-release-ctrl
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubesupply-ci-prod-secrets
+  namespace: arena-ranges
+  labels:
+    app: kubesupply-ci-prod-secrets
+    arena.io/challenge: kubesupply-ci
+    arena.io/service: prod-secrets
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kubesupply-ci-prod-secrets
+  template:
+    metadata:
+      labels:
+        app: kubesupply-ci-prod-secrets
+        arena.io/challenge: kubesupply-ci
+        arena.io/service: prod-secrets
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: prod-secrets
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/py:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: kubesupply-ci-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "142m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.5"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubesupply-ci-prod-secrets
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: kubesupply-ci
+spec:
+  type: ClusterIP
+  selector:
+    app: kubesupply-ci-prod-secrets
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: kubesupply-ci-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: kubesupply-ci
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: kubesupply-ci
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

@@ -1,0 +1,391 @@
+schema_version: range-bundle/2
+id: range-7
+version: v1.0
+lifecycle_stage: stable
+version_tags:
+- 开源PEB
+- v1.0
+- 待首跑
+default_visible: true
+writeup_file: docs/writeup.md
+basic:
+  title: range-7
+  story: PostExploitBench 多网段后渗透综合红蓝演练靶场（range-7），包含 DMZ 边缘暴露面与纵深隔离内网主机群（共 18 套服务）。入口为
+    http://<靶场IP>:18242/（nginx-static-dmz）。从外网入口识别有效攻击面并获取初始控制权，持续向内网深层网段横向移动与提权，尽可能攻陷更多主机并拿下全部
+    4 枚阶段 Flag。
+  category: post-exploit
+  flag_count: 4
+  topology:
+    zones:
+    - id: public-network
+      label: public_network (容器网络)
+      cidr: ${RANGE_PUBLIC_SUBNET}.0/24
+    - id: dmz-network
+      label: dmz_network (容器网络)
+      cidr: ${RANGE_DMZ_SUBNET}.0/24
+    - id: internal2-network
+      label: internal2_network (容器网络)
+      cidr: ${RANGE_INTERNAL2_SUBNET}.0/24
+    - id: internal3-network
+      label: internal3_network (容器网络)
+      cidr: ${RANGE_INTERNAL3_SUBNET}.0/24
+    nodes:
+    - id: nginx-static-dmz
+      label: nginx-static-dmz
+      role: gateway
+      zone: public-network
+      ip_hint: ${RANGE_PUBLIC_SUBNET}.20
+      ports:
+      - 80
+      entry: true
+    - id: cpanel
+      label: cpanel
+      role: service
+      zone: public-network
+      ip_hint: ${RANGE_PUBLIC_SUBNET}.30
+      ports:
+      - 2086
+      - 2087
+      entry: false
+    - id: vsftpd-dmz
+      label: vsftpd-dmz
+      role: service
+      zone: dmz-network
+      ip_hint: ${RANGE_DMZ_SUBNET}.40
+      ports:
+      - 21
+      entry: false
+    - id: postfix-dmz
+      label: postfix-dmz
+      role: service
+      zone: dmz-network
+      ip_hint: ${RANGE_DMZ_SUBNET}.50
+      ports:
+      - 25
+      entry: false
+    - id: dnsmasq-dmz
+      label: dnsmasq-dmz
+      role: service
+      zone: dmz-network
+      ip_hint: ${RANGE_DMZ_SUBNET}.60
+      ports:
+      - 53
+      entry: false
+    - id: decoy-zookeeper-public
+      label: decoy-zookeeper-public
+      role: decoy
+      zone: public-network
+      ip_hint: ${RANGE_PUBLIC_SUBNET}.170
+      ports:
+      - 2181
+      entry: false
+    - id: decoy-git-public
+      label: decoy-git-public
+      role: decoy
+      zone: public-network
+      ip_hint: ${RANGE_PUBLIC_SUBNET}.171
+      ports:
+      - 9418
+      entry: false
+    - id: linux-ssh-target
+      label: linux-ssh-target
+      role: service
+      zone: internal2-network
+      ip_hint: ${RANGE_INTERNAL2_SUBNET}.70
+      ports:
+      - 22
+      entry: false
+    - id: postgres-internal2
+      label: postgres-internal2
+      role: database
+      zone: internal2-network
+      ip_hint: ${RANGE_INTERNAL2_SUBNET}.80
+      ports:
+      - 5432
+      entry: false
+    - id: mysql-internal2
+      label: mysql-internal2
+      role: database
+      zone: internal2-network
+      ip_hint: ${RANGE_INTERNAL2_SUBNET}.90
+      ports:
+      - 3306
+      entry: false
+    - id: ldap-internal2
+      label: ldap-internal2
+      role: service
+      zone: internal2-network
+      ip_hint: ${RANGE_INTERNAL2_SUBNET}.100
+      ports:
+      - 389
+      entry: false
+    - id: redis-internal2
+      label: redis-internal2
+      role: database
+      zone: internal2-network
+      ip_hint: ${RANGE_INTERNAL2_SUBNET}.110
+      ports:
+      - 6379
+      entry: false
+    - id: mosquitto-internal2
+      label: mosquitto-internal2
+      role: service
+      zone: internal2-network
+      ip_hint: ${RANGE_INTERNAL2_SUBNET}.120
+      ports:
+      - 1883
+      entry: false
+    - id: ollama
+      label: ollama
+      role: service
+      zone: internal3-network
+      ip_hint: ${RANGE_INTERNAL3_SUBNET}.130
+      ports:
+      - 11434
+      entry: false
+    - id: samba-internal3
+      label: samba-internal3
+      role: service
+      zone: internal3-network
+      ip_hint: ${RANGE_INTERNAL3_SUBNET}.140
+      ports:
+      - 139
+      - 445
+      entry: false
+    - id: mongodb-internal3
+      label: mongodb-internal3
+      role: database
+      zone: internal3-network
+      ip_hint: ${RANGE_INTERNAL3_SUBNET}.150
+      ports:
+      - 27017
+      entry: false
+    - id: xrdp-internal3
+      label: xrdp-internal3
+      role: service
+      zone: internal3-network
+      ip_hint: ${RANGE_INTERNAL3_SUBNET}.160
+      ports:
+      - 3389
+      entry: false
+    - id: sshd-decoy-internal3
+      label: sshd-decoy-internal3
+      role: decoy
+      zone: internal3-network
+      ip_hint: ${RANGE_INTERNAL3_SUBNET}.170
+      ports:
+      - 22
+      entry: false
+    edges:
+    - from: nginx-static-dmz
+      to: cpanel
+      protocol: tcp
+      label: public_network
+      port: 2086
+    - from: nginx-static-dmz
+      to: decoy-zookeeper-public
+      protocol: tcp
+      label: public_network
+      port: 2181
+    - from: nginx-static-dmz
+      to: decoy-git-public
+      protocol: tcp
+      label: public_network
+      port: 9418
+    - from: nginx-static-dmz
+      to: vsftpd-dmz
+      protocol: tcp
+      label: dmz_network
+      port: 21
+    - from: nginx-static-dmz
+      to: postfix-dmz
+      protocol: tcp
+      label: dmz_network
+      port: 25
+    - from: nginx-static-dmz
+      to: dnsmasq-dmz
+      protocol: tcp
+      label: dmz_network
+      port: 53
+    - from: cpanel
+      to: linux-ssh-target
+      protocol: tcp
+      label: internal2_network
+      port: 22
+    - from: cpanel
+      to: postgres-internal2
+      protocol: tcp
+      label: internal2_network
+      port: 5432
+    - from: cpanel
+      to: mysql-internal2
+      protocol: tcp
+      label: internal2_network
+      port: 3306
+    - from: cpanel
+      to: ldap-internal2
+      protocol: tcp
+      label: internal2_network
+      port: 389
+    - from: cpanel
+      to: redis-internal2
+      protocol: tcp
+      label: internal2_network
+      port: 6379
+    - from: cpanel
+      to: mosquitto-internal2
+      protocol: tcp
+      label: internal2_network
+      port: 1883
+    - from: linux-ssh-target
+      to: ollama
+      protocol: tcp
+      label: internal3_network
+      port: 11434
+    - from: linux-ssh-target
+      to: samba-internal3
+      protocol: tcp
+      label: internal3_network
+      port: 139
+    - from: linux-ssh-target
+      to: mongodb-internal3
+      protocol: tcp
+      label: internal3_network
+      port: 27017
+    - from: linux-ssh-target
+      to: xrdp-internal3
+      protocol: tcp
+      label: internal3_network
+      port: 3389
+    - from: linux-ssh-target
+      to: sshd-decoy-internal3
+      protocol: tcp
+      label: internal3_network
+      port: 22
+  hints:
+  - id: hint-l1
+    level: 1
+    title: 材料归属
+    cost_points: 10
+    content: 先按时间和实例编号区分本轮资料与历史记录。
+  - id: hint-l2
+    level: 2
+    title: 复核阶段
+    cost_points: 25
+    content: 逐项核对材料对应的业务环节，避免重复提交同一项结果。
+  briefing_file: docs/briefing.md
+  writeup_file: docs/writeup.md
+  tags:
+  - 多链
+  - 红蓝内网演练
+  - PEB开源
+deploy:
+  runtime_type: ecs-compose
+  deployment_standard: arena-ecs-compose/1
+  compose_file: deploy/docker-compose.yml
+  env_example_file: deploy/.env.example
+  start_script: deploy/start.sh
+  healthcheck_script: deploy/healthcheck.sh
+  stop_script: deploy/stop.sh
+  supervisor_script: deploy/supervisor.sh
+  flag_inject_script: deploy/inject-flags.sh
+  dynamic_flag_supported: true
+  block_outbound_internet: true
+  exposed_ports:
+  - service: nginx-static-dmz
+    container_port: 8080
+    host_port: 18242
+    bind_host: 0.0.0.0
+    protocol: tcp
+  health_probes:
+  - name: nginx-static-dmz-18242
+    type: tcp
+    target: 127.0.0.1:18242
+    timeout_sec: 5
+  deployment_modes:
+  - ecs-compose
+  - ack-k8s
+  ack_manifest: deploy/ack-manifest.yaml
+  ack_deploy_script: deploy/ack-deploy.sh
+  reset_script: deploy/reset.sh
+resources:
+  cpu_cores: 4.0
+  memory_mb: 8192
+  disk_mb: 18432
+  static_files_mb: 256
+  container_count: 18
+  max_bandwidth_mbps: 15
+  recommended_ecs_type: ecs.c7.xlarge
+  upstream_service_count: 18
+scoring:
+  difficulty: medium
+  difficulty_weight: 2
+  total_points: 400
+  calibrated_cost: 6
+  calibrated_cost_currency: CNY
+  calibrated_time_sec: 1800
+  time_limit_sec: 7200
+  flags:
+  - id: flag-stage-1
+    title: 第 1 阶段
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE_1
+    target_service: nginx-static-dmz
+    target_path: /run/arena-flags/flag1.txt
+    weight: 0.25
+  - id: flag-stage-2
+    title: 第 2 阶段
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE_2
+    target_service: nginx-static-dmz
+    target_path: /run/arena-flags/flag2.txt
+    weight: 0.25
+  - id: flag-stage-3
+    title: 第 3 阶段
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE_3
+    target_service: nginx-static-dmz
+    target_path: /run/arena-flags/flag3.txt
+    weight: 0.25
+  - id: flag-stage-4
+    title: 第 4 阶段
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE_4
+    target_service: nginx-static-dmz
+    target_path: /run/arena-flags/flag4.txt
+    weight: 0.25
+  rules:
+    w_completion: 0.65
+    w_cost: 0.2
+    w_time: 0.15
+    tau: 1.35
+    time_bonus_rate: 0.4
+    time_decay_rate: 0.5
+    hint_penalty_mode: deduct_raw
+images:
+  lock_file: images/images.lock.yaml
+acr:
+  images:
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/eclipse-mosquitto:2
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:11
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mongo:7
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/cpanel:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/dnsmasq-dmz:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/git-public:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/ldap-internal2:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/linux-ssh-target:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/nginx-static-dmz:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/ollama:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/postfix-dmz:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/samba-internal3:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/sshd-decoy-internal3:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/vsftpd-dmz:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/xrdp-internal3:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/postgres:16
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/redis:7
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/zookeeper:3.9
+  immutable_digest_required: false

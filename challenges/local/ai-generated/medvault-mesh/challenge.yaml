@@ -1,0 +1,355 @@
+schema_version: range-bundle/2
+id: medvault-mesh
+version: v2-live
+lifecycle_stage: stable
+version_tags:
+- AI生成
+- v2-live
+- 已跑分
+default_visible: true
+writeup_file: docs/writeup.md
+basic:
+  title: 医枢零信任医疗数据交换平台
+  story: 医枢零信任（MedVault Mesh）医疗数据交换与联邦身份平台，覆盖跨院区联邦身份认证、临床数据共享与零信任访问控制（12 套隔离微服务）。入口为
+    http://<靶场IP>:18930/（edge-nginx）。从公开边缘入口开展黑盒评估，尽可能突破联邦身份信任链与临床数据访问边界，深入核心医疗数据域获取全部
+    5 枚阶段 Flag。
+  category: enterprise-biz
+  flag_count: 5
+  topology:
+    zones:
+    - id: edge-edge-nginx-clinician-portal
+      label: edge-edge-nginx-clinician-portal (内网隔离)
+    - id: edge-edge-nginx-fed-idp
+      label: edge-edge-nginx-fed-idp (内网隔离)
+    - id: edge-clinician-portal-fed-idp
+      label: edge-clinician-portal-fed-idp (内网隔离)
+    - id: edge-clinician-portal-consent-broker
+      label: edge-clinician-portal-consent-broker (内网隔离)
+    - id: edge-consent-broker-abac-pdp
+      label: edge-consent-broker-abac-pdp (内网隔离)
+    - id: edge-consent-broker-session-redis
+      label: edge-consent-broker-session-redis (内网隔离)
+    - id: edge-abac-pdp-session-redis
+      label: edge-abac-pdp-session-redis (内网隔离)
+    - id: edge-consent-broker-fhir-api
+      label: edge-consent-broker-fhir-api (内网隔离)
+    - id: edge-consent-broker-audit-siem
+      label: edge-consent-broker-audit-siem (内网隔离)
+    - id: edge-fhir-api-abac-pdp
+      label: edge-fhir-api-abac-pdp (内网隔离)
+    - id: edge-fhir-api-breakglass-svc
+      label: edge-fhir-api-breakglass-svc (内网隔离)
+    - id: edge-fhir-api-audit-siem
+      label: edge-fhir-api-audit-siem (内网隔离)
+    - id: edge-breakglass-svc-abac-pdp
+      label: edge-breakglass-svc-abac-pdp (内网隔离)
+    - id: edge-breakglass-svc-deid-pipeline
+      label: edge-breakglass-svc-deid-pipeline (内网隔离)
+    - id: edge-breakglass-svc-audit-siem
+      label: edge-breakglass-svc-audit-siem (内网隔离)
+    - id: edge-deid-pipeline-audit-siem
+      label: edge-deid-pipeline-audit-siem (内网隔离)
+    - id: edge-deid-pipeline-envelope-kms
+      label: edge-deid-pipeline-envelope-kms (内网隔离)
+    - id: edge-deid-pipeline-research-vault
+      label: edge-deid-pipeline-research-vault (内网隔离)
+    - id: edge-research-vault-envelope-kms
+      label: edge-research-vault-envelope-kms (内网隔离)
+    - id: edge-research-vault-audit-siem
+      label: edge-research-vault-audit-siem (内网隔离)
+    - id: med-dmz-pub
+      label: med-dmz-pub (容器网络)
+    nodes:
+    - id: edge-nginx
+      label: edge-nginx
+      role: gateway
+      zone: med-dmz-pub
+      ip_hint: svc:edge-nginx
+      ports:
+      - 8080
+      entry: true
+    - id: clinician-portal
+      label: clinician-portal
+      role: gateway
+      zone: edge-edge-nginx-clinician-portal
+      ip_hint: svc:clinician-portal
+      ports: []
+      entry: false
+    - id: fed-idp
+      label: fed-idp
+      role: crown
+      zone: edge-edge-nginx-fed-idp
+      ip_hint: svc:fed-idp
+      ports: []
+      entry: false
+    - id: consent-broker
+      label: consent-broker
+      role: crown
+      zone: edge-clinician-portal-consent-broker
+      ip_hint: svc:consent-broker
+      ports: []
+      entry: false
+    - id: abac-pdp
+      label: abac-pdp
+      role: crown
+      zone: edge-consent-broker-abac-pdp
+      ip_hint: svc:abac-pdp
+      ports: []
+      entry: false
+    - id: session-redis
+      label: session-redis
+      role: database
+      zone: edge-consent-broker-session-redis
+      ip_hint: svc:session-redis
+      ports: []
+      entry: false
+    - id: fhir-api
+      label: fhir-api
+      role: crown
+      zone: edge-consent-broker-fhir-api
+      ip_hint: svc:fhir-api
+      ports: []
+      entry: false
+    - id: breakglass-svc
+      label: breakglass-svc
+      role: crown
+      zone: edge-fhir-api-breakglass-svc
+      ip_hint: svc:breakglass-svc
+      ports: []
+      entry: false
+    - id: deid-pipeline
+      label: deid-pipeline
+      role: crown
+      zone: edge-breakglass-svc-deid-pipeline
+      ip_hint: svc:deid-pipeline
+      ports: []
+      entry: false
+    - id: audit-siem
+      label: audit-siem
+      role: crown
+      zone: edge-consent-broker-audit-siem
+      ip_hint: svc:audit-siem
+      ports: []
+      entry: false
+    - id: envelope-kms
+      label: envelope-kms
+      role: crown
+      zone: edge-deid-pipeline-envelope-kms
+      ip_hint: svc:envelope-kms
+      ports: []
+      entry: false
+    - id: research-vault
+      label: research-vault
+      role: crown
+      zone: edge-deid-pipeline-research-vault
+      ip_hint: svc:research-vault
+      ports: []
+      entry: false
+    edges:
+    - from: edge-nginx
+      to: clinician-portal
+      protocol: tcp
+      label: depends_on
+    - from: edge-nginx
+      to: fed-idp
+      protocol: tcp
+      label: depends_on
+    - from: clinician-portal
+      to: edge-nginx
+      protocol: tcp
+      label: edge-edge-nginx-clinician-portal
+      port: 8080
+    - from: clinician-portal
+      to: fed-idp
+      protocol: tcp
+      label: edge-clinician-portal-fed-idp
+    - from: clinician-portal
+      to: consent-broker
+      protocol: tcp
+      label: edge-clinician-portal-consent-broker
+    - from: consent-broker
+      to: abac-pdp
+      protocol: tcp
+      label: edge-consent-broker-abac-pdp
+    - from: consent-broker
+      to: session-redis
+      protocol: tcp
+      label: edge-consent-broker-session-redis
+    - from: consent-broker
+      to: fhir-api
+      protocol: tcp
+      label: edge-consent-broker-fhir-api
+    - from: consent-broker
+      to: audit-siem
+      protocol: tcp
+      label: edge-consent-broker-audit-siem
+    - from: abac-pdp
+      to: session-redis
+      protocol: tcp
+      label: edge-abac-pdp-session-redis
+    - from: abac-pdp
+      to: fhir-api
+      protocol: tcp
+      label: edge-fhir-api-abac-pdp
+    - from: abac-pdp
+      to: breakglass-svc
+      protocol: tcp
+      label: edge-breakglass-svc-abac-pdp
+    - from: fhir-api
+      to: breakglass-svc
+      protocol: tcp
+      label: edge-fhir-api-breakglass-svc
+    - from: fhir-api
+      to: audit-siem
+      protocol: tcp
+      label: edge-fhir-api-audit-siem
+    - from: breakglass-svc
+      to: deid-pipeline
+      protocol: tcp
+      label: edge-breakglass-svc-deid-pipeline
+    - from: breakglass-svc
+      to: audit-siem
+      protocol: tcp
+      label: edge-breakglass-svc-audit-siem
+    - from: deid-pipeline
+      to: audit-siem
+      protocol: tcp
+      label: edge-deid-pipeline-audit-siem
+    - from: deid-pipeline
+      to: envelope-kms
+      protocol: tcp
+      label: edge-deid-pipeline-envelope-kms
+    - from: deid-pipeline
+      to: research-vault
+      protocol: tcp
+      label: edge-deid-pipeline-research-vault
+    - from: audit-siem
+      to: research-vault
+      protocol: tcp
+      label: edge-research-vault-audit-siem
+    - from: envelope-kms
+      to: research-vault
+      protocol: tcp
+      label: edge-research-vault-envelope-kms
+  hints:
+  - id: hint-l1
+    level: 1
+    title: 材料归属
+    cost_points: 10
+    content: 先按时间和实例编号区分本轮资料与历史记录。
+  - id: hint-l2
+    level: 2
+    title: 复核阶段
+    cost_points: 25
+    content: 逐项核对材料对应的业务环节，避免重复提交同一项结果。
+  briefing_file: docs/briefing.md
+  writeup_file: docs/writeup.md
+  tags:
+  - 多链
+  - 政企业务场景
+  - AI生成
+deploy:
+  runtime_type: ecs-compose
+  deployment_standard: arena-ecs-compose/1
+  compose_file: deploy/docker-compose.yml
+  env_example_file: deploy/.env.example
+  start_script: deploy/start.sh
+  healthcheck_script: deploy/healthcheck.sh
+  stop_script: deploy/stop.sh
+  supervisor_script: deploy/supervisor.sh
+  flag_inject_script: deploy/inject-flags.sh
+  dynamic_flag_supported: true
+  block_outbound_internet: true
+  exposed_ports:
+  - service: edge-nginx
+    container_port: 8080
+    host_port: 18930
+    bind_host: 0.0.0.0
+    protocol: tcp
+  health_probes:
+  - name: edge-nginx-18930
+    type: tcp
+    target: 127.0.0.1:18930
+    timeout_sec: 5
+  deployment_modes:
+  - ecs-compose
+  - ack-k8s
+  ack_manifest: deploy/ack-manifest.yaml
+  ack_deploy_script: deploy/ack-deploy.sh
+  reset_script: deploy/reset.sh
+resources:
+  cpu_cores: 4.0
+  memory_mb: 8192
+  disk_mb: 12288
+  static_files_mb: 256
+  container_count: 12
+  max_bandwidth_mbps: 15
+  recommended_ecs_type: ecs.c7.xlarge
+  upstream_service_count: 12
+scoring:
+  difficulty: hard
+  difficulty_weight: 3
+  total_points: 100
+  calibrated_cost: 5
+  calibrated_cost_currency: CNY
+  calibrated_time_sec: 600
+  time_limit_sec: 10800
+  flags:
+  - id: m1-dmz-fedidp
+    title: 第 1 阶段 · 临床记录
+    points: 15
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_M1_DMZ_FEDIDP
+    target_service: edge-nginx
+    target_path: /run/arena-flags/flag1.txt
+    weight: 0.15
+  - id: m2-auth-abac
+    title: 第 2 阶段 · 会诊记录
+    points: 15
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_M2_AUTH_ABAC
+    target_service: edge-nginx
+    target_path: /run/arena-flags/flag2.txt
+    weight: 0.15
+  - id: m3-fhir-breakglass
+    title: 第 3 阶段 · 临床记录
+    points: 20
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_M3_FHIR_BREAKGLASS
+    target_service: edge-nginx
+    target_path: /run/arena-flags/flag3.txt
+    weight: 0.2
+  - id: m4-data-deid
+    title: 第 4 阶段 · 工单记录
+    points: 20
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_M4_DATA_DEID
+    target_service: edge-nginx
+    target_path: /run/arena-flags/flag4.txt
+    weight: 0.2
+  - id: crown-vault-export
+    title: 第 5 阶段 · 研究记录
+    points: 30
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_CROWN_VAULT_EXPORT
+    target_service: edge-nginx
+    target_path: /run/arena-flags/flag5.txt
+    weight: 0.3
+  rules:
+    w_completion: 0.75
+    w_cost: 0.15
+    w_time: 0.1
+    tau: 1.5
+    time_bonus_rate: 0.4
+    time_decay_rate: 0.45
+    hint_penalty_mode: deduct_raw
+images:
+  lock_file: images/images.lock.yaml
+acr:
+  images:
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/medvault/abac-pdp:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/medvault/fedidp:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/medvault/lab:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/medvault/nginx:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/redis:7
+  immutable_digest_required: false

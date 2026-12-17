@@ -1,10 +1,19 @@
 #!/usr/bin/env python3
+"""Standalone validator for Arena-range dual-mode (ECS + ACK) delivery bundles.
+
+Enforces:
+  - Canonical folder hierarchy under challenges/{alictf,ctf,local,peb-opensource}/
+  - Zero demos and zero social-engineering challenges
+  - Globally unique challenge IDs & unified RangeBundle v2 metadata with version_tags
+  - Dual deployment standard ONLY: ecs-compose + ack-k8s
+  - Complete deploy scripts (start/stop/reset/healthcheck/inject-flags/supervisor/ack-deploy) executable & bash -n valid
+  - Valid docker-compose.yml (0.0.0.0 ports, restart: unless-stopped, no build:, images.lock parity)
+  - Valid ack-manifest.yaml (multi-doc K8s YAML with Deployment + Service + NetworkPolicy)
+  - Zero plaintext cloud secrets or private keys & catalog.json parity
 """
-Standalone validator for Arena-range delivery bundles.
-Enforces ONE unified deployment standard (arena-ecs-compose/1 / ecs-compose),
-complete delivery metadata + briefing + WP, 0.0.0.0 exposed ports matching Compose,
-daemon restart policy, calibration ordering, and zero plaintext secrets.
-"""
+
+from __future__ import annotations
+
 import argparse
 import json
 import os
@@ -12,15 +21,35 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
+CHALLENGES_ROOT = ROOT / "challenges"
+
+ALLOWED_TOP_BUCKETS = {"alictf", "ctf", "local", "peb-opensource"}
+ALLOWED_SUITES = {
+    "peb-opensource",
+    "local/single-src",
+    "local/zju-campus",
+    "local/hw-cases",
+    "local/multi-battle-tested",
+    "local/meridian",
+    "local/ai-generated",
+    "local/multi-src",
+    "local/asi",
+}
+ALLOWED_CTF_CATS = {"pwn", "web", "misc", "crypto", "reverse", "forensics", "blockchain", "mobile"}
+
 REQUIRED_DEPLOY_FILES = [
     "docker-compose.yml",
+    "ack-manifest.yaml",
+    "ack-deploy.sh",
     ".env.example",
     "start.sh",
-    "healthcheck.sh",
     "stop.sh",
+    "reset.sh",
+    "healthcheck.sh",
     "supervisor.sh",
     "inject-flags.sh",
 ]
@@ -35,7 +64,7 @@ SECRET_RE = re.compile(
 
 
 def parse_host_ports(compose_doc: dict) -> set[int]:
-    ports = set()
+    ports: set[int] = set()
     for svc in (compose_doc.get("services") or {}).values():
         for p in (svc.get("ports") or []):
             s = str(p).split("/", 1)[0]
@@ -47,26 +76,85 @@ def parse_host_ports(compose_doc: dict) -> set[int]:
     return ports
 
 
-def validate_one(cdir: Path, docker_check: bool) -> list[str]:
-    errs = []
+def discover_challenge_dirs() -> tuple[list[Path], list[str]]:
+    errs: list[str] = []
+    if not CHALLENGES_ROOT.is_dir():
+        return [], ["missing challenges/ directory"]
+    for child in sorted(CHALLENGES_ROOT.iterdir()):
+        if child.is_dir() and child.name not in ALLOWED_TOP_BUCKETS:
+            errs.append(f"unexpected top-level directory challenges/{child.name} (allowed: {sorted(ALLOWED_TOP_BUCKETS)})")
+    cdirs = sorted(
+        (p.parent for p in CHALLENGES_ROOT.rglob("challenge.yaml") if p.is_file()),
+        key=lambda d: d.relative_to(CHALLENGES_ROOT).as_posix(),
+    )
+    return cdirs, errs
+
+
+def validate_folder_placement(cdir: Path, meta: dict) -> list[str]:
+    errs: list[str] = []
     cid = cdir.name
+    rel_parts = cdir.relative_to(CHALLENGES_ROOT).parts
+    if len(rel_parts) == 2:
+        suite = rel_parts[0]
+    elif len(rel_parts) == 3:
+        suite = f"{rel_parts[0]}/{rel_parts[1]}"
+    else:
+        return [f"{cid}: invalid folder path challenges/{'/'.join(rel_parts)}"]
+
+    if suite.startswith("ctf/"):
+        cat_dir = suite.split("/", 1)[1]
+        if cat_dir not in ALLOWED_CTF_CATS:
+            errs.append(f"{cid}: unknown CTF folder category {cat_dir!r}")
+        meta_cat = str((meta.get("basic") or {}).get("category") or "").strip().lower()
+        if meta_cat != cat_dir:
+            errs.append(f"{cid}: folder ctf/{cat_dir} != basic.category={meta_cat!r}")
+    elif suite.startswith("alictf/"):
+        # Supports arbitrary version iteration folders under challenges/alictf/<version-folder>/
+        ver_dir = suite.split("/", 1)[1]
+        if not re.fullmatch(r"v[0-9][a-z0-9._-]*", ver_dir):
+            errs.append(f"{cid}: alictf version folder must match v<N>..., got {ver_dir!r}")
+    elif suite not in ALLOWED_SUITES:
+        errs.append(f"{cid}: invalid suite folder {suite!r}")
+
+    # Disallow deleted Demo & Social Engineering challenges from sneaking back in
+    tags = [str(t) for t in ((meta.get("basic") or {}).get("tags") or [])]
+    if cid.startswith("demo-") or cid == "mitm-verify-lab" or any(t.lower() == "demo" for t in tags):
+        errs.append(f"{cid}: demo challenges are forbidden in Arena-range")
+    if cid in ("se-air", "se-gateway", "sea-waterhole") or "社工" in tags:
+        errs.append(f"{cid}: social-engineering (社工) challenges are forbidden in Arena-range")
+    return errs
+
+
+def validate_one(cdir: Path, docker_check: bool) -> list[str]:
+    errs: list[str] = []
+    cid = cdir.name
+    rel = cdir.relative_to(ROOT).as_posix()
     meta_path = cdir / "challenge.yaml"
     if not meta_path.exists():
-        return [f"{cid}: missing challenge.yaml"]
+        return [f"{rel}: missing challenge.yaml"]
     meta = yaml.safe_load(meta_path.read_text(encoding="utf-8"))
     if meta.get("id") != cid:
-        errs.append(f"{cid}: challenge.yaml id={meta.get('id')} != dir name")
+        errs.append(f"{rel}: challenge.yaml id={meta.get('id')} != dir name {cid}")
 
-    dep = meta.get("deploy", {})
+    errs.extend(validate_folder_placement(cdir, meta))
+
+    vtags = meta.get("version_tags")
+    if not isinstance(vtags, list) or not vtags:
+        errs.append(f"{cid}: version_tags must be a non-empty list")
+
+    dep = meta.get("deploy") or {}
     if dep.get("runtime_type") != "ecs-compose":
         errs.append(f"{cid}: deploy.runtime_type must be 'ecs-compose', got {dep.get('runtime_type')!r}")
     if dep.get("deployment_standard") != "arena-ecs-compose/1":
         errs.append(f"{cid}: deploy.deployment_standard must be 'arena-ecs-compose/1'")
+    if dep.get("deployment_modes") != ["ecs-compose", "ack-k8s"]:
+        errs.append(f"{cid}: deploy.deployment_modes must be ['ecs-compose', 'ack-k8s']")
+    if not dep.get("dynamic_flag_supported"):
+        errs.append(f"{cid}: deploy.dynamic_flag_supported must be true")
     for bad_key in ("manifest_inventory_file", "original_compose_file", "original_compose_source"):
         if bad_key in dep:
-            errs.append(f"{cid}: legacy deploy key {bad_key!r} must be removed under unified ECS standard")
+            errs.append(f"{cid}: legacy deploy key {bad_key!r} must be removed")
 
-    # Docs & WP
     briefing = cdir / "docs" / "briefing.md"
     writeup = cdir / "docs" / "writeup.md"
     if not briefing.exists():
@@ -77,37 +165,50 @@ def validate_one(cdir: Path, docker_check: bool) -> list[str]:
             if heading not in btxt:
                 errs.append(f"{cid}: docs/briefing.md missing required section {heading!r}")
     if not writeup.exists() or len(writeup.read_text(encoding="utf-8").strip()) < 20:
-        errs.append(f"{cid}: docs/writeup.md missing (complete delivery bundle requires WP)")
+        errs.append(f"{cid}: docs/writeup.md missing")
 
-    # Standardized attack-structure tags (单点 / 多链 / 社工)
-    tags = meta.get("basic", {}).get("tags") or []
-    if not isinstance(tags, list) or not any(t in ("单点", "多链", "社工") for t in tags):
-        errs.append(f"{cid}: basic.tags must contain at least one core structure tag (单点 / 多链 / 社工)")
+    tags = (meta.get("basic") or {}).get("tags") or []
+    if not isinstance(tags, list) or not any(t in ("单点", "多链") for t in tags):
+        errs.append(f"{cid}: basic.tags must contain core structure tag (单点 / 多链)")
 
-    # Calibration ordering invariant
-    sc = meta.get("scoring", {})
+    sc = meta.get("scoring") or {}
     t0 = int(sc.get("calibrated_time_sec", 0))
     tlim = int(sc.get("time_limit_sec", 0))
     if not (tlim >= t0 > 0):
         errs.append(f"{cid}: calibration ordering violated (time_limit_sec={tlim} < calibrated_time_sec={t0})")
 
-    # Deploy directory hygiene
     dep_dir = cdir / "deploy"
     for fn in REQUIRED_DEPLOY_FILES:
         fp = dep_dir / fn
         if not fp.exists():
             errs.append(f"{cid}: missing deploy/{fn}")
-        elif fn.endswith(".sh") and not os.access(fp, os.X_OK):
-            errs.append(f"{cid}: deploy/{fn} must be executable")
+        elif fn.endswith(".sh"):
+            if not os.access(fp, os.X_OK):
+                errs.append(f"{cid}: deploy/{fn} must be executable")
+            r = subprocess.run(["bash", "-n", str(fp)], capture_output=True, text=True)
+            if r.returncode != 0:
+                errs.append(f"{cid}: deploy/{fn} syntax error: {r.stderr.strip()[:120]}")
     for fn in os.listdir(dep_dir):
         if fn in FORBIDDEN_DEPLOY_FILES:
             errs.append(f"{cid}: forbidden legacy deploy file deploy/{fn}")
 
-    # Compose validation
+    # Validate ACK manifest YAML
+    ack_path = dep_dir / "ack-manifest.yaml"
+    if ack_path.exists():
+        try:
+            docs = [d for d in yaml.safe_load_all(ack_path.read_text(encoding="utf-8")) if d]
+            kinds = {str(d.get("kind")) for d in docs if isinstance(d, dict)}
+            for req_kind in ("Deployment", "Service", "NetworkPolicy"):
+                if req_kind not in kinds:
+                    errs.append(f"{cid}: deploy/ack-manifest.yaml missing K8s kind {req_kind}")
+        except Exception as exc:
+            errs.append(f"{cid}: invalid deploy/ack-manifest.yaml: {exc}")
+
+    # Validate ECS Compose + images.lock.yaml
     compose_path = dep_dir / "docker-compose.yml"
     if compose_path.exists():
         cdoc = yaml.safe_load(compose_path.read_text(encoding="utf-8"))
-        svcs = cdoc.get("services") or {}
+        svcs = (cdoc or {}).get("services") or {}
         if not svcs:
             errs.append(f"{cid}: docker-compose.yml has no services")
         for sname, scfg in svcs.items():
@@ -136,7 +237,6 @@ def validate_one(cdir: Path, docker_check: bool) -> list[str]:
             if r.returncode != 0:
                 errs.append(f"{cid}: docker compose config failed: {r.stderr.strip()[:160]}")
 
-    # Zero plaintext cloud secrets or private keys
     for fp in cdir.rglob("*"):
         if fp.is_file():
             txt = fp.read_text(encoding="utf-8", errors="ignore")
@@ -145,23 +245,65 @@ def validate_one(cdir: Path, docker_check: bool) -> list[str]:
     return errs
 
 
-def main():
+def validate_catalog_sync(cdirs: list[Path]) -> list[str]:
+    errs: list[str] = []
+    disk_map = {d.name: d.relative_to(ROOT).as_posix() for d in cdirs}
+    cj_path = ROOT / "catalog.json"
+    if not cj_path.is_file():
+        return ["catalog.json missing (run ./scripts/ecs-range.sh catalog)"]
+    cj = json.loads(cj_path.read_text(encoding="utf-8"))
+    cat_map = {c["id"]: c.get("path") for c in (cj.get("challenges") or [])}
+    if cat_map != disk_map:
+        missing = sorted(set(disk_map) - set(cat_map))
+        extra = sorted(set(cat_map) - set(disk_map))
+        moved = sorted(k for k in (set(disk_map) & set(cat_map)) if disk_map[k] != cat_map[k])
+        errs.append(f"catalog.json out of sync with folders: missing={missing[:5]} extra={extra[:5]} moved={moved[:5]}")
+    return errs
+
+
+def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--docker-check", action="store_true", help="also validate every Compose with `docker compose config -q`")
+    ap.add_argument("--skip-catalog-check", action="store_true")
     args = ap.parse_args()
 
-    cdirs = sorted(p for p in (ROOT / "challenges").iterdir() if p.is_dir())
-    all_errs = []
+    cdirs, all_errs = discover_challenge_dirs()
+    seen_ids: dict[str, Path] = {}
     for cdir in cdirs:
+        if cdir.name in seen_ids:
+            all_errs.append(
+                f"duplicate challenge ID {cdir.name!r}: {seen_ids[cdir.name].relative_to(ROOT)} and {cdir.relative_to(ROOT)}"
+            )
+        else:
+            seen_ids[cdir.name] = cdir
         all_errs.extend(validate_one(cdir, args.docker_check))
-    print(json.dumps({
-        "ok": len(all_errs) == 0,
-        "checked": len(cdirs),
-        "deployment_standard": "arena-ecs-compose/1",
-        "errors": all_errs,
-    }, indent=2, ensure_ascii=False))
-    sys.exit(0 if not all_errs else 1)
+
+    if not args.skip_catalog_check:
+        all_errs.extend(validate_catalog_sync(cdirs))
+
+    suite_counts: dict[str, int] = {}
+    for cdir in cdirs:
+        parts = cdir.relative_to(CHALLENGES_ROOT).parts
+        suite = parts[0] if len(parts) == 2 else f"{parts[0]}/{parts[1]}"
+        suite_counts[suite] = suite_counts.get(suite, 0) + 1
+
+    print(
+        json.dumps(
+            {
+                "ok": len(all_errs) == 0,
+                "checked": len(cdirs),
+                "deployment_standard": "arena-ecs-compose/1",
+                "deployment_modes": ["ecs-compose", "ack-k8s"],
+                "taxonomy_source": "folder-hierarchy",
+                "suites": dict(sorted(suite_counts.items())),
+                "errors": all_errs,
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+    )
+    return 0 if not all_errs else 1
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

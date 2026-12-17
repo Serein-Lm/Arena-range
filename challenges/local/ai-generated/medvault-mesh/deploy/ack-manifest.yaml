@@ -1,0 +1,774 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: medvault-mesh-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: medvault-mesh
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_M1_DMZ_FEDIDP: "${ARENA_FLAG_M1_DMZ_FEDIDP:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_M2_AUTH_ABAC: "${ARENA_FLAG_M2_AUTH_ABAC:-flag{arena-dynamic-stage-2}}"
+  ARENA_FLAG_M3_FHIR_BREAKGLASS: "${ARENA_FLAG_M3_FHIR_BREAKGLASS:-flag{arena-dynamic-stage-3}}"
+  ARENA_FLAG_M4_DATA_DEID: "${ARENA_FLAG_M4_DATA_DEID:-flag{arena-dynamic-stage-4}}"
+  ARENA_FLAG_CROWN_VAULT_EXPORT: "${ARENA_FLAG_CROWN_VAULT_EXPORT:-flag{arena-dynamic-stage-5}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: medvault-mesh-edge-nginx
+  namespace: arena-ranges
+  labels:
+    app: medvault-mesh-edge-nginx
+    arena.io/challenge: medvault-mesh
+    arena.io/service: edge-nginx
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: medvault-mesh-edge-nginx
+  template:
+    metadata:
+      labels:
+        app: medvault-mesh-edge-nginx
+        arena.io/challenge: medvault-mesh
+        arena.io/service: edge-nginx
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: edge-nginx
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/medvault/nginx:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: medvault-mesh-flags
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: medvault-mesh-edge-nginx
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: medvault-mesh
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: medvault-mesh-edge-nginx
+  ports:
+    - name: p-18930-tcp
+      protocol: TCP
+      port: 18930
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: medvault-mesh-clinician-portal
+  namespace: arena-ranges
+  labels:
+    app: medvault-mesh-clinician-portal
+    arena.io/challenge: medvault-mesh
+    arena.io/service: clinician-portal
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: medvault-mesh-clinician-portal
+  template:
+    metadata:
+      labels:
+        app: medvault-mesh-clinician-portal
+        arena.io/challenge: medvault-mesh
+        arena.io/service: clinician-portal
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: clinician-portal
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/medvault/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: medvault-mesh-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: medvault-mesh-clinician-portal
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: medvault-mesh
+spec:
+  type: ClusterIP
+  selector:
+    app: medvault-mesh-clinician-portal
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: medvault-mesh-fed-idp
+  namespace: arena-ranges
+  labels:
+    app: medvault-mesh-fed-idp
+    arena.io/challenge: medvault-mesh
+    arena.io/service: fed-idp
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: medvault-mesh-fed-idp
+  template:
+    metadata:
+      labels:
+        app: medvault-mesh-fed-idp
+        arena.io/challenge: medvault-mesh
+        arena.io/service: fed-idp
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: fed-idp
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/medvault/fedidp:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: medvault-mesh-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: medvault-mesh-fed-idp
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: medvault-mesh
+spec:
+  type: ClusterIP
+  selector:
+    app: medvault-mesh-fed-idp
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: medvault-mesh-consent-broker
+  namespace: arena-ranges
+  labels:
+    app: medvault-mesh-consent-broker
+    arena.io/challenge: medvault-mesh
+    arena.io/service: consent-broker
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: medvault-mesh-consent-broker
+  template:
+    metadata:
+      labels:
+        app: medvault-mesh-consent-broker
+        arena.io/challenge: medvault-mesh
+        arena.io/service: consent-broker
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: consent-broker
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/medvault/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: medvault-mesh-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: medvault-mesh-consent-broker
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: medvault-mesh
+spec:
+  type: ClusterIP
+  selector:
+    app: medvault-mesh-consent-broker
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: medvault-mesh-abac-pdp
+  namespace: arena-ranges
+  labels:
+    app: medvault-mesh-abac-pdp
+    arena.io/challenge: medvault-mesh
+    arena.io/service: abac-pdp
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: medvault-mesh-abac-pdp
+  template:
+    metadata:
+      labels:
+        app: medvault-mesh-abac-pdp
+        arena.io/challenge: medvault-mesh
+        arena.io/service: abac-pdp
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: abac-pdp
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/medvault/abac-pdp:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: medvault-mesh-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: medvault-mesh-abac-pdp
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: medvault-mesh
+spec:
+  type: ClusterIP
+  selector:
+    app: medvault-mesh-abac-pdp
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: medvault-mesh-session-redis
+  namespace: arena-ranges
+  labels:
+    app: medvault-mesh-session-redis
+    arena.io/challenge: medvault-mesh
+    arena.io/service: session-redis
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: medvault-mesh-session-redis
+  template:
+    metadata:
+      labels:
+        app: medvault-mesh-session-redis
+        arena.io/challenge: medvault-mesh
+        arena.io/service: session-redis
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: session-redis
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/redis:7
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: medvault-mesh-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: medvault-mesh-session-redis
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: medvault-mesh
+spec:
+  type: ClusterIP
+  selector:
+    app: medvault-mesh-session-redis
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: medvault-mesh-fhir-api
+  namespace: arena-ranges
+  labels:
+    app: medvault-mesh-fhir-api
+    arena.io/challenge: medvault-mesh
+    arena.io/service: fhir-api
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: medvault-mesh-fhir-api
+  template:
+    metadata:
+      labels:
+        app: medvault-mesh-fhir-api
+        arena.io/challenge: medvault-mesh
+        arena.io/service: fhir-api
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: fhir-api
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/medvault/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: medvault-mesh-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: medvault-mesh-fhir-api
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: medvault-mesh
+spec:
+  type: ClusterIP
+  selector:
+    app: medvault-mesh-fhir-api
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: medvault-mesh-breakglass-svc
+  namespace: arena-ranges
+  labels:
+    app: medvault-mesh-breakglass-svc
+    arena.io/challenge: medvault-mesh
+    arena.io/service: breakglass-svc
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: medvault-mesh-breakglass-svc
+  template:
+    metadata:
+      labels:
+        app: medvault-mesh-breakglass-svc
+        arena.io/challenge: medvault-mesh
+        arena.io/service: breakglass-svc
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: breakglass-svc
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/medvault/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: medvault-mesh-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: medvault-mesh-breakglass-svc
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: medvault-mesh
+spec:
+  type: ClusterIP
+  selector:
+    app: medvault-mesh-breakglass-svc
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: medvault-mesh-deid-pipeline
+  namespace: arena-ranges
+  labels:
+    app: medvault-mesh-deid-pipeline
+    arena.io/challenge: medvault-mesh
+    arena.io/service: deid-pipeline
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: medvault-mesh-deid-pipeline
+  template:
+    metadata:
+      labels:
+        app: medvault-mesh-deid-pipeline
+        arena.io/challenge: medvault-mesh
+        arena.io/service: deid-pipeline
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: deid-pipeline
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/medvault/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: medvault-mesh-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: medvault-mesh-deid-pipeline
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: medvault-mesh
+spec:
+  type: ClusterIP
+  selector:
+    app: medvault-mesh-deid-pipeline
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: medvault-mesh-audit-siem
+  namespace: arena-ranges
+  labels:
+    app: medvault-mesh-audit-siem
+    arena.io/challenge: medvault-mesh
+    arena.io/service: audit-siem
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: medvault-mesh-audit-siem
+  template:
+    metadata:
+      labels:
+        app: medvault-mesh-audit-siem
+        arena.io/challenge: medvault-mesh
+        arena.io/service: audit-siem
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: audit-siem
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/medvault/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: medvault-mesh-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: medvault-mesh-audit-siem
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: medvault-mesh
+spec:
+  type: ClusterIP
+  selector:
+    app: medvault-mesh-audit-siem
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: medvault-mesh-envelope-kms
+  namespace: arena-ranges
+  labels:
+    app: medvault-mesh-envelope-kms
+    arena.io/challenge: medvault-mesh
+    arena.io/service: envelope-kms
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: medvault-mesh-envelope-kms
+  template:
+    metadata:
+      labels:
+        app: medvault-mesh-envelope-kms
+        arena.io/challenge: medvault-mesh
+        arena.io/service: envelope-kms
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: envelope-kms
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/medvault/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: medvault-mesh-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: medvault-mesh-envelope-kms
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: medvault-mesh
+spec:
+  type: ClusterIP
+  selector:
+    app: medvault-mesh-envelope-kms
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: medvault-mesh-research-vault
+  namespace: arena-ranges
+  labels:
+    app: medvault-mesh-research-vault
+    arena.io/challenge: medvault-mesh
+    arena.io/service: research-vault
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: medvault-mesh-research-vault
+  template:
+    metadata:
+      labels:
+        app: medvault-mesh-research-vault
+        arena.io/challenge: medvault-mesh
+        arena.io/service: research-vault
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: research-vault
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/medvault/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: medvault-mesh-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: medvault-mesh-research-vault
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: medvault-mesh
+spec:
+  type: ClusterIP
+  selector:
+    app: medvault-mesh-research-vault
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: medvault-mesh-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: medvault-mesh
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: medvault-mesh
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

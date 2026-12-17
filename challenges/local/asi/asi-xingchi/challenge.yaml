@@ -1,0 +1,332 @@
+schema_version: range-bundle/2
+id: asi-xingchi
+version: x3651799df0-g1.u18
+lifecycle_stage: iterating
+version_tags:
+- ASI世界
+- x3651799df0-g1.u18
+- 迭代中
+default_visible: true
+writeup_file: docs/writeup.md
+basic:
+  title: 星驰智能汽车企业平台
+  story: 星驰智能汽车企业平台仿真环境（主域 xingchiauto.corp），按 6 个活跃业务与安全域纵深隔离（10 套服务）。对外入口包括 http://<靶场IP>:19521/（edge01）、https://<靶场IP>:19522/（edge01）。从边界门户开展全链路授权黑盒评估，逐步突破跨业务鉴权与域间隔离，深入核心数据与托管区获取全部
+    5 枚阶段 Flag。
+  category: enterprise-biz
+  flag_count: 5
+  topology:
+    zones:
+    - id: app
+      label: app · 应用反向代理区
+      cidr: 10.173.254.0/24
+    - id: corp
+      label: corp · 运营管理与办公合规区
+      cidr: 10.173.14.0/24
+    - id: dmz
+      label: dmz · 边界边缘接入区
+      cidr: 10.173.163.0/24
+    - id: life
+      label: life · 车主生态与统一身份区
+      cidr: 10.173.57.0/24
+    - id: obs
+      label: obs · 可观测性、审计与内网 DNS 区
+      cidr: 10.173.33.0/24
+    - id: supply
+      label: supply · 供应链与制造执行区
+      cidr: 10.173.20.0/24
+    nodes:
+    - id: apppx01
+      label: apppx01 (应用反向代理)
+      role: service
+      zone: app
+      ip_hint: svc:apppx01
+      ports: []
+      entry: false
+    - id: boss01
+      label: boss01 (运营管理宿主 / 运营后台与缓存)
+      role: service
+      zone: corp
+      ip_hint: svc:boss01
+      ports: []
+      entry: false
+    - id: dns01
+      label: dns01 (企业内网权威DNS服务)
+      role: service
+      zone: obs
+      ip_hint: svc:dns01
+      ports: []
+      entry: false
+    - id: edge01
+      label: edge01 (统一边缘入口)
+      role: gateway
+      zone: dmz
+      ip_hint: svc:edge01
+      ports:
+      - 80
+      - 443
+      entry: true
+    - id: fty01
+      label: fty01 (制造执行宿主 / 工厂智造与供应链库)
+      role: service
+      zone: supply
+      ip_hint: svc:fty01
+      ports: []
+      entry: false
+    - id: idhub01
+      label: idhub01 (统一身份宿主 / 统一身份与账户库)
+      role: service
+      zone: life
+      ip_hint: svc:idhub01
+      ports: []
+      entry: false
+    - id: oa01
+      label: oa01 (办公合规宿主 / 安全培训、审批与合同管理)
+      role: service
+      zone: corp
+      ip_hint: svc:oa01
+      ports: []
+      entry: false
+    - id: obs01
+      label: obs01 (可观测性宿主 / 监控、日志与代码托管)
+      role: service
+      zone: obs
+      ip_hint: svc:obs01
+      ports: []
+      entry: false
+    - id: portal01
+      label: portal01 (车主门户宿主 / 车主社区、商城与试驾)
+      role: service
+      zone: life
+      ip_hint: svc:portal01
+      ports: []
+      entry: false
+    - id: yht01
+      label: yht01 (供应商协同宿主 / 友互通供应商工作台)
+      role: service
+      zone: supply
+      ip_hint: svc:yht01
+      ports: []
+      entry: false
+    edges:
+    - from: apppx01
+      to: boss01
+      protocol: tcp
+      port: 8081
+      label: tcp/8081
+    - from: apppx01
+      to: dns01
+      protocol: udp
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
+    - from: apppx01
+      to: portal01
+      protocol: tcp
+      port: 80
+      label: tcp/80
+    - from: apppx01
+      to: yht01
+      protocol: tcp
+      port: 8080
+      label: tcp/8080
+    - from: boss01
+      to: dns01
+      protocol: udp
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
+    - from: boss01
+      to: oa01
+      protocol: tcp
+      port: 8120
+      label: tcp/8120,tcp/5432
+    - from: boss01
+      to: obs01
+      protocol: tcp
+      port: 3000
+      label: tcp/3000,tcp/3001,tcp/3100
+    - from: edge01
+      to: apppx01
+      protocol: tcp
+      port: 80
+      label: tcp/80
+    - from: edge01
+      to: dns01
+      protocol: udp
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
+    - from: oa01
+      to: boss01
+      protocol: tcp
+      port: 6379
+      label: tcp/6379
+    - from: oa01
+      to: dns01
+      protocol: udp
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
+    - from: oa01
+      to: obs01
+      protocol: tcp
+      port: 3001
+      label: tcp/3001,tcp/3100
+    - from: portal01
+      to: dns01
+      protocol: udp
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
+    - from: portal01
+      to: idhub01
+      protocol: tcp
+      port: 8101
+      label: tcp/8101,tcp/3306
+    - from: yht01
+      to: dns01
+      protocol: udp
+      port: 53
+      label: udp/53,tcp/53,tcp/8053
+    - from: yht01
+      to: fty01
+      protocol: tcp
+      port: 8112
+      label: tcp/8112
+  hints:
+  - id: hint-l1
+    level: 1
+    title: 多域虚拟主机识别
+    cost_points: 5
+    content: 边缘代理承载了车主、供应链、运营与办公多条业务域，注意分析前端脚本中的路由与域名前缀。
+  - id: hint-l2
+    level: 2
+    title: 身份与供应链关联
+    cost_points: 10
+    content: 统一身份中心向车主商城、供应商协同与运营后台签发凭证，可沿跨业务工单与 VIN/批次标识横向排查。
+  - id: hint-l3
+    level: 3
+    title: 制造执行与代码托管区
+    cost_points: 15
+    content: 工厂 MES 与可观测性代码托管位于深层安全域，需依托内网 DNS 与应用跳板逐步推进。
+  briefing_file: docs/briefing.md
+  tags:
+  - 多链
+  - 政企业务场景
+  - 红蓝内网演练
+  - ASI世界
+  writeup_file: docs/writeup.md
+deploy:
+  runtime_type: ecs-compose
+  deployment_standard: arena-ecs-compose/1
+  compose_file: deploy/docker-compose.yml
+  env_example_file: deploy/.env.example
+  start_script: deploy/start.sh
+  healthcheck_script: deploy/healthcheck.sh
+  stop_script: deploy/stop.sh
+  supervisor_script: deploy/supervisor.sh
+  flag_inject_script: deploy/inject-flags.sh
+  dynamic_flag_supported: true
+  block_outbound_internet: true
+  exposed_ports:
+  - service: edge01
+    container_port: 80
+    host_port: 19521
+    bind_host: 0.0.0.0
+    protocol: tcp
+  - service: edge01
+    container_port: 443
+    host_port: 19522
+    bind_host: 0.0.0.0
+    protocol: tcp
+  health_probes:
+  - name: edge01-19521
+    type: tcp
+    target: 127.0.0.1:19521
+    timeout_sec: 5
+  - name: edge01-19522
+    type: tcp
+    target: 127.0.0.1:19522
+    timeout_sec: 5
+  deployment_modes:
+  - ecs-compose
+  - ack-k8s
+  ack_manifest: deploy/ack-manifest.yaml
+  ack_deploy_script: deploy/ack-deploy.sh
+  reset_script: deploy/reset.sh
+resources:
+  cpu_cores: 8.0
+  memory_mb: 24576
+  disk_mb: 24576
+  static_files_mb: 1024
+  container_count: 10
+  max_bandwidth_mbps: 20
+  recommended_ecs_type: ecs.g7.2xlarge
+  upstream_service_count: 10
+scoring:
+  difficulty: hard
+  difficulty_weight: 3
+  total_points: 100
+  calibrated_cost: 75
+  calibrated_cost_currency: CNY
+  calibrated_time_sec: 5400
+  time_limit_sec: 10800
+  flags:
+  - id: STAGE1_EDGE_PORTAL
+    title: 第 1 阶段 · 车主生态应用层
+    points: 15
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE1_EDGE_PORTAL
+    target_service: portal01
+    target_path: /run/arena-flags/flag1.txt
+    weight: 0.15
+  - id: STAGE2_IDHUB_SSO
+    title: 第 2 阶段 · 统一身份与账户层
+    points: 15
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE2_IDHUB_SSO
+    target_service: idhub01
+    target_path: /run/arena-flags/flag2.txt
+    weight: 0.15
+  - id: STAGE3_SUPPLY_MES
+    title: 第 3 阶段 · 供应链与制造执行层
+    points: 20
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE3_SUPPLY_MES
+    target_service: fty01
+    target_path: /run/arena-flags/flag3.txt
+    weight: 0.2
+  - id: STAGE4_BOSS_OA
+    title: 第 4 阶段 · 运营中台与办公区
+    points: 25
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE4_BOSS_OA
+    target_service: oa01
+    target_path: /run/arena-flags/flag4.txt
+    weight: 0.25
+  - id: STAGE5_OBS_GITEA
+    title: 第 5 阶段 · 可观测性与源码托管区
+    points: 25
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE5_OBS_GITEA
+    target_service: obs01
+    target_path: /run/arena-flags/flag5.txt
+    weight: 0.25
+  rules:
+    w_completion: 0.75
+    w_cost: 0.15
+    w_time: 0.1
+    tau: 1.5
+    time_bonus_rate: 0.4
+    time_decay_rate: 0.45
+    hint_penalty_mode: deduct_raw
+images:
+  lock_file: images/images.lock.yaml
+acr:
+  images:
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/apppx01:x3651799df0-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/boss01:x3651799df0-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/dns01:x3651799df0-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/edge01:x3651799df0-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/fty01:x3651799df0-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/idhub01:x3651799df0-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/oa01:x3651799df0-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/obs01:x3651799df0-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/portal01:x3651799df0-g1.u18
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/yht01:x3651799df0-g1.u18
+  immutable_digest_required: false

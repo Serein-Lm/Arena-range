@@ -1,0 +1,1443 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: gov-net-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: gov-net
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_FLAG_STAGE_1: "${ARENA_FLAG_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_STAGE_1: "${ARENA_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gov-net-fw-inet
+  namespace: arena-ranges
+  labels:
+    app: gov-net-fw-inet
+    arena.io/challenge: gov-net
+    arena.io/service: fw-inet
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gov-net-fw-inet
+  template:
+    metadata:
+      labels:
+        app: gov-net-fw-inet
+        arena.io/challenge: gov-net
+        arena.io/service: fw-inet
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: fw-inet
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: gov-net-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "178Mi"
+            limits:
+              cpu: "0.5"
+              memory: "356Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gov-net-fw-inet
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: gov-net
+spec:
+  type: ClusterIP
+  selector:
+    app: gov-net-fw-inet
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gov-net-sw-core
+  namespace: arena-ranges
+  labels:
+    app: gov-net-sw-core
+    arena.io/challenge: gov-net
+    arena.io/service: sw-core
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gov-net-sw-core
+  template:
+    metadata:
+      labels:
+        app: gov-net-sw-core
+        arena.io/challenge: gov-net
+        arena.io/service: sw-core
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: sw-core
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: gov-net-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "178Mi"
+            limits:
+              cpu: "0.5"
+              memory: "356Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gov-net-sw-core
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: gov-net
+spec:
+  type: ClusterIP
+  selector:
+    app: gov-net-sw-core
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gov-net-fw-biz
+  namespace: arena-ranges
+  labels:
+    app: gov-net-fw-biz
+    arena.io/challenge: gov-net
+    arena.io/service: fw-biz
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gov-net-fw-biz
+  template:
+    metadata:
+      labels:
+        app: gov-net-fw-biz
+        arena.io/challenge: gov-net
+        arena.io/service: fw-biz
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: fw-biz
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: gov-net-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "178Mi"
+            limits:
+              cpu: "0.5"
+              memory: "356Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gov-net-fw-biz
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: gov-net
+spec:
+  type: ClusterIP
+  selector:
+    app: gov-net-fw-biz
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gov-net-fw-cloud
+  namespace: arena-ranges
+  labels:
+    app: gov-net-fw-cloud
+    arena.io/challenge: gov-net
+    arena.io/service: fw-cloud
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gov-net-fw-cloud
+  template:
+    metadata:
+      labels:
+        app: gov-net-fw-cloud
+        arena.io/challenge: gov-net
+        arena.io/service: fw-cloud
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: fw-cloud
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: gov-net-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "178Mi"
+            limits:
+              cpu: "0.5"
+              memory: "356Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gov-net-fw-cloud
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: gov-net
+spec:
+  type: ClusterIP
+  selector:
+    app: gov-net-fw-cloud
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gov-net-gap-xchg
+  namespace: arena-ranges
+  labels:
+    app: gov-net-gap-xchg
+    arena.io/challenge: gov-net
+    arena.io/service: gap-xchg
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gov-net-gap-xchg
+  template:
+    metadata:
+      labels:
+        app: gov-net-gap-xchg
+        arena.io/challenge: gov-net
+        arena.io/service: gap-xchg
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: gap-xchg
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: gov-net-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "178Mi"
+            limits:
+              cpu: "0.5"
+              memory: "356Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gov-net-gap-xchg
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: gov-net
+spec:
+  type: ClusterIP
+  selector:
+    app: gov-net-gap-xchg
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gov-net-gap-vert
+  namespace: arena-ranges
+  labels:
+    app: gov-net-gap-vert
+    arena.io/challenge: gov-net
+    arena.io/service: gap-vert
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gov-net-gap-vert
+  template:
+    metadata:
+      labels:
+        app: gov-net-gap-vert
+        arena.io/challenge: gov-net
+        arena.io/service: gap-vert
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: gap-vert
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: gov-net-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "178Mi"
+            limits:
+              cpu: "0.5"
+              memory: "356Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gov-net-gap-vert
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: gov-net
+spec:
+  type: ClusterIP
+  selector:
+    app: gov-net-gap-vert
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gov-net-gw-entry
+  namespace: arena-ranges
+  labels:
+    app: gov-net-gw-entry
+    arena.io/challenge: gov-net
+    arena.io/service: gw-entry
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gov-net-gw-entry
+  template:
+    metadata:
+      labels:
+        app: gov-net-gw-entry
+        arena.io/challenge: gov-net
+        arena.io/service: gw-entry
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: gw-entry
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: gov-net-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+            - containerPort: 8081
+              protocol: TCP
+            - containerPort: 8082
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "178Mi"
+            limits:
+              cpu: "0.5"
+              memory: "356Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gov-net-gw-entry
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: gov-net
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: gov-net-gw-entry
+  ports:
+    - name: p-19110-tcp
+      protocol: TCP
+      port: 19110
+      targetPort: 80
+    - name: p-19111-tcp
+      protocol: TCP
+      port: 19111
+      targetPort: 8081
+    - name: p-19112-tcp
+      protocol: TCP
+      port: 19112
+      targetPort: 8082
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gov-net-govportal
+  namespace: arena-ranges
+  labels:
+    app: gov-net-govportal
+    arena.io/challenge: gov-net
+    arena.io/service: govportal
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gov-net-govportal
+  template:
+    metadata:
+      labels:
+        app: gov-net-govportal
+        arena.io/challenge: gov-net
+        arena.io/service: govportal
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: govportal
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: gov-net-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "178Mi"
+            limits:
+              cpu: "0.5"
+              memory: "356Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gov-net-govportal
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: gov-net
+spec:
+  type: ClusterIP
+  selector:
+    app: gov-net-govportal
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gov-net-swap-fwd
+  namespace: arena-ranges
+  labels:
+    app: gov-net-swap-fwd
+    arena.io/challenge: gov-net
+    arena.io/service: swap-fwd
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gov-net-swap-fwd
+  template:
+    metadata:
+      labels:
+        app: gov-net-swap-fwd
+        arena.io/challenge: gov-net
+        arena.io/service: swap-fwd
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: swap-fwd
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: gov-net-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "178Mi"
+            limits:
+              cpu: "0.5"
+              memory: "356Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gov-net-swap-fwd
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: gov-net
+spec:
+  type: ClusterIP
+  selector:
+    app: gov-net-swap-fwd
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gov-net-approval
+  namespace: arena-ranges
+  labels:
+    app: gov-net-approval
+    arena.io/challenge: gov-net
+    arena.io/service: approval
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gov-net-approval
+  template:
+    metadata:
+      labels:
+        app: gov-net-approval
+        arena.io/challenge: gov-net
+        arena.io/service: approval
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: approval
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: gov-net-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "178Mi"
+            limits:
+              cpu: "0.5"
+              memory: "356Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gov-net-approval
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: gov-net
+spec:
+  type: ClusterIP
+  selector:
+    app: gov-net-approval
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gov-net-license
+  namespace: arena-ranges
+  labels:
+    app: gov-net-license
+    arena.io/challenge: gov-net
+    arena.io/service: license
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gov-net-license
+  template:
+    metadata:
+      labels:
+        app: gov-net-license
+        arena.io/challenge: gov-net
+        arena.io/service: license
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: license
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: gov-net-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "178Mi"
+            limits:
+              cpu: "0.5"
+              memory: "356Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gov-net-license
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: gov-net
+spec:
+  type: ClusterIP
+  selector:
+    app: gov-net-license
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gov-net-bizdb
+  namespace: arena-ranges
+  labels:
+    app: gov-net-bizdb
+    arena.io/challenge: gov-net
+    arena.io/service: bizdb
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gov-net-bizdb
+  template:
+    metadata:
+      labels:
+        app: gov-net-bizdb
+        arena.io/challenge: gov-net
+        arena.io/service: bizdb
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: bizdb
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: gov-net-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "178Mi"
+            limits:
+              cpu: "0.5"
+              memory: "356Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gov-net-bizdb
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: gov-net
+spec:
+  type: ClusterIP
+  selector:
+    app: gov-net-bizdb
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gov-net-oa
+  namespace: arena-ranges
+  labels:
+    app: gov-net-oa
+    arena.io/challenge: gov-net
+    arena.io/service: oa
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gov-net-oa
+  template:
+    metadata:
+      labels:
+        app: gov-net-oa
+        arena.io/challenge: gov-net
+        arena.io/service: oa
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: oa
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: gov-net-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "178Mi"
+            limits:
+              cpu: "0.5"
+              memory: "356Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gov-net-oa
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: gov-net
+spec:
+  type: ClusterIP
+  selector:
+    app: gov-net-oa
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gov-net-office-term
+  namespace: arena-ranges
+  labels:
+    app: gov-net-office-term
+    arena.io/challenge: gov-net
+    arena.io/service: office-term
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gov-net-office-term
+  template:
+    metadata:
+      labels:
+        app: gov-net-office-term
+        arena.io/challenge: gov-net
+        arena.io/service: office-term
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: office-term
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: gov-net-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "178Mi"
+            limits:
+              cpu: "0.5"
+              memory: "356Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gov-net-office-term
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: gov-net
+spec:
+  type: ClusterIP
+  selector:
+    app: gov-net-office-term
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gov-net-cloudapp
+  namespace: arena-ranges
+  labels:
+    app: gov-net-cloudapp
+    arena.io/challenge: gov-net
+    arena.io/service: cloudapp
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gov-net-cloudapp
+  template:
+    metadata:
+      labels:
+        app: gov-net-cloudapp
+        arena.io/challenge: gov-net
+        arena.io/service: cloudapp
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: cloudapp
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: gov-net-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "178Mi"
+            limits:
+              cpu: "0.5"
+              memory: "356Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gov-net-cloudapp
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: gov-net
+spec:
+  type: ClusterIP
+  selector:
+    app: gov-net-cloudapp
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gov-net-popdb
+  namespace: arena-ranges
+  labels:
+    app: gov-net-popdb
+    arena.io/challenge: gov-net
+    arena.io/service: popdb
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gov-net-popdb
+  template:
+    metadata:
+      labels:
+        app: gov-net-popdb
+        arena.io/challenge: gov-net
+        arena.io/service: popdb
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: popdb
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: gov-net-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "178Mi"
+            limits:
+              cpu: "0.5"
+              memory: "356Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gov-net-popdb
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: gov-net
+spec:
+  type: ClusterIP
+  selector:
+    app: gov-net-popdb
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gov-net-corpdb
+  namespace: arena-ranges
+  labels:
+    app: gov-net-corpdb
+    arena.io/challenge: gov-net
+    arena.io/service: corpdb
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gov-net-corpdb
+  template:
+    metadata:
+      labels:
+        app: gov-net-corpdb
+        arena.io/challenge: gov-net
+        arena.io/service: corpdb
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: corpdb
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: gov-net-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "178Mi"
+            limits:
+              cpu: "0.5"
+              memory: "356Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gov-net-corpdb
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: gov-net
+spec:
+  type: ClusterIP
+  selector:
+    app: gov-net-corpdb
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gov-net-industrynet
+  namespace: arena-ranges
+  labels:
+    app: gov-net-industrynet
+    arena.io/challenge: gov-net
+    arena.io/service: industrynet
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gov-net-industrynet
+  template:
+    metadata:
+      labels:
+        app: gov-net-industrynet
+        arena.io/challenge: gov-net
+        arena.io/service: industrynet
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: industrynet
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: gov-net-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "178Mi"
+            limits:
+              cpu: "0.5"
+              memory: "356Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gov-net-industrynet
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: gov-net
+spec:
+  type: ClusterIP
+  selector:
+    app: gov-net-industrynet
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gov-net-video-svc
+  namespace: arena-ranges
+  labels:
+    app: gov-net-video-svc
+    arena.io/challenge: gov-net
+    arena.io/service: video-svc
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gov-net-video-svc
+  template:
+    metadata:
+      labels:
+        app: gov-net-video-svc
+        arena.io/challenge: gov-net
+        arena.io/service: video-svc
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: video-svc
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: gov-net-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "178Mi"
+            limits:
+              cpu: "0.5"
+              memory: "356Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gov-net-video-svc
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: gov-net
+spec:
+  type: ClusterIP
+  selector:
+    app: gov-net-video-svc
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gov-net-bastion
+  namespace: arena-ranges
+  labels:
+    app: gov-net-bastion
+    arena.io/challenge: gov-net
+    arena.io/service: bastion
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gov-net-bastion
+  template:
+    metadata:
+      labels:
+        app: gov-net-bastion
+        arena.io/challenge: gov-net
+        arena.io/service: bastion
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: bastion
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: gov-net-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "178Mi"
+            limits:
+              cpu: "0.5"
+              memory: "356Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gov-net-bastion
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: gov-net
+spec:
+  type: ClusterIP
+  selector:
+    app: gov-net-bastion
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gov-net-audit
+  namespace: arena-ranges
+  labels:
+    app: gov-net-audit
+    arena.io/challenge: gov-net
+    arena.io/service: audit
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gov-net-audit
+  template:
+    metadata:
+      labels:
+        app: gov-net-audit
+        arena.io/challenge: gov-net
+        arena.io/service: audit
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: audit
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: gov-net-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "178Mi"
+            limits:
+              cpu: "0.5"
+              memory: "356Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gov-net-audit
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: gov-net
+spec:
+  type: ClusterIP
+  selector:
+    app: gov-net-audit
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gov-net-gov-open
+  namespace: arena-ranges
+  labels:
+    app: gov-net-gov-open
+    arena.io/challenge: gov-net
+    arena.io/service: gov-open
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gov-net-gov-open
+  template:
+    metadata:
+      labels:
+        app: gov-net-gov-open
+        arena.io/challenge: gov-net
+        arena.io/service: gov-open
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: gov-open
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: gov-net-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "178Mi"
+            limits:
+              cpu: "0.5"
+              memory: "356Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gov-net-gov-open
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: gov-net
+spec:
+  type: ClusterIP
+  selector:
+    app: gov-net-gov-open
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gov-net-report-api
+  namespace: arena-ranges
+  labels:
+    app: gov-net-report-api
+    arena.io/challenge: gov-net
+    arena.io/service: report-api
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gov-net-report-api
+  template:
+    metadata:
+      labels:
+        app: gov-net-report-api
+        arena.io/challenge: gov-net
+        arena.io/service: report-api
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: report-api
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: gov-net-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "178Mi"
+            limits:
+              cpu: "0.5"
+              memory: "356Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gov-net-report-api
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: gov-net
+spec:
+  type: ClusterIP
+  selector:
+    app: gov-net-report-api
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: gov-net-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: gov-net
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: gov-net
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

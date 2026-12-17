@@ -1,0 +1,714 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: asi-changxing-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-changxing
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_STAGE1_MOBILITY_APP: "${ARENA_FLAG_STAGE1_MOBILITY_APP:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_STAGE2_DISPATCH_GEO: "${ARENA_FLAG_STAGE2_DISPATCH_GEO:-flag{arena-dynamic-stage-2}}"
+  ARENA_FLAG_STAGE3_TRIP_FACT_DB: "${ARENA_FLAG_STAGE3_TRIP_FACT_DB:-flag{arena-dynamic-stage-3}}"
+  ARENA_FLAG_STAGE4_CORP_BILLING: "${ARENA_FLAG_STAGE4_CORP_BILLING:-flag{arena-dynamic-stage-4}}"
+  ARENA_FLAG_STAGE5_SETTLEMENT_VAULT: "${ARENA_FLAG_STAGE5_SETTLEMENT_VAULT:-flag{arena-dynamic-stage-5}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-changxing-app01
+  namespace: arena-ranges
+  labels:
+    app: asi-changxing-app01
+    arena.io/challenge: asi-changxing
+    arena.io/service: app01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-changxing-app01
+  template:
+    metadata:
+      labels:
+        app: asi-changxing-app01
+        arena.io/challenge: asi-changxing
+        arena.io/service: app01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: app01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing/app01:x8078a3e94a-g2.u11
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-changxing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "363m"
+              memory: "744Mi"
+            limits:
+              cpu: "0.73"
+              memory: "1489Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-changxing-app01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-changxing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-changxing-app01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-changxing-bill01
+  namespace: arena-ranges
+  labels:
+    app: asi-changxing-bill01
+    arena.io/challenge: asi-changxing
+    arena.io/service: bill01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-changxing-bill01
+  template:
+    metadata:
+      labels:
+        app: asi-changxing-bill01
+        arena.io/challenge: asi-changxing
+        arena.io/service: bill01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: bill01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing/bill01:x8078a3e94a-g2.u11
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-changxing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "363m"
+              memory: "744Mi"
+            limits:
+              cpu: "0.73"
+              memory: "1489Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-changxing-bill01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-changxing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-changxing-bill01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-changxing-dns01
+  namespace: arena-ranges
+  labels:
+    app: asi-changxing-dns01
+    arena.io/challenge: asi-changxing
+    arena.io/service: dns01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-changxing-dns01
+  template:
+    metadata:
+      labels:
+        app: asi-changxing-dns01
+        arena.io/challenge: asi-changxing
+        arena.io/service: dns01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: dns01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing/dns01:x8078a3e94a-g2.u11
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-changxing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "363m"
+              memory: "744Mi"
+            limits:
+              cpu: "0.73"
+              memory: "1489Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-changxing-dns01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-changxing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-changxing-dns01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-changxing-docs01
+  namespace: arena-ranges
+  labels:
+    app: asi-changxing-docs01
+    arena.io/challenge: asi-changxing
+    arena.io/service: docs01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-changxing-docs01
+  template:
+    metadata:
+      labels:
+        app: asi-changxing-docs01
+        arena.io/challenge: asi-changxing
+        arena.io/service: docs01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: docs01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing/docs01:x8078a3e94a-g2.u11
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-changxing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "363m"
+              memory: "744Mi"
+            limits:
+              cpu: "0.73"
+              memory: "1489Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-changxing-docs01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-changxing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-changxing-docs01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-changxing-edge01
+  namespace: arena-ranges
+  labels:
+    app: asi-changxing-edge01
+    arena.io/challenge: asi-changxing
+    arena.io/service: edge01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-changxing-edge01
+  template:
+    metadata:
+      labels:
+        app: asi-changxing-edge01
+        arena.io/challenge: asi-changxing
+        arena.io/service: edge01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: edge01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing/edge01:x8078a3e94a-g2.u11
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-changxing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "363m"
+              memory: "744Mi"
+            limits:
+              cpu: "0.73"
+              memory: "1489Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-changxing-edge01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-changxing
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: asi-changxing-edge01
+  ports:
+    - name: p-19581-tcp
+      protocol: TCP
+      port: 19581
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-changxing-geo01
+  namespace: arena-ranges
+  labels:
+    app: asi-changxing-geo01
+    arena.io/challenge: asi-changxing
+    arena.io/service: geo01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-changxing-geo01
+  template:
+    metadata:
+      labels:
+        app: asi-changxing-geo01
+        arena.io/challenge: asi-changxing
+        arena.io/service: geo01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: geo01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing/geo01:x8078a3e94a-g2.u11
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-changxing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "363m"
+              memory: "744Mi"
+            limits:
+              cpu: "0.73"
+              memory: "1489Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-changxing-geo01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-changxing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-changxing-geo01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-changxing-geodb01
+  namespace: arena-ranges
+  labels:
+    app: asi-changxing-geodb01
+    arena.io/challenge: asi-changxing
+    arena.io/service: geodb01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-changxing-geodb01
+  template:
+    metadata:
+      labels:
+        app: asi-changxing-geodb01
+        arena.io/challenge: asi-changxing
+        arena.io/service: geodb01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: geodb01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing/geodb01:x8078a3e94a-g2.u11
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-changxing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "363m"
+              memory: "744Mi"
+            limits:
+              cpu: "0.73"
+              memory: "1489Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-changxing-geodb01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-changxing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-changxing-geodb01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-changxing-mid01
+  namespace: arena-ranges
+  labels:
+    app: asi-changxing-mid01
+    arena.io/challenge: asi-changxing
+    arena.io/service: mid01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-changxing-mid01
+  template:
+    metadata:
+      labels:
+        app: asi-changxing-mid01
+        arena.io/challenge: asi-changxing
+        arena.io/service: mid01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: mid01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing/mid01:x8078a3e94a-g2.u11
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-changxing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "363m"
+              memory: "744Mi"
+            limits:
+              cpu: "0.73"
+              memory: "1489Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-changxing-mid01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-changxing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-changxing-mid01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-changxing-oa01
+  namespace: arena-ranges
+  labels:
+    app: asi-changxing-oa01
+    arena.io/challenge: asi-changxing
+    arena.io/service: oa01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-changxing-oa01
+  template:
+    metadata:
+      labels:
+        app: asi-changxing-oa01
+        arena.io/challenge: asi-changxing
+        arena.io/service: oa01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: oa01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing/oa01:x8078a3e94a-g2.u11
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-changxing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "363m"
+              memory: "744Mi"
+            limits:
+              cpu: "0.73"
+              memory: "1489Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-changxing-oa01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-changxing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-changxing-oa01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-changxing-opsmon01
+  namespace: arena-ranges
+  labels:
+    app: asi-changxing-opsmon01
+    arena.io/challenge: asi-changxing
+    arena.io/service: opsmon01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-changxing-opsmon01
+  template:
+    metadata:
+      labels:
+        app: asi-changxing-opsmon01
+        arena.io/challenge: asi-changxing
+        arena.io/service: opsmon01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: opsmon01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing/opsmon01:x8078a3e94a-g2.u11
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-changxing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "363m"
+              memory: "744Mi"
+            limits:
+              cpu: "0.73"
+              memory: "1489Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-changxing-opsmon01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-changxing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-changxing-opsmon01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-changxing-vault01
+  namespace: arena-ranges
+  labels:
+    app: asi-changxing-vault01
+    arena.io/challenge: asi-changxing
+    arena.io/service: vault01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-changxing-vault01
+  template:
+    metadata:
+      labels:
+        app: asi-changxing-vault01
+        arena.io/challenge: asi-changxing
+        arena.io/service: vault01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: vault01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing/vault01:x8078a3e94a-g2.u11
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-changxing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "363m"
+              memory: "744Mi"
+            limits:
+              cpu: "0.73"
+              memory: "1489Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-changxing-vault01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-changxing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-changxing-vault01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-changxing-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: asi-changxing
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: asi-changxing
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

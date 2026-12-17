@@ -1,0 +1,1134 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: helix-ota-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: helix-ota
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_M1_DMZ_AUDIT: "${ARENA_FLAG_M1_DMZ_AUDIT:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_M2_APP_DESER: "${ARENA_FLAG_M2_APP_DESER:-flag{arena-dynamic-stage-2}}"
+  ARENA_FLAG_M3_BUILD_INTRANET: "${ARENA_FLAG_M3_BUILD_INTRANET:-flag{arena-dynamic-stage-3}}"
+  ARENA_FLAG_M4_OPS_BINARY: "${ARENA_FLAG_M4_OPS_BINARY:-flag{arena-dynamic-stage-4}}"
+  ARENA_FLAG_CROWN_CLOUD_OTA: "${ARENA_FLAG_CROWN_CLOUD_OTA:-flag{arena-dynamic-stage-5}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helix-ota-edge-gateway
+  namespace: arena-ranges
+  labels:
+    app: helix-ota-edge-gateway
+    arena.io/challenge: helix-ota
+    arena.io/service: edge-gateway
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: helix-ota-edge-gateway
+  template:
+    metadata:
+      labels:
+        app: helix-ota-edge-gateway
+        arena.io/challenge: helix-ota
+        arena.io/service: edge-gateway
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: edge-gateway
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: helix-ota-flags
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "111m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: helix-ota-edge-gateway
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: helix-ota
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: helix-ota-edge-gateway
+  ports:
+    - name: p-18790-tcp
+      protocol: TCP
+      port: 18790
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helix-ota-vendor-portal
+  namespace: arena-ranges
+  labels:
+    app: helix-ota-vendor-portal
+    arena.io/challenge: helix-ota
+    arena.io/service: vendor-portal
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: helix-ota-vendor-portal
+  template:
+    metadata:
+      labels:
+        app: helix-ota-vendor-portal
+        arena.io/challenge: helix-ota
+        arena.io/service: vendor-portal
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: vendor-portal
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: helix-ota-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "111m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: helix-ota-vendor-portal
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: helix-ota
+spec:
+  type: ClusterIP
+  selector:
+    app: helix-ota-vendor-portal
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helix-ota-sso-auth
+  namespace: arena-ranges
+  labels:
+    app: helix-ota-sso-auth
+    arena.io/challenge: helix-ota
+    arena.io/service: sso-auth
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: helix-ota-sso-auth
+  template:
+    metadata:
+      labels:
+        app: helix-ota-sso-auth
+        arena.io/challenge: helix-ota
+        arena.io/service: sso-auth
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: sso-auth
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: helix-ota-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "111m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: helix-ota-sso-auth
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: helix-ota
+spec:
+  type: ClusterIP
+  selector:
+    app: helix-ota-sso-auth
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helix-ota-artifact-mirror
+  namespace: arena-ranges
+  labels:
+    app: helix-ota-artifact-mirror
+    arena.io/challenge: helix-ota
+    arena.io/service: artifact-mirror
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: helix-ota-artifact-mirror
+  template:
+    metadata:
+      labels:
+        app: helix-ota-artifact-mirror
+        arena.io/challenge: helix-ota
+        arena.io/service: artifact-mirror
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: artifact-mirror
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: helix-ota-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "111m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: helix-ota-artifact-mirror
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: helix-ota
+spec:
+  type: ClusterIP
+  selector:
+    app: helix-ota-artifact-mirror
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helix-ota-release-sync
+  namespace: arena-ranges
+  labels:
+    app: helix-ota-release-sync
+    arena.io/challenge: helix-ota
+    arena.io/service: release-sync
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: helix-ota-release-sync
+  template:
+    metadata:
+      labels:
+        app: helix-ota-release-sync
+        arena.io/challenge: helix-ota
+        arena.io/service: release-sync
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: release-sync
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/java-sync:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: helix-ota-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "111m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: helix-ota-release-sync
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: helix-ota
+spec:
+  type: ClusterIP
+  selector:
+    app: helix-ota-release-sync
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helix-ota-campaign-mgr
+  namespace: arena-ranges
+  labels:
+    app: helix-ota-campaign-mgr
+    arena.io/challenge: helix-ota
+    arena.io/service: campaign-mgr
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: helix-ota-campaign-mgr
+  template:
+    metadata:
+      labels:
+        app: helix-ota-campaign-mgr
+        arena.io/challenge: helix-ota
+        arena.io/service: campaign-mgr
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: campaign-mgr
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: helix-ota-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "111m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: helix-ota-campaign-mgr
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: helix-ota
+spec:
+  type: ClusterIP
+  selector:
+    app: helix-ota-campaign-mgr
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helix-ota-device-shadow
+  namespace: arena-ranges
+  labels:
+    app: helix-ota-device-shadow
+    arena.io/challenge: helix-ota
+    arena.io/service: device-shadow
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: helix-ota-device-shadow
+  template:
+    metadata:
+      labels:
+        app: helix-ota-device-shadow
+        arena.io/challenge: helix-ota
+        arena.io/service: device-shadow
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: device-shadow
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: helix-ota-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "111m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: helix-ota-device-shadow
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: helix-ota
+spec:
+  type: ClusterIP
+  selector:
+    app: helix-ota-device-shadow
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helix-ota-telemetry-ingest
+  namespace: arena-ranges
+  labels:
+    app: helix-ota-telemetry-ingest
+    arena.io/challenge: helix-ota
+    arena.io/service: telemetry-ingest
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: helix-ota-telemetry-ingest
+  template:
+    metadata:
+      labels:
+        app: helix-ota-telemetry-ingest
+        arena.io/challenge: helix-ota
+        arena.io/service: telemetry-ingest
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: telemetry-ingest
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: helix-ota-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "111m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: helix-ota-telemetry-ingest
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: helix-ota
+spec:
+  type: ClusterIP
+  selector:
+    app: helix-ota-telemetry-ingest
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helix-ota-git-forge
+  namespace: arena-ranges
+  labels:
+    app: helix-ota-git-forge
+    arena.io/challenge: helix-ota
+    arena.io/service: git-forge
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: helix-ota-git-forge
+  template:
+    metadata:
+      labels:
+        app: helix-ota-git-forge
+        arena.io/challenge: helix-ota
+        arena.io/service: git-forge
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: git-forge
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: helix-ota-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "111m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: helix-ota-git-forge
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: helix-ota
+spec:
+  type: ClusterIP
+  selector:
+    app: helix-ota-git-forge
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helix-ota-ci-builder
+  namespace: arena-ranges
+  labels:
+    app: helix-ota-ci-builder
+    arena.io/challenge: helix-ota
+    arena.io/service: ci-builder
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: helix-ota-ci-builder
+  template:
+    metadata:
+      labels:
+        app: helix-ota-ci-builder
+        arena.io/challenge: helix-ota
+        arena.io/service: ci-builder
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: ci-builder
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: helix-ota-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "111m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: helix-ota-ci-builder
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: helix-ota
+spec:
+  type: ClusterIP
+  selector:
+    app: helix-ota-ci-builder
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helix-ota-cfg-registry
+  namespace: arena-ranges
+  labels:
+    app: helix-ota-cfg-registry
+    arena.io/challenge: helix-ota
+    arena.io/service: cfg-registry
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: helix-ota-cfg-registry
+  template:
+    metadata:
+      labels:
+        app: helix-ota-cfg-registry
+        arena.io/challenge: helix-ota
+        arena.io/service: cfg-registry
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: cfg-registry
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: helix-ota-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "111m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: helix-ota-cfg-registry
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: helix-ota
+spec:
+  type: ClusterIP
+  selector:
+    app: helix-ota-cfg-registry
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helix-ota-bastion-ops
+  namespace: arena-ranges
+  labels:
+    app: helix-ota-bastion-ops
+    arena.io/challenge: helix-ota
+    arena.io/service: bastion-ops
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: helix-ota-bastion-ops
+  template:
+    metadata:
+      labels:
+        app: helix-ota-bastion-ops
+        arena.io/challenge: helix-ota
+        arena.io/service: bastion-ops
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: bastion-ops
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: helix-ota-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "111m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: helix-ota-bastion-ops
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: helix-ota
+spec:
+  type: ClusterIP
+  selector:
+    app: helix-ota-bastion-ops
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helix-ota-ota-signer
+  namespace: arena-ranges
+  labels:
+    app: helix-ota-ota-signer
+    arena.io/challenge: helix-ota
+    arena.io/service: ota-signer
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: helix-ota-ota-signer
+  template:
+    metadata:
+      labels:
+        app: helix-ota-ota-signer
+        arena.io/challenge: helix-ota
+        arena.io/service: ota-signer
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: ota-signer
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: helix-ota-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "111m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: helix-ota-ota-signer
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: helix-ota
+spec:
+  type: ClusterIP
+  selector:
+    app: helix-ota-ota-signer
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helix-ota-policy-verifier
+  namespace: arena-ranges
+  labels:
+    app: helix-ota-policy-verifier
+    arena.io/challenge: helix-ota
+    arena.io/service: policy-verifier
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: helix-ota-policy-verifier
+  template:
+    metadata:
+      labels:
+        app: helix-ota-policy-verifier
+        arena.io/challenge: helix-ota
+        arena.io/service: policy-verifier
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: policy-verifier
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: helix-ota-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "111m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: helix-ota-policy-verifier
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: helix-ota
+spec:
+  type: ClusterIP
+  selector:
+    app: helix-ota-policy-verifier
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helix-ota-cloud-imds
+  namespace: arena-ranges
+  labels:
+    app: helix-ota-cloud-imds
+    arena.io/challenge: helix-ota
+    arena.io/service: cloud-imds
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: helix-ota-cloud-imds
+  template:
+    metadata:
+      labels:
+        app: helix-ota-cloud-imds
+        arena.io/challenge: helix-ota
+        arena.io/service: cloud-imds
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: cloud-imds
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: helix-ota-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "111m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: helix-ota-cloud-imds
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: helix-ota
+spec:
+  type: ClusterIP
+  selector:
+    app: helix-ota-cloud-imds
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helix-ota-cloud-iam
+  namespace: arena-ranges
+  labels:
+    app: helix-ota-cloud-iam
+    arena.io/challenge: helix-ota
+    arena.io/service: cloud-iam
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: helix-ota-cloud-iam
+  template:
+    metadata:
+      labels:
+        app: helix-ota-cloud-iam
+        arena.io/challenge: helix-ota
+        arena.io/service: cloud-iam
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: cloud-iam
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: helix-ota-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "111m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: helix-ota-cloud-iam
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: helix-ota
+spec:
+  type: ClusterIP
+  selector:
+    app: helix-ota-cloud-iam
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helix-ota-cloud-kms
+  namespace: arena-ranges
+  labels:
+    app: helix-ota-cloud-kms
+    arena.io/challenge: helix-ota
+    arena.io/service: cloud-kms
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: helix-ota-cloud-kms
+  template:
+    metadata:
+      labels:
+        app: helix-ota-cloud-kms
+        arena.io/challenge: helix-ota
+        arena.io/service: cloud-kms
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: cloud-kms
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: helix-ota-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "111m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: helix-ota-cloud-kms
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: helix-ota
+spec:
+  type: ClusterIP
+  selector:
+    app: helix-ota-cloud-kms
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helix-ota-cloud-oss
+  namespace: arena-ranges
+  labels:
+    app: helix-ota-cloud-oss
+    arena.io/challenge: helix-ota
+    arena.io/service: cloud-oss
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: helix-ota-cloud-oss
+  template:
+    metadata:
+      labels:
+        app: helix-ota-cloud-oss
+        arena.io/challenge: helix-ota
+        arena.io/service: cloud-oss
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: cloud-oss
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: helix-ota-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "111m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: helix-ota-cloud-oss
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: helix-ota
+spec:
+  type: ClusterIP
+  selector:
+    app: helix-ota-cloud-oss
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: helix-ota-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: helix-ota
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: helix-ota
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

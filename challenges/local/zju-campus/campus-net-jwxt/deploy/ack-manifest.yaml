@@ -1,0 +1,783 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: campus-net-jwxt-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-net-jwxt
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_FLAG_STAGE_1: "${ARENA_FLAG_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_STAGE_1: "${ARENA_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-net-jwxt-sw-campus
+  namespace: arena-ranges
+  labels:
+    app: campus-net-jwxt-sw-campus
+    arena.io/challenge: campus-net-jwxt
+    arena.io/service: sw-campus
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-net-jwxt-sw-campus
+  template:
+    metadata:
+      labels:
+        app: campus-net-jwxt-sw-campus
+        arena.io/challenge: campus-net-jwxt
+        arena.io/service: sw-campus
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: sw-campus
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-net-jwxt-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-net-jwxt-sw-campus
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-net-jwxt
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-net-jwxt-sw-campus
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-net-jwxt-fw-dc
+  namespace: arena-ranges
+  labels:
+    app: campus-net-jwxt-fw-dc
+    arena.io/challenge: campus-net-jwxt
+    arena.io/service: fw-dc
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-net-jwxt-fw-dc
+  template:
+    metadata:
+      labels:
+        app: campus-net-jwxt-fw-dc
+        arena.io/challenge: campus-net-jwxt
+        arena.io/service: fw-dc
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: fw-dc
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-net-jwxt-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-net-jwxt-fw-dc
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-net-jwxt
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-net-jwxt-fw-dc
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-net-jwxt-gw-entry
+  namespace: arena-ranges
+  labels:
+    app: campus-net-jwxt-gw-entry
+    arena.io/challenge: campus-net-jwxt
+    arena.io/service: gw-entry
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-net-jwxt-gw-entry
+  template:
+    metadata:
+      labels:
+        app: campus-net-jwxt-gw-entry
+        arena.io/challenge: campus-net-jwxt
+        arena.io/service: gw-entry
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: gw-entry
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-net-jwxt-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+            - containerPort: 81
+              protocol: TCP
+            - containerPort: 82
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-net-jwxt-gw-entry
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-net-jwxt
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: campus-net-jwxt-gw-entry
+  ports:
+    - name: p-19150-tcp
+      protocol: TCP
+      port: 19150
+      targetPort: 80
+    - name: p-19151-tcp
+      protocol: TCP
+      port: 19151
+      targetPort: 81
+    - name: p-19152-tcp
+      protocol: TCP
+      port: 19152
+      targetPort: 82
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-net-jwxt-jw-db
+  namespace: arena-ranges
+  labels:
+    app: campus-net-jwxt-jw-db
+    arena.io/challenge: campus-net-jwxt
+    arena.io/service: jw-db
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-net-jwxt-jw-db
+  template:
+    metadata:
+      labels:
+        app: campus-net-jwxt-jw-db
+        arena.io/challenge: campus-net-jwxt
+        arena.io/service: jw-db
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: jw-db
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:10.11
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-net-jwxt-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-net-jwxt-jw-db
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-net-jwxt
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-net-jwxt-jw-db
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-net-jwxt-zjuam-db
+  namespace: arena-ranges
+  labels:
+    app: campus-net-jwxt-zjuam-db
+    arena.io/challenge: campus-net-jwxt
+    arena.io/service: zjuam-db
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-net-jwxt-zjuam-db
+  template:
+    metadata:
+      labels:
+        app: campus-net-jwxt-zjuam-db
+        arena.io/challenge: campus-net-jwxt
+        arena.io/service: zjuam-db
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: zjuam-db
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:10.11
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-net-jwxt-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-net-jwxt-zjuam-db
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-net-jwxt
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-net-jwxt-zjuam-db
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-net-jwxt-zjuam
+  namespace: arena-ranges
+  labels:
+    app: campus-net-jwxt-zjuam
+    arena.io/challenge: campus-net-jwxt
+    arena.io/service: zjuam
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-net-jwxt-zjuam
+  template:
+    metadata:
+      labels:
+        app: campus-net-jwxt-zjuam
+        arena.io/challenge: campus-net-jwxt
+        arena.io/service: zjuam
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: zjuam
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-net-jwxt-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-net-jwxt-zjuam
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-net-jwxt
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-net-jwxt-zjuam
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-net-jwxt-jwxt
+  namespace: arena-ranges
+  labels:
+    app: campus-net-jwxt-jwxt
+    arena.io/challenge: campus-net-jwxt
+    arena.io/service: jwxt
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-net-jwxt-jwxt
+  template:
+    metadata:
+      labels:
+        app: campus-net-jwxt-jwxt
+        arena.io/challenge: campus-net-jwxt
+        arena.io/service: jwxt
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: jwxt
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-net-jwxt-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-net-jwxt-jwxt
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-net-jwxt
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-net-jwxt-jwxt
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-net-jwxt-classroom
+  namespace: arena-ranges
+  labels:
+    app: campus-net-jwxt-classroom
+    arena.io/challenge: campus-net-jwxt
+    arena.io/service: classroom
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-net-jwxt-classroom
+  template:
+    metadata:
+      labels:
+        app: campus-net-jwxt-classroom
+        arena.io/challenge: campus-net-jwxt
+        arena.io/service: classroom
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: classroom
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-net-jwxt-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-net-jwxt-classroom
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-net-jwxt
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-net-jwxt-classroom
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-net-jwxt-grs
+  namespace: arena-ranges
+  labels:
+    app: campus-net-jwxt-grs
+    arena.io/challenge: campus-net-jwxt
+    arena.io/service: grs
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-net-jwxt-grs
+  template:
+    metadata:
+      labels:
+        app: campus-net-jwxt-grs
+        arena.io/challenge: campus-net-jwxt
+        arena.io/service: grs
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: grs
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-net-jwxt-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-net-jwxt-grs
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-net-jwxt
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-net-jwxt-grs
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-net-jwxt-dorm-host
+  namespace: arena-ranges
+  labels:
+    app: campus-net-jwxt-dorm-host
+    arena.io/challenge: campus-net-jwxt
+    arena.io/service: dorm-host
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-net-jwxt-dorm-host
+  template:
+    metadata:
+      labels:
+        app: campus-net-jwxt-dorm-host
+        arena.io/challenge: campus-net-jwxt
+        arena.io/service: dorm-host
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: dorm-host
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-net-jwxt-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-net-jwxt-dorm-host
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-net-jwxt
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-net-jwxt-dorm-host
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-net-jwxt-office-term
+  namespace: arena-ranges
+  labels:
+    app: campus-net-jwxt-office-term
+    arena.io/challenge: campus-net-jwxt
+    arena.io/service: office-term
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-net-jwxt-office-term
+  template:
+    metadata:
+      labels:
+        app: campus-net-jwxt-office-term
+        arena.io/challenge: campus-net-jwxt
+        arena.io/service: office-term
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: office-term
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-net-jwxt-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-net-jwxt-office-term
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-net-jwxt
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-net-jwxt-office-term
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-net-jwxt-bastion
+  namespace: arena-ranges
+  labels:
+    app: campus-net-jwxt-bastion
+    arena.io/challenge: campus-net-jwxt
+    arena.io/service: bastion
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-net-jwxt-bastion
+  template:
+    metadata:
+      labels:
+        app: campus-net-jwxt-bastion
+        arena.io/challenge: campus-net-jwxt
+        arena.io/service: bastion
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: bastion
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/bastion:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-net-jwxt-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-net-jwxt-bastion
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-net-jwxt
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-net-jwxt-bastion
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: campus-net-jwxt-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: campus-net-jwxt
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: campus-net-jwxt
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

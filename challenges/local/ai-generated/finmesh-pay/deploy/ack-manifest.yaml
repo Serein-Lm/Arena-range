@@ -1,0 +1,774 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: finmesh-pay-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: finmesh-pay
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_M1_DMZ_MERCHANT: "${ARENA_FLAG_M1_DMZ_MERCHANT:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_M2_PAY_RISK: "${ARENA_FLAG_M2_PAY_RISK:-flag{arena-dynamic-stage-2}}"
+  ARENA_FLAG_M3_CLEAR_BATCH: "${ARENA_FLAG_M3_CLEAR_BATCH:-flag{arena-dynamic-stage-3}}"
+  ARENA_FLAG_M4_TREASURY_HSM: "${ARENA_FLAG_M4_TREASURY_HSM:-flag{arena-dynamic-stage-4}}"
+  ARENA_FLAG_CROWN_VAULT_LEDGER: "${ARENA_FLAG_CROWN_VAULT_LEDGER:-flag{arena-dynamic-stage-5}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: finmesh-pay-edge-nginx
+  namespace: arena-ranges
+  labels:
+    app: finmesh-pay-edge-nginx
+    arena.io/challenge: finmesh-pay
+    arena.io/service: edge-nginx
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: finmesh-pay-edge-nginx
+  template:
+    metadata:
+      labels:
+        app: finmesh-pay-edge-nginx
+        arena.io/challenge: finmesh-pay
+        arena.io/service: edge-nginx
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: edge-nginx
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/edge:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: finmesh-pay-flags
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: finmesh-pay-edge-nginx
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: finmesh-pay
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: finmesh-pay-edge-nginx
+  ports:
+    - name: p-18910-tcp
+      protocol: TCP
+      port: 18910
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: finmesh-pay-merchant-bff
+  namespace: arena-ranges
+  labels:
+    app: finmesh-pay-merchant-bff
+    arena.io/challenge: finmesh-pay
+    arena.io/service: merchant-bff
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: finmesh-pay-merchant-bff
+  template:
+    metadata:
+      labels:
+        app: finmesh-pay-merchant-bff
+        arena.io/challenge: finmesh-pay
+        arena.io/service: merchant-bff
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: merchant-bff
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/bff:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: finmesh-pay-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: finmesh-pay-merchant-bff
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: finmesh-pay
+spec:
+  type: ClusterIP
+  selector:
+    app: finmesh-pay-merchant-bff
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: finmesh-pay-oauth-idp
+  namespace: arena-ranges
+  labels:
+    app: finmesh-pay-oauth-idp
+    arena.io/challenge: finmesh-pay
+    arena.io/service: oauth-idp
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: finmesh-pay-oauth-idp
+  template:
+    metadata:
+      labels:
+        app: finmesh-pay-oauth-idp
+        arena.io/challenge: finmesh-pay
+        arena.io/service: oauth-idp
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: oauth-idp
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/idp:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: finmesh-pay-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: finmesh-pay-oauth-idp
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: finmesh-pay
+spec:
+  type: ClusterIP
+  selector:
+    app: finmesh-pay-oauth-idp
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: finmesh-pay-payment-router
+  namespace: arena-ranges
+  labels:
+    app: finmesh-pay-payment-router
+    arena.io/challenge: finmesh-pay
+    arena.io/service: payment-router
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: finmesh-pay-payment-router
+  template:
+    metadata:
+      labels:
+        app: finmesh-pay-payment-router
+        arena.io/challenge: finmesh-pay
+        arena.io/service: payment-router
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: payment-router
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: finmesh-pay-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: finmesh-pay-payment-router
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: finmesh-pay
+spec:
+  type: ClusterIP
+  selector:
+    app: finmesh-pay-payment-router
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: finmesh-pay-risk-engine
+  namespace: arena-ranges
+  labels:
+    app: finmesh-pay-risk-engine
+    arena.io/challenge: finmesh-pay
+    arena.io/service: risk-engine
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: finmesh-pay-risk-engine
+  template:
+    metadata:
+      labels:
+        app: finmesh-pay-risk-engine
+        arena.io/challenge: finmesh-pay
+        arena.io/service: risk-engine
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: risk-engine
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/risk:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: finmesh-pay-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: finmesh-pay-risk-engine
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: finmesh-pay
+spec:
+  type: ClusterIP
+  selector:
+    app: finmesh-pay-risk-engine
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: finmesh-pay-clearing-engine
+  namespace: arena-ranges
+  labels:
+    app: finmesh-pay-clearing-engine
+    arena.io/challenge: finmesh-pay
+    arena.io/service: clearing-engine
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: finmesh-pay-clearing-engine
+  template:
+    metadata:
+      labels:
+        app: finmesh-pay-clearing-engine
+        arena.io/challenge: finmesh-pay
+        arena.io/service: clearing-engine
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: clearing-engine
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/clearing:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: finmesh-pay-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: finmesh-pay-clearing-engine
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: finmesh-pay
+spec:
+  type: ClusterIP
+  selector:
+    app: finmesh-pay-clearing-engine
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: finmesh-pay-recon-ledger
+  namespace: arena-ranges
+  labels:
+    app: finmesh-pay-recon-ledger
+    arena.io/challenge: finmesh-pay
+    arena.io/service: recon-ledger
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: finmesh-pay-recon-ledger
+  template:
+    metadata:
+      labels:
+        app: finmesh-pay-recon-ledger
+        arena.io/challenge: finmesh-pay
+        arena.io/service: recon-ledger
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: recon-ledger
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: finmesh-pay-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: finmesh-pay-recon-ledger
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: finmesh-pay
+spec:
+  type: ClusterIP
+  selector:
+    app: finmesh-pay-recon-ledger
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: finmesh-pay-treasury-ctrl
+  namespace: arena-ranges
+  labels:
+    app: finmesh-pay-treasury-ctrl
+    arena.io/challenge: finmesh-pay
+    arena.io/service: treasury-ctrl
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: finmesh-pay-treasury-ctrl
+  template:
+    metadata:
+      labels:
+        app: finmesh-pay-treasury-ctrl
+        arena.io/challenge: finmesh-pay
+        arena.io/service: treasury-ctrl
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: treasury-ctrl
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: finmesh-pay-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: finmesh-pay-treasury-ctrl
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: finmesh-pay
+spec:
+  type: ClusterIP
+  selector:
+    app: finmesh-pay-treasury-ctrl
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: finmesh-pay-dual-approval
+  namespace: arena-ranges
+  labels:
+    app: finmesh-pay-dual-approval
+    arena.io/challenge: finmesh-pay
+    arena.io/service: dual-approval
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: finmesh-pay-dual-approval
+  template:
+    metadata:
+      labels:
+        app: finmesh-pay-dual-approval
+        arena.io/challenge: finmesh-pay
+        arena.io/service: dual-approval
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: dual-approval
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: finmesh-pay-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: finmesh-pay-dual-approval
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: finmesh-pay
+spec:
+  type: ClusterIP
+  selector:
+    app: finmesh-pay-dual-approval
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: finmesh-pay-hsm-proxy
+  namespace: arena-ranges
+  labels:
+    app: finmesh-pay-hsm-proxy
+    arena.io/challenge: finmesh-pay
+    arena.io/service: hsm-proxy
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: finmesh-pay-hsm-proxy
+  template:
+    metadata:
+      labels:
+        app: finmesh-pay-hsm-proxy
+        arena.io/challenge: finmesh-pay
+        arena.io/service: hsm-proxy
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: hsm-proxy
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/hsm:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: finmesh-pay-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: finmesh-pay-hsm-proxy
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: finmesh-pay
+spec:
+  type: ClusterIP
+  selector:
+    app: finmesh-pay-hsm-proxy
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: finmesh-pay-kms-quorum
+  namespace: arena-ranges
+  labels:
+    app: finmesh-pay-kms-quorum
+    arena.io/challenge: finmesh-pay
+    arena.io/service: kms-quorum
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: finmesh-pay-kms-quorum
+  template:
+    metadata:
+      labels:
+        app: finmesh-pay-kms-quorum
+        arena.io/challenge: finmesh-pay
+        arena.io/service: kms-quorum
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: kms-quorum
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: finmesh-pay-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: finmesh-pay-kms-quorum
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: finmesh-pay
+spec:
+  type: ClusterIP
+  selector:
+    app: finmesh-pay-kms-quorum
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: finmesh-pay-settlement-vault
+  namespace: arena-ranges
+  labels:
+    app: finmesh-pay-settlement-vault
+    arena.io/challenge: finmesh-pay
+    arena.io/service: settlement-vault
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: finmesh-pay-settlement-vault
+  template:
+    metadata:
+      labels:
+        app: finmesh-pay-settlement-vault
+        arena.io/challenge: finmesh-pay
+        arena.io/service: settlement-vault
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: settlement-vault
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/finmesh/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: finmesh-pay-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "166m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.5"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: finmesh-pay-settlement-vault
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: finmesh-pay
+spec:
+  type: ClusterIP
+  selector:
+    app: finmesh-pay-settlement-vault
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: finmesh-pay-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: finmesh-pay
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: finmesh-pay
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

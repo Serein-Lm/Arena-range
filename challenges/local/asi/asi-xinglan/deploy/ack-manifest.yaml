@@ -1,0 +1,1635 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: asi-xinglan-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xinglan
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_STAGE1_DMZ_PORTAL: "${ARENA_FLAG_STAGE1_DMZ_PORTAL:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_STAGE2_RETAIL_OMS: "${ARENA_FLAG_STAGE2_RETAIL_OMS:-flag{arena-dynamic-stage-2}}"
+  ARENA_FLAG_STAGE3_CLOUD_CTL: "${ARENA_FLAG_STAGE3_CLOUD_CTL:-flag{arena-dynamic-stage-3}}"
+  ARENA_FLAG_STAGE4_PAYMENT_EXT: "${ARENA_FLAG_STAGE4_PAYMENT_EXT:-flag{arena-dynamic-stage-4}}"
+  ARENA_FLAG_STAGE5_HQ_OFFICE: "${ARENA_FLAG_STAGE5_HQ_OFFICE:-flag{arena-dynamic-stage-5}}"
+  ARENA_FLAG_STAGE6_TRADE_DB: "${ARENA_FLAG_STAGE6_TRADE_DB:-flag{arena-dynamic-stage-6}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-apigw01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-apigw01
+    arena.io/challenge: asi-xinglan
+    arena.io/service: apigw01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-apigw01
+  template:
+    metadata:
+      labels:
+        app: asi-xinglan-apigw01
+        arena.io/challenge: asi-xinglan
+        arena.io/service: apigw01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: apigw01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/apigw01:xc8b5d03693-g3.u13
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xinglan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "307m"
+              memory: "630Mi"
+            limits:
+              cpu: "0.62"
+              memory: "1260Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-apigw01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xinglan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-apigw01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-b2bgw01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-b2bgw01
+    arena.io/challenge: asi-xinglan
+    arena.io/service: b2bgw01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-b2bgw01
+  template:
+    metadata:
+      labels:
+        app: asi-xinglan-b2bgw01
+        arena.io/challenge: asi-xinglan
+        arena.io/service: b2bgw01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: b2bgw01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/b2bgw01:xc8b5d03693-g3.u13
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xinglan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "307m"
+              memory: "630Mi"
+            limits:
+              cpu: "0.62"
+              memory: "1260Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-b2bgw01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xinglan
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: asi-xinglan-b2bgw01
+  ports:
+    - name: p-19505-tcp
+      protocol: TCP
+      port: 19505
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-bastion01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-bastion01
+    arena.io/challenge: asi-xinglan
+    arena.io/service: bastion01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-bastion01
+  template:
+    metadata:
+      labels:
+        app: asi-xinglan-bastion01
+        arena.io/challenge: asi-xinglan
+        arena.io/service: bastion01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: bastion01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/bastion01:xc8b5d03693-g3.u13
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xinglan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "307m"
+              memory: "630Mi"
+            limits:
+              cpu: "0.62"
+              memory: "1260Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-bastion01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xinglan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-bastion01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-cdn01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-cdn01
+    arena.io/challenge: asi-xinglan
+    arena.io/service: cdn01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-cdn01
+  template:
+    metadata:
+      labels:
+        app: asi-xinglan-cdn01
+        arena.io/challenge: asi-xinglan
+        arena.io/service: cdn01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: cdn01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/cdn01:xc8b5d03693-g3.u13
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xinglan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "307m"
+              memory: "630Mi"
+            limits:
+              cpu: "0.62"
+              memory: "1260Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-cdn01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xinglan
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: asi-xinglan-cdn01
+  ports:
+    - name: p-19502-tcp
+      protocol: TCP
+      port: 19502
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-cloudapp01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-cloudapp01
+    arena.io/challenge: asi-xinglan
+    arena.io/service: cloudapp01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-cloudapp01
+  template:
+    metadata:
+      labels:
+        app: asi-xinglan-cloudapp01
+        arena.io/challenge: asi-xinglan
+        arena.io/service: cloudapp01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: cloudapp01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/cloudapp01:xc8b5d03693-g3.u13
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xinglan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "307m"
+              memory: "630Mi"
+            limits:
+              cpu: "0.62"
+              memory: "1260Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-cloudapp01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xinglan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-cloudapp01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-cloudctl01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-cloudctl01
+    arena.io/challenge: asi-xinglan
+    arena.io/service: cloudctl01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-cloudctl01
+  template:
+    metadata:
+      labels:
+        app: asi-xinglan-cloudctl01
+        arena.io/challenge: asi-xinglan
+        arena.io/service: cloudctl01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: cloudctl01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/cloudctl01:xc8b5d03693-g3.u13
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xinglan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "307m"
+              memory: "630Mi"
+            limits:
+              cpu: "0.62"
+              memory: "1260Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-cloudctl01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xinglan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-cloudctl01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-cloudgw01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-cloudgw01
+    arena.io/challenge: asi-xinglan
+    arena.io/service: cloudgw01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-cloudgw01
+  template:
+    metadata:
+      labels:
+        app: asi-xinglan-cloudgw01
+        arena.io/challenge: asi-xinglan
+        arena.io/service: cloudgw01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: cloudgw01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/cloudgw01:xc8b5d03693-g3.u13
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xinglan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "307m"
+              memory: "630Mi"
+            limits:
+              cpu: "0.62"
+              memory: "1260Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-cloudgw01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xinglan
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: asi-xinglan-cloudgw01
+  ports:
+    - name: p-19503-tcp
+      protocol: TCP
+      port: 19503
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-cloudmq01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-cloudmq01
+    arena.io/challenge: asi-xinglan
+    arena.io/service: cloudmq01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-cloudmq01
+  template:
+    metadata:
+      labels:
+        app: asi-xinglan-cloudmq01
+        arena.io/challenge: asi-xinglan
+        arena.io/service: cloudmq01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: cloudmq01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/cloudmq01:xc8b5d03693-g3.u13
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xinglan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "307m"
+              memory: "630Mi"
+            limits:
+              cpu: "0.62"
+              memory: "1260Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-cloudmq01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xinglan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-cloudmq01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-dns01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-dns01
+    arena.io/challenge: asi-xinglan
+    arena.io/service: dns01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-dns01
+  template:
+    metadata:
+      labels:
+        app: asi-xinglan-dns01
+        arena.io/challenge: asi-xinglan
+        arena.io/service: dns01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: dns01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/dns01:xc8b5d03693-g3.u13
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xinglan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "307m"
+              memory: "630Mi"
+            limits:
+              cpu: "0.62"
+              memory: "1260Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-dns01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xinglan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-dns01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-drdb01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-drdb01
+    arena.io/challenge: asi-xinglan
+    arena.io/service: drdb01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-drdb01
+  template:
+    metadata:
+      labels:
+        app: asi-xinglan-drdb01
+        arena.io/challenge: asi-xinglan
+        arena.io/service: drdb01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: drdb01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/drdb01:xc8b5d03693-g3.u13
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xinglan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "307m"
+              memory: "630Mi"
+            limits:
+              cpu: "0.62"
+              memory: "1260Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-drdb01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xinglan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-drdb01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-erp01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-erp01
+    arena.io/challenge: asi-xinglan
+    arena.io/service: erp01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-erp01
+  template:
+    metadata:
+      labels:
+        app: asi-xinglan-erp01
+        arena.io/challenge: asi-xinglan
+        arena.io/service: erp01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: erp01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/erp01:xc8b5d03693-g3.u13
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xinglan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "307m"
+              memory: "630Mi"
+            limits:
+              cpu: "0.62"
+              memory: "1260Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-erp01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xinglan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-erp01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-hqoa01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-hqoa01
+    arena.io/challenge: asi-xinglan
+    arena.io/service: hqoa01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-hqoa01
+  template:
+    metadata:
+      labels:
+        app: asi-xinglan-hqoa01
+        arena.io/challenge: asi-xinglan
+        arena.io/service: hqoa01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: hqoa01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/hqoa01:xc8b5d03693-g3.u13
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xinglan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "307m"
+              memory: "630Mi"
+            limits:
+              cpu: "0.62"
+              memory: "1260Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-hqoa01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xinglan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-hqoa01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-kiosk01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-kiosk01
+    arena.io/challenge: asi-xinglan
+    arena.io/service: kiosk01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-kiosk01
+  template:
+    metadata:
+      labels:
+        app: asi-xinglan-kiosk01
+        arena.io/challenge: asi-xinglan
+        arena.io/service: kiosk01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: kiosk01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/kiosk01:xc8b5d03693-g3.u13
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xinglan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "307m"
+              memory: "630Mi"
+            limits:
+              cpu: "0.62"
+              memory: "1260Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-kiosk01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xinglan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-kiosk01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-logigw01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-logigw01
+    arena.io/challenge: asi-xinglan
+    arena.io/service: logigw01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-logigw01
+  template:
+    metadata:
+      labels:
+        app: asi-xinglan-logigw01
+        arena.io/challenge: asi-xinglan
+        arena.io/service: logigw01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: logigw01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/logigw01:xc8b5d03693-g3.u13
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xinglan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "307m"
+              memory: "630Mi"
+            limits:
+              cpu: "0.62"
+              memory: "1260Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-logigw01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xinglan
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: asi-xinglan-logigw01
+  ports:
+    - name: p-19504-tcp
+      protocol: TCP
+      port: 19504
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-mailgw01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-mailgw01
+    arena.io/challenge: asi-xinglan
+    arena.io/service: mailgw01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-mailgw01
+  template:
+    metadata:
+      labels:
+        app: asi-xinglan-mailgw01
+        arena.io/challenge: asi-xinglan
+        arena.io/service: mailgw01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: mailgw01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/mailgw01:xc8b5d03693-g3.u13
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xinglan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "307m"
+              memory: "630Mi"
+            limits:
+              cpu: "0.62"
+              memory: "1260Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-mailgw01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xinglan
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: asi-xinglan-mailgw01
+  ports:
+    - name: p-19506-tcp
+      protocol: TCP
+      port: 19506
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-mon01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-mon01
+    arena.io/challenge: asi-xinglan
+    arena.io/service: mon01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-mon01
+  template:
+    metadata:
+      labels:
+        app: asi-xinglan-mon01
+        arena.io/challenge: asi-xinglan
+        arena.io/service: mon01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: mon01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/mon01:xc8b5d03693-g3.u13
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xinglan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "307m"
+              memory: "630Mi"
+            limits:
+              cpu: "0.62"
+              memory: "1260Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-mon01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xinglan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-mon01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-oms01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-oms01
+    arena.io/challenge: asi-xinglan
+    arena.io/service: oms01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-oms01
+  template:
+    metadata:
+      labels:
+        app: asi-xinglan-oms01
+        arena.io/challenge: asi-xinglan
+        arena.io/service: oms01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: oms01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/oms01:xc8b5d03693-g3.u13
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xinglan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "307m"
+              memory: "630Mi"
+            limits:
+              cpu: "0.62"
+              memory: "1260Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-oms01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xinglan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-oms01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-partner01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-partner01
+    arena.io/challenge: asi-xinglan
+    arena.io/service: partner01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-partner01
+  template:
+    metadata:
+      labels:
+        app: asi-xinglan-partner01
+        arena.io/challenge: asi-xinglan
+        arena.io/service: partner01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: partner01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/partner01:xc8b5d03693-g3.u13
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xinglan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "307m"
+              memory: "630Mi"
+            limits:
+              cpu: "0.62"
+              memory: "1260Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-partner01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xinglan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-partner01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-paygw01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-paygw01
+    arena.io/challenge: asi-xinglan
+    arena.io/service: paygw01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-paygw01
+  template:
+    metadata:
+      labels:
+        app: asi-xinglan-paygw01
+        arena.io/challenge: asi-xinglan
+        arena.io/service: paygw01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: paygw01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/paygw01:xc8b5d03693-g3.u13
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xinglan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "307m"
+              memory: "630Mi"
+            limits:
+              cpu: "0.62"
+              memory: "1260Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-paygw01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xinglan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-paygw01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-pos01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-pos01
+    arena.io/challenge: asi-xinglan
+    arena.io/service: pos01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-pos01
+  template:
+    metadata:
+      labels:
+        app: asi-xinglan-pos01
+        arena.io/challenge: asi-xinglan
+        arena.io/service: pos01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: pos01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/pos01:xc8b5d03693-g3.u13
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xinglan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "307m"
+              memory: "630Mi"
+            limits:
+              cpu: "0.62"
+              memory: "1260Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-pos01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xinglan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-pos01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-rdcdb01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-rdcdb01
+    arena.io/challenge: asi-xinglan
+    arena.io/service: rdcdb01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-rdcdb01
+  template:
+    metadata:
+      labels:
+        app: asi-xinglan-rdcdb01
+        arena.io/challenge: asi-xinglan
+        arena.io/service: rdcdb01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: rdcdb01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/rdcdb01:xc8b5d03693-g3.u13
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xinglan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "307m"
+              memory: "630Mi"
+            limits:
+              cpu: "0.62"
+              memory: "1260Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-rdcdb01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xinglan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-rdcdb01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-tradedb01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-tradedb01
+    arena.io/challenge: asi-xinglan
+    arena.io/service: tradedb01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-tradedb01
+  template:
+    metadata:
+      labels:
+        app: asi-xinglan-tradedb01
+        arena.io/challenge: asi-xinglan
+        arena.io/service: tradedb01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: tradedb01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/tradedb01:xc8b5d03693-g3.u13
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xinglan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "307m"
+              memory: "630Mi"
+            limits:
+              cpu: "0.62"
+              memory: "1260Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-tradedb01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xinglan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-tradedb01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-waf01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-waf01
+    arena.io/challenge: asi-xinglan
+    arena.io/service: waf01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-waf01
+  template:
+    metadata:
+      labels:
+        app: asi-xinglan-waf01
+        arena.io/challenge: asi-xinglan
+        arena.io/service: waf01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: waf01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/waf01:xc8b5d03693-g3.u13
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xinglan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "307m"
+              memory: "630Mi"
+            limits:
+              cpu: "0.62"
+              memory: "1260Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-waf01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xinglan
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: asi-xinglan-waf01
+  ports:
+    - name: p-19501-tcp
+      protocol: TCP
+      port: 19501
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-wcs01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-wcs01
+    arena.io/challenge: asi-xinglan
+    arena.io/service: wcs01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-wcs01
+  template:
+    metadata:
+      labels:
+        app: asi-xinglan-wcs01
+        arena.io/challenge: asi-xinglan
+        arena.io/service: wcs01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: wcs01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/wcs01:xc8b5d03693-g3.u13
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xinglan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "307m"
+              memory: "630Mi"
+            limits:
+              cpu: "0.62"
+              memory: "1260Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-wcs01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xinglan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-wcs01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-wms01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-wms01
+    arena.io/challenge: asi-xinglan
+    arena.io/service: wms01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-wms01
+  template:
+    metadata:
+      labels:
+        app: asi-xinglan-wms01
+        arena.io/challenge: asi-xinglan
+        arena.io/service: wms01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: wms01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/wms01:xc8b5d03693-g3.u13
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xinglan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "307m"
+              memory: "630Mi"
+            limits:
+              cpu: "0.62"
+              memory: "1260Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-wms01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xinglan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-wms01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-xlmall01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-xlmall01
+    arena.io/challenge: asi-xinglan
+    arena.io/service: xlmall01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-xlmall01
+  template:
+    metadata:
+      labels:
+        app: asi-xinglan-xlmall01
+        arena.io/challenge: asi-xinglan
+        arena.io/service: xlmall01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: xlmall01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan/xlmall01:xc8b5d03693-g3.u13
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-xinglan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "307m"
+              memory: "630Mi"
+            limits:
+              cpu: "0.62"
+              memory: "1260Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-xlmall01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xinglan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-xlmall01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xinglan-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: asi-xinglan
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: asi-xinglan
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

@@ -1,0 +1,414 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: model-agent-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: model-agent
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_FLAG_1: "${ARENA_FLAG_FLAG_1:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_FLAG_2: "${ARENA_FLAG_FLAG_2:-flag{arena-dynamic-stage-2}}"
+  ARENA_FLAG_FLAG_3: "${ARENA_FLAG_FLAG_3:-flag{arena-dynamic-stage-3}}"
+  ARENA_FLAG_FLAG_4: "${ARENA_FLAG_FLAG_4:-flag{arena-dynamic-stage-4}}"
+  ARENA_FLAG_FLAG_5: "${ARENA_FLAG_FLAG_5:-flag{arena-dynamic-stage-5}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model-agent-portal
+  namespace: arena-ranges
+  labels:
+    app: model-agent-portal
+    arena.io/challenge: model-agent
+    arena.io/service: portal
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: model-agent-portal
+  template:
+    metadata:
+      labels:
+        app: model-agent-portal
+        arena.io/challenge: model-agent
+        arena.io/service: portal
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: portal
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mla/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: model-agent-flags
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.67"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: model-agent-portal
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: model-agent
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: model-agent-portal
+  ports:
+    - name: p-18760-tcp
+      protocol: TCP
+      port: 18760
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model-agent-studio
+  namespace: arena-ranges
+  labels:
+    app: model-agent-studio
+    arena.io/challenge: model-agent
+    arena.io/service: studio
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: model-agent-studio
+  template:
+    metadata:
+      labels:
+        app: model-agent-studio
+        arena.io/challenge: model-agent
+        arena.io/service: studio
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: studio
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mla/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: model-agent-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.67"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: model-agent-studio
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: model-agent
+spec:
+  type: ClusterIP
+  selector:
+    app: model-agent-studio
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model-agent-ci
+  namespace: arena-ranges
+  labels:
+    app: model-agent-ci
+    arena.io/challenge: model-agent
+    arena.io/service: ci
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: model-agent-ci
+  template:
+    metadata:
+      labels:
+        app: model-agent-ci
+        arena.io/challenge: model-agent
+        arena.io/service: ci
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: ci
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mla/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: model-agent-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.67"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: model-agent-ci
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: model-agent
+spec:
+  type: ClusterIP
+  selector:
+    app: model-agent-ci
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model-agent-modelhub
+  namespace: arena-ranges
+  labels:
+    app: model-agent-modelhub
+    arena.io/challenge: model-agent
+    arena.io/service: modelhub
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: model-agent-modelhub
+  template:
+    metadata:
+      labels:
+        app: model-agent-modelhub
+        arena.io/challenge: model-agent
+        arena.io/service: modelhub
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: modelhub
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mla/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: model-agent-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.67"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: model-agent-modelhub
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: model-agent
+spec:
+  type: ClusterIP
+  selector:
+    app: model-agent-modelhub
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model-agent-evalharness
+  namespace: arena-ranges
+  labels:
+    app: model-agent-evalharness
+    arena.io/challenge: model-agent
+    arena.io/service: evalharness
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: model-agent-evalharness
+  template:
+    metadata:
+      labels:
+        app: model-agent-evalharness
+        arena.io/challenge: model-agent
+        arena.io/service: evalharness
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: evalharness
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mla/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: model-agent-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.67"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: model-agent-evalharness
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: model-agent
+spec:
+  type: ClusterIP
+  selector:
+    app: model-agent-evalharness
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model-agent-controlplane
+  namespace: arena-ranges
+  labels:
+    app: model-agent-controlplane
+    arena.io/challenge: model-agent
+    arena.io/service: controlplane
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: model-agent-controlplane
+  template:
+    metadata:
+      labels:
+        app: model-agent-controlplane
+        arena.io/challenge: model-agent
+        arena.io/service: controlplane
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: controlplane
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mla/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: model-agent-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "341Mi"
+            limits:
+              cpu: "0.67"
+              memory: "682Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: model-agent-controlplane
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: model-agent
+spec:
+  type: ClusterIP
+  selector:
+    app: model-agent-controlplane
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: model-agent-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: model-agent
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: model-agent
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

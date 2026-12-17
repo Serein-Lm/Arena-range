@@ -1,0 +1,171 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: csi-escape-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: csi-escape
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_FLAG_STAGE_1: "${ARENA_FLAG_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_STAGE_1: "${ARENA_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: csi-escape-tenant
+  namespace: arena-ranges
+  labels:
+    app: csi-escape-tenant
+    arena.io/challenge: csi-escape
+    arena.io/service: tenant
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: csi-escape-tenant
+  template:
+    metadata:
+      labels:
+        app: csi-escape-tenant
+        arena.io/challenge: csi-escape
+        arena.io/service: tenant
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: tenant
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/csiescape/tenant:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: csi-escape-flags
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "512Mi"
+            limits:
+              cpu: "1"
+              memory: "1024Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: csi-escape-tenant
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: csi-escape
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: csi-escape-tenant
+  ports:
+    - name: p-18995-tcp
+      protocol: TCP
+      port: 18995
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: csi-escape-csi-plugin
+  namespace: arena-ranges
+  labels:
+    app: csi-escape-csi-plugin
+    arena.io/challenge: csi-escape
+    arena.io/service: csi-plugin
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: csi-escape-csi-plugin
+  template:
+    metadata:
+      labels:
+        app: csi-escape-csi-plugin
+        arena.io/challenge: csi-escape
+        arena.io/service: csi-plugin
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: csi-plugin
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/csiescape/plugin:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: csi-escape-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "512Mi"
+            limits:
+              cpu: "1"
+              memory: "1024Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: csi-escape-csi-plugin
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: csi-escape
+spec:
+  type: ClusterIP
+  selector:
+    app: csi-escape-csi-plugin
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: csi-escape-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: csi-escape
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: csi-escape
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

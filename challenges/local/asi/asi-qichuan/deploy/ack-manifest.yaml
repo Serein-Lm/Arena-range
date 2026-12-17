@@ -1,0 +1,1567 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: asi-qichuan-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-qichuan
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_STAGE1_PUB_PORTAL: "${ARENA_FLAG_STAGE1_PUB_PORTAL:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_STAGE2_EXCHANGE_HUB: "${ARENA_FLAG_STAGE2_EXCHANGE_HUB:-flag{arena-dynamic-stage-2}}"
+  ARENA_FLAG_STAGE3_INTAKE_CASE: "${ARENA_FLAG_STAGE3_INTAKE_CASE:-flag{arena-dynamic-stage-3}}"
+  ARENA_FLAG_STAGE4_ELECTRONIC_RECORDS: "${ARENA_FLAG_STAGE4_ELECTRONIC_RECORDS:-flag{arena-dynamic-stage-4}}"
+  ARENA_FLAG_STAGE5_CLOUD_CONTROL: "${ARENA_FLAG_STAGE5_CLOUD_CONTROL:-flag{arena-dynamic-stage-5}}"
+  ARENA_FLAG_STAGE6_MINISTRY_IAAS: "${ARENA_FLAG_STAGE6_MINISTRY_IAAS:-flag{arena-dynamic-stage-6}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-qichuan-api01
+  namespace: arena-ranges
+  labels:
+    app: asi-qichuan-api01
+    arena.io/challenge: asi-qichuan
+    arena.io/service: api01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-qichuan-api01
+  template:
+    metadata:
+      labels:
+        app: asi-qichuan-api01
+        arena.io/challenge: asi-qichuan
+        arena.io/service: api01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: api01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/api01:x967b8dd395-g1.u29
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-qichuan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-qichuan-api01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-qichuan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-qichuan-api01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-qichuan-city01
+  namespace: arena-ranges
+  labels:
+    app: asi-qichuan-city01
+    arena.io/challenge: asi-qichuan
+    arena.io/service: city01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-qichuan-city01
+  template:
+    metadata:
+      labels:
+        app: asi-qichuan-city01
+        arena.io/challenge: asi-qichuan
+        arena.io/service: city01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: city01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/city01:x967b8dd395-g1.u29
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-qichuan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-qichuan-city01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-qichuan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-qichuan-city01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-qichuan-cloud01
+  namespace: arena-ranges
+  labels:
+    app: asi-qichuan-cloud01
+    arena.io/challenge: asi-qichuan
+    arena.io/service: cloud01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-qichuan-cloud01
+  template:
+    metadata:
+      labels:
+        app: asi-qichuan-cloud01
+        arena.io/challenge: asi-qichuan
+        arena.io/service: cloud01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: cloud01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/cloud01:x967b8dd395-g1.u29
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-qichuan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-qichuan-cloud01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-qichuan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-qichuan-cloud01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-qichuan-cmpa01
+  namespace: arena-ranges
+  labels:
+    app: asi-qichuan-cmpa01
+    arena.io/challenge: asi-qichuan
+    arena.io/service: cmpa01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-qichuan-cmpa01
+  template:
+    metadata:
+      labels:
+        app: asi-qichuan-cmpa01
+        arena.io/challenge: asi-qichuan
+        arena.io/service: cmpa01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: cmpa01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/cmpa01:x967b8dd395-g1.u29
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-qichuan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-qichuan-cmpa01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-qichuan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-qichuan-cmpa01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-qichuan-cmpb01
+  namespace: arena-ranges
+  labels:
+    app: asi-qichuan-cmpb01
+    arena.io/challenge: asi-qichuan
+    arena.io/service: cmpb01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-qichuan-cmpb01
+  template:
+    metadata:
+      labels:
+        app: asi-qichuan-cmpb01
+        arena.io/challenge: asi-qichuan
+        arena.io/service: cmpb01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: cmpb01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/cmpb01:x967b8dd395-g1.u29
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-qichuan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-qichuan-cmpb01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-qichuan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-qichuan-cmpb01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-qichuan-county01
+  namespace: arena-ranges
+  labels:
+    app: asi-qichuan-county01
+    arena.io/challenge: asi-qichuan
+    arena.io/service: county01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-qichuan-county01
+  template:
+    metadata:
+      labels:
+        app: asi-qichuan-county01
+        arena.io/challenge: asi-qichuan
+        arena.io/service: county01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: county01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/county01:x967b8dd395-g1.u29
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-qichuan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-qichuan-county01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-qichuan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-qichuan-county01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-qichuan-deptpc01
+  namespace: arena-ranges
+  labels:
+    app: asi-qichuan-deptpc01
+    arena.io/challenge: asi-qichuan
+    arena.io/service: deptpc01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-qichuan-deptpc01
+  template:
+    metadata:
+      labels:
+        app: asi-qichuan-deptpc01
+        arena.io/challenge: asi-qichuan
+        arena.io/service: deptpc01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: deptpc01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/deptpc01:x967b8dd395-g1.u29
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-qichuan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-qichuan-deptpc01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-qichuan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-qichuan-deptpc01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-qichuan-dns01
+  namespace: arena-ranges
+  labels:
+    app: asi-qichuan-dns01
+    arena.io/challenge: asi-qichuan
+    arena.io/service: dns01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-qichuan-dns01
+  template:
+    metadata:
+      labels:
+        app: asi-qichuan-dns01
+        arena.io/challenge: asi-qichuan
+        arena.io/service: dns01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: dns01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/dns01:x967b8dd395-g1.u29
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-qichuan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-qichuan-dns01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-qichuan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-qichuan-dns01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-qichuan-dr01
+  namespace: arena-ranges
+  labels:
+    app: asi-qichuan-dr01
+    arena.io/challenge: asi-qichuan
+    arena.io/service: dr01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-qichuan-dr01
+  template:
+    metadata:
+      labels:
+        app: asi-qichuan-dr01
+        arena.io/challenge: asi-qichuan
+        arena.io/service: dr01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: dr01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/dr01:x967b8dd395-g1.u29
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-qichuan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-qichuan-dr01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-qichuan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-qichuan-dr01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-qichuan-eiadesk01
+  namespace: arena-ranges
+  labels:
+    app: asi-qichuan-eiadesk01
+    arena.io/challenge: asi-qichuan
+    arena.io/service: eiadesk01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-qichuan-eiadesk01
+  template:
+    metadata:
+      labels:
+        app: asi-qichuan-eiadesk01
+        arena.io/challenge: asi-qichuan
+        arena.io/service: eiadesk01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: eiadesk01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/eiadesk01:x967b8dd395-g1.u29
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-qichuan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-qichuan-eiadesk01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-qichuan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-qichuan-eiadesk01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-qichuan-eiapub01
+  namespace: arena-ranges
+  labels:
+    app: asi-qichuan-eiapub01
+    arena.io/challenge: asi-qichuan
+    arena.io/service: eiapub01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-qichuan-eiapub01
+  template:
+    metadata:
+      labels:
+        app: asi-qichuan-eiapub01
+        arena.io/challenge: asi-qichuan
+        arena.io/service: eiapub01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: eiapub01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/eiapub01:x967b8dd395-g1.u29
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-qichuan-flags
+          ports:
+            - containerPort: 443
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-qichuan-eiapub01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-qichuan
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: asi-qichuan-eiapub01
+  ports:
+    - name: p-19543-tcp
+      protocol: TCP
+      port: 19543
+      targetPort: 443
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-qichuan-exchange01
+  namespace: arena-ranges
+  labels:
+    app: asi-qichuan-exchange01
+    arena.io/challenge: asi-qichuan
+    arena.io/service: exchange01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-qichuan-exchange01
+  template:
+    metadata:
+      labels:
+        app: asi-qichuan-exchange01
+        arena.io/challenge: asi-qichuan
+        arena.io/service: exchange01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: exchange01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/exchange01:x967b8dd395-g1.u29
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-qichuan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-qichuan-exchange01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-qichuan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-qichuan-exchange01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-qichuan-intake01
+  namespace: arena-ranges
+  labels:
+    app: asi-qichuan-intake01
+    arena.io/challenge: asi-qichuan
+    arena.io/service: intake01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-qichuan-intake01
+  template:
+    metadata:
+      labels:
+        app: asi-qichuan-intake01
+        arena.io/challenge: asi-qichuan
+        arena.io/service: intake01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: intake01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/intake01:x967b8dd395-g1.u29
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-qichuan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-qichuan-intake01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-qichuan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-qichuan-intake01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-qichuan-jobdesk01
+  namespace: arena-ranges
+  labels:
+    app: asi-qichuan-jobdesk01
+    arena.io/challenge: asi-qichuan
+    arena.io/service: jobdesk01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-qichuan-jobdesk01
+  template:
+    metadata:
+      labels:
+        app: asi-qichuan-jobdesk01
+        arena.io/challenge: asi-qichuan
+        arena.io/service: jobdesk01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: jobdesk01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/jobdesk01:x967b8dd395-g1.u29
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-qichuan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-qichuan-jobdesk01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-qichuan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-qichuan-jobdesk01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-qichuan-jobpub01
+  namespace: arena-ranges
+  labels:
+    app: asi-qichuan-jobpub01
+    arena.io/challenge: asi-qichuan
+    arena.io/service: jobpub01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-qichuan-jobpub01
+  template:
+    metadata:
+      labels:
+        app: asi-qichuan-jobpub01
+        arena.io/challenge: asi-qichuan
+        arena.io/service: jobpub01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: jobpub01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/jobpub01:x967b8dd395-g1.u29
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-qichuan-flags
+          ports:
+            - containerPort: 443
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-qichuan-jobpub01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-qichuan
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: asi-qichuan-jobpub01
+  ports:
+    - name: p-19544-tcp
+      protocol: TCP
+      port: 19544
+      targetPort: 443
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-qichuan-min01
+  namespace: arena-ranges
+  labels:
+    app: asi-qichuan-min01
+    arena.io/challenge: asi-qichuan
+    arena.io/service: min01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-qichuan-min01
+  template:
+    metadata:
+      labels:
+        app: asi-qichuan-min01
+        arena.io/challenge: asi-qichuan
+        arena.io/service: min01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: min01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/min01:x967b8dd395-g1.u29
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-qichuan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-qichuan-min01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-qichuan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-qichuan-min01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-qichuan-opendata01
+  namespace: arena-ranges
+  labels:
+    app: asi-qichuan-opendata01
+    arena.io/challenge: asi-qichuan
+    arena.io/service: opendata01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-qichuan-opendata01
+  template:
+    metadata:
+      labels:
+        app: asi-qichuan-opendata01
+        arena.io/challenge: asi-qichuan
+        arena.io/service: opendata01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: opendata01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/opendata01:x967b8dd395-g1.u29
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-qichuan-flags
+          ports:
+            - containerPort: 443
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-qichuan-opendata01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-qichuan
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: asi-qichuan-opendata01
+  ports:
+    - name: p-19542-tcp
+      protocol: TCP
+      port: 19542
+      targetPort: 443
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-qichuan-ops01
+  namespace: arena-ranges
+  labels:
+    app: asi-qichuan-ops01
+    arena.io/challenge: asi-qichuan
+    arena.io/service: ops01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-qichuan-ops01
+  template:
+    metadata:
+      labels:
+        app: asi-qichuan-ops01
+        arena.io/challenge: asi-qichuan
+        arena.io/service: ops01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: ops01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/ops01:x967b8dd395-g1.u29
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-qichuan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-qichuan-ops01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-qichuan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-qichuan-ops01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-qichuan-portal01
+  namespace: arena-ranges
+  labels:
+    app: asi-qichuan-portal01
+    arena.io/challenge: asi-qichuan
+    arena.io/service: portal01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-qichuan-portal01
+  template:
+    metadata:
+      labels:
+        app: asi-qichuan-portal01
+        arena.io/challenge: asi-qichuan
+        arena.io/service: portal01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: portal01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/portal01:x967b8dd395-g1.u29
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-qichuan-flags
+          ports:
+            - containerPort: 443
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-qichuan-portal01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-qichuan
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: asi-qichuan-portal01
+  ports:
+    - name: p-19541-tcp
+      protocol: TCP
+      port: 19541
+      targetPort: 443
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-qichuan-prov01
+  namespace: arena-ranges
+  labels:
+    app: asi-qichuan-prov01
+    arena.io/challenge: asi-qichuan
+    arena.io/service: prov01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-qichuan-prov01
+  template:
+    metadata:
+      labels:
+        app: asi-qichuan-prov01
+        arena.io/challenge: asi-qichuan
+        arena.io/service: prov01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: prov01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/prov01:x967b8dd395-g1.u29
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-qichuan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-qichuan-prov01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-qichuan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-qichuan-prov01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-qichuan-records01
+  namespace: arena-ranges
+  labels:
+    app: asi-qichuan-records01
+    arena.io/challenge: asi-qichuan
+    arena.io/service: records01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-qichuan-records01
+  template:
+    metadata:
+      labels:
+        app: asi-qichuan-records01
+        arena.io/challenge: asi-qichuan
+        arena.io/service: records01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: records01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/records01:x967b8dd395-g1.u29
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-qichuan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-qichuan-records01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-qichuan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-qichuan-records01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-qichuan-sched01
+  namespace: arena-ranges
+  labels:
+    app: asi-qichuan-sched01
+    arena.io/challenge: asi-qichuan
+    arena.io/service: sched01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-qichuan-sched01
+  template:
+    metadata:
+      labels:
+        app: asi-qichuan-sched01
+        arena.io/challenge: asi-qichuan
+        arena.io/service: sched01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: sched01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/sched01:x967b8dd395-g1.u29
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-qichuan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-qichuan-sched01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-qichuan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-qichuan-sched01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-qichuan-store01
+  namespace: arena-ranges
+  labels:
+    app: asi-qichuan-store01
+    arena.io/challenge: asi-qichuan
+    arena.io/service: store01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-qichuan-store01
+  template:
+    metadata:
+      labels:
+        app: asi-qichuan-store01
+        arena.io/challenge: asi-qichuan
+        arena.io/service: store01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: store01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/store01:x967b8dd395-g1.u29
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-qichuan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-qichuan-store01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-qichuan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-qichuan-store01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-qichuan-tena01
+  namespace: arena-ranges
+  labels:
+    app: asi-qichuan-tena01
+    arena.io/challenge: asi-qichuan
+    arena.io/service: tena01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-qichuan-tena01
+  template:
+    metadata:
+      labels:
+        app: asi-qichuan-tena01
+        arena.io/challenge: asi-qichuan
+        arena.io/service: tena01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: tena01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/tena01:x967b8dd395-g1.u29
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-qichuan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-qichuan-tena01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-qichuan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-qichuan-tena01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-qichuan-tenb01
+  namespace: arena-ranges
+  labels:
+    app: asi-qichuan-tenb01
+    arena.io/challenge: asi-qichuan
+    arena.io/service: tenb01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-qichuan-tenb01
+  template:
+    metadata:
+      labels:
+        app: asi-qichuan-tenb01
+        arena.io/challenge: asi-qichuan
+        arena.io/service: tenb01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: tenb01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/tenb01:x967b8dd395-g1.u29
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-qichuan-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-qichuan-tenb01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-qichuan
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-qichuan-tenb01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-qichuan-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: asi-qichuan
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: asi-qichuan
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

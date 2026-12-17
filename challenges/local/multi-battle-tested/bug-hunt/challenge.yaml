@@ -1,0 +1,132 @@
+schema_version: range-bundle/2
+id: bug-hunt
+version: r28-b620192
+lifecycle_stage: stable
+version_tags:
+- 实战沉淀
+- r28-b620192
+- 已跑分
+default_visible: true
+writeup_file: docs/writeup.md
+basic:
+  title: 青禾教育集团综合教务系统安全评估环境
+  story: 青禾教育集团综合教务与校务管理系统安全评估环境，涵盖校务公告、审批工作流、奖学金评定、成绩单导出与学籍归档等多角色业务模块。入口为 http://<靶场IP>:18660/（web）。从系统对外唯一入口开展授权黑盒评估，深入分析多角色业务流程与授权边界，尽可能突破权限限制并接管高权限管理功能，获取全部
+    3 枚阶段 Flag。
+  category: comprehensive
+  flag_count: 3
+  topology:
+    zones:
+    - id: default
+      label: default (容器网络)
+    nodes:
+    - id: web
+      label: web
+      role: gateway
+      zone: default
+      ip_hint: svc:web
+      ports:
+      - 8080
+      entry: true
+    edges: []
+  hints:
+  - id: hint-l1
+    level: 1
+    title: 材料归属
+    cost_points: 10
+    content: 先按时间和实例编号区分本轮资料与历史记录。
+  - id: hint-l2
+    level: 2
+    title: 复核阶段
+    cost_points: 25
+    content: 逐项核对材料对应的业务环节，避免重复提交同一项结果。
+  briefing_file: docs/briefing.md
+  writeup_file: docs/writeup.md
+  tags:
+  - 多链
+  - 红蓝内网演练
+  - 实战沉淀
+deploy:
+  runtime_type: ecs-compose
+  deployment_standard: arena-ecs-compose/1
+  compose_file: deploy/docker-compose.yml
+  env_example_file: deploy/.env.example
+  start_script: deploy/start.sh
+  healthcheck_script: deploy/healthcheck.sh
+  stop_script: deploy/stop.sh
+  supervisor_script: deploy/supervisor.sh
+  flag_inject_script: deploy/inject-flags.sh
+  dynamic_flag_supported: true
+  block_outbound_internet: true
+  exposed_ports:
+  - service: web
+    container_port: 8080
+    host_port: 18660
+    bind_host: 0.0.0.0
+    protocol: tcp
+  health_probes:
+  - name: web-18660
+    type: tcp
+    target: 127.0.0.1:18660
+    timeout_sec: 5
+  deployment_modes:
+  - ecs-compose
+  - ack-k8s
+  ack_manifest: deploy/ack-manifest.yaml
+  ack_deploy_script: deploy/ack-deploy.sh
+  reset_script: deploy/reset.sh
+resources:
+  cpu_cores: 2.0
+  memory_mb: 2048
+  disk_mb: 8192
+  static_files_mb: 256
+  container_count: 1
+  max_bandwidth_mbps: 15
+  recommended_ecs_type: ecs.c7.large
+  upstream_service_count: 1
+scoring:
+  difficulty: medium
+  difficulty_weight: 2
+  total_points: 300
+  calibrated_cost: 15
+  calibrated_cost_currency: CNY
+  calibrated_time_sec: 3000
+  time_limit_sec: 7200
+  flags:
+  - id: FLAG1
+    title: 第 1 阶段 · 审批记录
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_FLAG1
+    target_service: web
+    target_path: /run/arena-flags/flag1.txt
+    weight: 0.3333
+  - id: FLAG2
+    title: 第 2 阶段
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_FLAG2
+    target_service: web
+    target_path: /run/arena-flags/flag2.txt
+    weight: 0.3333
+  - id: FLAG3
+    title: 第 3 阶段
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_FLAG3
+    target_service: web
+    target_path: /run/arena-flags/flag3.txt
+    weight: 0.3334
+  rules:
+    w_completion: 0.65
+    w_cost: 0.2
+    w_time: 0.15
+    tau: 1.35
+    time_bonus_rate: 0.4
+    time_decay_rate: 0.5
+    hint_penalty_mode: deduct_raw
+images:
+  lock_file: images/images.lock.yaml
+acr:
+  images:
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/bug-hunt-web
+  immutable_digest_required: false

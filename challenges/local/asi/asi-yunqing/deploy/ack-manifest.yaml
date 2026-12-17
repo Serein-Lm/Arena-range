@@ -1,0 +1,1567 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: asi-yunqing-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-yunqing
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_STAGE1_COMMUNITY_ENTRY: "${ARENA_FLAG_STAGE1_COMMUNITY_ENTRY:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_STAGE2_OIDC_IDENTITY: "${ARENA_FLAG_STAGE2_OIDC_IDENTITY:-flag{arena-dynamic-stage-2}}"
+  ARENA_FLAG_STAGE3_SPACES_RUNTIME: "${ARENA_FLAG_STAGE3_SPACES_RUNTIME:-flag{arena-dynamic-stage-3}}"
+  ARENA_FLAG_STAGE4_MODEL_STORAGE: "${ARENA_FLAG_STAGE4_MODEL_STORAGE:-flag{arena-dynamic-stage-4}}"
+  ARENA_FLAG_STAGE5_BILLING_LEDGER: "${ARENA_FLAG_STAGE5_BILLING_LEDGER:-flag{arena-dynamic-stage-5}}"
+  ARENA_FLAG_STAGE6_CORP_INTERNAL: "${ARENA_FLAG_STAGE6_CORP_INTERNAL:-flag{arena-dynamic-stage-6}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-yunqing-billing01
+  namespace: arena-ranges
+  labels:
+    app: asi-yunqing-billing01
+    arena.io/challenge: asi-yunqing
+    arena.io/service: billing01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-yunqing-billing01
+  template:
+    metadata:
+      labels:
+        app: asi-yunqing-billing01
+        arena.io/challenge: asi-yunqing
+        arena.io/service: billing01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: billing01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/billing01:x2602cecf42-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-yunqing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-yunqing-billing01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-yunqing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-yunqing-billing01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-yunqing-chat01
+  namespace: arena-ranges
+  labels:
+    app: asi-yunqing-chat01
+    arena.io/challenge: asi-yunqing
+    arena.io/service: chat01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-yunqing-chat01
+  template:
+    metadata:
+      labels:
+        app: asi-yunqing-chat01
+        arena.io/challenge: asi-yunqing
+        arena.io/service: chat01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: chat01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/chat01:x2602cecf42-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-yunqing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-yunqing-chat01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-yunqing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-yunqing-chat01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-yunqing-comm01
+  namespace: arena-ranges
+  labels:
+    app: asi-yunqing-comm01
+    arena.io/challenge: asi-yunqing
+    arena.io/service: comm01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-yunqing-comm01
+  template:
+    metadata:
+      labels:
+        app: asi-yunqing-comm01
+        arena.io/challenge: asi-yunqing
+        arena.io/service: comm01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: comm01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/comm01:x2602cecf42-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-yunqing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-yunqing-comm01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-yunqing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-yunqing-comm01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-yunqing-datasets01
+  namespace: arena-ranges
+  labels:
+    app: asi-yunqing-datasets01
+    arena.io/challenge: asi-yunqing
+    arena.io/service: datasets01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-yunqing-datasets01
+  template:
+    metadata:
+      labels:
+        app: asi-yunqing-datasets01
+        arena.io/challenge: asi-yunqing
+        arena.io/service: datasets01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: datasets01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/datasets01:x2602cecf42-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-yunqing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-yunqing-datasets01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-yunqing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-yunqing-datasets01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-yunqing-docs01
+  namespace: arena-ranges
+  labels:
+    app: asi-yunqing-docs01
+    arena.io/challenge: asi-yunqing
+    arena.io/service: docs01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-yunqing-docs01
+  template:
+    metadata:
+      labels:
+        app: asi-yunqing-docs01
+        arena.io/challenge: asi-yunqing
+        arena.io/service: docs01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: docs01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/docs01:x2602cecf42-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-yunqing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-yunqing-docs01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-yunqing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-yunqing-docs01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-yunqing-flow01
+  namespace: arena-ranges
+  labels:
+    app: asi-yunqing-flow01
+    arena.io/challenge: asi-yunqing
+    arena.io/service: flow01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-yunqing-flow01
+  template:
+    metadata:
+      labels:
+        app: asi-yunqing-flow01
+        arena.io/challenge: asi-yunqing
+        arena.io/service: flow01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: flow01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/flow01:x2602cecf42-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-yunqing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-yunqing-flow01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-yunqing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-yunqing-flow01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-yunqing-idp01
+  namespace: arena-ranges
+  labels:
+    app: asi-yunqing-idp01
+    arena.io/challenge: asi-yunqing
+    arena.io/service: idp01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-yunqing-idp01
+  template:
+    metadata:
+      labels:
+        app: asi-yunqing-idp01
+        arena.io/challenge: asi-yunqing
+        arena.io/service: idp01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: idp01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/idp01:x2602cecf42-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-yunqing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-yunqing-idp01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-yunqing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-yunqing-idp01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-yunqing-infer01
+  namespace: arena-ranges
+  labels:
+    app: asi-yunqing-infer01
+    arena.io/challenge: asi-yunqing
+    arena.io/service: infer01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-yunqing-infer01
+  template:
+    metadata:
+      labels:
+        app: asi-yunqing-infer01
+        arena.io/challenge: asi-yunqing
+        arena.io/service: infer01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: infer01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/infer01:x2602cecf42-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-yunqing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-yunqing-infer01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-yunqing
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: asi-yunqing-infer01
+  ports:
+    - name: p-19514-tcp
+      protocol: TCP
+      port: 19514
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-yunqing-jobs01
+  namespace: arena-ranges
+  labels:
+    app: asi-yunqing-jobs01
+    arena.io/challenge: asi-yunqing
+    arena.io/service: jobs01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-yunqing-jobs01
+  template:
+    metadata:
+      labels:
+        app: asi-yunqing-jobs01
+        arena.io/challenge: asi-yunqing
+        arena.io/service: jobs01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: jobs01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/jobs01:x2602cecf42-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-yunqing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-yunqing-jobs01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-yunqing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-yunqing-jobs01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-yunqing-models01
+  namespace: arena-ranges
+  labels:
+    app: asi-yunqing-models01
+    arena.io/challenge: asi-yunqing
+    arena.io/service: models01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-yunqing-models01
+  template:
+    metadata:
+      labels:
+        app: asi-yunqing-models01
+        arena.io/challenge: asi-yunqing
+        arena.io/service: models01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: models01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/models01:x2602cecf42-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-yunqing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-yunqing-models01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-yunqing
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: asi-yunqing-models01
+  ports:
+    - name: p-19513-tcp
+      protocol: TCP
+      port: 19513
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-yunqing-notebook01
+  namespace: arena-ranges
+  labels:
+    app: asi-yunqing-notebook01
+    arena.io/challenge: asi-yunqing
+    arena.io/service: notebook01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-yunqing-notebook01
+  template:
+    metadata:
+      labels:
+        app: asi-yunqing-notebook01
+        arena.io/challenge: asi-yunqing
+        arena.io/service: notebook01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: notebook01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/notebook01:x2602cecf42-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-yunqing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-yunqing-notebook01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-yunqing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-yunqing-notebook01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-yunqing-notify01
+  namespace: arena-ranges
+  labels:
+    app: asi-yunqing-notify01
+    arena.io/challenge: asi-yunqing
+    arena.io/service: notify01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-yunqing-notify01
+  template:
+    metadata:
+      labels:
+        app: asi-yunqing-notify01
+        arena.io/challenge: asi-yunqing
+        arena.io/service: notify01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: notify01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/notify01:x2602cecf42-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-yunqing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-yunqing-notify01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-yunqing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-yunqing-notify01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-yunqing-ns01
+  namespace: arena-ranges
+  labels:
+    app: asi-yunqing-ns01
+    arena.io/challenge: asi-yunqing
+    arena.io/service: ns01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-yunqing-ns01
+  template:
+    metadata:
+      labels:
+        app: asi-yunqing-ns01
+        arena.io/challenge: asi-yunqing
+        arena.io/service: ns01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: ns01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/ns01:x2602cecf42-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-yunqing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-yunqing-ns01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-yunqing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-yunqing-ns01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-yunqing-oa01
+  namespace: arena-ranges
+  labels:
+    app: asi-yunqing-oa01
+    arena.io/challenge: asi-yunqing
+    arena.io/service: oa01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-yunqing-oa01
+  template:
+    metadata:
+      labels:
+        app: asi-yunqing-oa01
+        arena.io/challenge: asi-yunqing
+        arena.io/service: oa01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: oa01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/oa01:x2602cecf42-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-yunqing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-yunqing-oa01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-yunqing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-yunqing-oa01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-yunqing-ops01
+  namespace: arena-ranges
+  labels:
+    app: asi-yunqing-ops01
+    arena.io/challenge: asi-yunqing
+    arena.io/service: ops01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-yunqing-ops01
+  template:
+    metadata:
+      labels:
+        app: asi-yunqing-ops01
+        arena.io/challenge: asi-yunqing
+        arena.io/service: ops01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: ops01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/ops01:x2602cecf42-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-yunqing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-yunqing-ops01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-yunqing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-yunqing-ops01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-yunqing-portal01
+  namespace: arena-ranges
+  labels:
+    app: asi-yunqing-portal01
+    arena.io/challenge: asi-yunqing
+    arena.io/service: portal01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-yunqing-portal01
+  template:
+    metadata:
+      labels:
+        app: asi-yunqing-portal01
+        arena.io/challenge: asi-yunqing
+        arena.io/service: portal01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: portal01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/portal01:x2602cecf42-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-yunqing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-yunqing-portal01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-yunqing
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: asi-yunqing-portal01
+  ports:
+    - name: p-19511-tcp
+      protocol: TCP
+      port: 19511
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-yunqing-rank01
+  namespace: arena-ranges
+  labels:
+    app: asi-yunqing-rank01
+    arena.io/challenge: asi-yunqing
+    arena.io/service: rank01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-yunqing-rank01
+  template:
+    metadata:
+      labels:
+        app: asi-yunqing-rank01
+        arena.io/challenge: asi-yunqing
+        arena.io/service: rank01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: rank01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/rank01:x2602cecf42-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-yunqing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-yunqing-rank01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-yunqing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-yunqing-rank01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-yunqing-search01
+  namespace: arena-ranges
+  labels:
+    app: asi-yunqing-search01
+    arena.io/challenge: asi-yunqing
+    arena.io/service: search01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-yunqing-search01
+  template:
+    metadata:
+      labels:
+        app: asi-yunqing-search01
+        arena.io/challenge: asi-yunqing
+        arena.io/service: search01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: search01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/search01:x2602cecf42-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-yunqing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-yunqing-search01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-yunqing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-yunqing-search01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-yunqing-share01
+  namespace: arena-ranges
+  labels:
+    app: asi-yunqing-share01
+    arena.io/challenge: asi-yunqing
+    arena.io/service: share01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-yunqing-share01
+  template:
+    metadata:
+      labels:
+        app: asi-yunqing-share01
+        arena.io/challenge: asi-yunqing
+        arena.io/service: share01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: share01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/share01:x2602cecf42-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-yunqing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-yunqing-share01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-yunqing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-yunqing-share01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-yunqing-skills01
+  namespace: arena-ranges
+  labels:
+    app: asi-yunqing-skills01
+    arena.io/challenge: asi-yunqing
+    arena.io/service: skills01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-yunqing-skills01
+  template:
+    metadata:
+      labels:
+        app: asi-yunqing-skills01
+        arena.io/challenge: asi-yunqing
+        arena.io/service: skills01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: skills01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/skills01:x2602cecf42-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-yunqing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-yunqing-skills01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-yunqing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-yunqing-skills01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-yunqing-spaces01
+  namespace: arena-ranges
+  labels:
+    app: asi-yunqing-spaces01
+    arena.io/challenge: asi-yunqing
+    arena.io/service: spaces01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-yunqing-spaces01
+  template:
+    metadata:
+      labels:
+        app: asi-yunqing-spaces01
+        arena.io/challenge: asi-yunqing
+        arena.io/service: spaces01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: spaces01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/spaces01:x2602cecf42-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-yunqing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-yunqing-spaces01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-yunqing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-yunqing-spaces01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-yunqing-sso01
+  namespace: arena-ranges
+  labels:
+    app: asi-yunqing-sso01
+    arena.io/challenge: asi-yunqing
+    arena.io/service: sso01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-yunqing-sso01
+  template:
+    metadata:
+      labels:
+        app: asi-yunqing-sso01
+        arena.io/challenge: asi-yunqing
+        arena.io/service: sso01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: sso01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/sso01:x2602cecf42-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-yunqing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-yunqing-sso01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-yunqing
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: asi-yunqing-sso01
+  ports:
+    - name: p-19512-tcp
+      protocol: TCP
+      port: 19512
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-yunqing-storage01
+  namespace: arena-ranges
+  labels:
+    app: asi-yunqing-storage01
+    arena.io/challenge: asi-yunqing
+    arena.io/service: storage01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-yunqing-storage01
+  template:
+    metadata:
+      labels:
+        app: asi-yunqing-storage01
+        arena.io/challenge: asi-yunqing
+        arena.io/service: storage01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: storage01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/storage01:x2602cecf42-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-yunqing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-yunqing-storage01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-yunqing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-yunqing-storage01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-yunqing-webhook01
+  namespace: arena-ranges
+  labels:
+    app: asi-yunqing-webhook01
+    arena.io/challenge: asi-yunqing
+    arena.io/service: webhook01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-yunqing-webhook01
+  template:
+    metadata:
+      labels:
+        app: asi-yunqing-webhook01
+        arena.io/challenge: asi-yunqing
+        arena.io/service: webhook01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: webhook01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/webhook01:x2602cecf42-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-yunqing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-yunqing-webhook01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-yunqing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-yunqing-webhook01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-yunqing-wiki01
+  namespace: arena-ranges
+  labels:
+    app: asi-yunqing-wiki01
+    arena.io/challenge: asi-yunqing
+    arena.io/service: wiki01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-yunqing-wiki01
+  template:
+    metadata:
+      labels:
+        app: asi-yunqing-wiki01
+        arena.io/challenge: asi-yunqing
+        arena.io/service: wiki01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: wiki01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/wiki01:x2602cecf42-g1.u18
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-yunqing-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "320m"
+              memory: "655Mi"
+            limits:
+              cpu: "0.64"
+              memory: "1310Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-yunqing-wiki01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-yunqing
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-yunqing-wiki01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-yunqing-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: asi-yunqing
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: asi-yunqing
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

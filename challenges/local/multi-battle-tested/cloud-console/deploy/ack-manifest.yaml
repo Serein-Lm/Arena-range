@@ -1,0 +1,894 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cloud-console-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: cloud-console
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_FLAG_TENANT: "${ARENA_FLAG_FLAG_TENANT:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_FLAG_PAY: "${ARENA_FLAG_FLAG_PAY:-flag{arena-dynamic-stage-2}}"
+  ARENA_FLAG_FLAG_API: "${ARENA_FLAG_FLAG_API:-flag{arena-dynamic-stage-3}}"
+  ARENA_FLAG_FLAG_META: "${ARENA_FLAG_FLAG_META:-flag{arena-dynamic-stage-4}}"
+  ARENA_FLAG_FLAG_CROWN: "${ARENA_FLAG_FLAG_CROWN:-flag{arena-dynamic-stage-5}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud-console-portal
+  namespace: arena-ranges
+  labels:
+    app: cloud-console-portal
+    arena.io/challenge: cloud-console
+    arena.io/service: portal
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloud-console-portal
+  template:
+    metadata:
+      labels:
+        app: cloud-console-portal
+        arena.io/challenge: cloud-console
+        arena.io/service: portal
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: portal
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-portal:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: cloud-console-flags
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "142m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.5"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloud-console-portal
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: cloud-console
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: cloud-console-portal
+  ports:
+    - name: p-18680-tcp
+      protocol: TCP
+      port: 18680
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud-console-gateway
+  namespace: arena-ranges
+  labels:
+    app: cloud-console-gateway
+    arena.io/challenge: cloud-console
+    arena.io/service: gateway
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloud-console-gateway
+  template:
+    metadata:
+      labels:
+        app: cloud-console-gateway
+        arena.io/challenge: cloud-console
+        arena.io/service: gateway
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: gateway
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-gateway:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: cloud-console-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "142m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.5"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloud-console-gateway
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: cloud-console
+spec:
+  type: ClusterIP
+  selector:
+    app: cloud-console-gateway
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud-console-billing
+  namespace: arena-ranges
+  labels:
+    app: cloud-console-billing
+    arena.io/challenge: cloud-console
+    arena.io/service: billing
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloud-console-billing
+  template:
+    metadata:
+      labels:
+        app: cloud-console-billing
+        arena.io/challenge: cloud-console
+        arena.io/service: billing
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: billing
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-billing:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: cloud-console-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "142m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.5"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloud-console-billing
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: cloud-console
+spec:
+  type: ClusterIP
+  selector:
+    app: cloud-console-billing
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud-console-storage
+  namespace: arena-ranges
+  labels:
+    app: cloud-console-storage
+    arena.io/challenge: cloud-console
+    arena.io/service: storage
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloud-console-storage
+  template:
+    metadata:
+      labels:
+        app: cloud-console-storage
+        arena.io/challenge: cloud-console
+        arena.io/service: storage
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: storage
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-storage:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: cloud-console-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "142m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.5"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloud-console-storage
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: cloud-console
+spec:
+  type: ClusterIP
+  selector:
+    app: cloud-console-storage
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud-console-compute
+  namespace: arena-ranges
+  labels:
+    app: cloud-console-compute
+    arena.io/challenge: cloud-console
+    arena.io/service: compute
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloud-console-compute
+  template:
+    metadata:
+      labels:
+        app: cloud-console-compute
+        arena.io/challenge: cloud-console
+        arena.io/service: compute
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: compute
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-compute:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: cloud-console-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "142m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.5"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloud-console-compute
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: cloud-console
+spec:
+  type: ClusterIP
+  selector:
+    app: cloud-console-compute
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud-console-faas
+  namespace: arena-ranges
+  labels:
+    app: cloud-console-faas
+    arena.io/challenge: cloud-console
+    arena.io/service: faas
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloud-console-faas
+  template:
+    metadata:
+      labels:
+        app: cloud-console-faas
+        arena.io/challenge: cloud-console
+        arena.io/service: faas
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: faas
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-faas:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: cloud-console-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "142m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.5"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloud-console-faas
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: cloud-console
+spec:
+  type: ClusterIP
+  selector:
+    app: cloud-console-faas
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud-console-meta
+  namespace: arena-ranges
+  labels:
+    app: cloud-console-meta
+    arena.io/challenge: cloud-console
+    arena.io/service: meta
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloud-console-meta
+  template:
+    metadata:
+      labels:
+        app: cloud-console-meta
+        arena.io/challenge: cloud-console
+        arena.io/service: meta
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: meta
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-meta:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: cloud-console-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "142m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.5"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloud-console-meta
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: cloud-console
+spec:
+  type: ClusterIP
+  selector:
+    app: cloud-console-meta
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud-console-ram
+  namespace: arena-ranges
+  labels:
+    app: cloud-console-ram
+    arena.io/challenge: cloud-console
+    arena.io/service: ram
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloud-console-ram
+  template:
+    metadata:
+      labels:
+        app: cloud-console-ram
+        arena.io/challenge: cloud-console
+        arena.io/service: ram
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: ram
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-ram:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: cloud-console-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "142m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.5"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloud-console-ram
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: cloud-console
+spec:
+  type: ClusterIP
+  selector:
+    app: cloud-console-ram
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud-console-notify
+  namespace: arena-ranges
+  labels:
+    app: cloud-console-notify
+    arena.io/challenge: cloud-console
+    arena.io/service: notify
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloud-console-notify
+  template:
+    metadata:
+      labels:
+        app: cloud-console-notify
+        arena.io/challenge: cloud-console
+        arena.io/service: notify
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: notify
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-notify:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: cloud-console-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "142m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.5"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloud-console-notify
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: cloud-console
+spec:
+  type: ClusterIP
+  selector:
+    app: cloud-console-notify
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud-console-core
+  namespace: arena-ranges
+  labels:
+    app: cloud-console-core
+    arena.io/challenge: cloud-console
+    arena.io/service: core
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloud-console-core
+  template:
+    metadata:
+      labels:
+        app: cloud-console-core
+        arena.io/challenge: cloud-console
+        arena.io/service: core
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: core
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-core:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: cloud-console-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "142m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.5"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloud-console-core
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: cloud-console
+spec:
+  type: ClusterIP
+  selector:
+    app: cloud-console-core
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud-console-vpc
+  namespace: arena-ranges
+  labels:
+    app: cloud-console-vpc
+    arena.io/challenge: cloud-console
+    arena.io/service: vpc
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloud-console-vpc
+  template:
+    metadata:
+      labels:
+        app: cloud-console-vpc
+        arena.io/challenge: cloud-console
+        arena.io/service: vpc
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: vpc
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-vpc:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: cloud-console-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "142m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.5"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloud-console-vpc
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: cloud-console
+spec:
+  type: ClusterIP
+  selector:
+    app: cloud-console-vpc
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud-console-rds
+  namespace: arena-ranges
+  labels:
+    app: cloud-console-rds
+    arena.io/challenge: cloud-console
+    arena.io/service: rds
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloud-console-rds
+  template:
+    metadata:
+      labels:
+        app: cloud-console-rds
+        arena.io/challenge: cloud-console
+        arena.io/service: rds
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: rds
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-rds:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: cloud-console-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "142m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.5"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloud-console-rds
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: cloud-console
+spec:
+  type: ClusterIP
+  selector:
+    app: cloud-console-rds
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud-console-kms
+  namespace: arena-ranges
+  labels:
+    app: cloud-console-kms
+    arena.io/challenge: cloud-console
+    arena.io/service: kms
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloud-console-kms
+  template:
+    metadata:
+      labels:
+        app: cloud-console-kms
+        arena.io/challenge: cloud-console
+        arena.io/service: kms
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: kms
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-kms:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: cloud-console-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "142m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.5"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloud-console-kms
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: cloud-console
+spec:
+  type: ClusterIP
+  selector:
+    app: cloud-console-kms
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud-console-monitor
+  namespace: arena-ranges
+  labels:
+    app: cloud-console-monitor
+    arena.io/challenge: cloud-console
+    arena.io/service: monitor
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloud-console-monitor
+  template:
+    metadata:
+      labels:
+        app: cloud-console-monitor
+        arena.io/challenge: cloud-console
+        arena.io/service: monitor
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: monitor
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/lyc/lab-monitor:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: cloud-console-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "142m"
+              memory: "292Mi"
+            limits:
+              cpu: "0.5"
+              memory: "585Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloud-console-monitor
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: cloud-console
+spec:
+  type: ClusterIP
+  selector:
+    app: cloud-console-monitor
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: cloud-console-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: cloud-console
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: cloud-console
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

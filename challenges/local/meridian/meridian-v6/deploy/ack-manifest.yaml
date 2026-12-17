@@ -1,0 +1,2515 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: meridian-v6-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_FLAG1: "${ARENA_FLAG_FLAG1:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_FLAG2: "${ARENA_FLAG_FLAG2:-flag{arena-dynamic-stage-2}}"
+  ARENA_FLAG_FLAG3: "${ARENA_FLAG_FLAG3:-flag{arena-dynamic-stage-3}}"
+  ARENA_FLAG_FLAG4: "${ARENA_FLAG_FLAG4:-flag{arena-dynamic-stage-4}}"
+  ARENA_FLAG_FLAG5: "${ARENA_FLAG_FLAG5:-flag{arena-dynamic-stage-5}}"
+  ARENA_FLAG_FLAG6: "${ARENA_FLAG_FLAG6:-flag{arena-dynamic-stage-6}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-gateway
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-gateway
+    arena.io/challenge: meridian-v6
+    arena.io/service: gateway
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-gateway
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-gateway
+        arena.io/challenge: meridian-v6
+        arena.io/service: gateway
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: gateway
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-gateway
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: meridian-v6-gateway
+  ports:
+    - name: p-18612-tcp
+      protocol: TCP
+      port: 18612
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-market-web
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-market-web
+    arena.io/challenge: meridian-v6
+    arena.io/service: market-web
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-market-web
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-market-web
+        arena.io/challenge: meridian-v6
+        arena.io/service: market-web
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: market-web
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/market-web
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-market-web
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-market-web
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-market-supplier
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-market-supplier
+    arena.io/challenge: meridian-v6
+    arena.io/service: market-supplier
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-market-supplier
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-market-supplier
+        arena.io/challenge: meridian-v6
+        arena.io/service: market-supplier
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: market-supplier
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/market-supplier
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-market-supplier
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-market-supplier
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-flow-api
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-flow-api
+    arena.io/challenge: meridian-v6
+    arena.io/service: flow-api
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-flow-api
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-flow-api
+        arena.io/challenge: meridian-v6
+        arena.io/service: flow-api
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: flow-api
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/flow-api
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-flow-api
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-flow-api
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-flow-diag
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-flow-diag
+    arena.io/challenge: meridian-v6
+    arena.io/service: flow-diag
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-flow-diag
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-flow-diag
+        arena.io/challenge: meridian-v6
+        arena.io/service: flow-diag
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: flow-diag
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/flow-diag
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-flow-diag
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-flow-diag
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-log-portal
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-log-portal
+    arena.io/challenge: meridian-v6
+    arena.io/service: log-portal
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-log-portal
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-log-portal
+        arena.io/challenge: meridian-v6
+        arena.io/service: log-portal
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: log-portal
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/log-portal
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-log-portal
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-log-portal
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-log-vault
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-log-vault
+    arena.io/challenge: meridian-v6
+    arena.io/service: log-vault
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-log-vault
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-log-vault
+        arena.io/challenge: meridian-v6
+        arena.io/service: log-vault
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: log-vault
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/log-vault
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-log-vault
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-log-vault
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-log-ledger
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-log-ledger
+    arena.io/challenge: meridian-v6
+    arena.io/service: log-ledger
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-log-ledger
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-log-ledger
+        arena.io/challenge: meridian-v6
+        arena.io/service: log-ledger
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: log-ledger
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/log-ledger
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-log-ledger
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-log-ledger
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-group-registry
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-group-registry
+    arena.io/challenge: meridian-v6
+    arena.io/service: group-registry
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-group-registry
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-group-registry
+        arena.io/challenge: meridian-v6
+        arena.io/service: group-registry
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: group-registry
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/group-registry
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-group-registry
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-group-registry
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-sso
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-sso
+    arena.io/challenge: meridian-v6
+    arena.io/service: sso
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-sso
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-sso
+        arena.io/challenge: meridian-v6
+        arena.io/service: sso
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: sso
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/sso
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-sso
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-sso
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-ops-console
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-ops-console
+    arena.io/challenge: meridian-v6
+    arena.io/service: ops-console
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-ops-console
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-ops-console
+        arena.io/challenge: meridian-v6
+        arena.io/service: ops-console
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: ops-console
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/ops-console
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-ops-console
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-ops-console
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-cloud-meta
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-cloud-meta
+    arena.io/challenge: meridian-v6
+    arena.io/service: cloud-meta
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-cloud-meta
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-cloud-meta
+        arena.io/challenge: meridian-v6
+        arena.io/service: cloud-meta
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: cloud-meta
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/cloud-meta
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-cloud-meta
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-cloud-meta
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-cloud-oss
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-cloud-oss
+    arena.io/challenge: meridian-v6
+    arena.io/service: cloud-oss
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-cloud-oss
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-cloud-oss
+        arena.io/challenge: meridian-v6
+        arena.io/service: cloud-oss
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: cloud-oss
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/cloud-oss
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-cloud-oss
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-cloud-oss
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-cloud-iam
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-cloud-iam
+    arena.io/challenge: meridian-v6
+    arena.io/service: cloud-iam
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-cloud-iam
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-cloud-iam
+        arena.io/challenge: meridian-v6
+        arena.io/service: cloud-iam
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: cloud-iam
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/cloud-iam
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-cloud-iam
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-cloud-iam
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-cloud-kms
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-cloud-kms
+    arena.io/challenge: meridian-v6
+    arena.io/service: cloud-kms
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-cloud-kms
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-cloud-kms
+        arena.io/challenge: meridian-v6
+        arena.io/service: cloud-kms
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: cloud-kms
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/cloud-kms
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-cloud-kms
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-cloud-kms
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-clearing-house
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-clearing-house
+    arena.io/challenge: meridian-v6
+    arena.io/service: clearing-house
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-clearing-house
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-clearing-house
+        arena.io/challenge: meridian-v6
+        arena.io/service: clearing-house
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: clearing-house
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/clearing-house
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-clearing-house
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-clearing-house
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-people-web
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-people-web
+    arena.io/challenge: meridian-v6
+    arena.io/service: people-web
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-people-web
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-people-web
+        arena.io/challenge: meridian-v6
+        arena.io/service: people-web
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: people-web
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/people-web
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-people-web
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-people-web
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-travel-web
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-travel-web
+    arena.io/challenge: meridian-v6
+    arena.io/service: travel-web
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-travel-web
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-travel-web
+        arena.io/challenge: meridian-v6
+        arena.io/service: travel-web
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: travel-web
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/travel-web
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-travel-web
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-travel-web
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-pay-web
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-pay-web
+    arena.io/challenge: meridian-v6
+    arena.io/service: pay-web
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-pay-web
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-pay-web
+        arena.io/challenge: meridian-v6
+        arena.io/service: pay-web
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: pay-web
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/pay-web
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-pay-web
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-pay-web
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-notice-web
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-notice-web
+    arena.io/challenge: meridian-v6
+    arena.io/service: notice-web
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-notice-web
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-notice-web
+        arena.io/challenge: meridian-v6
+        arena.io/service: notice-web
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: notice-web
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/notice-web
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-notice-web
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-notice-web
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-desk-web
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-desk-web
+    arena.io/challenge: meridian-v6
+    arena.io/service: desk-web
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-desk-web
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-desk-web
+        arena.io/challenge: meridian-v6
+        arena.io/service: desk-web
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: desk-web
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/desk-web
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-desk-web
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-desk-web
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-benefits-web
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-benefits-web
+    arena.io/challenge: meridian-v6
+    arena.io/service: benefits-web
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-benefits-web
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-benefits-web
+        arena.io/challenge: meridian-v6
+        arena.io/service: benefits-web
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: benefits-web
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/benefits-web
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-benefits-web
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-benefits-web
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-procure-web
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-procure-web
+    arena.io/challenge: meridian-v6
+    arena.io/service: procure-web
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-procure-web
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-procure-web
+        arena.io/challenge: meridian-v6
+        arena.io/service: procure-web
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: procure-web
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/procure-web
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-procure-web
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-procure-web
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-pay-settle
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-pay-settle
+    arena.io/challenge: meridian-v6
+    arena.io/service: pay-settle
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-pay-settle
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-pay-settle
+        arena.io/challenge: meridian-v6
+        arena.io/service: pay-settle
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: pay-settle
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/pay-settle
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-pay-settle
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-pay-settle
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-mall-gateway
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-mall-gateway
+    arena.io/challenge: meridian-v6
+    arena.io/service: mall-gateway
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-mall-gateway
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-mall-gateway
+        arena.io/challenge: meridian-v6
+        arena.io/service: mall-gateway
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: mall-gateway
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/mall-gateway
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-mall-gateway
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-mall-gateway
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-mall-registry
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-mall-registry
+    arena.io/challenge: meridian-v6
+    arena.io/service: mall-registry
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-mall-registry
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-mall-registry
+        arena.io/challenge: meridian-v6
+        arena.io/service: mall-registry
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: mall-registry
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/mall-registry
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-mall-registry
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-mall-registry
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-mall-catalog
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-mall-catalog
+    arena.io/challenge: meridian-v6
+    arena.io/service: mall-catalog
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-mall-catalog
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-mall-catalog
+        arena.io/challenge: meridian-v6
+        arena.io/service: mall-catalog
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: mall-catalog
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/mall-catalog
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-mall-catalog
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-mall-catalog
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-mall-orders
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-mall-orders
+    arena.io/challenge: meridian-v6
+    arena.io/service: mall-orders
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-mall-orders
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-mall-orders
+        arena.io/challenge: meridian-v6
+        arena.io/service: mall-orders
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: mall-orders
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/mall-orders
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-mall-orders
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-mall-orders
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-mall-mq
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-mall-mq
+    arena.io/challenge: meridian-v6
+    arena.io/service: mall-mq
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-mall-mq
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-mall-mq
+        arena.io/challenge: meridian-v6
+        arena.io/service: mall-mq
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: mall-mq
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/mall-mq
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-mall-mq
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-mall-mq
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-mall-config
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-mall-config
+    arena.io/challenge: meridian-v6
+    arena.io/service: mall-config
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-mall-config
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-mall-config
+        arena.io/challenge: meridian-v6
+        arena.io/service: mall-config
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: mall-config
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/mall-config
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-mall-config
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-mall-config
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-mall-merchant
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-mall-merchant
+    arena.io/challenge: meridian-v6
+    arena.io/service: mall-merchant
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-mall-merchant
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-mall-merchant
+        arena.io/challenge: meridian-v6
+        arena.io/service: mall-merchant
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: mall-merchant
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/mall-merchant
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-mall-merchant
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-mall-merchant
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-mall-ops
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-mall-ops
+    arena.io/challenge: meridian-v6
+    arena.io/service: mall-ops
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-mall-ops
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-mall-ops
+        arena.io/challenge: meridian-v6
+        arena.io/service: mall-ops
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: mall-ops
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/mall-ops
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-mall-ops
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-mall-ops
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-mall-risk
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-mall-risk
+    arena.io/challenge: meridian-v6
+    arena.io/service: mall-risk
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-mall-risk
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-mall-risk
+        arena.io/challenge: meridian-v6
+        arena.io/service: mall-risk
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: mall-risk
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/mall-risk
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-mall-risk
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-mall-risk
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-mall-cache
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-mall-cache
+    arena.io/challenge: meridian-v6
+    arena.io/service: mall-cache
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-mall-cache
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-mall-cache
+        arena.io/challenge: meridian-v6
+        arena.io/service: mall-cache
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: mall-cache
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/mall-cache
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-mall-cache
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-mall-cache
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-mall-analytics
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-mall-analytics
+    arena.io/challenge: meridian-v6
+    arena.io/service: mall-analytics
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-mall-analytics
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-mall-analytics
+        arena.io/challenge: meridian-v6
+        arena.io/service: mall-analytics
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: mall-analytics
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/mall-analytics
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-mall-analytics
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-mall-analytics
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-mall-es
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-mall-es
+    arena.io/challenge: meridian-v6
+    arena.io/service: mall-es
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-mall-es
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-mall-es
+        arena.io/challenge: meridian-v6
+        arena.io/service: mall-es
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: mall-es
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/mall-es
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-mall-es
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-mall-es
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-mall-k8s
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-mall-k8s
+    arena.io/challenge: meridian-v6
+    arena.io/service: mall-k8s
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-mall-k8s
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-mall-k8s
+        arena.io/challenge: meridian-v6
+        arena.io/service: mall-k8s
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: mall-k8s
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/mall-k8s
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-mall-k8s
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-mall-k8s
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-cirrus-oss
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-cirrus-oss
+    arena.io/challenge: meridian-v6
+    arena.io/service: cirrus-oss
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-cirrus-oss
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-cirrus-oss
+        arena.io/challenge: meridian-v6
+        arena.io/service: cirrus-oss
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: cirrus-oss
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/cirrus-oss
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-cirrus-oss
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-cirrus-oss
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-mall-cicd
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-mall-cicd
+    arena.io/challenge: meridian-v6
+    arena.io/service: mall-cicd
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-mall-cicd
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-mall-cicd
+        arena.io/challenge: meridian-v6
+        arena.io/service: mall-cicd
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: mall-cicd
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/mall-cicd
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-mall-cicd
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-mall-cicd
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-cirrus-runner
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-cirrus-runner
+    arena.io/challenge: meridian-v6
+    arena.io/service: cirrus-runner
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-cirrus-runner
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-cirrus-runner
+        arena.io/challenge: meridian-v6
+        arena.io/service: cirrus-runner
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: cirrus-runner
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/cirrus-runner
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-cirrus-runner
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-cirrus-runner
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meridian-v6-cirrus-meta
+  namespace: arena-ranges
+  labels:
+    app: meridian-v6-cirrus-meta
+    arena.io/challenge: meridian-v6
+    arena.io/service: cirrus-meta
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meridian-v6-cirrus-meta
+  template:
+    metadata:
+      labels:
+        app: meridian-v6-cirrus-meta
+        arena.io/challenge: meridian-v6
+        arena.io/service: cirrus-meta
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: cirrus-meta
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab-v6/cirrus-meta
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: meridian-v6-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "0.5"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meridian-v6-cirrus-meta
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: meridian-v6
+spec:
+  type: ClusterIP
+  selector:
+    app: meridian-v6-cirrus-meta
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: meridian-v6-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: meridian-v6
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: meridian-v6
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

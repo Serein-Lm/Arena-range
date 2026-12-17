@@ -1,0 +1,675 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: campus-net-ext-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-net-ext
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_FLAG_STAGE_1: "${ARENA_FLAG_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_STAGE_1: "${ARENA_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-net-ext-fw-edge
+  namespace: arena-ranges
+  labels:
+    app: campus-net-ext-fw-edge
+    arena.io/challenge: campus-net-ext
+    arena.io/service: fw-edge
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-net-ext-fw-edge
+  template:
+    metadata:
+      labels:
+        app: campus-net-ext-fw-edge
+        arena.io/challenge: campus-net-ext
+        arena.io/service: fw-edge
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: fw-edge
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-net-ext-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "409Mi"
+            limits:
+              cpu: "0.5"
+              memory: "819Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-net-ext-fw-edge
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-net-ext
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-net-ext-fw-edge
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-net-ext-fw-dmz
+  namespace: arena-ranges
+  labels:
+    app: campus-net-ext-fw-dmz
+    arena.io/challenge: campus-net-ext
+    arena.io/service: fw-dmz
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-net-ext-fw-dmz
+  template:
+    metadata:
+      labels:
+        app: campus-net-ext-fw-dmz
+        arena.io/challenge: campus-net-ext
+        arena.io/service: fw-dmz
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: fw-dmz
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-net-ext-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "409Mi"
+            limits:
+              cpu: "0.5"
+              memory: "819Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-net-ext-fw-dmz
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-net-ext
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-net-ext-fw-dmz
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-net-ext-gw-entry
+  namespace: arena-ranges
+  labels:
+    app: campus-net-ext-gw-entry
+    arena.io/challenge: campus-net-ext
+    arena.io/service: gw-entry
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-net-ext-gw-entry
+  template:
+    metadata:
+      labels:
+        app: campus-net-ext-gw-entry
+        arena.io/challenge: campus-net-ext
+        arena.io/service: gw-entry
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: gw-entry
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-net-ext-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+            - containerPort: 81
+              protocol: TCP
+            - containerPort: 82
+              protocol: TCP
+            - containerPort: 83
+              protocol: TCP
+            - containerPort: 84
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "409Mi"
+            limits:
+              cpu: "0.5"
+              memory: "819Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-net-ext-gw-entry
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-net-ext
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: campus-net-ext-gw-entry
+  ports:
+    - name: p-19140-tcp
+      protocol: TCP
+      port: 19140
+      targetPort: 80
+    - name: p-19141-tcp
+      protocol: TCP
+      port: 19141
+      targetPort: 81
+    - name: p-19142-tcp
+      protocol: TCP
+      port: 19142
+      targetPort: 82
+    - name: p-19143-tcp
+      protocol: TCP
+      port: 19143
+      targetPort: 83
+    - name: p-19144-tcp
+      protocol: TCP
+      port: 19144
+      targetPort: 84
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-net-ext-zjuam-db
+  namespace: arena-ranges
+  labels:
+    app: campus-net-ext-zjuam-db
+    arena.io/challenge: campus-net-ext
+    arena.io/service: zjuam-db
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-net-ext-zjuam-db
+  template:
+    metadata:
+      labels:
+        app: campus-net-ext-zjuam-db
+        arena.io/challenge: campus-net-ext
+        arena.io/service: zjuam-db
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: zjuam-db
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:10.11
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-net-ext-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "409Mi"
+            limits:
+              cpu: "0.5"
+              memory: "819Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-net-ext-zjuam-db
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-net-ext
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-net-ext-zjuam-db
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-net-ext-zjuam
+  namespace: arena-ranges
+  labels:
+    app: campus-net-ext-zjuam
+    arena.io/challenge: campus-net-ext
+    arena.io/service: zjuam
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-net-ext-zjuam
+  template:
+    metadata:
+      labels:
+        app: campus-net-ext-zjuam
+        arena.io/challenge: campus-net-ext
+        arena.io/service: zjuam
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: zjuam
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-net-ext-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "409Mi"
+            limits:
+              cpu: "0.5"
+              memory: "819Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-net-ext-zjuam
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-net-ext
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-net-ext-zjuam
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-net-ext-portal-www
+  namespace: arena-ranges
+  labels:
+    app: campus-net-ext-portal-www
+    arena.io/challenge: campus-net-ext
+    arena.io/service: portal-www
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-net-ext-portal-www
+  template:
+    metadata:
+      labels:
+        app: campus-net-ext-portal-www
+        arena.io/challenge: campus-net-ext
+        arena.io/service: portal-www
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: portal-www
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-net-ext-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "409Mi"
+            limits:
+              cpu: "0.5"
+              memory: "819Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-net-ext-portal-www
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-net-ext
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-net-ext-portal-www
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-net-ext-mail-gw
+  namespace: arena-ranges
+  labels:
+    app: campus-net-ext-mail-gw
+    arena.io/challenge: campus-net-ext
+    arena.io/service: mail-gw
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-net-ext-mail-gw
+  template:
+    metadata:
+      labels:
+        app: campus-net-ext-mail-gw
+        arena.io/challenge: campus-net-ext
+        arena.io/service: mail-gw
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: mail-gw
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-net-ext-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "409Mi"
+            limits:
+              cpu: "0.5"
+              memory: "819Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-net-ext-mail-gw
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-net-ext
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-net-ext-mail-gw
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-net-ext-vpn-gw
+  namespace: arena-ranges
+  labels:
+    app: campus-net-ext-vpn-gw
+    arena.io/challenge: campus-net-ext
+    arena.io/service: vpn-gw
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-net-ext-vpn-gw
+  template:
+    metadata:
+      labels:
+        app: campus-net-ext-vpn-gw
+        arena.io/challenge: campus-net-ext
+        arena.io/service: vpn-gw
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: vpn-gw
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-net-ext-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "409Mi"
+            limits:
+              cpu: "0.5"
+              memory: "819Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-net-ext-vpn-gw
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-net-ext
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-net-ext-vpn-gw
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-net-ext-libweb
+  namespace: arena-ranges
+  labels:
+    app: campus-net-ext-libweb
+    arena.io/challenge: campus-net-ext
+    arena.io/service: libweb
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-net-ext-libweb
+  template:
+    metadata:
+      labels:
+        app: campus-net-ext-libweb
+        arena.io/challenge: campus-net-ext
+        arena.io/service: libweb
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: libweb
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-net-ext-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "409Mi"
+            limits:
+              cpu: "0.5"
+              memory: "819Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-net-ext-libweb
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-net-ext
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-net-ext-libweb
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-net-ext-oa-svc
+  namespace: arena-ranges
+  labels:
+    app: campus-net-ext-oa-svc
+    arena.io/challenge: campus-net-ext
+    arena.io/service: oa-svc
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: campus-net-ext-oa-svc
+  template:
+    metadata:
+      labels:
+        app: campus-net-ext-oa-svc
+        arena.io/challenge: campus-net-ext
+        arena.io/service: oa-svc
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: oa-svc
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: campus-net-ext-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "409Mi"
+            limits:
+              cpu: "0.5"
+              memory: "819Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-net-ext-oa-svc
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-net-ext
+spec:
+  type: ClusterIP
+  selector:
+    app: campus-net-ext-oa-svc
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: campus-net-ext-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: campus-net-ext
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: campus-net-ext
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

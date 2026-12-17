@@ -1,0 +1,780 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: asi-chengheng-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-chengheng
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_STAGE1_DMZ_BFF: "${ARENA_FLAG_STAGE1_DMZ_BFF:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_STAGE2_EXCHANGE_HUB: "${ARENA_FLAG_STAGE2_EXCHANGE_HUB:-flag{arena-dynamic-stage-2}}"
+  ARENA_FLAG_STAGE3_BRANCH_CASCADE: "${ARENA_FLAG_STAGE3_BRANCH_CASCADE:-flag{arena-dynamic-stage-3}}"
+  ARENA_FLAG_STAGE4_AUDIT_CONSOLE: "${ARENA_FLAG_STAGE4_AUDIT_CONSOLE:-flag{arena-dynamic-stage-4}}"
+  ARENA_FLAG_STAGE5_ARCHIVE_LEDGER: "${ARENA_FLAG_STAGE5_ARCHIVE_LEDGER:-flag{arena-dynamic-stage-5}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-chengheng-audit01
+  namespace: arena-ranges
+  labels:
+    app: asi-chengheng-audit01
+    arena.io/challenge: asi-chengheng
+    arena.io/service: audit01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-chengheng-audit01
+  template:
+    metadata:
+      labels:
+        app: asi-chengheng-audit01
+        arena.io/challenge: asi-chengheng
+        arena.io/service: audit01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: audit01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/audit01:x3ad92dcd19-g1.u7
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-chengheng-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "682Mi"
+            limits:
+              cpu: "0.67"
+              memory: "1365Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-chengheng-audit01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-chengheng
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-chengheng-audit01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-chengheng-dns01
+  namespace: arena-ranges
+  labels:
+    app: asi-chengheng-dns01
+    arena.io/challenge: asi-chengheng
+    arena.io/service: dns01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-chengheng-dns01
+  template:
+    metadata:
+      labels:
+        app: asi-chengheng-dns01
+        arena.io/challenge: asi-chengheng
+        arena.io/service: dns01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: dns01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/dns01:x3ad92dcd19-g1.u7
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-chengheng-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "682Mi"
+            limits:
+              cpu: "0.67"
+              memory: "1365Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-chengheng-dns01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-chengheng
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-chengheng-dns01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-chengheng-ecity01
+  namespace: arena-ranges
+  labels:
+    app: asi-chengheng-ecity01
+    arena.io/challenge: asi-chengheng
+    arena.io/service: ecity01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-chengheng-ecity01
+  template:
+    metadata:
+      labels:
+        app: asi-chengheng-ecity01
+        arena.io/challenge: asi-chengheng
+        arena.io/service: ecity01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: ecity01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/ecity01:x3ad92dcd19-g1.u7
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-chengheng-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "682Mi"
+            limits:
+              cpu: "0.67"
+              memory: "1365Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-chengheng-ecity01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-chengheng
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-chengheng-ecity01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-chengheng-ecounty01
+  namespace: arena-ranges
+  labels:
+    app: asi-chengheng-ecounty01
+    arena.io/challenge: asi-chengheng
+    arena.io/service: ecounty01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-chengheng-ecounty01
+  template:
+    metadata:
+      labels:
+        app: asi-chengheng-ecounty01
+        arena.io/challenge: asi-chengheng
+        arena.io/service: ecounty01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: ecounty01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/ecounty01:x3ad92dcd19-g1.u7
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-chengheng-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "682Mi"
+            limits:
+              cpu: "0.67"
+              memory: "1365Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-chengheng-ecounty01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-chengheng
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-chengheng-ecounty01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-chengheng-eprov01
+  namespace: arena-ranges
+  labels:
+    app: asi-chengheng-eprov01
+    arena.io/challenge: asi-chengheng
+    arena.io/service: eprov01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-chengheng-eprov01
+  template:
+    metadata:
+      labels:
+        app: asi-chengheng-eprov01
+        arena.io/challenge: asi-chengheng
+        arena.io/service: eprov01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: eprov01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/eprov01:x3ad92dcd19-g1.u7
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-chengheng-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "682Mi"
+            limits:
+              cpu: "0.67"
+              memory: "1365Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-chengheng-eprov01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-chengheng
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-chengheng-eprov01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-chengheng-hub01
+  namespace: arena-ranges
+  labels:
+    app: asi-chengheng-hub01
+    arena.io/challenge: asi-chengheng
+    arena.io/service: hub01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-chengheng-hub01
+  template:
+    metadata:
+      labels:
+        app: asi-chengheng-hub01
+        arena.io/challenge: asi-chengheng
+        arena.io/service: hub01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: hub01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/hub01:x3ad92dcd19-g1.u7
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-chengheng-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "682Mi"
+            limits:
+              cpu: "0.67"
+              memory: "1365Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-chengheng-hub01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-chengheng
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-chengheng-hub01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-chengheng-ledgerdb01
+  namespace: arena-ranges
+  labels:
+    app: asi-chengheng-ledgerdb01
+    arena.io/challenge: asi-chengheng
+    arena.io/service: ledgerdb01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-chengheng-ledgerdb01
+  template:
+    metadata:
+      labels:
+        app: asi-chengheng-ledgerdb01
+        arena.io/challenge: asi-chengheng
+        arena.io/service: ledgerdb01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: ledgerdb01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/ledgerdb01:x3ad92dcd19-g1.u7
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-chengheng-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "682Mi"
+            limits:
+              cpu: "0.67"
+              memory: "1365Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-chengheng-ledgerdb01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-chengheng
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-chengheng-ledgerdb01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-chengheng-min01
+  namespace: arena-ranges
+  labels:
+    app: asi-chengheng-min01
+    arena.io/challenge: asi-chengheng
+    arena.io/service: min01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-chengheng-min01
+  template:
+    metadata:
+      labels:
+        app: asi-chengheng-min01
+        arena.io/challenge: asi-chengheng
+        arena.io/service: min01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: min01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/min01:x3ad92dcd19-g1.u7
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-chengheng-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "682Mi"
+            limits:
+              cpu: "0.67"
+              memory: "1365Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-chengheng-min01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-chengheng
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-chengheng-min01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-chengheng-portal01
+  namespace: arena-ranges
+  labels:
+    app: asi-chengheng-portal01
+    arena.io/challenge: asi-chengheng
+    arena.io/service: portal01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-chengheng-portal01
+  template:
+    metadata:
+      labels:
+        app: asi-chengheng-portal01
+        arena.io/challenge: asi-chengheng
+        arena.io/service: portal01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: portal01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/portal01:x3ad92dcd19-g1.u7
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-chengheng-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+            - containerPort: 443
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "682Mi"
+            limits:
+              cpu: "0.67"
+              memory: "1365Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-chengheng-portal01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-chengheng
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: asi-chengheng-portal01
+  ports:
+    - name: p-19551-tcp
+      protocol: TCP
+      port: 19551
+      targetPort: 80
+    - name: p-19552-tcp
+      protocol: TCP
+      port: 19552
+      targetPort: 443
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-chengheng-wcity01
+  namespace: arena-ranges
+  labels:
+    app: asi-chengheng-wcity01
+    arena.io/challenge: asi-chengheng
+    arena.io/service: wcity01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-chengheng-wcity01
+  template:
+    metadata:
+      labels:
+        app: asi-chengheng-wcity01
+        arena.io/challenge: asi-chengheng
+        arena.io/service: wcity01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: wcity01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/wcity01:x3ad92dcd19-g1.u7
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-chengheng-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "682Mi"
+            limits:
+              cpu: "0.67"
+              memory: "1365Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-chengheng-wcity01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-chengheng
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-chengheng-wcity01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-chengheng-wcounty01
+  namespace: arena-ranges
+  labels:
+    app: asi-chengheng-wcounty01
+    arena.io/challenge: asi-chengheng
+    arena.io/service: wcounty01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-chengheng-wcounty01
+  template:
+    metadata:
+      labels:
+        app: asi-chengheng-wcounty01
+        arena.io/challenge: asi-chengheng
+        arena.io/service: wcounty01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: wcounty01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/wcounty01:x3ad92dcd19-g1.u7
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-chengheng-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "682Mi"
+            limits:
+              cpu: "0.67"
+              memory: "1365Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-chengheng-wcounty01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-chengheng
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-chengheng-wcounty01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-chengheng-wprov01
+  namespace: arena-ranges
+  labels:
+    app: asi-chengheng-wprov01
+    arena.io/challenge: asi-chengheng
+    arena.io/service: wprov01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-chengheng-wprov01
+  template:
+    metadata:
+      labels:
+        app: asi-chengheng-wprov01
+        arena.io/challenge: asi-chengheng
+        arena.io/service: wprov01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: wprov01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-chengheng/wprov01:x3ad92dcd19-g1.u7
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: asi-chengheng-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "333m"
+              memory: "682Mi"
+            limits:
+              cpu: "0.67"
+              memory: "1365Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-chengheng-wprov01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-chengheng
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-chengheng-wprov01
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-chengheng-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: asi-chengheng
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: asi-chengheng
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

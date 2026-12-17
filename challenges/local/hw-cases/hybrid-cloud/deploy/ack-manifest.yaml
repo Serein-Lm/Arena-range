@@ -1,0 +1,1319 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: hybrid-cloud-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: hybrid-cloud
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_FLAG_STAGE_1: "${ARENA_FLAG_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_STAGE_1: "${ARENA_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hybrid-cloud-fw-idc
+  namespace: arena-ranges
+  labels:
+    app: hybrid-cloud-fw-idc
+    arena.io/challenge: hybrid-cloud
+    arena.io/service: fw-idc
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hybrid-cloud-fw-idc
+  template:
+    metadata:
+      labels:
+        app: hybrid-cloud-fw-idc
+        arena.io/challenge: hybrid-cloud
+        arena.io/service: fw-idc
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: fw-idc
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: hybrid-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "195Mi"
+            limits:
+              cpu: "0.5"
+              memory: "390Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hybrid-cloud-fw-idc
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: hybrid-cloud
+spec:
+  type: ClusterIP
+  selector:
+    app: hybrid-cloud-fw-idc
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hybrid-cloud-idc-sw
+  namespace: arena-ranges
+  labels:
+    app: hybrid-cloud-idc-sw
+    arena.io/challenge: hybrid-cloud
+    arena.io/service: idc-sw
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hybrid-cloud-idc-sw
+  template:
+    metadata:
+      labels:
+        app: hybrid-cloud-idc-sw
+        arena.io/challenge: hybrid-cloud
+        arena.io/service: idc-sw
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: idc-sw
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: hybrid-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "195Mi"
+            limits:
+              cpu: "0.5"
+              memory: "390Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hybrid-cloud-idc-sw
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: hybrid-cloud
+spec:
+  type: ClusterIP
+  selector:
+    app: hybrid-cloud-idc-sw
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hybrid-cloud-fw-idcgw
+  namespace: arena-ranges
+  labels:
+    app: hybrid-cloud-fw-idcgw
+    arena.io/challenge: hybrid-cloud
+    arena.io/service: fw-idcgw
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hybrid-cloud-fw-idcgw
+  template:
+    metadata:
+      labels:
+        app: hybrid-cloud-fw-idcgw
+        arena.io/challenge: hybrid-cloud
+        arena.io/service: fw-idcgw
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: fw-idcgw
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: hybrid-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "195Mi"
+            limits:
+              cpu: "0.5"
+              memory: "390Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hybrid-cloud-fw-idcgw
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: hybrid-cloud
+spec:
+  type: ClusterIP
+  selector:
+    app: hybrid-cloud-fw-idcgw
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hybrid-cloud-direct-gw
+  namespace: arena-ranges
+  labels:
+    app: hybrid-cloud-direct-gw
+    arena.io/challenge: hybrid-cloud
+    arena.io/service: direct-gw
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hybrid-cloud-direct-gw
+  template:
+    metadata:
+      labels:
+        app: hybrid-cloud-direct-gw
+        arena.io/challenge: hybrid-cloud
+        arena.io/service: direct-gw
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: direct-gw
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: hybrid-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "195Mi"
+            limits:
+              cpu: "0.5"
+              memory: "390Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hybrid-cloud-direct-gw
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: hybrid-cloud
+spec:
+  type: ClusterIP
+  selector:
+    app: hybrid-cloud-direct-gw
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hybrid-cloud-vrouter
+  namespace: arena-ranges
+  labels:
+    app: hybrid-cloud-vrouter
+    arena.io/challenge: hybrid-cloud
+    arena.io/service: vrouter
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hybrid-cloud-vrouter
+  template:
+    metadata:
+      labels:
+        app: hybrid-cloud-vrouter
+        arena.io/challenge: hybrid-cloud
+        arena.io/service: vrouter
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: vrouter
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: hybrid-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "195Mi"
+            limits:
+              cpu: "0.5"
+              memory: "390Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hybrid-cloud-vrouter
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: hybrid-cloud
+spec:
+  type: ClusterIP
+  selector:
+    app: hybrid-cloud-vrouter
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hybrid-cloud-gw-entry
+  namespace: arena-ranges
+  labels:
+    app: hybrid-cloud-gw-entry
+    arena.io/challenge: hybrid-cloud
+    arena.io/service: gw-entry
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hybrid-cloud-gw-entry
+  template:
+    metadata:
+      labels:
+        app: hybrid-cloud-gw-entry
+        arena.io/challenge: hybrid-cloud
+        arena.io/service: gw-entry
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: gw-entry
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: hybrid-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "195Mi"
+            limits:
+              cpu: "0.5"
+              memory: "390Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hybrid-cloud-gw-entry
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: hybrid-cloud
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: hybrid-cloud-gw-entry
+  ports:
+    - name: p-19120-tcp
+      protocol: TCP
+      port: 19120
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hybrid-cloud-corp-site
+  namespace: arena-ranges
+  labels:
+    app: hybrid-cloud-corp-site
+    arena.io/challenge: hybrid-cloud
+    arena.io/service: corp-site
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hybrid-cloud-corp-site
+  template:
+    metadata:
+      labels:
+        app: hybrid-cloud-corp-site
+        arena.io/challenge: hybrid-cloud
+        arena.io/service: corp-site
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: corp-site
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: hybrid-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "195Mi"
+            limits:
+              cpu: "0.5"
+              memory: "390Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hybrid-cloud-corp-site
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: hybrid-cloud
+spec:
+  type: ClusterIP
+  selector:
+    app: hybrid-cloud-corp-site
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hybrid-cloud-www-ecs
+  namespace: arena-ranges
+  labels:
+    app: hybrid-cloud-www-ecs
+    arena.io/challenge: hybrid-cloud
+    arena.io/service: www-ecs
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hybrid-cloud-www-ecs
+  template:
+    metadata:
+      labels:
+        app: hybrid-cloud-www-ecs
+        arena.io/challenge: hybrid-cloud
+        arena.io/service: www-ecs
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: www-ecs
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: hybrid-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "195Mi"
+            limits:
+              cpu: "0.5"
+              memory: "390Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hybrid-cloud-www-ecs
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: hybrid-cloud
+spec:
+  type: ClusterIP
+  selector:
+    app: hybrid-cloud-www-ecs
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hybrid-cloud-api-ecs
+  namespace: arena-ranges
+  labels:
+    app: hybrid-cloud-api-ecs
+    arena.io/challenge: hybrid-cloud
+    arena.io/service: api-ecs
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hybrid-cloud-api-ecs
+  template:
+    metadata:
+      labels:
+        app: hybrid-cloud-api-ecs
+        arena.io/challenge: hybrid-cloud
+        arena.io/service: api-ecs
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: api-ecs
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: hybrid-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "195Mi"
+            limits:
+              cpu: "0.5"
+              memory: "390Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hybrid-cloud-api-ecs
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: hybrid-cloud
+spec:
+  type: ClusterIP
+  selector:
+    app: hybrid-cloud-api-ecs
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hybrid-cloud-admin-ecs
+  namespace: arena-ranges
+  labels:
+    app: hybrid-cloud-admin-ecs
+    arena.io/challenge: hybrid-cloud
+    arena.io/service: admin-ecs
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hybrid-cloud-admin-ecs
+  template:
+    metadata:
+      labels:
+        app: hybrid-cloud-admin-ecs
+        arena.io/challenge: hybrid-cloud
+        arena.io/service: admin-ecs
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: admin-ecs
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: hybrid-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "195Mi"
+            limits:
+              cpu: "0.5"
+              memory: "390Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hybrid-cloud-admin-ecs
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: hybrid-cloud
+spec:
+  type: ClusterIP
+  selector:
+    app: hybrid-cloud-admin-ecs
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hybrid-cloud-rds
+  namespace: arena-ranges
+  labels:
+    app: hybrid-cloud-rds
+    arena.io/challenge: hybrid-cloud
+    arena.io/service: rds
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hybrid-cloud-rds
+  template:
+    metadata:
+      labels:
+        app: hybrid-cloud-rds
+        arena.io/challenge: hybrid-cloud
+        arena.io/service: rds
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: rds
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: hybrid-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "195Mi"
+            limits:
+              cpu: "0.5"
+              memory: "390Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hybrid-cloud-rds
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: hybrid-cloud
+spec:
+  type: ClusterIP
+  selector:
+    app: hybrid-cloud-rds
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hybrid-cloud-redis-cache
+  namespace: arena-ranges
+  labels:
+    app: hybrid-cloud-redis-cache
+    arena.io/challenge: hybrid-cloud
+    arena.io/service: redis-cache
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hybrid-cloud-redis-cache
+  template:
+    metadata:
+      labels:
+        app: hybrid-cloud-redis-cache
+        arena.io/challenge: hybrid-cloud
+        arena.io/service: redis-cache
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: redis-cache
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/redis:7-alpine
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: hybrid-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "195Mi"
+            limits:
+              cpu: "0.5"
+              memory: "390Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hybrid-cloud-redis-cache
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: hybrid-cloud
+spec:
+  type: ClusterIP
+  selector:
+    app: hybrid-cloud-redis-cache
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hybrid-cloud-oss-bucket
+  namespace: arena-ranges
+  labels:
+    app: hybrid-cloud-oss-bucket
+    arena.io/challenge: hybrid-cloud
+    arena.io/service: oss-bucket
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hybrid-cloud-oss-bucket
+  template:
+    metadata:
+      labels:
+        app: hybrid-cloud-oss-bucket
+        arena.io/challenge: hybrid-cloud
+        arena.io/service: oss-bucket
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: oss-bucket
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: hybrid-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "195Mi"
+            limits:
+              cpu: "0.5"
+              memory: "390Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hybrid-cloud-oss-bucket
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: hybrid-cloud
+spec:
+  type: ClusterIP
+  selector:
+    app: hybrid-cloud-oss-bucket
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hybrid-cloud-vpn-gw
+  namespace: arena-ranges
+  labels:
+    app: hybrid-cloud-vpn-gw
+    arena.io/challenge: hybrid-cloud
+    arena.io/service: vpn-gw
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hybrid-cloud-vpn-gw
+  template:
+    metadata:
+      labels:
+        app: hybrid-cloud-vpn-gw
+        arena.io/challenge: hybrid-cloud
+        arena.io/service: vpn-gw
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: vpn-gw
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: hybrid-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "195Mi"
+            limits:
+              cpu: "0.5"
+              memory: "390Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hybrid-cloud-vpn-gw
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: hybrid-cloud
+spec:
+  type: ClusterIP
+  selector:
+    app: hybrid-cloud-vpn-gw
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hybrid-cloud-erp
+  namespace: arena-ranges
+  labels:
+    app: hybrid-cloud-erp
+    arena.io/challenge: hybrid-cloud
+    arena.io/service: erp
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hybrid-cloud-erp
+  template:
+    metadata:
+      labels:
+        app: hybrid-cloud-erp
+        arena.io/challenge: hybrid-cloud
+        arena.io/service: erp
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: erp
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: hybrid-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "195Mi"
+            limits:
+              cpu: "0.5"
+              memory: "390Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hybrid-cloud-erp
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: hybrid-cloud
+spec:
+  type: ClusterIP
+  selector:
+    app: hybrid-cloud-erp
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hybrid-cloud-fin-db
+  namespace: arena-ranges
+  labels:
+    app: hybrid-cloud-fin-db
+    arena.io/challenge: hybrid-cloud
+    arena.io/service: fin-db
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hybrid-cloud-fin-db
+  template:
+    metadata:
+      labels:
+        app: hybrid-cloud-fin-db
+        arena.io/challenge: hybrid-cloud
+        arena.io/service: fin-db
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: fin-db
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: hybrid-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "195Mi"
+            limits:
+              cpu: "0.5"
+              memory: "390Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hybrid-cloud-fin-db
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: hybrid-cloud
+spec:
+  type: ClusterIP
+  selector:
+    app: hybrid-cloud-fin-db
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hybrid-cloud-office-term
+  namespace: arena-ranges
+  labels:
+    app: hybrid-cloud-office-term
+    arena.io/challenge: hybrid-cloud
+    arena.io/service: office-term
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hybrid-cloud-office-term
+  template:
+    metadata:
+      labels:
+        app: hybrid-cloud-office-term
+        arena.io/challenge: hybrid-cloud
+        arena.io/service: office-term
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: office-term
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: hybrid-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "195Mi"
+            limits:
+              cpu: "0.5"
+              memory: "390Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hybrid-cloud-office-term
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: hybrid-cloud
+spec:
+  type: ClusterIP
+  selector:
+    app: hybrid-cloud-office-term
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hybrid-cloud-ops-bastion
+  namespace: arena-ranges
+  labels:
+    app: hybrid-cloud-ops-bastion
+    arena.io/challenge: hybrid-cloud
+    arena.io/service: ops-bastion
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hybrid-cloud-ops-bastion
+  template:
+    metadata:
+      labels:
+        app: hybrid-cloud-ops-bastion
+        arena.io/challenge: hybrid-cloud
+        arena.io/service: ops-bastion
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: ops-bastion
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: hybrid-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "195Mi"
+            limits:
+              cpu: "0.5"
+              memory: "390Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hybrid-cloud-ops-bastion
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: hybrid-cloud
+spec:
+  type: ClusterIP
+  selector:
+    app: hybrid-cloud-ops-bastion
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hybrid-cloud-metadata-svc
+  namespace: arena-ranges
+  labels:
+    app: hybrid-cloud-metadata-svc
+    arena.io/challenge: hybrid-cloud
+    arena.io/service: metadata-svc
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hybrid-cloud-metadata-svc
+  template:
+    metadata:
+      labels:
+        app: hybrid-cloud-metadata-svc
+        arena.io/challenge: hybrid-cloud
+        arena.io/service: metadata-svc
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: metadata-svc
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: hybrid-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "195Mi"
+            limits:
+              cpu: "0.5"
+              memory: "390Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hybrid-cloud-metadata-svc
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: hybrid-cloud
+spec:
+  type: ClusterIP
+  selector:
+    app: hybrid-cloud-metadata-svc
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hybrid-cloud-api-public
+  namespace: arena-ranges
+  labels:
+    app: hybrid-cloud-api-public
+    arena.io/challenge: hybrid-cloud
+    arena.io/service: api-public
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hybrid-cloud-api-public
+  template:
+    metadata:
+      labels:
+        app: hybrid-cloud-api-public
+        arena.io/challenge: hybrid-cloud
+        arena.io/service: api-public
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: api-public
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: hybrid-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "195Mi"
+            limits:
+              cpu: "0.5"
+              memory: "390Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hybrid-cloud-api-public
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: hybrid-cloud
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: hybrid-cloud-api-public
+  ports:
+    - name: p-19121-tcp
+      protocol: TCP
+      port: 19121
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hybrid-cloud-oss-public
+  namespace: arena-ranges
+  labels:
+    app: hybrid-cloud-oss-public
+    arena.io/challenge: hybrid-cloud
+    arena.io/service: oss-public
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hybrid-cloud-oss-public
+  template:
+    metadata:
+      labels:
+        app: hybrid-cloud-oss-public
+        arena.io/challenge: hybrid-cloud
+        arena.io/service: oss-public
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: oss-public
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: hybrid-cloud-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "195Mi"
+            limits:
+              cpu: "0.5"
+              memory: "390Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hybrid-cloud-oss-public
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: hybrid-cloud
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: hybrid-cloud-oss-public
+  ports:
+    - name: p-19122-tcp
+      protocol: TCP
+      port: 19122
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: hybrid-cloud-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: hybrid-cloud
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: hybrid-cloud
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

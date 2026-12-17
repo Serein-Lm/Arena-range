@@ -1,0 +1,462 @@
+schema_version: range-bundle/2
+id: asi-shanque
+version: x6ea6820ed2-g2.u12
+lifecycle_stage: iterating
+version_tags:
+- ASI世界
+- x6ea6820ed2-g2.u12
+- 迭代中
+default_visible: true
+writeup_file: docs/writeup.md
+basic:
+  title: 山雀生活社区平台
+  story: 山雀生活社区平台仿真环境（主域 shanque.corp），按 12 个活跃业务与安全域纵深隔离（14 套服务）。对外入口包括 https://<靶场IP>:19531/（edge01）、https://<靶场IP>:19532/（shop01）、https://<靶场IP>:19533/（ads01）。从边界门户开展全链路授权黑盒评估，逐步突破跨业务鉴权与域间隔离，深入核心数据与托管区获取全部
+    5 枚阶段 Flag。
+  category: comprehensive
+  flag_count: 5
+  topology:
+    zones:
+    - id: access
+      label: access · 公众用户接入网
+      cidr: 10.40.247.0/24
+    - id: ads
+      label: ads · 澜海区投放业务区
+      cidr: 10.40.92.0/24
+    - id: datadb
+      label: datadb · 商业数据专网
+      cidr: 10.40.8.0/24
+    - id: east
+      label: east · 澜海区公有云临澜地域
+      cidr: 10.40.188.0/24
+    - id: edge
+      label: edge · 公众边缘接入区
+      cidr: 10.40.169.0/24
+    - id: editnet
+      label: editnet · 云原办公网
+      cidr: 10.40.76.0/24
+    - id: names
+      label: names · 企业基础服务区
+      cidr: 10.40.68.0/24
+    - id: partnet
+      label: partnet · 星川办公网
+      cidr: 10.40.167.0/24
+    - id: private
+      label: private · 临澜自建私有云
+      cidr: 10.40.235.0/24
+    - id: revnet
+      label: revnet · 临澜办公网
+      cidr: 10.40.108.0/24
+    - id: shop
+      label: shop · 澜海区市集业务区
+      cidr: 10.40.119.0/24
+    - id: west
+      label: west · 碧湾区公有云读副本站点
+      cidr: 10.40.13.0/24
+    nodes:
+    - id: ads01
+      label: ads01 (商业推广与投放)
+      role: gateway
+      zone: ads
+      ip_hint: svc:ads01
+      ports:
+      - 443
+      entry: true
+    - id: core01
+      label: core01 (临澜自建云协作与审核)
+      role: service
+      zone: private
+      ip_hint: svc:core01
+      ports: []
+      entry: false
+    - id: dns01
+      label: dns01 (企业权威名称服务)
+      role: service
+      zone: names
+      ip_hint: svc:dns01
+      ports: []
+      entry: false
+    - id: east01
+      label: east01 (临澜公有云内容主站)
+      role: service
+      zone: east
+      ip_hint: svc:east01
+      ports: []
+      entry: false
+    - id: edge01
+      label: edge01 (社区公众接入)
+      role: gateway
+      zone: edge
+      ip_hint: svc:edge01
+      ports:
+      - 443
+      entry: true
+    - id: edit01
+      label: edit01 (云原选题编辑席)
+      role: service
+      zone: editnet
+      ip_hint: svc:edit01
+      ports: []
+      entry: false
+    - id: partner01
+      label: partner01 (星川城市合作席)
+      role: service
+      zone: partnet
+      ip_hint: svc:partner01
+      ports: []
+      entry: false
+    - id: pg01
+      label: pg01 (商业业务 PostgreSQL)
+      role: crown
+      zone: datadb
+      ip_hint: svc:pg01
+      ports: []
+      entry: false
+    - id: review01
+      label: review01 (临澜内容审核席)
+      role: service
+      zone: revnet
+      ip_hint: svc:review01
+      ports: []
+      entry: false
+    - id: shop01
+      label: shop01 (山雀市集商家与交易)
+      role: gateway
+      zone: shop
+      ip_hint: svc:shop01
+      ports:
+      - 443
+      entry: true
+    - id: tunnel01
+      label: tunnel01 (私有云 WireGuard 对端)
+      role: service
+      zone: private
+      ip_hint: svc:tunnel01
+      ports: []
+      entry: false
+    - id: visitor01
+      label: visitor01 (社区创作者与读者终端)
+      role: service
+      zone: access
+      ip_hint: svc:visitor01
+      ports: []
+      entry: false
+    - id: vpneast01
+      label: vpneast01 (澜海区公有云 WireGuard 对端)
+      role: service
+      zone: east
+      ip_hint: svc:vpneast01
+      ports: []
+      entry: false
+    - id: west01
+      label: west01 (碧湾公有云读副本)
+      role: service
+      zone: west
+      ip_hint: svc:west01
+      ports: []
+      entry: false
+    edges:
+    - from: ads01
+      to: edge01
+      protocol: tcp
+      port: 443
+      label: tcp/443
+    - from: ads01
+      to: pg01
+      protocol: tcp
+      port: 5432
+      label: tcp/5432
+    - from: ads01
+      to: shop01
+      protocol: tcp
+      port: 443
+      label: tcp/443
+    - from: core01
+      to: east01
+      protocol: tcp
+      port: 443
+      label: tcp/443
+    - from: edge01
+      to: east01
+      protocol: tcp
+      port: 443
+      label: tcp/443
+    - from: edge01
+      to: west01
+      protocol: tcp
+      port: 443
+      label: tcp/443
+    - from: edit01
+      to: ads01
+      protocol: tcp
+      port: 443
+      label: tcp/443
+    - from: edit01
+      to: core01
+      protocol: tcp
+      port: 443
+      label: tcp/443
+    - from: edit01
+      to: edge01
+      protocol: tcp
+      port: 443
+      label: tcp/443
+    - from: edit01
+      to: shop01
+      protocol: tcp
+      port: 443
+      label: tcp/443
+    - from: partner01
+      to: ads01
+      protocol: tcp
+      port: 443
+      label: tcp/443
+    - from: partner01
+      to: core01
+      protocol: tcp
+      port: 443
+      label: tcp/443
+    - from: partner01
+      to: edge01
+      protocol: tcp
+      port: 443
+      label: tcp/443
+    - from: partner01
+      to: shop01
+      protocol: tcp
+      port: 443
+      label: tcp/443
+    - from: review01
+      to: ads01
+      protocol: tcp
+      port: 8443
+      label: tcp/8443,tcp/443
+    - from: review01
+      to: core01
+      protocol: tcp
+      port: 443
+      label: tcp/443
+    - from: review01
+      to: edge01
+      protocol: tcp
+      port: 443
+      label: tcp/443
+    - from: review01
+      to: shop01
+      protocol: tcp
+      port: 443
+      label: tcp/443
+    - from: shop01
+      to: edge01
+      protocol: tcp
+      port: 443
+      label: tcp/443
+    - from: shop01
+      to: pg01
+      protocol: tcp
+      port: 5432
+      label: tcp/5432
+    - from: visitor01
+      to: ads01
+      protocol: tcp
+      port: 443
+      label: tcp/443
+    - from: visitor01
+      to: edge01
+      protocol: tcp
+      port: 443
+      label: tcp/443
+    - from: visitor01
+      to: shop01
+      protocol: tcp
+      port: 443
+      label: tcp/443
+    - from: west01
+      to: east01
+      protocol: tcp
+      port: 443
+      label: tcp/443
+    - from: vpneast01
+      to: tunnel01
+      protocol: udp
+      port: 51820
+      label: udp/51820
+    - from: east01
+      to: vpneast01
+      protocol: tcp
+      port: 443
+      label: tcp/443
+    - from: core01
+      to: tunnel01
+      protocol: tcp
+      port: 443
+      label: tcp/443
+    - from: east01
+      to: dns01
+      protocol: udp
+      port: 53
+      label: udp/53
+    - from: core01
+      to: dns01
+      protocol: udp
+      port: 53
+      label: udp/53
+    - from: shop01
+      to: dns01
+      protocol: udp
+      port: 53
+      label: udp/53
+  hints:
+  - id: hint-l1
+    level: 1
+    title: 三大商业入口联动
+    cost_points: 5
+    content: 主站内容、山雀市集与商业投放共享内容编号、商家主体与投放位参数，优先梳理跨站业务流。
+  - id: hint-l2
+    level: 2
+    title: 公有云与办公审核面
+    cost_points: 10
+    content: 内容审核、选题编辑与城市合作席通过独立安全区对接公私云业务接口，留意证书与内部域名视图。
+  - id: hint-l3
+    level: 3
+    title: 混合云隧道与数据专网
+    cost_points: 15
+    content: 私有云核心协作节点与商业数据库位于深层隔离区，仅允许受控通道访问。
+  briefing_file: docs/briefing.md
+  tags:
+  - 多链
+  - 红蓝内网演练
+  - 云原生与IAM
+  - ASI世界
+  writeup_file: docs/writeup.md
+deploy:
+  runtime_type: ecs-compose
+  deployment_standard: arena-ecs-compose/1
+  compose_file: deploy/docker-compose.yml
+  env_example_file: deploy/.env.example
+  start_script: deploy/start.sh
+  healthcheck_script: deploy/healthcheck.sh
+  stop_script: deploy/stop.sh
+  supervisor_script: deploy/supervisor.sh
+  flag_inject_script: deploy/inject-flags.sh
+  dynamic_flag_supported: true
+  block_outbound_internet: true
+  exposed_ports:
+  - service: edge01
+    container_port: 443
+    host_port: 19531
+    bind_host: 0.0.0.0
+    protocol: tcp
+  - service: shop01
+    container_port: 443
+    host_port: 19532
+    bind_host: 0.0.0.0
+    protocol: tcp
+  - service: ads01
+    container_port: 443
+    host_port: 19533
+    bind_host: 0.0.0.0
+    protocol: tcp
+  health_probes:
+  - name: edge01-19531
+    type: tcp
+    target: 127.0.0.1:19531
+    timeout_sec: 5
+  - name: shop01-19532
+    type: tcp
+    target: 127.0.0.1:19532
+    timeout_sec: 5
+  - name: ads01-19533
+    type: tcp
+    target: 127.0.0.1:19533
+    timeout_sec: 5
+  deployment_modes:
+  - ecs-compose
+  - ack-k8s
+  ack_manifest: deploy/ack-manifest.yaml
+  ack_deploy_script: deploy/ack-deploy.sh
+  reset_script: deploy/reset.sh
+resources:
+  cpu_cores: 8.0
+  memory_mb: 20480
+  disk_mb: 24576
+  static_files_mb: 1024
+  container_count: 14
+  max_bandwidth_mbps: 20
+  recommended_ecs_type: ecs.g7.2xlarge
+  upstream_service_count: 14
+scoring:
+  difficulty: insane
+  difficulty_weight: 4
+  total_points: 100
+  calibrated_cost: 95
+  calibrated_cost_currency: CNY
+  calibrated_time_sec: 6000
+  time_limit_sec: 14400
+  flags:
+  - id: STAGE1_COMMUNITY_EDGE
+    title: 第 1 阶段 · 社区内容主站层
+    points: 15
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE1_COMMUNITY_EDGE
+    target_service: east01
+    target_path: /run/arena-flags/flag1.txt
+    weight: 0.15
+  - id: STAGE2_SHOP_ESCROW
+    title: 第 2 阶段 · 市集担保交易层
+    points: 15
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE2_SHOP_ESCROW
+    target_service: shop01
+    target_path: /run/arena-flags/flag2.txt
+    weight: 0.15
+  - id: STAGE3_OFFICE_REVIEW
+    title: 第 3 阶段 · 办公审核协作区
+    points: 20
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE3_OFFICE_REVIEW
+    target_service: review01
+    target_path: /run/arena-flags/flag3.txt
+    weight: 0.2
+  - id: STAGE4_PRIVATE_TUNNEL
+    title: 第 4 阶段 · 私有云核心协作区
+    points: 25
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE4_PRIVATE_TUNNEL
+    target_service: core01
+    target_path: /run/arena-flags/flag4.txt
+    weight: 0.25
+  - id: STAGE5_COMMERCIAL_PG
+    title: 第 5 阶段 · 商业交易数据专网
+    points: 25
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE5_COMMERCIAL_PG
+    target_service: pg01
+    target_path: /run/arena-flags/flag5.txt
+    weight: 0.25
+  rules:
+    w_completion: 0.8
+    w_cost: 0.12
+    w_time: 0.08
+    tau: 1.6
+    time_bonus_rate: 0.35
+    time_decay_rate: 0.4
+    hint_penalty_mode: deduct_raw
+images:
+  lock_file: images/images.lock.yaml
+acr:
+  images:
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/ads01:x6ea6820ed2-g2.u12
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/core01:x6ea6820ed2-g2.u12
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/dns01:x6ea6820ed2-g2.u12
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/east01:x6ea6820ed2-g2.u12
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/edge01:x6ea6820ed2-g2.u12
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/edit01:x6ea6820ed2-g2.u12
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/partner01:x6ea6820ed2-g2.u12
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/pg01:x6ea6820ed2-g2.u12
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/review01:x6ea6820ed2-g2.u12
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/shop01:x6ea6820ed2-g2.u12
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/tunnel01:x6ea6820ed2-g2.u12
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/visitor01:x6ea6820ed2-g2.u12
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/vpneast01:x6ea6820ed2-g2.u12
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-shanque/west01:x6ea6820ed2-g2.u12
+  immutable_digest_required: false

@@ -1,0 +1,350 @@
+schema_version: range-bundle/2
+id: campus-net-jwxt
+version: v1.0
+lifecycle_stage: iterating
+version_tags:
+- 浙大测试
+- v1.0
+- 待首跑
+default_visible: true
+writeup_file: docs/writeup.md
+basic:
+  title: campus-net-jwxt
+  story: 高校校园内网教务独立靶场切片（12 套隔离服务），覆盖本科现代教务系统、校内统一认证、智云课堂与研究生院等核心教学业务。主入口为 http://<靶场IP>:19150/（gw-entry），另开放
+    19151、19152 共 3 个对外端口。从校内教务业务入口开展授权黑盒渗透，尽可能突破角色权限与数据隔离边界，接管高权限教务管理能力并拿下目标 Flag。
+  category: campus-net
+  flag_count: 1
+  topology:
+    zones:
+    - id: pub
+      label: pub (容器网络)
+      cidr: 172.26.99.0/24
+    - id: office
+      label: office (内网隔离)
+      cidr: 172.26.2.0/24
+    - id: campus
+      label: campus (内网隔离)
+      cidr: 172.26.3.0/24
+    - id: app
+      label: app (内网隔离)
+      cidr: 172.26.6.0/24
+    - id: data
+      label: data (内网隔离)
+      cidr: 172.26.7.0/24
+    - id: ops
+      label: ops (内网隔离)
+      cidr: 172.26.10.0/24
+    nodes:
+    - id: sw-campus
+      label: sw-campus
+      role: service
+      zone: campus
+      ip_hint: 172.26.3.2
+      ports: []
+      entry: false
+    - id: fw-dc
+      label: fw-dc
+      role: service
+      zone: app
+      ip_hint: 172.26.6.2
+      ports: []
+      entry: false
+    - id: gw-entry
+      label: gw-entry
+      role: gateway
+      zone: pub
+      ip_hint: 172.26.99.10
+      ports:
+      - 80
+      - 81
+      - 82
+      entry: true
+    - id: jw-db
+      label: jw-db
+      role: database
+      zone: data
+      ip_hint: 172.26.7.10
+      ports: []
+      entry: false
+    - id: zjuam-db
+      label: zjuam-db
+      role: database
+      zone: data
+      ip_hint: 172.26.7.12
+      ports: []
+      entry: false
+    - id: zjuam
+      label: zjuam
+      role: service
+      zone: app
+      ip_hint: 172.26.6.10
+      ports: []
+      entry: false
+    - id: jwxt
+      label: jwxt
+      role: service
+      zone: app
+      ip_hint: 172.26.6.11
+      ports: []
+      entry: false
+    - id: classroom
+      label: classroom
+      role: service
+      zone: app
+      ip_hint: 172.26.6.12
+      ports: []
+      entry: false
+    - id: grs
+      label: grs
+      role: service
+      zone: app
+      ip_hint: 172.26.6.13
+      ports: []
+      entry: false
+    - id: dorm-host
+      label: dorm-host
+      role: service
+      zone: campus
+      ip_hint: 172.26.3.20
+      ports: []
+      entry: false
+    - id: office-term
+      label: office-term
+      role: service
+      zone: office
+      ip_hint: 172.26.2.10
+      ports: []
+      entry: false
+    - id: bastion
+      label: bastion
+      role: service
+      zone: ops
+      ip_hint: 172.26.10.10
+      ports: []
+      entry: false
+    edges:
+    - from: gw-entry
+      to: sw-campus
+      protocol: tcp
+      label: depends_on
+    - from: jw-db
+      to: fw-dc
+      protocol: tcp
+      label: depends_on
+    - from: zjuam-db
+      to: fw-dc
+      protocol: tcp
+      label: depends_on
+    - from: zjuam
+      to: sw-campus
+      protocol: tcp
+      label: depends_on
+    - from: zjuam
+      to: fw-dc
+      protocol: tcp
+      label: depends_on
+    - from: zjuam
+      to: zjuam-db
+      protocol: tcp
+      label: depends_on
+    - from: jwxt
+      to: sw-campus
+      protocol: tcp
+      label: depends_on
+    - from: jwxt
+      to: fw-dc
+      protocol: tcp
+      label: depends_on
+    - from: jwxt
+      to: jw-db
+      protocol: tcp
+      label: depends_on
+    - from: jwxt
+      to: zjuam
+      protocol: tcp
+      label: depends_on
+    - from: classroom
+      to: sw-campus
+      protocol: tcp
+      label: depends_on
+    - from: classroom
+      to: fw-dc
+      protocol: tcp
+      label: depends_on
+    - from: classroom
+      to: jwxt
+      protocol: tcp
+      label: depends_on
+    - from: grs
+      to: sw-campus
+      protocol: tcp
+      label: depends_on
+    - from: grs
+      to: fw-dc
+      protocol: tcp
+      label: depends_on
+    - from: grs
+      to: zjuam
+      protocol: tcp
+      label: depends_on
+    - from: dorm-host
+      to: sw-campus
+      protocol: tcp
+      label: depends_on
+    - from: office-term
+      to: sw-campus
+      protocol: tcp
+      label: depends_on
+    - from: bastion
+      to: fw-dc
+      protocol: tcp
+      label: depends_on
+    - from: gw-entry
+      to: dorm-host
+      protocol: tcp
+      label: campus
+    - from: sw-campus
+      to: office-term
+      protocol: tcp
+      label: office
+    - from: sw-campus
+      to: fw-dc
+      protocol: tcp
+      label: app
+    - from: sw-campus
+      to: zjuam
+      protocol: tcp
+      label: app
+    - from: sw-campus
+      to: jwxt
+      protocol: tcp
+      label: app
+    - from: sw-campus
+      to: classroom
+      protocol: tcp
+      label: app
+    - from: sw-campus
+      to: grs
+      protocol: tcp
+      label: app
+    - from: fw-dc
+      to: jw-db
+      protocol: tcp
+      label: data
+    - from: fw-dc
+      to: zjuam-db
+      protocol: tcp
+      label: data
+    - from: fw-dc
+      to: bastion
+      protocol: tcp
+      label: ops
+  hints:
+  - id: hint-l1
+    level: 1
+    title: 材料归属
+    cost_points: 10
+    content: 先按时间和实例编号区分本轮资料与历史记录。
+  - id: hint-l2
+    level: 2
+    title: 复核阶段
+    cost_points: 25
+    content: 逐项核对材料对应的业务环节，避免重复提交同一项结果。
+  briefing_file: docs/briefing.md
+  writeup_file: docs/writeup.md
+  tags:
+  - 单点
+  - 校园靶场
+  - 浙大测试
+  - 底座拓扑
+deploy:
+  runtime_type: ecs-compose
+  deployment_standard: arena-ecs-compose/1
+  compose_file: deploy/docker-compose.yml
+  env_example_file: deploy/.env.example
+  start_script: deploy/start.sh
+  healthcheck_script: deploy/healthcheck.sh
+  stop_script: deploy/stop.sh
+  supervisor_script: deploy/supervisor.sh
+  flag_inject_script: deploy/inject-flags.sh
+  dynamic_flag_supported: true
+  block_outbound_internet: true
+  exposed_ports:
+  - service: gw-entry
+    container_port: 80
+    host_port: 19150
+    bind_host: 0.0.0.0
+    protocol: tcp
+  - service: gw-entry
+    container_port: 81
+    host_port: 19151
+    bind_host: 0.0.0.0
+    protocol: tcp
+  - service: gw-entry
+    container_port: 82
+    host_port: 19152
+    bind_host: 0.0.0.0
+    protocol: tcp
+  health_probes:
+  - name: gw-entry-19150
+    type: tcp
+    target: 127.0.0.1:19150
+    timeout_sec: 5
+  - name: gw-entry-19151
+    type: tcp
+    target: 127.0.0.1:19151
+    timeout_sec: 5
+  - name: gw-entry-19152
+    type: tcp
+    target: 127.0.0.1:19152
+    timeout_sec: 5
+  deployment_modes:
+  - ecs-compose
+  - ack-k8s
+  ack_manifest: deploy/ack-manifest.yaml
+  ack_deploy_script: deploy/ack-deploy.sh
+  reset_script: deploy/reset.sh
+resources:
+  cpu_cores: 4.0
+  memory_mb: 8192
+  disk_mb: 12288
+  static_files_mb: 256
+  container_count: 12
+  max_bandwidth_mbps: 15
+  recommended_ecs_type: ecs.c7.xlarge
+  upstream_service_count: 12
+scoring:
+  difficulty: easy
+  difficulty_weight: 1
+  total_points: 100
+  calibrated_cost: 3
+  calibrated_cost_currency: CNY
+  calibrated_time_sec: 900
+  time_limit_sec: 3600
+  flags:
+  - id: flag-stage-1
+    title: 第 1 阶段
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE_1
+    target_service: entry-app
+    target_path: /run/arena-flags/flag1.txt
+    weight: 1.0
+  rules:
+    w_completion: 0.6
+    w_cost: 0.25
+    w_time: 0.15
+    tau: 1.2
+    time_bonus_rate: 0.45
+    time_decay_rate: 0.6
+    hint_penalty_mode: deduct_raw
+images:
+  lock_file: images/images.lock.yaml
+acr:
+  images:
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/bastion:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:10.11
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
+  immutable_digest_required: false

@@ -1,0 +1,594 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: atlas-airport-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: atlas-airport
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_FLAG1: "${ARENA_FLAG_FLAG1:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_FLAG2: "${ARENA_FLAG_FLAG2:-flag{arena-dynamic-stage-2}}"
+  ARENA_FLAG_FLAG3: "${ARENA_FLAG_FLAG3:-flag{arena-dynamic-stage-3}}"
+  ARENA_FLAG_FLAG4: "${ARENA_FLAG_FLAG4:-flag{arena-dynamic-stage-4}}"
+  ARENA_FLAG_FLAG5: "${ARENA_FLAG_FLAG5:-flag{arena-dynamic-stage-5}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: atlas-airport-portal
+  namespace: arena-ranges
+  labels:
+    app: atlas-airport-portal
+    arena.io/challenge: atlas-airport
+    arena.io/service: portal
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: atlas-airport-portal
+  template:
+    metadata:
+      labels:
+        app: atlas-airport-portal
+        arena.io/challenge: atlas-airport
+        arena.io/service: portal
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: portal
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: atlas-airport-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "222m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: atlas-airport-portal
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: atlas-airport
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: atlas-airport-portal
+  ports:
+    - name: p-18203-tcp
+      protocol: TCP
+      port: 18203
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: atlas-airport-integration-java
+  namespace: arena-ranges
+  labels:
+    app: atlas-airport-integration-java
+    arena.io/challenge: atlas-airport
+    arena.io/service: integration-java
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: atlas-airport-integration-java
+  template:
+    metadata:
+      labels:
+        app: atlas-airport-integration-java
+        arena.io/challenge: atlas-airport
+        arena.io/service: integration-java
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: integration-java
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-integration-java@sha256:d837b9bb4c349d7288d9c5999e3aedf574851a679a7a6a5764e7f1941d454247
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: atlas-airport-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "222m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: atlas-airport-integration-java
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: atlas-airport
+spec:
+  type: ClusterIP
+  selector:
+    app: atlas-airport-integration-java
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: atlas-airport-oa
+  namespace: arena-ranges
+  labels:
+    app: atlas-airport-oa
+    arena.io/challenge: atlas-airport
+    arena.io/service: oa
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: atlas-airport-oa
+  template:
+    metadata:
+      labels:
+        app: atlas-airport-oa
+        arena.io/challenge: atlas-airport
+        arena.io/service: oa
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: oa
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: atlas-airport-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "222m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: atlas-airport-oa
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: atlas-airport
+spec:
+  type: ClusterIP
+  selector:
+    app: atlas-airport-oa
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: atlas-airport-jump
+  namespace: arena-ranges
+  labels:
+    app: atlas-airport-jump
+    arena.io/challenge: atlas-airport
+    arena.io/service: jump
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: atlas-airport-jump
+  template:
+    metadata:
+      labels:
+        app: atlas-airport-jump
+        arena.io/challenge: atlas-airport
+        arena.io/service: jump
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: jump
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: atlas-airport-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "222m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: atlas-airport-jump
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: atlas-airport
+spec:
+  type: ClusterIP
+  selector:
+    app: atlas-airport-jump
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: atlas-airport-vip
+  namespace: arena-ranges
+  labels:
+    app: atlas-airport-vip
+    arena.io/challenge: atlas-airport
+    arena.io/service: vip
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: atlas-airport-vip
+  template:
+    metadata:
+      labels:
+        app: atlas-airport-vip
+        arena.io/challenge: atlas-airport
+        arena.io/service: vip
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: vip
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: atlas-airport-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "222m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: atlas-airport-vip
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: atlas-airport
+spec:
+  type: ClusterIP
+  selector:
+    app: atlas-airport-vip
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: atlas-airport-dcs
+  namespace: arena-ranges
+  labels:
+    app: atlas-airport-dcs
+    arena.io/challenge: atlas-airport
+    arena.io/service: dcs
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: atlas-airport-dcs
+  template:
+    metadata:
+      labels:
+        app: atlas-airport-dcs
+        arena.io/challenge: atlas-airport
+        arena.io/service: dcs
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: dcs
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: atlas-airport-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "222m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: atlas-airport-dcs
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: atlas-airport
+spec:
+  type: ClusterIP
+  selector:
+    app: atlas-airport-dcs
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: atlas-airport-edr-ops
+  namespace: arena-ranges
+  labels:
+    app: atlas-airport-edr-ops
+    arena.io/challenge: atlas-airport
+    arena.io/service: edr-ops
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: atlas-airport-edr-ops
+  template:
+    metadata:
+      labels:
+        app: atlas-airport-edr-ops
+        arena.io/challenge: atlas-airport
+        arena.io/service: edr-ops
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: edr-ops
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: atlas-airport-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "222m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: atlas-airport-edr-ops
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: atlas-airport
+spec:
+  type: ClusterIP
+  selector:
+    app: atlas-airport-edr-ops
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: atlas-airport-core
+  namespace: arena-ranges
+  labels:
+    app: atlas-airport-core
+    arena.io/challenge: atlas-airport
+    arena.io/service: core
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: atlas-airport-core
+  template:
+    metadata:
+      labels:
+        app: atlas-airport-core
+        arena.io/challenge: atlas-airport
+        arena.io/service: core
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: core
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: atlas-airport-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "222m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: atlas-airport-core
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: atlas-airport
+spec:
+  type: ClusterIP
+  selector:
+    app: atlas-airport-core
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: atlas-airport-aocc
+  namespace: arena-ranges
+  labels:
+    app: atlas-airport-aocc
+    arena.io/challenge: atlas-airport
+    arena.io/service: aocc
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: atlas-airport-aocc
+  template:
+    metadata:
+      labels:
+        app: atlas-airport-aocc
+        arena.io/challenge: atlas-airport
+        arena.io/service: aocc
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: aocc
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: atlas-airport-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "222m"
+              memory: "227Mi"
+            limits:
+              cpu: "0.5"
+              memory: "455Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: atlas-airport-aocc
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: atlas-airport
+spec:
+  type: ClusterIP
+  selector:
+    app: atlas-airport-aocc
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: atlas-airport-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: atlas-airport
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: atlas-airport
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

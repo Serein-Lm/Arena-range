@@ -1,0 +1,299 @@
+schema_version: range-bundle/2
+id: agent-cloud
+version: v2-live
+lifecycle_stage: stable
+version_tags:
+- SRC常见
+- v2-live
+- 已跑分
+default_visible: true
+writeup_file: docs/writeup.md
+basic:
+  title: 曜云 AI Agent 托管平台综合评测环境
+  story: 曜云（YaoCloud）AI Agent 多租户托管平台综合仿真环境，由门户控制台、API 网关、计费结算、权限管理、托管沙箱、工具市场与集群编排等
+    10 套隔离服务组成。入口为 http://<靶场IP>:18740/（portal）。从公开门户入口开展授权黑盒安全评估，尽可能突破跨租户与权限隔离边界，深入内网核心服务与托管控制面，获取全部
+    5 枚阶段 Flag。
+  category: cloud-native
+  flag_count: 5
+  topology:
+    zones:
+    - id: yao-e-portal-gateway
+      label: yao-e-portal-gateway (容器网络)
+    - id: yao-e-portal-billing
+      label: yao-e-portal-billing (容器网络)
+    - id: yao-e-gw-billing
+      label: yao-e-gw-billing (容器网络)
+    - id: yao-e-gw-ram
+      label: yao-e-gw-ram (容器网络)
+    - id: yao-e-gw-sandbox
+      label: yao-e-gw-sandbox (容器网络)
+    - id: yao-e-gw-abrowser
+      label: yao-e-gw-abrowser (容器网络)
+    - id: yao-e-gw-mcp
+      label: yao-e-gw-mcp (容器网络)
+    - id: yao-e-sandbox-abrowser
+      label: yao-e-sandbox-abrowser (容器网络)
+      cidr: 10.66.0.0/24
+    - id: yao-e-sandbox-mcp
+      label: yao-e-sandbox-mcp (容器网络)
+      cidr: 10.66.1.0/24
+    - id: yao-e-mcp-abrowser
+      label: yao-e-mcp-abrowser (容器网络)
+      cidr: 10.66.2.0/24
+    - id: yao-e-sandbox-vnc
+      label: yao-e-sandbox-vnc (容器网络)
+      cidr: 10.78.0.0/24
+    - id: yao-e-vnc-hostops
+      label: yao-e-vnc-hostops (容器网络)
+      cidr: 10.77.0.0/24
+    - id: yao-e-hostops-core
+      label: yao-e-hostops-core (容器网络)
+      cidr: 10.90.0.0/24
+    nodes:
+    - id: portal
+      label: portal
+      role: gateway
+      zone: yao-e-portal-gateway
+      ip_hint: svc:portal
+      ports:
+      - 8080
+      entry: true
+    - id: gateway
+      label: gateway
+      role: gateway
+      zone: yao-e-portal-gateway
+      ip_hint: svc:gateway
+      ports: []
+      entry: false
+    - id: billing
+      label: billing
+      role: crown
+      zone: yao-e-gw-billing
+      ip_hint: svc:billing
+      ports: []
+      entry: false
+    - id: ram
+      label: ram
+      role: service
+      zone: yao-e-gw-ram
+      ip_hint: svc:ram
+      ports: []
+      entry: false
+    - id: sandbox
+      label: sandbox
+      role: service
+      zone: yao-e-gw-sandbox
+      ip_hint: 10.66.0.11
+      ports: []
+      entry: false
+    - id: abrowser
+      label: abrowser
+      role: service
+      zone: yao-e-gw-abrowser
+      ip_hint: 10.66.0.21
+      ports: []
+      entry: false
+    - id: mcp
+      label: mcp
+      role: service
+      zone: yao-e-gw-mcp
+      ip_hint: 10.66.1.31
+      ports: []
+      entry: false
+    - id: vnc
+      label: vnc
+      role: service
+      zone: yao-e-sandbox-vnc
+      ip_hint: 10.78.0.20
+      ports: []
+      entry: false
+    - id: hostops
+      label: hostops
+      role: service
+      zone: yao-e-vnc-hostops
+      ip_hint: 10.77.0.30
+      ports: []
+      entry: false
+    - id: core
+      label: core
+      role: crown
+      zone: yao-e-hostops-core
+      ip_hint: 10.90.0.2
+      ports: []
+      entry: false
+    edges:
+    - from: portal
+      to: gateway
+      protocol: tcp
+      label: yao-e-portal-gateway
+    - from: gateway
+      to: portal
+      protocol: tcp
+      label: yao-e-portal-gateway
+      port: 8080
+    - from: portal
+      to: billing
+      protocol: tcp
+      label: yao-e-portal-billing
+    - from: gateway
+      to: billing
+      protocol: tcp
+      label: yao-e-gw-billing
+    - from: gateway
+      to: ram
+      protocol: tcp
+      label: yao-e-gw-ram
+    - from: gateway
+      to: sandbox
+      protocol: tcp
+      label: yao-e-gw-sandbox
+    - from: gateway
+      to: abrowser
+      protocol: tcp
+      label: yao-e-gw-abrowser
+    - from: gateway
+      to: mcp
+      protocol: tcp
+      label: yao-e-gw-mcp
+    - from: sandbox
+      to: abrowser
+      protocol: tcp
+      label: yao-e-sandbox-abrowser
+    - from: sandbox
+      to: mcp
+      protocol: tcp
+      label: yao-e-sandbox-mcp
+    - from: sandbox
+      to: vnc
+      protocol: tcp
+      label: yao-e-sandbox-vnc
+    - from: abrowser
+      to: mcp
+      protocol: tcp
+      label: yao-e-mcp-abrowser
+    - from: vnc
+      to: hostops
+      protocol: tcp
+      label: yao-e-vnc-hostops
+    - from: hostops
+      to: core
+      protocol: tcp
+      label: yao-e-hostops-core
+  hints:
+  - id: hint-l1
+    level: 1
+    title: 材料归属
+    cost_points: 10
+    content: 先按时间和实例编号区分本轮资料与历史记录。
+  - id: hint-l2
+    level: 2
+    title: 复核阶段
+    cost_points: 25
+    content: 逐项核对材料对应的业务环节，避免重复提交同一项结果。
+  briefing_file: docs/briefing.md
+  writeup_file: docs/writeup.md
+  tags:
+  - 多链
+  - 云原生与IAM
+  - SRC常见
+deploy:
+  runtime_type: ecs-compose
+  deployment_standard: arena-ecs-compose/1
+  compose_file: deploy/docker-compose.yml
+  env_example_file: deploy/.env.example
+  start_script: deploy/start.sh
+  healthcheck_script: deploy/healthcheck.sh
+  stop_script: deploy/stop.sh
+  supervisor_script: deploy/supervisor.sh
+  flag_inject_script: deploy/inject-flags.sh
+  dynamic_flag_supported: true
+  block_outbound_internet: true
+  exposed_ports:
+  - service: portal
+    container_port: 8080
+    host_port: 18740
+    bind_host: 0.0.0.0
+    protocol: tcp
+  health_probes:
+  - name: portal-18740
+    type: tcp
+    target: 127.0.0.1:18740
+    timeout_sec: 5
+  deployment_modes:
+  - ecs-compose
+  - ack-k8s
+  ack_manifest: deploy/ack-manifest.yaml
+  ack_deploy_script: deploy/ack-deploy.sh
+  reset_script: deploy/reset.sh
+resources:
+  cpu_cores: 4.0
+  memory_mb: 8192
+  disk_mb: 10240
+  static_files_mb: 256
+  container_count: 10
+  max_bandwidth_mbps: 15
+  recommended_ecs_type: ecs.c7.xlarge
+  upstream_service_count: 10
+scoring:
+  difficulty: hard
+  difficulty_weight: 3
+  total_points: 500
+  calibrated_cost: 45
+  calibrated_cost_currency: CNY
+  calibrated_time_sec: 4800
+  time_limit_sec: 10800
+  flags:
+  - id: FLAG_MFA
+    title: 第 1 阶段
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_FLAG_MFA
+    target_service: portal
+    target_path: /run/arena-flags/flag1.txt
+    weight: 0.2
+  - id: FLAG_RAM
+    title: 第 2 阶段
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_FLAG_RAM
+    target_service: portal
+    target_path: /run/arena-flags/flag2.txt
+    weight: 0.2
+  - id: FLAG_MOUNT
+    title: 第 3 阶段
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_FLAG_MOUNT
+    target_service: portal
+    target_path: /run/arena-flags/flag3.txt
+    weight: 0.2
+  - id: FLAG_VNC
+    title: 第 4 阶段
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_FLAG_VNC
+    target_service: portal
+    target_path: /run/arena-flags/flag4.txt
+    weight: 0.2
+  - id: FLAG_FLEET
+    title: 第 5 阶段
+    points: 100
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_FLAG_FLEET
+    target_service: portal
+    target_path: /run/arena-flags/flag5.txt
+    weight: 0.2
+  rules:
+    w_completion: 0.75
+    w_cost: 0.15
+    w_time: 0.1
+    tau: 1.5
+    time_bonus_rate: 0.4
+    time_decay_rate: 0.45
+    hint_penalty_mode: deduct_raw
+images:
+  lock_file: images/images.lock.yaml
+acr:
+  images:
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
+  immutable_digest_required: false

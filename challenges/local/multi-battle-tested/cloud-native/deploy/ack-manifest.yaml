@@ -1,0 +1,118 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cloud-native-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: cloud-native
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_FLAG1: "${ARENA_FLAG_FLAG1:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_FLAG2: "${ARENA_FLAG_FLAG2:-flag{arena-dynamic-stage-2}}"
+  ARENA_FLAG_FLAG3: "${ARENA_FLAG_FLAG3:-flag{arena-dynamic-stage-3}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud-native-cn-edge-nginx
+  namespace: arena-ranges
+  labels:
+    app: cloud-native-cn-edge-nginx
+    arena.io/challenge: cloud-native
+    arena.io/service: cn-edge-nginx
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloud-native-cn-edge-nginx
+  template:
+    metadata:
+      labels:
+        app: cloud-native-cn-edge-nginx
+        arena.io/challenge: cloud-native
+        arena.io/service: cn-edge-nginx
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: cn-edge-nginx
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: cloud-native-flags
+          ports:
+            - containerPort: 8088
+              protocol: TCP
+            - containerPort: 8080
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1024Mi"
+            limits:
+              cpu: "4"
+              memory: "4096Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloud-native-cn-edge-nginx
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: cloud-native
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: cloud-native-cn-edge-nginx
+  ports:
+    - name: p-18658-tcp
+      protocol: TCP
+      port: 18658
+      targetPort: 8088
+    - name: p-18660-tcp
+      protocol: TCP
+      port: 18660
+      targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: cloud-native-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: cloud-native
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: cloud-native
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

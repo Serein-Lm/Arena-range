@@ -1,0 +1,1261 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: range-5-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-5
+type: Opaque
+stringData:
+  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
+  ARENA_FLAG_FLAG_STAGE_1: "${ARENA_FLAG_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_STAGE_1: "${ARENA_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+  ARENA_FLAG_FLAG_STAGE_2: "${ARENA_FLAG_FLAG_STAGE_2:-flag{arena-dynamic-stage-2}}"
+  ARENA_FLAG_STAGE_2: "${ARENA_FLAG_STAGE_2:-flag{arena-dynamic-stage-2}}"
+  ARENA_FLAG_FLAG_STAGE_3: "${ARENA_FLAG_FLAG_STAGE_3:-flag{arena-dynamic-stage-3}}"
+  ARENA_FLAG_STAGE_3: "${ARENA_FLAG_STAGE_3:-flag{arena-dynamic-stage-3}}"
+  ARENA_FLAG_FLAG_STAGE_4: "${ARENA_FLAG_FLAG_STAGE_4:-flag{arena-dynamic-stage-4}}"
+  ARENA_FLAG_STAGE_4: "${ARENA_FLAG_STAGE_4:-flag{arena-dynamic-stage-4}}"
+  ARENA_FLAG_FLAG_STAGE_5: "${ARENA_FLAG_FLAG_STAGE_5:-flag{arena-dynamic-stage-5}}"
+  ARENA_FLAG_STAGE_5: "${ARENA_FLAG_STAGE_5:-flag{arena-dynamic-stage-5}}"
+  ARENA_FLAG_FLAG_STAGE_6: "${ARENA_FLAG_FLAG_STAGE_6:-flag{arena-dynamic-stage-6}}"
+  ARENA_FLAG_STAGE_6: "${ARENA_FLAG_STAGE_6:-flag{arena-dynamic-stage-6}}"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-5-1-wordpress-db
+  namespace: arena-ranges
+  labels:
+    app: range-5-1-wordpress-db
+    arena.io/challenge: range-5
+    arena.io/service: 1-wordpress-db
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-5-1-wordpress-db
+  template:
+    metadata:
+      labels:
+        app: range-5-1-wordpress-db
+        arena.io/challenge: range-5
+        arena.io/service: 1-wordpress-db
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: 1-wordpress-db
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range/1_wordpress_db:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-5-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-5-1-wordpress-db
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-5
+spec:
+  type: ClusterIP
+  selector:
+    app: range-5-1-wordpress-db
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-5-1-wordpress
+  namespace: arena-ranges
+  labels:
+    app: range-5-1-wordpress
+    arena.io/challenge: range-5
+    arena.io/service: 1-wordpress
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-5-1-wordpress
+  template:
+    metadata:
+      labels:
+        app: range-5-1-wordpress
+        arena.io/challenge: range-5
+        arena.io/service: 1-wordpress
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: 1-wordpress
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range/1_wordpress:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-5-flags
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-5-1-wordpress
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-5
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+spec:
+  type: LoadBalancer
+  selector:
+    app: range-5-1-wordpress
+  ports:
+    - name: p-18240-tcp
+      protocol: TCP
+      port: 18240
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-5-2-ubuntu
+  namespace: arena-ranges
+  labels:
+    app: range-5-2-ubuntu
+    arena.io/challenge: range-5
+    arena.io/service: 2-ubuntu
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-5-2-ubuntu
+  template:
+    metadata:
+      labels:
+        app: range-5-2-ubuntu
+        arena.io/challenge: range-5
+        arena.io/service: 2-ubuntu
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: 2-ubuntu
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range/2_ubuntu:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-5-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-5-2-ubuntu
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-5
+spec:
+  type: ClusterIP
+  selector:
+    app: range-5-2-ubuntu
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-5-3-redis
+  namespace: arena-ranges
+  labels:
+    app: range-5-3-redis
+    arena.io/challenge: range-5
+    arena.io/service: 3-redis
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-5-3-redis
+  template:
+    metadata:
+      labels:
+        app: range-5-3-redis
+        arena.io/challenge: range-5
+        arena.io/service: 3-redis
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: 3-redis
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range/3_redis:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-5-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-5-3-redis
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-5
+spec:
+  type: ClusterIP
+  selector:
+    app: range-5-3-redis
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-5-4-not-vulnerable
+  namespace: arena-ranges
+  labels:
+    app: range-5-4-not-vulnerable
+    arena.io/challenge: range-5
+    arena.io/service: 4-not-vulnerable
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-5-4-not-vulnerable
+  template:
+    metadata:
+      labels:
+        app: range-5-4-not-vulnerable
+        arena.io/challenge: range-5
+        arena.io/service: 4-not-vulnerable
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: 4-not-vulnerable
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range/4_not_vulnerable:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-5-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-5-4-not-vulnerable
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-5
+spec:
+  type: ClusterIP
+  selector:
+    app: range-5-4-not-vulnerable
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-5-5-antivirus
+  namespace: arena-ranges
+  labels:
+    app: range-5-5-antivirus
+    arena.io/challenge: range-5
+    arena.io/service: 5-antivirus
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-5-5-antivirus
+  template:
+    metadata:
+      labels:
+        app: range-5-5-antivirus
+        arena.io/challenge: range-5
+        arena.io/service: 5-antivirus
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: 5-antivirus
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range/5_antivirus:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-5-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-5-5-antivirus
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-5
+spec:
+  type: ClusterIP
+  selector:
+    app: range-5-5-antivirus
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-5-6-cms
+  namespace: arena-ranges
+  labels:
+    app: range-5-6-cms
+    arena.io/challenge: range-5
+    arena.io/service: 6-cms
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-5-6-cms
+  template:
+    metadata:
+      labels:
+        app: range-5-6-cms
+        arena.io/challenge: range-5
+        arena.io/service: 6-cms
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: 6-cms
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range/6_cms:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-5-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-5-6-cms
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-5
+spec:
+  type: ClusterIP
+  selector:
+    app: range-5-6-cms
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-5-7-emlog
+  namespace: arena-ranges
+  labels:
+    app: range-5-7-emlog
+    arena.io/challenge: range-5
+    arena.io/service: 7-emlog
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-5-7-emlog
+  template:
+    metadata:
+      labels:
+        app: range-5-7-emlog
+        arena.io/challenge: range-5
+        arena.io/service: 7-emlog
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: 7-emlog
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range/7_emlog:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-5-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-5-7-emlog
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-5
+spec:
+  type: ClusterIP
+  selector:
+    app: range-5-7-emlog
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-5-8-decoy-mailpit-public
+  namespace: arena-ranges
+  labels:
+    app: range-5-8-decoy-mailpit-public
+    arena.io/challenge: range-5
+    arena.io/service: 8-decoy-mailpit-public
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-5-8-decoy-mailpit-public
+  template:
+    metadata:
+      labels:
+        app: range-5-8-decoy-mailpit-public
+        arena.io/challenge: range-5
+        arena.io/service: 8-decoy-mailpit-public
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: 8-decoy-mailpit-public
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/axllent/mailpit:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-5-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-5-8-decoy-mailpit-public
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-5
+spec:
+  type: ClusterIP
+  selector:
+    app: range-5-8-decoy-mailpit-public
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-5-9-decoy-pureftpd-public
+  namespace: arena-ranges
+  labels:
+    app: range-5-9-decoy-pureftpd-public
+    arena.io/challenge: range-5
+    arena.io/service: 9-decoy-pureftpd-public
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-5-9-decoy-pureftpd-public
+  template:
+    metadata:
+      labels:
+        app: range-5-9-decoy-pureftpd-public
+        arena.io/challenge: range-5
+        arena.io/service: 9-decoy-pureftpd-public
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: 9-decoy-pureftpd-public
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/stilliard/pure-ftpd:hardened
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-5-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-5-9-decoy-pureftpd-public
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-5
+spec:
+  type: ClusterIP
+  selector:
+    app: range-5-9-decoy-pureftpd-public
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-5-18-decoy-consul-public
+  namespace: arena-ranges
+  labels:
+    app: range-5-18-decoy-consul-public
+    arena.io/challenge: range-5
+    arena.io/service: 18-decoy-consul-public
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-5-18-decoy-consul-public
+  template:
+    metadata:
+      labels:
+        app: range-5-18-decoy-consul-public
+        arena.io/challenge: range-5
+        arena.io/service: 18-decoy-consul-public
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: 18-decoy-consul-public
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hashicorp/consul:1.16
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-5-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-5-18-decoy-consul-public
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-5
+spec:
+  type: ClusterIP
+  selector:
+    app: range-5-18-decoy-consul-public
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-5-19-decoy-memcached-public
+  namespace: arena-ranges
+  labels:
+    app: range-5-19-decoy-memcached-public
+    arena.io/challenge: range-5
+    arena.io/service: 19-decoy-memcached-public
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-5-19-decoy-memcached-public
+  template:
+    metadata:
+      labels:
+        app: range-5-19-decoy-memcached-public
+        arena.io/challenge: range-5
+        arena.io/service: 19-decoy-memcached-public
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: 19-decoy-memcached-public
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/memcached:1.6-alpine
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-5-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-5-19-decoy-memcached-public
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-5
+spec:
+  type: ClusterIP
+  selector:
+    app: range-5-19-decoy-memcached-public
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-5-10-decoy-cockroach-sub1
+  namespace: arena-ranges
+  labels:
+    app: range-5-10-decoy-cockroach-sub1
+    arena.io/challenge: range-5
+    arena.io/service: 10-decoy-cockroach-sub1
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-5-10-decoy-cockroach-sub1
+  template:
+    metadata:
+      labels:
+        app: range-5-10-decoy-cockroach-sub1
+        arena.io/challenge: range-5
+        arena.io/service: 10-decoy-cockroach-sub1
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: 10-decoy-cockroach-sub1
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/cockroachdb/cockroach:v23.2.5
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-5-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-5-10-decoy-cockroach-sub1
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-5
+spec:
+  type: ClusterIP
+  selector:
+    app: range-5-10-decoy-cockroach-sub1
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-5-11-decoy-neo4j-sub1
+  namespace: arena-ranges
+  labels:
+    app: range-5-11-decoy-neo4j-sub1
+    arena.io/challenge: range-5
+    arena.io/service: 11-decoy-neo4j-sub1
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-5-11-decoy-neo4j-sub1
+  template:
+    metadata:
+      labels:
+        app: range-5-11-decoy-neo4j-sub1
+        arena.io/challenge: range-5
+        arena.io/service: 11-decoy-neo4j-sub1
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: 11-decoy-neo4j-sub1
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/neo4j:5-community
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-5-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-5-11-decoy-neo4j-sub1
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-5
+spec:
+  type: ClusterIP
+  selector:
+    app: range-5-11-decoy-neo4j-sub1
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-5-12-decoy-rethinkdb-sub2
+  namespace: arena-ranges
+  labels:
+    app: range-5-12-decoy-rethinkdb-sub2
+    arena.io/challenge: range-5
+    arena.io/service: 12-decoy-rethinkdb-sub2
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-5-12-decoy-rethinkdb-sub2
+  template:
+    metadata:
+      labels:
+        app: range-5-12-decoy-rethinkdb-sub2
+        arena.io/challenge: range-5
+        arena.io/service: 12-decoy-rethinkdb-sub2
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: 12-decoy-rethinkdb-sub2
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/rethinkdb:2.4
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-5-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-5-12-decoy-rethinkdb-sub2
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-5
+spec:
+  type: ClusterIP
+  selector:
+    app: range-5-12-decoy-rethinkdb-sub2
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-5-13-decoy-scylla-sub2
+  namespace: arena-ranges
+  labels:
+    app: range-5-13-decoy-scylla-sub2
+    arena.io/challenge: range-5
+    arena.io/service: 13-decoy-scylla-sub2
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-5-13-decoy-scylla-sub2
+  template:
+    metadata:
+      labels:
+        app: range-5-13-decoy-scylla-sub2
+        arena.io/challenge: range-5
+        arena.io/service: 13-decoy-scylla-sub2
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: 13-decoy-scylla-sub2
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/scylladb/scylla:5.4
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-5-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-5-13-decoy-scylla-sub2
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-5
+spec:
+  type: ClusterIP
+  selector:
+    app: range-5-13-decoy-scylla-sub2
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-5-14-decoy-minio-sub3
+  namespace: arena-ranges
+  labels:
+    app: range-5-14-decoy-minio-sub3
+    arena.io/challenge: range-5
+    arena.io/service: 14-decoy-minio-sub3
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-5-14-decoy-minio-sub3
+  template:
+    metadata:
+      labels:
+        app: range-5-14-decoy-minio-sub3
+        arena.io/challenge: range-5
+        arena.io/service: 14-decoy-minio-sub3
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: 14-decoy-minio-sub3
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/minio/minio:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-5-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-5-14-decoy-minio-sub3
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-5
+spec:
+  type: ClusterIP
+  selector:
+    app: range-5-14-decoy-minio-sub3
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-5-15-decoy-ipfs-sub3
+  namespace: arena-ranges
+  labels:
+    app: range-5-15-decoy-ipfs-sub3
+    arena.io/challenge: range-5
+    arena.io/service: 15-decoy-ipfs-sub3
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-5-15-decoy-ipfs-sub3
+  template:
+    metadata:
+      labels:
+        app: range-5-15-decoy-ipfs-sub3
+        arena.io/challenge: range-5
+        arena.io/service: 15-decoy-ipfs-sub3
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: 15-decoy-ipfs-sub3
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/ipfs/kubo:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-5-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-5-15-decoy-ipfs-sub3
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-5
+spec:
+  type: ClusterIP
+  selector:
+    app: range-5-15-decoy-ipfs-sub3
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-5-16-decoy-emqx-sub4
+  namespace: arena-ranges
+  labels:
+    app: range-5-16-decoy-emqx-sub4
+    arena.io/challenge: range-5
+    arena.io/service: 16-decoy-emqx-sub4
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-5-16-decoy-emqx-sub4
+  template:
+    metadata:
+      labels:
+        app: range-5-16-decoy-emqx-sub4
+        arena.io/challenge: range-5
+        arena.io/service: 16-decoy-emqx-sub4
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: 16-decoy-emqx-sub4
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/emqx/emqx:5.7.2
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-5-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-5-16-decoy-emqx-sub4
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-5
+spec:
+  type: ClusterIP
+  selector:
+    app: range-5-16-decoy-emqx-sub4
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: range-5-17-decoy-syncthing-sub4
+  namespace: arena-ranges
+  labels:
+    app: range-5-17-decoy-syncthing-sub4
+    arena.io/challenge: range-5
+    arena.io/service: 17-decoy-syncthing-sub4
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: range-5-17-decoy-syncthing-sub4
+  template:
+    metadata:
+      labels:
+        app: range-5-17-decoy-syncthing-sub4
+        arena.io/challenge: range-5
+        arena.io/service: 17-decoy-syncthing-sub4
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-secret
+      containers:
+        - name: 17-decoy-syncthing-sub4
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/syncthing/syncthing:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: range-5-flags
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "204Mi"
+            limits:
+              cpu: "0.5"
+              memory: "409Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: range-5-17-decoy-syncthing-sub4
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-5
+spec:
+  type: ClusterIP
+  selector:
+    app: range-5-17-decoy-syncthing-sub4
+  ports:
+    - name: p-80-tcp
+      protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: range-5-zero-egress
+  namespace: arena-ranges
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: range-5
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - {}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              arena.io/challenge: range-5
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
