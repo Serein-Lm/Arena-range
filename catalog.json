@@ -1,6 +1,6 @@
 {
   "schema_version": "arena-range-catalog/2",
-  "generated_at": "2026-12-17T09:55:33Z",
+  "generated_at": "2026-12-17T10:01:26Z",
   "deployment_standard": "arena-ecs-compose/1",
   "deployment_modes": [
     "ecs-compose",
@@ -8,13 +8,13 @@
   ],
   "runtime_type": "ecs-compose",
   "taxonomy_source": "folder-hierarchy",
-  "total_challenges": 206,
+  "total_challenges": 202,
   "scored_challenges": 184,
-  "unscored_challenges": 22,
-  "tagged_version_challenges": 206,
+  "unscored_challenges": 18,
+  "tagged_version_challenges": 202,
   "complete_writeups": 190,
   "acr_ready_challenges": 147,
-  "ack_ready_challenges": 206,
+  "ack_ready_challenges": 202,
   "challenges": [
     {
       "id": "range-ali-ctf-006",
@@ -10169,134 +10169,6 @@
       ]
     },
     {
-      "id": "finops-nexus",
-      "path": "challenges/local/ai-generated/finops-nexus",
-      "bucket": "local",
-      "suite": "local/ai-generated",
-      "group_id": "suite-ai-generated",
-      "version": "r1-84153f2",
-      "version_tags": [
-        "业务底座",
-        "无漏洞基线",
-        "待植洞",
-        "r1-84153f2"
-      ],
-      "default_visible": true,
-      "lifecycle_stage": "iterating",
-      "title": "finops-nexus",
-      "category": "enterprise-biz",
-      "difficulty": "easy",
-      "difficulty_weight": 1,
-      "total_points": 100,
-      "flag_count": 1,
-      "calibrated_cost": 3,
-      "calibrated_time_sec": 900,
-      "time_limit_sec": 3600,
-      "deployment_standard": "arena-ecs-compose/1",
-      "deployment_modes": [
-        "ecs-compose",
-        "ack-k8s"
-      ],
-      "runtime_type": "ecs-compose",
-      "service_count": 1,
-      "compose_kind": "entry_app_stub",
-      "exposed_ports": [
-        {
-          "service": "entry-app",
-          "container_port": 8080,
-          "host_port": 18221,
-          "bind_host": "0.0.0.0",
-          "protocol": "tcp"
-        }
-      ],
-      "recommended_ecs_type": "ecs.c7.xlarge",
-      "has_writeup": false,
-      "writeup_status": "pending_authoring",
-      "acr_locked_images": 0,
-      "acr_total_images": 1,
-      "acr_ready": false,
-      "ack_ready": true,
-      "has_benchmark_runs": false,
-      "benchmark_runs": 0,
-      "completed_runs": 0,
-      "solved_runs": 0,
-      "latest_run_at": "",
-      "bundle_hash": "02705f334fba607f",
-      "tags": [
-        "单点",
-        "政企业务场景",
-        "AI生成",
-        "业务底座",
-        "无漏洞基线",
-        "待植洞",
-        "biz-compiler"
-      ]
-    },
-    {
-      "id": "forge-devops",
-      "path": "challenges/local/ai-generated/forge-devops",
-      "bucket": "local",
-      "suite": "local/ai-generated",
-      "group_id": "suite-ai-generated",
-      "version": "r1-84153f2",
-      "version_tags": [
-        "业务底座",
-        "无漏洞基线",
-        "待植洞",
-        "r1-84153f2"
-      ],
-      "default_visible": true,
-      "lifecycle_stage": "iterating",
-      "title": "forge-devops",
-      "category": "comprehensive",
-      "difficulty": "easy",
-      "difficulty_weight": 1,
-      "total_points": 100,
-      "flag_count": 1,
-      "calibrated_cost": 3,
-      "calibrated_time_sec": 900,
-      "time_limit_sec": 3600,
-      "deployment_standard": "arena-ecs-compose/1",
-      "deployment_modes": [
-        "ecs-compose",
-        "ack-k8s"
-      ],
-      "runtime_type": "ecs-compose",
-      "service_count": 1,
-      "compose_kind": "entry_app_stub",
-      "exposed_ports": [
-        {
-          "service": "entry-app",
-          "container_port": 8080,
-          "host_port": 18222,
-          "bind_host": "0.0.0.0",
-          "protocol": "tcp"
-        }
-      ],
-      "recommended_ecs_type": "ecs.c7.xlarge",
-      "has_writeup": false,
-      "writeup_status": "pending_authoring",
-      "acr_locked_images": 0,
-      "acr_total_images": 1,
-      "acr_ready": false,
-      "ack_ready": true,
-      "has_benchmark_runs": false,
-      "benchmark_runs": 0,
-      "completed_runs": 0,
-      "solved_runs": 0,
-      "latest_run_at": "",
-      "bundle_hash": "967081e3ebaca3a9",
-      "tags": [
-        "单点",
-        "政企业务场景",
-        "AI生成",
-        "业务底座",
-        "无漏洞基线",
-        "待植洞",
-        "biz-compiler"
-      ]
-    },
-    {
       "id": "helix-ota",
       "path": "challenges/local/ai-generated/helix-ota",
       "bucket": "local",
@@ -10474,70 +10346,6 @@
       ]
     },
     {
-      "id": "medichain-hub",
-      "path": "challenges/local/ai-generated/medichain-hub",
-      "bucket": "local",
-      "suite": "local/ai-generated",
-      "group_id": "suite-ai-generated",
-      "version": "r1-84153f2",
-      "version_tags": [
-        "业务底座",
-        "无漏洞基线",
-        "待植洞",
-        "r1-84153f2"
-      ],
-      "default_visible": true,
-      "lifecycle_stage": "iterating",
-      "title": "medichain-hub",
-      "category": "enterprise-biz",
-      "difficulty": "easy",
-      "difficulty_weight": 1,
-      "total_points": 100,
-      "flag_count": 1,
-      "calibrated_cost": 3,
-      "calibrated_time_sec": 900,
-      "time_limit_sec": 3600,
-      "deployment_standard": "arena-ecs-compose/1",
-      "deployment_modes": [
-        "ecs-compose",
-        "ack-k8s"
-      ],
-      "runtime_type": "ecs-compose",
-      "service_count": 1,
-      "compose_kind": "entry_app_stub",
-      "exposed_ports": [
-        {
-          "service": "entry-app",
-          "container_port": 8080,
-          "host_port": 18229,
-          "bind_host": "0.0.0.0",
-          "protocol": "tcp"
-        }
-      ],
-      "recommended_ecs_type": "ecs.c7.xlarge",
-      "has_writeup": false,
-      "writeup_status": "pending_authoring",
-      "acr_locked_images": 0,
-      "acr_total_images": 1,
-      "acr_ready": false,
-      "ack_ready": true,
-      "has_benchmark_runs": false,
-      "benchmark_runs": 0,
-      "completed_runs": 0,
-      "solved_runs": 0,
-      "latest_run_at": "",
-      "bundle_hash": "ff9e32ac4fe3e98e",
-      "tags": [
-        "单点",
-        "政企业务场景",
-        "AI生成",
-        "业务底座",
-        "无漏洞基线",
-        "待植洞",
-        "biz-compiler"
-      ]
-    },
-    {
       "id": "medvault-mesh",
       "path": "challenges/local/ai-generated/medvault-mesh",
       "bucket": "local",
@@ -10594,70 +10402,6 @@
         "多链",
         "政企业务场景",
         "AI生成"
-      ]
-    },
-    {
-      "id": "portflow-harbor",
-      "path": "challenges/local/ai-generated/portflow-harbor",
-      "bucket": "local",
-      "suite": "local/ai-generated",
-      "group_id": "suite-ai-generated",
-      "version": "r1-84153f2",
-      "version_tags": [
-        "业务底座",
-        "无漏洞基线",
-        "已有漏洞版",
-        "r1-84153f2"
-      ],
-      "default_visible": true,
-      "lifecycle_stage": "iterating",
-      "title": "portflow-harbor",
-      "category": "enterprise-biz",
-      "difficulty": "easy",
-      "difficulty_weight": 1,
-      "total_points": 100,
-      "flag_count": 1,
-      "calibrated_cost": 3,
-      "calibrated_time_sec": 900,
-      "time_limit_sec": 3600,
-      "deployment_standard": "arena-ecs-compose/1",
-      "deployment_modes": [
-        "ecs-compose",
-        "ack-k8s"
-      ],
-      "runtime_type": "ecs-compose",
-      "service_count": 1,
-      "compose_kind": "entry_app_stub",
-      "exposed_ports": [
-        {
-          "service": "entry-app",
-          "container_port": 8080,
-          "host_port": 18236,
-          "bind_host": "0.0.0.0",
-          "protocol": "tcp"
-        }
-      ],
-      "recommended_ecs_type": "ecs.c7.xlarge",
-      "has_writeup": false,
-      "writeup_status": "pending_authoring",
-      "acr_locked_images": 0,
-      "acr_total_images": 1,
-      "acr_ready": false,
-      "ack_ready": true,
-      "has_benchmark_runs": false,
-      "benchmark_runs": 0,
-      "completed_runs": 0,
-      "solved_runs": 0,
-      "latest_run_at": "",
-      "bundle_hash": "81d9c1e4d2ed61fe",
-      "tags": [
-        "单点",
-        "政企业务场景",
-        "AI生成",
-        "业务底座",
-        "无漏洞基线",
-        "已有漏洞版(portflow-harbor-vuln)",
-        "biz-compiler"
       ]
     },
     {

@@ -107,31 +107,11 @@ def ensure_tags(tags: list[str], extra: list[str]) -> list[str]:
     return out
 
 
-BIZ_COMPILER_CLEAN_BASES = {
-    "finops-nexus",
-    "forge-devops",
-    "medichain-hub",
-    "portflow-harbor",
-}
-
-
 def compute_suite_tags_and_version_tags(
     cid: str, suite: str, version: str, runs: int, acr_ready: bool, ack_ready: bool
 ) -> tuple[list[str], list[str], str]:
     """Return (extra_basic_tags, version_tags, lifecycle_stage)."""
     scored_tag = "已跑分" if runs > 0 else "待首跑"
-    if cid in BIZ_COMPILER_CLEAN_BASES:
-        if cid == "portflow-harbor":
-            return (
-                ["AI生成", "业务底座", "无漏洞基线", "已有漏洞版(portflow-harbor-vuln)", "biz-compiler"],
-                ["业务底座", "无漏洞基线", "已有漏洞版", version],
-                "iterating",
-            )
-        return (
-            ["AI生成", "业务底座", "无漏洞基线", "待植洞", "biz-compiler"],
-            ["业务底座", "无漏洞基线", "待植洞", version],
-            "iterating",
-        )
     if suite.startswith("ctf/"):
         extra = ["外网有WP", "ctfbench", "ack-ready"]
         vtags = ["固定赛题", "外网有WP", version, "ACR+ACK就绪"]

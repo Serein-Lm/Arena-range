@@ -1,5 +1,5 @@
 schema_version: arena-range-groups/2
-generated_at: '2026-12-17T09:55:33Z'
+generated_at: '2026-12-17T10:01:26Z'
 taxonomy_source: folder-hierarchy
 groups:
 - id: suite-single-src
@@ -87,18 +87,14 @@ groups:
   group_category: local_ai_generated
   color: '#9333EA'
   sort_order: 6
-  total_challenges: 10
+  total_challenges: 6
   scored_challenges: 6
   challenge_ids:
   - finmesh-pay
-  - finops-nexus
-  - forge-devops
   - helix-ota
   - kubesupply-ci
   - kubesupply-ci-t2
-  - medichain-hub
   - medvault-mesh
-  - portflow-harbor
   - portflow-harbor-vuln
 - id: suite-multi-src
   name: 多链 · SRC 常见
