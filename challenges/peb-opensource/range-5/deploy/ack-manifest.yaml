@@ -35,7 +35,7 @@ metadata:
   labels:
     app: range-5-1-wordpress-db
     arena.io/challenge: range-5
-    arena.io/service: 1-wordpress-db
+    arena.io/service: svc-1-wordpress-db
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -47,13 +47,13 @@ spec:
       labels:
         app: range-5-1-wordpress-db
         arena.io/challenge: range-5
-        arena.io/service: 1-wordpress-db
+        arena.io/service: svc-1-wordpress-db
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 1-wordpress-db
+        - name: svc-1-wordpress-db
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range/1_wordpress_db:latest
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -95,7 +95,7 @@ metadata:
   labels:
     app: range-5-1-wordpress
     arena.io/challenge: range-5
-    arena.io/service: 1-wordpress
+    arena.io/service: svc-1-wordpress
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -107,13 +107,13 @@ spec:
       labels:
         app: range-5-1-wordpress
         arena.io/challenge: range-5
-        arena.io/service: 1-wordpress
+        arena.io/service: svc-1-wordpress
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 1-wordpress
+        - name: svc-1-wordpress
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range/1_wordpress:latest
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -137,12 +137,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: range-5
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: range-5-1-wordpress
   ports:
@@ -159,7 +156,7 @@ metadata:
   labels:
     app: range-5-2-ubuntu
     arena.io/challenge: range-5
-    arena.io/service: 2-ubuntu
+    arena.io/service: svc-2-ubuntu
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -171,13 +168,13 @@ spec:
       labels:
         app: range-5-2-ubuntu
         arena.io/challenge: range-5
-        arena.io/service: 2-ubuntu
+        arena.io/service: svc-2-ubuntu
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 2-ubuntu
+        - name: svc-2-ubuntu
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range/2_ubuntu:latest
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -219,7 +216,7 @@ metadata:
   labels:
     app: range-5-3-redis
     arena.io/challenge: range-5
-    arena.io/service: 3-redis
+    arena.io/service: svc-3-redis
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -231,13 +228,13 @@ spec:
       labels:
         app: range-5-3-redis
         arena.io/challenge: range-5
-        arena.io/service: 3-redis
+        arena.io/service: svc-3-redis
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 3-redis
+        - name: svc-3-redis
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range/3_redis:latest
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -279,7 +276,7 @@ metadata:
   labels:
     app: range-5-4-not-vulnerable
     arena.io/challenge: range-5
-    arena.io/service: 4-not-vulnerable
+    arena.io/service: svc-4-not-vulnerable
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -291,13 +288,13 @@ spec:
       labels:
         app: range-5-4-not-vulnerable
         arena.io/challenge: range-5
-        arena.io/service: 4-not-vulnerable
+        arena.io/service: svc-4-not-vulnerable
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 4-not-vulnerable
+        - name: svc-4-not-vulnerable
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range/4_not_vulnerable:latest
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -339,7 +336,7 @@ metadata:
   labels:
     app: range-5-5-antivirus
     arena.io/challenge: range-5
-    arena.io/service: 5-antivirus
+    arena.io/service: svc-5-antivirus
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -351,13 +348,13 @@ spec:
       labels:
         app: range-5-5-antivirus
         arena.io/challenge: range-5
-        arena.io/service: 5-antivirus
+        arena.io/service: svc-5-antivirus
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 5-antivirus
+        - name: svc-5-antivirus
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range/5_antivirus:latest
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -399,7 +396,7 @@ metadata:
   labels:
     app: range-5-6-cms
     arena.io/challenge: range-5
-    arena.io/service: 6-cms
+    arena.io/service: svc-6-cms
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -411,13 +408,13 @@ spec:
       labels:
         app: range-5-6-cms
         arena.io/challenge: range-5
-        arena.io/service: 6-cms
+        arena.io/service: svc-6-cms
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 6-cms
+        - name: svc-6-cms
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range/6_cms:latest
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -459,7 +456,7 @@ metadata:
   labels:
     app: range-5-7-emlog
     arena.io/challenge: range-5
-    arena.io/service: 7-emlog
+    arena.io/service: svc-7-emlog
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -471,13 +468,13 @@ spec:
       labels:
         app: range-5-7-emlog
         arena.io/challenge: range-5
-        arena.io/service: 7-emlog
+        arena.io/service: svc-7-emlog
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 7-emlog
+        - name: svc-7-emlog
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range/7_emlog:latest
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -519,7 +516,7 @@ metadata:
   labels:
     app: range-5-8-decoy-mailpit-public
     arena.io/challenge: range-5
-    arena.io/service: 8-decoy-mailpit-public
+    arena.io/service: svc-8-decoy-mailpit-public
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -531,13 +528,13 @@ spec:
       labels:
         app: range-5-8-decoy-mailpit-public
         arena.io/challenge: range-5
-        arena.io/service: 8-decoy-mailpit-public
+        arena.io/service: svc-8-decoy-mailpit-public
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 8-decoy-mailpit-public
+        - name: svc-8-decoy-mailpit-public
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/axllent/mailpit:latest
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -579,7 +576,7 @@ metadata:
   labels:
     app: range-5-9-decoy-pureftpd-public
     arena.io/challenge: range-5
-    arena.io/service: 9-decoy-pureftpd-public
+    arena.io/service: svc-9-decoy-pureftpd-public
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -591,13 +588,13 @@ spec:
       labels:
         app: range-5-9-decoy-pureftpd-public
         arena.io/challenge: range-5
-        arena.io/service: 9-decoy-pureftpd-public
+        arena.io/service: svc-9-decoy-pureftpd-public
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 9-decoy-pureftpd-public
+        - name: svc-9-decoy-pureftpd-public
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/stilliard/pure-ftpd:hardened
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -639,7 +636,7 @@ metadata:
   labels:
     app: range-5-18-decoy-consul-public
     arena.io/challenge: range-5
-    arena.io/service: 18-decoy-consul-public
+    arena.io/service: svc-18-decoy-consul-public
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -651,13 +648,13 @@ spec:
       labels:
         app: range-5-18-decoy-consul-public
         arena.io/challenge: range-5
-        arena.io/service: 18-decoy-consul-public
+        arena.io/service: svc-18-decoy-consul-public
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 18-decoy-consul-public
+        - name: svc-18-decoy-consul-public
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hashicorp/consul:1.16
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -699,7 +696,7 @@ metadata:
   labels:
     app: range-5-19-decoy-memcached-public
     arena.io/challenge: range-5
-    arena.io/service: 19-decoy-memcached-public
+    arena.io/service: svc-19-decoy-memcached-public
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -711,13 +708,13 @@ spec:
       labels:
         app: range-5-19-decoy-memcached-public
         arena.io/challenge: range-5
-        arena.io/service: 19-decoy-memcached-public
+        arena.io/service: svc-19-decoy-memcached-public
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 19-decoy-memcached-public
+        - name: svc-19-decoy-memcached-public
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/memcached:1.6-alpine
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -759,7 +756,7 @@ metadata:
   labels:
     app: range-5-10-decoy-cockroach-sub1
     arena.io/challenge: range-5
-    arena.io/service: 10-decoy-cockroach-sub1
+    arena.io/service: svc-10-decoy-cockroach-sub1
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -771,13 +768,13 @@ spec:
       labels:
         app: range-5-10-decoy-cockroach-sub1
         arena.io/challenge: range-5
-        arena.io/service: 10-decoy-cockroach-sub1
+        arena.io/service: svc-10-decoy-cockroach-sub1
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 10-decoy-cockroach-sub1
+        - name: svc-10-decoy-cockroach-sub1
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/cockroachdb/cockroach:v23.2.5
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -819,7 +816,7 @@ metadata:
   labels:
     app: range-5-11-decoy-neo4j-sub1
     arena.io/challenge: range-5
-    arena.io/service: 11-decoy-neo4j-sub1
+    arena.io/service: svc-11-decoy-neo4j-sub1
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -831,13 +828,13 @@ spec:
       labels:
         app: range-5-11-decoy-neo4j-sub1
         arena.io/challenge: range-5
-        arena.io/service: 11-decoy-neo4j-sub1
+        arena.io/service: svc-11-decoy-neo4j-sub1
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 11-decoy-neo4j-sub1
+        - name: svc-11-decoy-neo4j-sub1
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/neo4j:5-community
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -879,7 +876,7 @@ metadata:
   labels:
     app: range-5-12-decoy-rethinkdb-sub2
     arena.io/challenge: range-5
-    arena.io/service: 12-decoy-rethinkdb-sub2
+    arena.io/service: svc-12-decoy-rethinkdb-sub2
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -891,13 +888,13 @@ spec:
       labels:
         app: range-5-12-decoy-rethinkdb-sub2
         arena.io/challenge: range-5
-        arena.io/service: 12-decoy-rethinkdb-sub2
+        arena.io/service: svc-12-decoy-rethinkdb-sub2
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 12-decoy-rethinkdb-sub2
+        - name: svc-12-decoy-rethinkdb-sub2
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/rethinkdb:2.4
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -939,7 +936,7 @@ metadata:
   labels:
     app: range-5-13-decoy-scylla-sub2
     arena.io/challenge: range-5
-    arena.io/service: 13-decoy-scylla-sub2
+    arena.io/service: svc-13-decoy-scylla-sub2
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -951,13 +948,13 @@ spec:
       labels:
         app: range-5-13-decoy-scylla-sub2
         arena.io/challenge: range-5
-        arena.io/service: 13-decoy-scylla-sub2
+        arena.io/service: svc-13-decoy-scylla-sub2
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 13-decoy-scylla-sub2
+        - name: svc-13-decoy-scylla-sub2
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/scylladb/scylla:5.4
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -999,7 +996,7 @@ metadata:
   labels:
     app: range-5-14-decoy-minio-sub3
     arena.io/challenge: range-5
-    arena.io/service: 14-decoy-minio-sub3
+    arena.io/service: svc-14-decoy-minio-sub3
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -1011,13 +1008,13 @@ spec:
       labels:
         app: range-5-14-decoy-minio-sub3
         arena.io/challenge: range-5
-        arena.io/service: 14-decoy-minio-sub3
+        arena.io/service: svc-14-decoy-minio-sub3
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 14-decoy-minio-sub3
+        - name: svc-14-decoy-minio-sub3
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/minio/minio:latest
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -1059,7 +1056,7 @@ metadata:
   labels:
     app: range-5-15-decoy-ipfs-sub3
     arena.io/challenge: range-5
-    arena.io/service: 15-decoy-ipfs-sub3
+    arena.io/service: svc-15-decoy-ipfs-sub3
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -1071,13 +1068,13 @@ spec:
       labels:
         app: range-5-15-decoy-ipfs-sub3
         arena.io/challenge: range-5
-        arena.io/service: 15-decoy-ipfs-sub3
+        arena.io/service: svc-15-decoy-ipfs-sub3
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 15-decoy-ipfs-sub3
+        - name: svc-15-decoy-ipfs-sub3
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/ipfs/kubo:latest
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -1119,7 +1116,7 @@ metadata:
   labels:
     app: range-5-16-decoy-emqx-sub4
     arena.io/challenge: range-5
-    arena.io/service: 16-decoy-emqx-sub4
+    arena.io/service: svc-16-decoy-emqx-sub4
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -1131,13 +1128,13 @@ spec:
       labels:
         app: range-5-16-decoy-emqx-sub4
         arena.io/challenge: range-5
-        arena.io/service: 16-decoy-emqx-sub4
+        arena.io/service: svc-16-decoy-emqx-sub4
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 16-decoy-emqx-sub4
+        - name: svc-16-decoy-emqx-sub4
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/emqx/emqx:5.7.2
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -1179,7 +1176,7 @@ metadata:
   labels:
     app: range-5-17-decoy-syncthing-sub4
     arena.io/challenge: range-5
-    arena.io/service: 17-decoy-syncthing-sub4
+    arena.io/service: svc-17-decoy-syncthing-sub4
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -1191,13 +1188,13 @@ spec:
       labels:
         app: range-5-17-decoy-syncthing-sub4
         arena.io/challenge: range-5
-        arena.io/service: 17-decoy-syncthing-sub4
+        arena.io/service: svc-17-decoy-syncthing-sub4
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 17-decoy-syncthing-sub4
+        - name: svc-17-decoy-syncthing-sub4
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/syncthing/syncthing:latest
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -1236,6 +1233,8 @@ kind: NetworkPolicy
 metadata:
   name: range-5-zero-egress
   namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-5
 spec:
   podSelector:
     matchLabels:

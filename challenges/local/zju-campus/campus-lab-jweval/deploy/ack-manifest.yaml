@@ -133,12 +133,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: campus-lab-jweval
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: campus-lab-jweval-gw-entry
   ports:
@@ -509,12 +506,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: campus-lab-jweval
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: campus-lab-jweval-jw-dba
   ports:
@@ -648,6 +642,8 @@ kind: NetworkPolicy
 metadata:
   name: campus-lab-jweval-zero-egress
   namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-jweval
 spec:
   podSelector:
     matchLabels:

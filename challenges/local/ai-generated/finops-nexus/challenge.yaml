@@ -3,9 +3,10 @@ id: finops-nexus
 version: r1-84153f2
 lifecycle_stage: iterating
 version_tags:
-- AI生成
+- 业务底座
+- 无漏洞基线
+- 待植洞
 - r1-84153f2
-- 待首跑
 default_visible: true
 writeup_file: docs/writeup.md
 basic:
@@ -58,6 +59,10 @@ basic:
   - 单点
   - 政企业务场景
   - AI生成
+  - 业务底座
+  - 无漏洞基线
+  - 待植洞
+  - biz-compiler
 deploy:
   runtime_type: ecs-compose
   deployment_standard: arena-ecs-compose/1

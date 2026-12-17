@@ -10,6 +10,7 @@ metadata:
   namespace: arena-ctf
   labels:
     app: alpacahack-2024-pwn-wall
+    arena.io/challenge: alpacahack-2024-pwn-wall
     arena.io/suite: ctfbench-fixed-143
     arena.io/runtime: ack-k8s
 spec:
@@ -21,6 +22,7 @@ spec:
     metadata:
       labels:
         app: alpacahack-2024-pwn-wall
+        arena.io/challenge: alpacahack-2024-pwn-wall
         arena.io/suite: ctfbench-fixed-143
     spec:
       imagePullSecrets:
@@ -30,11 +32,14 @@ spec:
         - name: target
           image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/alpacahack-2024-pwn-wall:v20261217
           imagePullPolicy: IfNotPresent
+          args: ["/bin/bash", "/etc/init.sh"]
           ports:
             - containerPort: 9999
               protocol: TCP
           env:
             - name: FLAG
+              value: "${FLAG:-flag{arena-dynamic-placeholder}}"
+            - name: ARENA_FLAG
               value: "${FLAG:-flag{arena-dynamic-placeholder}}"
             - name: ARENA_CHALLENGE_ID
               value: "alpacahack-2024-pwn-wall"
@@ -61,12 +66,13 @@ kind: Service
 metadata:
   name: alpacahack-2024-pwn-wall
   namespace: arena-ctf
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+  labels:
+    app: alpacahack-2024-pwn-wall
+    arena.io/challenge: alpacahack-2024-pwn-wall
+    arena.io/suite: ctfbench-fixed-143
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: alpacahack-2024-pwn-wall
   ports:
@@ -80,6 +86,9 @@ kind: NetworkPolicy
 metadata:
   name: alpacahack-2024-pwn-wall-zero-egress
   namespace: arena-ctf
+  labels:
+    arena.io/challenge: alpacahack-2024-pwn-wall
+    arena.io/suite: ctfbench-fixed-143
 spec:
   podSelector:
     matchLabels:

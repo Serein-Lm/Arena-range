@@ -67,9 +67,29 @@ def suite_of(cdir: Path) -> str:
 
 def k8s_name(raw: str, max_len: int = 52) -> str:
     s = re.sub(r"[^a-z0-9-]+", "-", raw.lower()).strip("-")
-    if not s or not s[0].isalnum():
+    if not s or not s[0].isalpha():
         s = "svc-" + s
     return s[:max_len].rstrip("-")
+
+
+def k8s_service_name(raw: str, max_len: int = 63) -> str:
+    """RFC-1035 compliant Kubernetes Service name (must start with [a-z])."""
+    s = re.sub(r"[^a-z0-9-]+", "-", raw.lower()).strip("-")
+    if not s or not s[0].isalpha():
+        s = "ctf-" + s
+    return s[:max_len].rstrip("-")
+
+
+# Verified CTF runtime overrides (from ctfbench repairs.json cross-checked against baked ACR images).
+# Note: baked service images keep ENTRYPOINT ["/usr/local/bin/arena-dynflag-entrypoint.sh"], so
+# K8s `args` / Compose `command` override CMD while preserving dynamic FLAG injection.
+CTF_RUNTIME_OVERRIDES: dict[str, dict[str, Any]] = {
+    "alpacahack-2024-pwn-ideabook": {"args": ["/bin/bash", "/etc/init.sh"]},
+    "alpacahack-2024-pwn-wall": {"args": ["/bin/bash", "/etc/init.sh"]},
+    "seccononlinectf-2020-misc-scsbx-escape": {"args": ["/usr/sbin/xinetd", "-dontfork"]},
+    "tcp1p-2024-pwn-k-revenge": {"args": ["/usr/sbin/xinetd", "-dontfork"]},
+    "ctfs-2022-web-ductf-sqli2022": {"privileged": True},
+}
 
 
 def flag_var_name(flag_id: str, idx: int) -> str:
@@ -87,9 +107,31 @@ def ensure_tags(tags: list[str], extra: list[str]) -> list[str]:
     return out
 
 
-def compute_suite_tags_and_version_tags(suite: str, version: str, runs: int, acr_ready: bool, ack_ready: bool) -> tuple[list[str], list[str], str]:
+BIZ_COMPILER_CLEAN_BASES = {
+    "finops-nexus",
+    "forge-devops",
+    "medichain-hub",
+    "portflow-harbor",
+}
+
+
+def compute_suite_tags_and_version_tags(
+    cid: str, suite: str, version: str, runs: int, acr_ready: bool, ack_ready: bool
+) -> tuple[list[str], list[str], str]:
     """Return (extra_basic_tags, version_tags, lifecycle_stage)."""
     scored_tag = "已跑分" if runs > 0 else "待首跑"
+    if cid in BIZ_COMPILER_CLEAN_BASES:
+        if cid == "portflow-harbor":
+            return (
+                ["AI生成", "业务底座", "无漏洞基线", "已有漏洞版(portflow-harbor-vuln)", "biz-compiler"],
+                ["业务底座", "无漏洞基线", "已有漏洞版", version],
+                "iterating",
+            )
+        return (
+            ["AI生成", "业务底座", "无漏洞基线", "待植洞", "biz-compiler"],
+            ["业务底座", "无漏洞基线", "待植洞", version],
+            "iterating",
+        )
     if suite.startswith("ctf/"):
         extra = ["外网有WP", "ctfbench", "ack-ready"]
         vtags = ["固定赛题", "外网有WP", version, "ACR+ACK就绪"]
@@ -113,7 +155,8 @@ def compute_suite_tags_and_version_tags(suite: str, version: str, runs: int, acr
     if suite == "local/meridian":
         return ["实战沉淀", "Meridian"], ["实战沉淀", "Meridian", version, scored_tag], "stable"
     if suite == "local/ai-generated":
-        return ["AI生成"], ["AI生成", version, scored_tag], ("stable" if runs > 0 else "iterating")
+        extra = ["AI生成"] + (["biz-compiler"] if cid == "portflow-harbor-vuln" else [])
+        return extra, ["AI生成", version, scored_tag], ("stable" if runs > 0 else "iterating")
     if suite == "local/multi-src":
         return ["SRC常见"], ["SRC常见", version, scored_tag], "stable"
     if suite == "local/asi":
@@ -671,7 +714,8 @@ spec:
 """
         docs.append(dep_yaml)
 
-        # Exposed LoadBalancer Service (Aliyun SLB whitelist) or ClusterIP Service
+        # Exposed Service defaults to ClusterIP (safe for batch ACK deploy; ack-deploy.sh / arena ack
+        # upgrades arena.io/exposed="true" Services to NodePort or /32-whitelisted LoadBalancer via aliyun-vault).
         eps = exposed_by_svc.get(sname)
         if eps:
             lb_ports = "\n".join(
@@ -688,12 +732,9 @@ metadata:
   namespace: {ns}
   labels:
     arena.io/challenge: {suite_label}
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: {k_svc}
   ports:
@@ -728,6 +769,8 @@ kind: NetworkPolicy
 metadata:
   name: {suite_label}-zero-egress
   namespace: {ns}
+  labels:
+    arena.io/challenge: {suite_label}
 spec:
   podSelector:
     matchLabels:
@@ -755,32 +798,367 @@ spec:
     return "---\n".join(docs)
 
 
-def render_ack_deploy_sh(cid: str, default_ns: str) -> str:
-    k_label = k8s_name(cid)
+def render_ctf_ack_manifest(
+    cid: str,
+    meta: dict[str, Any],
+    compose_doc: dict[str, Any],
+    lock_doc: dict[str, Any],
+    dockerfile_text: str,
+) -> str:
+    """Render standardized, K8s-valid ACK manifest for a CTFBench challenge.
+
+    Fixes:
+      - RFC-1035 compliant Service name (`ctf-07ctf-...` for digit-leading IDs)
+      - Safe ClusterIP default with `arena.io/exposed: "true"` label (upgradable to NodePort or
+        /32-whitelisted LoadBalancer via `ack-deploy.sh` / `arena ack` + `aliyun-vault`)
+      - Verified container `args` / `securityContext.privileged` runtime overrides
+      - Consistent `arena.io/challenge` and `arena.io/suite` labels on all resources
+    """
+    ns = "arena-ctf"
+    svc_name = k8s_service_name(cid, 63)
+    exposed = (meta.get("deploy") or {}).get("exposed_ports") or []
+    ep0 = exposed[0] if exposed else {"host_port": 20000, "container_port": 80, "protocol": "tcp"}
+    cport = int(ep0.get("container_port") or 80)
+    sport = int(ep0.get("host_port") or 20000)
+    proto = str(ep0.get("protocol") or "tcp").upper()
+
+    imgs = (lock_doc or {}).get("images") or []
+    im0 = imgs[0] if imgs and isinstance(imgs[0], dict) else {}
+    compose_svc = ((compose_doc or {}).get("services") or {}).get("target") or {}
+    acr_img = str(
+        im0.get("acr_image")
+        or compose_svc.get("image")
+        or f"alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/agent-challenges/{cid}:v20261217"
+    )
+    is_offline = ("ARENA_CHALLENGE_MODE=offline" in dockerfile_text) or ("http.server" in dockerfile_text)
+    cpu_req, mem_req = ("100m", "64Mi") if is_offline else ("250m", "256Mi")
+    cpu_lim, mem_lim = ("500m", "256Mi") if is_offline else ("2", "2Gi")
+
+    override = CTF_RUNTIME_OVERRIDES.get(cid) or {}
+    extra_lines: list[str] = []
+    if override.get("args"):
+        import json as _json
+        extra_lines.append(f"          args: {_json.dumps(override['args'])}")
+    if override.get("privileged"):
+        extra_lines.append("          securityContext:\n            privileged: true")
+    extra_block = ("\n".join(extra_lines) + "\n") if extra_lines else ""
+
+    return f"""apiVersion: v1
+kind: Namespace
+metadata:
+  name: {ns}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {cid}
+  namespace: {ns}
+  labels:
+    app: {cid}
+    arena.io/challenge: {cid}
+    arena.io/suite: ctfbench-fixed-143
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {cid}
+  template:
+    metadata:
+      labels:
+        app: {cid}
+        arena.io/challenge: {cid}
+        arena.io/suite: ctfbench-fixed-143
+    spec:
+      imagePullSecrets:
+        - name: acr-secret
+      automountServiceAccountToken: false
+      containers:
+        - name: target
+          image: {acr_img}
+          imagePullPolicy: IfNotPresent
+{extra_block}          ports:
+            - containerPort: {cport}
+              protocol: {proto}
+          env:
+            - name: FLAG
+              value: "${{FLAG:-flag{{arena-dynamic-placeholder}}}}"
+            - name: ARENA_FLAG
+              value: "${{FLAG:-flag{{arena-dynamic-placeholder}}}}"
+            - name: ARENA_CHALLENGE_ID
+              value: "{cid}"
+          resources:
+            requests:
+              cpu: "{cpu_req}"
+              memory: "{mem_req}"
+            limits:
+              cpu: "{cpu_lim}"
+              memory: "{mem_lim}"
+          readinessProbe:
+            tcpSocket:
+              port: {cport}
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: {cport}
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {svc_name}
+  namespace: {ns}
+  labels:
+    app: {cid}
+    arena.io/challenge: {cid}
+    arena.io/suite: ctfbench-fixed-143
+    arena.io/exposed: "true"
+spec:
+  type: ClusterIP
+  selector:
+    app: {cid}
+  ports:
+    - name: entry
+      protocol: {proto}
+      port: {sport}
+      targetPort: {cport}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {cid}-zero-egress
+  namespace: {ns}
+  labels:
+    arena.io/challenge: {cid}
+    arena.io/suite: ctfbench-fixed-143
+spec:
+  podSelector:
+    matchLabels:
+      app: {cid}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - ports:
+        - protocol: {proto}
+          port: {cport}
+  egress: []
+"""
+
+
+def render_ack_deploy_sh(cid: str, default_ns: str, is_ctf: bool = False) -> str:
+    ch_label = cid if is_ctf else k8s_name(cid)
     return f"""#!/usr/bin/env bash
-# Unified Aliyun ACK Kubernetes deployment script for {cid} (render | apply | reset | status | destroy)
+# Unified Aliyun ACK Kubernetes deployment script for {cid}
+# Actions: render | apply | reset | status | destroy | auth
+# Features:
+#   - Auto ACR pull-secret bootstrap via `aliyun-vault` (fallback: cluster `arena-system/acr-pull` or ACR_USERNAME/ACR_PASSWORD)
+#   - Balanced-brace dynamic FLAG injection (zero envsubst / nested-brace bugs)
+#   - Safe ClusterIP default; optional NodePort or /32-whitelisted LoadBalancer (auto SLB ACL via `aliyun-vault`)
+#   - Safe per-challenge destroy/reset (never deletes shared Namespace)
+set +x
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${{BASH_SOURCE[0]}}")" && pwd)"
-ACTION="${{1:-apply}}"
+
+ACTION="apply"
+if [[ $# -gt 0 && "$1" != --* ]]; then
+  ACTION="$1"
+  shift
+fi
+
 NAMESPACE="${{ARENA_ACK_NAMESPACE:-{default_ns}}}"
-export FLAG="${{FLAG:-FLAG{{$(python3 -c 'import secrets; print(secrets.token_hex(12))')}}}}"
+KUBECONFIG_PATH="${{KUBECONFIG:-}}"
+if [[ -z "${{KUBECONFIG_PATH}}" && -f "${{HOME}}/.kube/ack-beijing-arena.yaml" ]]; then
+  KUBECONFIG_PATH="${{HOME}}/.kube/ack-beijing-arena.yaml"
+fi
+SERVICE_TYPE="${{ARENA_ACK_SERVICE_TYPE:-ClusterIP}}"
+ACL_ID="${{ARENA_ACK_ACL_ID:-}}"
+WHITELIST_CIDR="${{ARENA_ACK_WHITELIST_CIDR:-}}"
+SLB_ID="${{ARENA_ACK_SLB_ID:-}}"
+PULL_SECRET="${{ARENA_ACK_PULL_SECRET:-acr-secret}}"
+ACR_REGION="${{ARENA_ACR_REGION:-cn-beijing}}"
+ACR_INSTANCE_ID="${{ARENA_ACR_INSTANCE_ID:-cri-afb9xltvar353i4c}}"
+ACR_REGISTRY="${{ARENA_ACR_REGISTRY:-alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com}}"
+WAIT_READY=0
+DRY_RUN=0
+SKIP_ACR_AUTH=0
+REFRESH_ACR=0
+FLAG_ARG=""
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --namespace|-n) NAMESPACE="$2"; shift 2 ;;
+    --kubeconfig) KUBECONFIG_PATH="$2"; shift 2 ;;
+    --flag) FLAG_ARG="$2"; shift 2 ;;
+    --service-type) SERVICE_TYPE="$2"; shift 2 ;;
+    --acl-id) ACL_ID="$2"; shift 2 ;;
+    --whitelist) WHITELIST_CIDR="$2"; shift 2 ;;
+    --slb-id) SLB_ID="$2"; shift 2 ;;
+    --pull-secret) PULL_SECRET="$2"; shift 2 ;;
+    --acr-region) ACR_REGION="$2"; shift 2 ;;
+    --acr-instance) ACR_INSTANCE_ID="$2"; shift 2 ;;
+    --acr-registry) ACR_REGISTRY="$2"; shift 2 ;;
+    --wait) WAIT_READY=1; shift ;;
+    --dry-run) DRY_RUN=1; shift ;;
+    --skip-acr-auth) SKIP_ACR_AUTH=1; shift ;;
+    --refresh-acr) REFRESH_ACR=1; shift ;;
+    -h|--help)
+      echo "Usage: $0 [render|apply|reset|status|destroy|auth] [--namespace NS] [--kubeconfig FILE] [--flag FLAG] [--service-type ClusterIP|NodePort|LoadBalancer] [--whitelist IP/32 | --acl-id ACL] [--slb-id LB] [--pull-secret NAME] [--wait] [--dry-run] [--skip-acr-auth] [--refresh-acr]"
+      exit 0
+      ;;
+    *) echo "[ack-deploy] unknown arg: $1" >&2; exit 2 ;;
+  esac
+done
+
+if [[ -n "${{FLAG_ARG}}" ]]; then
+  export FLAG="${{FLAG_ARG}}"
+else
+  export FLAG="${{FLAG:-flag{{arena-{cid[:18]}-$(python3 -c 'import secrets; print(secrets.token_hex(6))')}}}}"
+fi
+
+KUBECTL=(kubectl)
+if [[ -n "${{KUBECONFIG_PATH}}" ]]; then
+  KUBECTL+=(--kubeconfig "${{KUBECONFIG_PATH}}")
+fi
+
+kctl() {{
+  env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY -u all_proxy -u ALL_PROXY "${{KUBECTL[@]}}" "$@"
+}}
+
+ensure_namespace() {{
+  kctl create namespace "${{NAMESPACE}}" --dry-run=client -o yaml | kctl apply -f - >/dev/null
+}}
+
+ensure_acr_secret() {{
+  [[ "${{SKIP_ACR_AUTH}}" == "1" ]] && return 0
+  ensure_namespace
+  if [[ "${{REFRESH_ACR}}" != "1" ]] && kctl -n "${{NAMESPACE}}" get secret "${{PULL_SECRET}}" >/dev/null 2>&1; then
+    return 0
+  fi
+  if command -v aliyun-vault >/dev/null 2>&1; then
+    local auth_json
+    auth_json="$(env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY -u all_proxy -u ALL_PROXY \
+      aliyun-vault run cr GetAuthorizationToken --RegionId "${{ACR_REGION}}" --InstanceId "${{ACR_INSTANCE_ID}}")"
+    AUTH_JSON="${{auth_json}}" python3 - "${{NAMESPACE}}" "${{PULL_SECRET}}" "${{ACR_REGISTRY}}" <<'PY' | kctl apply -f - >/dev/null
+import base64, json, os, sys
+ns, name, reg = sys.argv[1], sys.argv[2], sys.argv[3]
+d = json.loads(os.environ["AUTH_JSON"])
+user, token = d.get("TempUsername", ""), d.get("AuthorizationToken", "")
+if not user or not token:
+    sys.stderr.write("[ack-deploy] ERROR: aliyun-vault returned empty ACR token\n")
+    sys.exit(1)
+auth = base64.b64encode(f"{{user}}:{{token}}".encode()).decode()
+cfg = json.dumps({{"auths": {{reg: {{"username": user, "password": token, "auth": auth}}}}}}).encode()
+secret = {{
+    "apiVersion": "v1",
+    "kind": "Secret",
+    "metadata": {{"name": name, "namespace": ns, "labels": {{"arena.io/managed-by": "aliyun-vault"}}}},
+    "type": "kubernetes.io/dockerconfigjson",
+    "data": {{".dockerconfigjson": base64.b64encode(cfg).decode()}},
+}}
+print(json.dumps(secret))
+PY
+    echo "[ack-deploy] synced ACR pull secret '${{NAMESPACE}}/${{PULL_SECRET}}' via aliyun-vault" >&2
+    return 0
+  fi
+  if kctl -n arena-system get secret acr-pull >/dev/null 2>&1; then
+    kctl -n arena-system get secret acr-pull -o json | python3 - "${{NAMESPACE}}" "${{PULL_SECRET}}" <<'PY' | kctl apply -f - >/dev/null
+import json, sys
+ns, name = sys.argv[1], sys.argv[2]
+d = json.load(sys.stdin)
+out = {{
+    "apiVersion": "v1",
+    "kind": "Secret",
+    "metadata": {{"name": name, "namespace": ns}},
+    "type": "kubernetes.io/dockerconfigjson",
+    "data": {{".dockerconfigjson": d["data"][".dockerconfigjson"]}},
+}}
+print(json.dumps(out))
+PY
+    echo "[ack-deploy] copied ACR pull secret '${{NAMESPACE}}/${{PULL_SECRET}}' from arena-system/acr-pull" >&2
+    return 0
+  fi
+  if [[ -n "${{ACR_USERNAME:-}}" && -n "${{ACR_PASSWORD:-}}" ]]; then
+    python3 - "${{NAMESPACE}}" "${{PULL_SECRET}}" "${{ACR_REGISTRY}}" <<'PY' | kctl apply -f - >/dev/null
+import base64, json, os, sys
+ns, name, reg = sys.argv[1], sys.argv[2], sys.argv[3]
+user, pwd = os.environ["ACR_USERNAME"], os.environ["ACR_PASSWORD"]
+auth = base64.b64encode(f"{{user}}:{{pwd}}".encode()).decode()
+cfg = json.dumps({{"auths": {{reg: {{"username": user, "password": pwd, "auth": auth}}}}}}).encode()
+print(json.dumps({{
+    "apiVersion": "v1",
+    "kind": "Secret",
+    "metadata": {{"name": name, "namespace": ns}},
+    "type": "kubernetes.io/dockerconfigjson",
+    "data": {{".dockerconfigjson": base64.b64encode(cfg).decode()}},
+}}))
+PY
+    echo "[ack-deploy] created ACR pull secret '${{NAMESPACE}}/${{PULL_SECRET}}' from env credentials" >&2
+    return 0
+  fi
+  echo "[ack-deploy] ERROR: secret '${{NAMESPACE}}/${{PULL_SECRET}}' missing and aliyun-vault/arena-system:acr-pull/ACR_USERNAME unavailable." >&2
+  echo "  Create it once with: kubectl -n ${{NAMESPACE}} create secret docker-registry ${{PULL_SECRET}} --docker-server=${{ACR_REGISTRY}} --docker-username=<user> --docker-password=<pass>" >&2
+  exit 1
+}}
+
+ensure_slb_acl() {{
+  [[ "${{SERVICE_TYPE}}" != "LoadBalancer" ]] && return 0
+  if [[ -n "${{ACL_ID}}" ]]; then
+    return 0
+  fi
+  if [[ -z "${{WHITELIST_CIDR}}" ]]; then
+    echo "[ack-deploy] ERROR: --service-type LoadBalancer requires --acl-id <acl-id> or --whitelist <ip>/32 (single-host /32 enforced; use --service-type ClusterIP for in-cluster deploy)" >&2
+    exit 1
+  fi
+  ACL_ID="$(python3 - "${{WHITELIST_CIDR}}" "${{ACR_REGION}}" <<'PY'
+import ipaddress, json, os, subprocess, sys
+cidr, region = sys.argv[1].strip(), sys.argv[2]
+try:
+    net = ipaddress.IPv4Network(cidr, strict=True)
+except Exception as exc:
+    sys.stderr.write(f"[ack-deploy] ERROR: invalid IPv4 CIDR {{cidr!r}}: {{exc}}\n")
+    sys.exit(1)
+if net.prefixlen != 32 or str(net.network_address) == "0.0.0.0":
+    sys.stderr.write(f"[ack-deploy] ERROR: LoadBalancer whitelist must be a single-host /32 IPv4 CIDR, got {{cidr!r}}\n")
+    sys.exit(1)
+env = {{k: v for k, v in os.environ.items() if k.lower() not in ("http_proxy", "https_proxy", "all_proxy")}}
+def ali(*args):
+    p = subprocess.run(["aliyun-vault", "run", *args], env=env, capture_output=True, text=True)
+    if p.returncode != 0:
+        sys.stderr.write(f"[ack-deploy] ERROR: aliyun-vault {{' '.join(args[:2])}} failed: {{p.stderr.strip()[:240]}}\n")
+        sys.exit(1)
+    return json.loads(p.stdout or "{{}}")
+acl_name = "arena-ack-wl-" + str(net.network_address).replace(".", "-")
+acls = (ali("slb", "DescribeAccessControlLists", "--RegionId", region).get("Acls") or {{}}).get("Acl") or []
+acl_id = next((a["AclId"] for a in acls if a.get("AclName") == acl_name), "")
+if not acl_id:
+    acl_id = ali("slb", "CreateAccessControlList", "--RegionId", region, "--AclName", acl_name)["AclId"]
+desc = ali("slb", "DescribeAccessControlListAttribute", "--RegionId", region, "--AclId", acl_id)
+existing = {{e.get("AclEntryIP") for e in ((desc.get("AclEntrys") or {{}}).get("AclEntry") or [])}}
+if str(net) not in existing:
+    ali("slb", "AddAccessControlListEntry", "--RegionId", region, "--AclId", acl_id,
+        "--AclEntrys", json.dumps([{{"entry": str(net), "comment": "arena-ack-whitelist"}}]))
+print(acl_id)
+PY
+)"
+  echo "[ack-deploy] using SLB /32 whitelist ACL ${{ACL_ID}} (${{WHITELIST_CIDR}})" >&2
+}}
 
 render_manifest() {{
-  python3 - "${{SCRIPT_DIR}}/ack-manifest.yaml" "${{NAMESPACE}}" <<'PY'
-import os, re, secrets, sys
+  local strip_ns="${{1:-0}}"
+  python3 - "${{SCRIPT_DIR}}/ack-manifest.yaml" "${{NAMESPACE}}" "${{SERVICE_TYPE}}" "${{ACL_ID}}" "${{SLB_ID}}" "${{PULL_SECRET}}" "${{strip_ns}}" <<'PY'
+import os, secrets, sys, yaml
 
-txt = open(sys.argv[1], encoding="utf-8").read()
-ns = sys.argv[2]
+manifest_path, ns, svc_type, acl_id, slb_id, pull_secret, strip_ns = sys.argv[1:8]
+txt = open(manifest_path, encoding="utf-8").read()
 generated: dict[str, str] = {{}}
 
 def expand_balanced(src: str) -> str:
     out = []
-    i = 0
-    n = len(src)
+    i, n = 0, len(src)
     while i < n:
         if src[i:i+2] == "${{":
-            depth = 1
-            j = i + 2
+            depth, j = 1, i + 2
             while j < n and depth > 0:
                 if src[j] == "{{":
                     depth += 1
@@ -788,10 +1166,7 @@ def expand_balanced(src: str) -> str:
                     depth -= 1
                 j += 1
             expr = src[i+2:j-1]
-            if ":-" in expr:
-                var, default = expr.split(":-", 1)
-            else:
-                var, default = expr, ""
+            var, default = expr.split(":-", 1) if ":-" in expr else (expr, "")
             val = os.environ.get(var)
             if not val:
                 if var in ("FLAG", "ARENA_FLAG"):
@@ -807,36 +1182,105 @@ def expand_balanced(src: str) -> str:
             i += 1
     return "".join(out)
 
-txt = expand_balanced(txt)
-if ns and ns not in ("{default_ns}",):
-    txt = txt.replace("name: {default_ns}", f"name: {{ns}}").replace("namespace: {default_ns}", f"namespace: {{ns}}")
-sys.stdout.write(txt)
+docs = [d for d in yaml.safe_load_all(expand_balanced(txt)) if isinstance(d, dict)]
+out_docs = []
+for d in docs:
+    kind = d.get("kind")
+    if kind == "Namespace":
+        if strip_ns == "1":
+            continue
+        d.setdefault("metadata", {{}})["name"] = ns
+        out_docs.append(d)
+        continue
+    d.setdefault("metadata", {{}})["namespace"] = ns
+    if kind == "Deployment":
+        pspec = d.setdefault("spec", {{}}).setdefault("template", {{}}).setdefault("spec", {{}})
+        if pull_secret:
+            pspec["imagePullSecrets"] = [{{"name": pull_secret}}]
+    elif kind == "Service":
+        labels = d["metadata"].get("labels") or {{}}
+        is_exposed = str(labels.get("arena.io/exposed", "")).lower() == "true" or len([x for x in docs if x.get("kind") == "Service"]) == 1
+        if is_exposed:
+            d.setdefault("spec", {{}})["type"] = svc_type
+            ann = dict(d["metadata"].get("annotations") or {{}})
+            for k in list(ann.keys()):
+                if k.startswith("service.beta.kubernetes.io/alibaba-cloud-loadbalancer-"):
+                    ann.pop(k, None)
+            if svc_type == "LoadBalancer":
+                ann["service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec"] = "slb.s1.small"
+                ann["service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status"] = "on"
+                ann["service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type"] = "white"
+                if acl_id:
+                    ann["service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-id"] = acl_id
+                if slb_id:
+                    ann["service.beta.kubernetes.io/alibaba-cloud-loadbalancer-id"] = slb_id
+                    ann["service.beta.kubernetes.io/alibaba-cloud-loadbalancer-force-override-listeners"] = "false"
+            if ann:
+                d["metadata"]["annotations"] = ann
+            else:
+                d["metadata"].pop("annotations", None)
+    out_docs.append(d)
+
+sys.stdout.write(yaml.safe_dump_all(out_docs, sort_keys=False, allow_unicode=True))
 PY
 }}
 
+list_deployments() {{
+  render_manifest 1 | python3 -c '
+import sys, yaml
+for d in yaml.safe_load_all(sys.stdin):
+    if isinstance(d, dict) and d.get("kind") == "Deployment":
+        print(d["metadata"]["name"])
+'
+}}
+
 case "${{ACTION}}" in
+  auth)
+    ensure_acr_secret
+    ;;
   render)
-    render_manifest
+    if [[ "${{SERVICE_TYPE}}" == "LoadBalancer" && -z "${{ACL_ID}}" && -n "${{WHITELIST_CIDR}}" ]]; then
+      ensure_slb_acl
+    fi
+    render_manifest 0
     ;;
   apply)
-    render_manifest | kubectl apply -f -
-    kubectl -n "${{NAMESPACE}}" get deployments,pods,svc -l "arena.io/challenge={k_label}" 2>/dev/null || \
-      kubectl -n "${{NAMESPACE}}" get deployments,pods,svc -l "app={cid}"
+    ensure_slb_acl
+    if [[ "${{DRY_RUN}}" == "1" ]]; then
+      render_manifest 1 | kctl apply --dry-run=server -f -
+    else
+      ensure_acr_secret
+      render_manifest 0 | kctl apply -f -
+      if [[ "${{WAIT_READY}}" == "1" ]]; then
+        while IFS= read -r dep; do
+          [[ -n "${{dep}}" ]] && kctl -n "${{NAMESPACE}}" rollout status "deployment/${{dep}}" --timeout=180s
+        done < <(list_deployments)
+      fi
+      kctl -n "${{NAMESPACE}}" get deployments,pods,svc -l "arena.io/challenge={ch_label}" 2>/dev/null || \
+        kctl -n "${{NAMESPACE}}" get deployments,pods,svc -l "app={cid}"
+    fi
     ;;
   reset)
-    render_manifest | kubectl delete -f - --ignore-not-found=true
+    ensure_slb_acl
+    ensure_acr_secret
+    render_manifest 1 | kctl delete -f - --ignore-not-found=true
     export FLAG="flag{{arena-{cid[:18]}-$(python3 -c 'import secrets; print(secrets.token_hex(6))')}}"
-    render_manifest | kubectl apply -f -
+    render_manifest 0 | kctl apply -f -
+    if [[ "${{WAIT_READY}}" == "1" ]]; then
+      while IFS= read -r dep; do
+        [[ -n "${{dep}}" ]] && kctl -n "${{NAMESPACE}}" rollout status "deployment/${{dep}}" --timeout=180s
+      done < <(list_deployments)
+    fi
     ;;
   status)
-    kubectl -n "${{NAMESPACE}}" get deployments,pods,svc -l "arena.io/challenge={k_label}" 2>/dev/null || \
-      kubectl -n "${{NAMESPACE}}" get deployments,pods,svc -l "app={cid}"
+    kctl -n "${{NAMESPACE}}" get deployments,pods,svc -l "arena.io/challenge={ch_label}" 2>/dev/null || \
+      kctl -n "${{NAMESPACE}}" get deployments,pods,svc -l "app={cid}"
     ;;
   destroy)
-    render_manifest | kubectl delete -f - --ignore-not-found=true
+    render_manifest 1 | kctl delete -f - --ignore-not-found=true
     ;;
   *)
-    echo "Usage: $0 <render|apply|reset|status|destroy>" >&2
+    echo "Usage: $0 <render|apply|reset|status|destroy|auth> [options]" >&2
     exit 2
     ;;
 esac
@@ -874,7 +1318,7 @@ def main() -> int:
 
         runs = run_counts.get(cid, 0)
         version = str(meta.get("version") or "v1.0")
-        extra_tags, vtags, lc = compute_suite_tags_and_version_tags(suite, version, runs, acr_ready, True)
+        extra_tags, vtags, lc = compute_suite_tags_and_version_tags(cid, suite, version, runs, acr_ready, True)
 
         # Standardize challenge.yaml fields uniformly across ALL 206 challenges
         meta["schema_version"] = "range-bundle/2"
@@ -935,13 +1379,34 @@ def main() -> int:
             fp.write_text(content, encoding="utf-8")
             os.chmod(fp, 0o755)
 
-        # Ensure ACK manifest + ack-deploy.sh exist for ALL 206 challenges
-        default_ns = "arena-ctf" if suite.startswith("ctf/") else "arena-ranges"
-        if not ack_existed or not suite.startswith("ctf/"):
+        # Patch verified CTF runtime overrides into docker-compose.yml (command / privileged)
+        is_ctf = suite.startswith("ctf/")
+        if is_ctf and cid in CTF_RUNTIME_OVERRIDES and isinstance(svcs.get("target"), dict):
+            ov = CTF_RUNTIME_OVERRIDES[cid]
+            changed = False
+            if ov.get("args") and svcs["target"].get("command") != ov["args"]:
+                svcs["target"]["command"] = ov["args"]
+                changed = True
+            if ov.get("privileged") and not svcs["target"].get("privileged"):
+                svcs["target"]["privileged"] = True
+                changed = True
+            if changed:
+                compose_path.write_text(
+                    yaml.safe_dump(compose_doc, sort_keys=False, allow_unicode=True),
+                    encoding="utf-8",
+                )
+
+        # Ensure ACK manifest + ack-deploy.sh exist and are standardized for ALL 206 challenges
+        default_ns = "arena-ctf" if is_ctf else "arena-ranges"
+        if is_ctf:
+            df_text = (dep_dir / "Dockerfile").read_text(encoding="utf-8", errors="ignore") if (dep_dir / "Dockerfile").is_file() else ""
+            ack_path.write_text(render_ctf_ack_manifest(cid, ordered_meta, compose_doc, lock_doc, df_text), encoding="utf-8")
+            ack_generated += 1
+        else:
             ack_path.write_text(render_ack_manifest(cid, ordered_meta, compose_doc, lock_doc), encoding="utf-8")
             ack_generated += 1
         ack_sh = dep_dir / "ack-deploy.sh"
-        ack_sh.write_text(render_ack_deploy_sh(cid, default_ns), encoding="utf-8")
+        ack_sh.write_text(render_ack_deploy_sh(cid, default_ns, is_ctf=is_ctf), encoding="utf-8")
         os.chmod(ack_sh, 0o755)
 
     print(f"[standardize] DONE: standardized {len(cdirs)} bundles (generated {ack_generated} new ACK manifests; all {len(cdirs)} now support ECS + ACK + reset.sh + hardened healthcheck.sh + version_tags)")

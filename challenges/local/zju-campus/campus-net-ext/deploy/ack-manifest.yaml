@@ -195,12 +195,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: campus-net-ext
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: campus-net-ext-gw-entry
   ports:
@@ -650,6 +647,8 @@ kind: NetworkPolicy
 metadata:
   name: campus-net-ext-zero-egress
   namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-net-ext
 spec:
   podSelector:
     matchLabels:

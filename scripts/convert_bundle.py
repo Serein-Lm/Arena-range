@@ -150,7 +150,7 @@ def convert_one(
             exclude_names={"docker-compose.yml", "start.sh", "stop.sh", "reset.sh", "healthcheck.sh", "supervisor.sh", "inject-flags.sh", ".env.example"},
         )
         (dst / "RUN_ACK.md").write_text(
-            f"# {cid} — Aliyun ACK Kubernetes Delivery\n\n```bash\ncd deploy\nFLAG=\"FLAG{{your-dynamic-flag}}\" ./ack-deploy.sh apply\n./ack-deploy.sh status\n./ack-deploy.sh reset\n./ack-deploy.sh destroy\n```\n",
+            f"# {cid} — Aliyun ACK Kubernetes Delivery\n\n```bash\n# ClusterIP (auto ACR auth via aliyun-vault):\ncd deploy\n./ack-deploy.sh apply --flag \"FLAG{{your-dynamic-flag}}\" --wait\n\n# Or public SLB with single-host /32 whitelist via aliyun-vault:\n./ack-deploy.sh apply --service-type LoadBalancer --whitelist <your-ip>/32 --wait\n\n./ack-deploy.sh status\n./ack-deploy.sh reset\n./ack-deploy.sh destroy\n```\n",
             encoding="utf-8",
         )
     elif fmt == "ctf-platform":
@@ -253,6 +253,17 @@ def main() -> int:
         results.append(rec)
         all_warnings.extend(rec["hygiene_warnings"])
 
+    if not custom_profile and args.format in ("arena-standard", "ack-k8s", "ctf-platform"):
+        ack_bundle_src = ROOT / "scripts" / "ack-bundle-deploy.sh"
+        if ack_bundle_src.is_file():
+            shutil.copy2(ack_bundle_src, out_root / "ack-bundle-deploy.sh")
+            (out_root / "ack-bundle-deploy.sh").chmod(0o755)
+    if not custom_profile and args.format in ("arena-standard", "ecs-standalone"):
+        ecs_bundle_src = ROOT / "scripts" / "ecs-bundle-deploy.sh"
+        if ecs_bundle_src.is_file():
+            shutil.copy2(ecs_bundle_src, out_root / "ecs-bundle-deploy.sh")
+            (out_root / "ecs-bundle-deploy.sh").chmod(0o755)
+
     manifest = {
         "schema_version": "arena-bundle-export/1",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -260,6 +271,7 @@ def main() -> int:
         "count": len(results),
         "hygiene_ok": len(all_warnings) == 0,
         "hygiene_warnings": all_warnings,
+        "ack_bundle_script": "ack-bundle-deploy.sh" if (out_root / "ack-bundle-deploy.sh").is_file() else "",
         "challenges": results,
     }
     (out_root / "MANIFEST.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

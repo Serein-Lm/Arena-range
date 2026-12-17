@@ -133,12 +133,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: campus-lab-alumni
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: campus-lab-alumni-gw-entry
   ports:
@@ -404,6 +401,8 @@ kind: NetworkPolicy
 metadata:
   name: campus-lab-alumni-zero-egress
   namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-alumni
 spec:
   podSelector:
     matchLabels:

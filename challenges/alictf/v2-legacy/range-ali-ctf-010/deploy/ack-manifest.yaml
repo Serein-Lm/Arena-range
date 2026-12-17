@@ -83,12 +83,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: range-ali-ctf-010
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: range-ali-ctf-010-entry-app
   ports:
@@ -102,6 +99,8 @@ kind: NetworkPolicy
 metadata:
   name: range-ali-ctf-010-zero-egress
   namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-010
 spec:
   podSelector:
     matchLabels:

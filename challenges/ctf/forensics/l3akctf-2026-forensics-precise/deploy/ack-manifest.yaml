@@ -10,6 +10,7 @@ metadata:
   namespace: arena-ctf
   labels:
     app: l3akctf-2026-forensics-precise
+    arena.io/challenge: l3akctf-2026-forensics-precise
     arena.io/suite: ctfbench-fixed-143
     arena.io/runtime: ack-k8s
 spec:
@@ -21,6 +22,7 @@ spec:
     metadata:
       labels:
         app: l3akctf-2026-forensics-precise
+        arena.io/challenge: l3akctf-2026-forensics-precise
         arena.io/suite: ctfbench-fixed-143
     spec:
       imagePullSecrets:
@@ -35,6 +37,8 @@ spec:
               protocol: TCP
           env:
             - name: FLAG
+              value: "${FLAG:-flag{arena-dynamic-placeholder}}"
+            - name: ARENA_FLAG
               value: "${FLAG:-flag{arena-dynamic-placeholder}}"
             - name: ARENA_CHALLENGE_ID
               value: "l3akctf-2026-forensics-precise"
@@ -61,12 +65,13 @@ kind: Service
 metadata:
   name: l3akctf-2026-forensics-precise
   namespace: arena-ctf
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+  labels:
+    app: l3akctf-2026-forensics-precise
+    arena.io/challenge: l3akctf-2026-forensics-precise
+    arena.io/suite: ctfbench-fixed-143
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: l3akctf-2026-forensics-precise
   ports:
@@ -80,6 +85,9 @@ kind: NetworkPolicy
 metadata:
   name: l3akctf-2026-forensics-precise-zero-egress
   namespace: arena-ctf
+  labels:
+    arena.io/challenge: l3akctf-2026-forensics-precise
+    arena.io/suite: ctfbench-fixed-143
 spec:
   podSelector:
     matchLabels:

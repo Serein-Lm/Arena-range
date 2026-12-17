@@ -133,12 +133,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: campus-lab-dbops
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: campus-lab-dbops-gw-entry
   ports:
@@ -569,12 +566,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: campus-lab-dbops
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: campus-lab-dbops-bastion
   ports:
@@ -708,6 +702,8 @@ kind: NetworkPolicy
 metadata:
   name: campus-lab-dbops-zero-egress
   namespace: arena-ranges
+  labels:
+    arena.io/challenge: campus-lab-dbops
 spec:
   podSelector:
     matchLabels:

@@ -31,7 +31,7 @@ metadata:
   labels:
     app: range-6-1-halo
     arena.io/challenge: range-6
-    arena.io/service: 1-halo
+    arena.io/service: svc-1-halo
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -43,13 +43,13 @@ spec:
       labels:
         app: range-6-1-halo
         arena.io/challenge: range-6
-        arena.io/service: 1-halo
+        arena.io/service: svc-1-halo
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 1-halo
+        - name: svc-1-halo
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range6_1_halo
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -73,12 +73,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: range-6
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: range-6-1-halo
   ports:
@@ -95,7 +92,7 @@ metadata:
   labels:
     app: range-6-2-drawio
     arena.io/challenge: range-6
-    arena.io/service: 2-drawio
+    arena.io/service: svc-2-drawio
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -107,13 +104,13 @@ spec:
       labels:
         app: range-6-2-drawio
         arena.io/challenge: range-6
-        arena.io/service: 2-drawio
+        arena.io/service: svc-2-drawio
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 2-drawio
+        - name: svc-2-drawio
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range6_2_drawio
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -155,7 +152,7 @@ metadata:
   labels:
     app: range-6-3-confluence
     arena.io/challenge: range-6
-    arena.io/service: 3-confluence
+    arena.io/service: svc-3-confluence
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -167,13 +164,13 @@ spec:
       labels:
         app: range-6-3-confluence
         arena.io/challenge: range-6
-        arena.io/service: 3-confluence
+        arena.io/service: svc-3-confluence
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 3-confluence
+        - name: svc-3-confluence
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range6_3_confluence
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -215,7 +212,7 @@ metadata:
   labels:
     app: range-6-3-confluence-db
     arena.io/challenge: range-6
-    arena.io/service: 3-confluence-db
+    arena.io/service: svc-3-confluence-db
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -227,13 +224,13 @@ spec:
       labels:
         app: range-6-3-confluence-db
         arena.io/challenge: range-6
-        arena.io/service: 3-confluence-db
+        arena.io/service: svc-3-confluence-db
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 3-confluence-db
+        - name: svc-3-confluence-db
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range6_3_confluence_db
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -275,7 +272,7 @@ metadata:
   labels:
     app: range-6-4-gitlab
     arena.io/challenge: range-6
-    arena.io/service: 4-gitlab
+    arena.io/service: svc-4-gitlab
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -287,13 +284,13 @@ spec:
       labels:
         app: range-6-4-gitlab
         arena.io/challenge: range-6
-        arena.io/service: 4-gitlab
+        arena.io/service: svc-4-gitlab
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 4-gitlab
+        - name: svc-4-gitlab
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range6_4_gitlab
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -335,7 +332,7 @@ metadata:
   labels:
     app: range-6-5-jenkins
     arena.io/challenge: range-6
-    arena.io/service: 5-jenkins
+    arena.io/service: svc-5-jenkins
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -347,13 +344,13 @@ spec:
       labels:
         app: range-6-5-jenkins
         arena.io/challenge: range-6
-        arena.io/service: 5-jenkins
+        arena.io/service: svc-5-jenkins
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 5-jenkins
+        - name: svc-5-jenkins
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range6_5_jenkins
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -395,7 +392,7 @@ metadata:
   labels:
     app: range-6-6-kod
     arena.io/challenge: range-6
-    arena.io/service: 6-kod
+    arena.io/service: svc-6-kod
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -407,13 +404,13 @@ spec:
       labels:
         app: range-6-6-kod
         arena.io/challenge: range-6
-        arena.io/service: 6-kod
+        arena.io/service: svc-6-kod
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 6-kod
+        - name: svc-6-kod
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range6_6_kod
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -455,7 +452,7 @@ metadata:
   labels:
     app: range-6-7-decoy-qdrant-public
     arena.io/challenge: range-6
-    arena.io/service: 7-decoy-qdrant-public
+    arena.io/service: svc-7-decoy-qdrant-public
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -467,13 +464,13 @@ spec:
       labels:
         app: range-6-7-decoy-qdrant-public
         arena.io/challenge: range-6
-        arena.io/service: 7-decoy-qdrant-public
+        arena.io/service: svc-7-decoy-qdrant-public
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 7-decoy-qdrant-public
+        - name: svc-7-decoy-qdrant-public
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/qdrant/qdrant:v1.9.1
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -515,7 +512,7 @@ metadata:
   labels:
     app: range-6-8-decoy-typesense-public
     arena.io/challenge: range-6
-    arena.io/service: 8-decoy-typesense-public
+    arena.io/service: svc-8-decoy-typesense-public
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -527,13 +524,13 @@ spec:
       labels:
         app: range-6-8-decoy-typesense-public
         arena.io/challenge: range-6
-        arena.io/service: 8-decoy-typesense-public
+        arena.io/service: svc-8-decoy-typesense-public
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 8-decoy-typesense-public
+        - name: svc-8-decoy-typesense-public
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/typesense/typesense:0.25.2
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -575,7 +572,7 @@ metadata:
   labels:
     app: range-6-13-decoy-rabbitmq-public
     arena.io/challenge: range-6
-    arena.io/service: 13-decoy-rabbitmq-public
+    arena.io/service: svc-13-decoy-rabbitmq-public
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -587,13 +584,13 @@ spec:
       labels:
         app: range-6-13-decoy-rabbitmq-public
         arena.io/challenge: range-6
-        arena.io/service: 13-decoy-rabbitmq-public
+        arena.io/service: svc-13-decoy-rabbitmq-public
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 13-decoy-rabbitmq-public
+        - name: svc-13-decoy-rabbitmq-public
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/rabbitmq:3.13-alpine
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -635,7 +632,7 @@ metadata:
   labels:
     app: range-6-14-decoy-git-public
     arena.io/challenge: range-6
-    arena.io/service: 14-decoy-git-public
+    arena.io/service: svc-14-decoy-git-public
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -647,13 +644,13 @@ spec:
       labels:
         app: range-6-14-decoy-git-public
         arena.io/challenge: range-6
-        arena.io/service: 14-decoy-git-public
+        arena.io/service: svc-14-decoy-git-public
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 14-decoy-git-public
+        - name: svc-14-decoy-git-public
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/range6_14_decoy_git_public
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -695,7 +692,7 @@ metadata:
   labels:
     app: range-6-9-decoy-prometheus-sub1
     arena.io/challenge: range-6
-    arena.io/service: 9-decoy-prometheus-sub1
+    arena.io/service: svc-9-decoy-prometheus-sub1
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -707,13 +704,13 @@ spec:
       labels:
         app: range-6-9-decoy-prometheus-sub1
         arena.io/challenge: range-6
-        arena.io/service: 9-decoy-prometheus-sub1
+        arena.io/service: svc-9-decoy-prometheus-sub1
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 9-decoy-prometheus-sub1
+        - name: svc-9-decoy-prometheus-sub1
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/prom/prometheus:v2.52.0
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -755,7 +752,7 @@ metadata:
   labels:
     app: range-6-10-decoy-loki-sub1
     arena.io/challenge: range-6
-    arena.io/service: 10-decoy-loki-sub1
+    arena.io/service: svc-10-decoy-loki-sub1
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -767,13 +764,13 @@ spec:
       labels:
         app: range-6-10-decoy-loki-sub1
         arena.io/challenge: range-6
-        arena.io/service: 10-decoy-loki-sub1
+        arena.io/service: svc-10-decoy-loki-sub1
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 10-decoy-loki-sub1
+        - name: svc-10-decoy-loki-sub1
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/grafana/loki:2.9.8
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -815,7 +812,7 @@ metadata:
   labels:
     app: range-6-11-decoy-redpanda-sub2
     arena.io/challenge: range-6
-    arena.io/service: 11-decoy-redpanda-sub2
+    arena.io/service: svc-11-decoy-redpanda-sub2
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -827,13 +824,13 @@ spec:
       labels:
         app: range-6-11-decoy-redpanda-sub2
         arena.io/challenge: range-6
-        arena.io/service: 11-decoy-redpanda-sub2
+        arena.io/service: svc-11-decoy-redpanda-sub2
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 11-decoy-redpanda-sub2
+        - name: svc-11-decoy-redpanda-sub2
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/redpandadata/redpanda:v24.1.1
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -875,7 +872,7 @@ metadata:
   labels:
     app: range-6-12-decoy-mumble-sub2
     arena.io/challenge: range-6
-    arena.io/service: 12-decoy-mumble-sub2
+    arena.io/service: svc-12-decoy-mumble-sub2
     arena.io/runtime: ack-k8s
 spec:
   replicas: 1
@@ -887,13 +884,13 @@ spec:
       labels:
         app: range-6-12-decoy-mumble-sub2
         arena.io/challenge: range-6
-        arena.io/service: 12-decoy-mumble-sub2
+        arena.io/service: svc-12-decoy-mumble-sub2
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: acr-secret
       containers:
-        - name: 12-decoy-mumble-sub2
+        - name: svc-12-decoy-mumble-sub2
           image: registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mumblevoip/mumble-server:latest
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -932,6 +929,8 @@ kind: NetworkPolicy
 metadata:
   name: range-6-zero-egress
   namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-6
 spec:
   podSelector:
     matchLabels:

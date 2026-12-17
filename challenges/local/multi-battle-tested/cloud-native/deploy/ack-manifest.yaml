@@ -70,12 +70,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: cloud-native
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: cloud-native-cn-edge-nginx
   ports:
@@ -93,6 +90,8 @@ kind: NetworkPolicy
 metadata:
   name: cloud-native-zero-egress
   namespace: arena-ranges
+  labels:
+    arena.io/challenge: cloud-native
 spec:
   podSelector:
     matchLabels:

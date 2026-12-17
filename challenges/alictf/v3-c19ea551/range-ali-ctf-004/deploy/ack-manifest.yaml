@@ -85,12 +85,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: range-ali-ctf-004
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: range-ali-ctf-004-dmz-gateway
   ports:
@@ -689,12 +686,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: range-ali-ctf-004
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: range-ali-ctf-004-host10
   ports:
@@ -753,12 +747,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: range-ali-ctf-004
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: range-ali-ctf-004-host11
   ports:
@@ -817,12 +808,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: range-ali-ctf-004
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: range-ali-ctf-004-host12
   ports:
@@ -1556,6 +1544,8 @@ kind: NetworkPolicy
 metadata:
   name: range-ali-ctf-004-zero-egress
   namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-ali-ctf-004
 spec:
   podSelector:
     matchLabels:

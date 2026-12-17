@@ -73,12 +73,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: range-7
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: range-7-nginx-static-dmz
   ports:
@@ -1112,6 +1109,8 @@ kind: NetworkPolicy
 metadata:
   name: range-7-zero-egress
   namespace: arena-ranges
+  labels:
+    arena.io/challenge: range-7
 spec:
   podSelector:
     matchLabels:

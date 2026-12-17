@@ -192,7 +192,7 @@ def validate_one(cdir: Path, docker_check: bool) -> list[str]:
         if fn in FORBIDDEN_DEPLOY_FILES:
             errs.append(f"{cid}: forbidden legacy deploy file deploy/{fn}")
 
-    # Validate ACK manifest YAML
+    # Validate ACK manifest YAML (kinds, RFC-1035 Service names, DNS-1123 limits, valid SLB ACL annotations)
     ack_path = dep_dir / "ack-manifest.yaml"
     if ack_path.exists():
         try:
@@ -201,6 +201,23 @@ def validate_one(cdir: Path, docker_check: bool) -> list[str]:
             for req_kind in ("Deployment", "Service", "NetworkPolicy"):
                 if req_kind not in kinds:
                     errs.append(f"{cid}: deploy/ack-manifest.yaml missing K8s kind {req_kind}")
+            dns1035_re = re.compile(r"^[a-z]([-a-z0-9]{0,61}[a-z0-9])?$")
+            dns1123_re = re.compile(r"^[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?$")
+            for doc in docs:
+                if not isinstance(doc, dict):
+                    continue
+                kind = str(doc.get("kind") or "")
+                meta_d = doc.get("metadata") or {}
+                name = str(meta_d.get("name") or "")
+                if kind == "Service":
+                    if not dns1035_re.match(name):
+                        errs.append(f"{cid}: ACK Service name {name!r} violates RFC-1035 (must start with [a-z], <=63 chars)")
+                    ann = meta_d.get("annotations") or {}
+                    if ann.get("service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status") == "on" and not ann.get("service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-id"):
+                        errs.append(f"{cid}: ACK Service {name!r} sets acl-status=on without acl-id")
+                elif kind in ("Deployment", "NetworkPolicy"):
+                    if not dns1123_re.match(name):
+                        errs.append(f"{cid}: ACK {kind} name {name!r} violates DNS-1123 (<=63 chars)")
         except Exception as exc:
             errs.append(f"{cid}: invalid deploy/ack-manifest.yaml: {exc}")
 

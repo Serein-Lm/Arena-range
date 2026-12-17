@@ -367,12 +367,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: hybrid-cloud
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: hybrid-cloud-gw-entry
   ports:
@@ -1211,12 +1208,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: hybrid-cloud
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: hybrid-cloud-api-public
   ports:
@@ -1275,12 +1269,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: hybrid-cloud
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: hybrid-cloud-oss-public
   ports:
@@ -1294,6 +1285,8 @@ kind: NetworkPolicy
 metadata:
   name: hybrid-cloud-zero-egress
   namespace: arena-ranges
+  labels:
+    arena.io/challenge: hybrid-cloud
 spec:
   podSelector:
     matchLabels:

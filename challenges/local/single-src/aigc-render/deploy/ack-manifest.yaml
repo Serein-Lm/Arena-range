@@ -67,12 +67,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: aigc-render
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: aigc-render-aigc-api
   ports:
@@ -206,6 +203,8 @@ kind: NetworkPolicy
 metadata:
   name: aigc-render-zero-egress
   namespace: arena-ranges
+  labels:
+    arena.io/challenge: aigc-render
 spec:
   podSelector:
     matchLabels:

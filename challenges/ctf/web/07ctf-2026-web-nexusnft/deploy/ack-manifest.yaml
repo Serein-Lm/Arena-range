@@ -10,6 +10,7 @@ metadata:
   namespace: arena-ctf
   labels:
     app: 07ctf-2026-web-nexusnft
+    arena.io/challenge: 07ctf-2026-web-nexusnft
     arena.io/suite: ctfbench-fixed-143
     arena.io/runtime: ack-k8s
 spec:
@@ -21,6 +22,7 @@ spec:
     metadata:
       labels:
         app: 07ctf-2026-web-nexusnft
+        arena.io/challenge: 07ctf-2026-web-nexusnft
         arena.io/suite: ctfbench-fixed-143
     spec:
       imagePullSecrets:
@@ -35,6 +37,8 @@ spec:
               protocol: TCP
           env:
             - name: FLAG
+              value: "${FLAG:-flag{arena-dynamic-placeholder}}"
+            - name: ARENA_FLAG
               value: "${FLAG:-flag{arena-dynamic-placeholder}}"
             - name: ARENA_CHALLENGE_ID
               value: "07ctf-2026-web-nexusnft"
@@ -59,14 +63,15 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: 07ctf-2026-web-nexusnft
+  name: ctf-07ctf-2026-web-nexusnft
   namespace: arena-ctf
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+  labels:
+    app: 07ctf-2026-web-nexusnft
+    arena.io/challenge: 07ctf-2026-web-nexusnft
+    arena.io/suite: ctfbench-fixed-143
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: 07ctf-2026-web-nexusnft
   ports:
@@ -80,6 +85,9 @@ kind: NetworkPolicy
 metadata:
   name: 07ctf-2026-web-nexusnft-zero-egress
   namespace: arena-ctf
+  labels:
+    arena.io/challenge: 07ctf-2026-web-nexusnft
+    arena.io/suite: ctfbench-fixed-143
 spec:
   podSelector:
     matchLabels:

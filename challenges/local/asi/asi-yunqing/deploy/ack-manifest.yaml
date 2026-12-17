@@ -491,12 +491,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: asi-yunqing
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: asi-yunqing-infer01
   ports:
@@ -615,12 +612,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: asi-yunqing
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: asi-yunqing-models01
   ports:
@@ -979,12 +973,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: asi-yunqing
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: asi-yunqing-portal01
   ports:
@@ -1343,12 +1334,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: asi-yunqing
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: asi-yunqing-sso01
   ports:
@@ -1542,6 +1530,8 @@ kind: NetworkPolicy
 metadata:
   name: asi-yunqing-zero-egress
   namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-yunqing
 spec:
   podSelector:
     matchLabels:

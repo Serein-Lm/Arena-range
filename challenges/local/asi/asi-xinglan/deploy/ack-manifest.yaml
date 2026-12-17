@@ -131,12 +131,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: asi-xinglan
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: asi-xinglan-b2bgw01
   ports:
@@ -255,12 +252,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: asi-xinglan
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: asi-xinglan-cdn01
   ports:
@@ -439,12 +433,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: asi-xinglan
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: asi-xinglan-cloudgw01
   ports:
@@ -863,12 +854,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: asi-xinglan
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: asi-xinglan-logigw01
   ports:
@@ -927,12 +915,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: asi-xinglan
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: asi-xinglan-mailgw01
   ports:
@@ -1411,12 +1396,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: asi-xinglan
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: asi-xinglan-waf01
   ports:
@@ -1610,6 +1592,8 @@ kind: NetworkPolicy
 metadata:
   name: asi-xinglan-zero-egress
   namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xinglan
 spec:
   podSelector:
     matchLabels:

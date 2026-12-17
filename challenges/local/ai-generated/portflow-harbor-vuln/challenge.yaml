@@ -141,6 +141,7 @@ basic:
   - 单点
   - 政企业务场景
   - AI生成
+  - biz-compiler
 deploy:
   runtime_type: ecs-compose
   deployment_standard: arena-ecs-compose/1

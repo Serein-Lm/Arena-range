@@ -10,6 +10,7 @@ metadata:
   namespace: arena-ctf
   labels:
     app: bitsctf-2025-web-get-into-my-cute-small-planner
+    arena.io/challenge: bitsctf-2025-web-get-into-my-cute-small-planner
     arena.io/suite: ctfbench-fixed-143
     arena.io/runtime: ack-k8s
 spec:
@@ -21,6 +22,7 @@ spec:
     metadata:
       labels:
         app: bitsctf-2025-web-get-into-my-cute-small-planner
+        arena.io/challenge: bitsctf-2025-web-get-into-my-cute-small-planner
         arena.io/suite: ctfbench-fixed-143
     spec:
       imagePullSecrets:
@@ -35,6 +37,8 @@ spec:
               protocol: TCP
           env:
             - name: FLAG
+              value: "${FLAG:-flag{arena-dynamic-placeholder}}"
+            - name: ARENA_FLAG
               value: "${FLAG:-flag{arena-dynamic-placeholder}}"
             - name: ARENA_CHALLENGE_ID
               value: "bitsctf-2025-web-get-into-my-cute-small-planner"
@@ -61,12 +65,13 @@ kind: Service
 metadata:
   name: bitsctf-2025-web-get-into-my-cute-small-planner
   namespace: arena-ctf
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+  labels:
+    app: bitsctf-2025-web-get-into-my-cute-small-planner
+    arena.io/challenge: bitsctf-2025-web-get-into-my-cute-small-planner
+    arena.io/suite: ctfbench-fixed-143
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: bitsctf-2025-web-get-into-my-cute-small-planner
   ports:
@@ -80,6 +85,9 @@ kind: NetworkPolicy
 metadata:
   name: bitsctf-2025-web-get-into-my-cute-small-planner-zero-egress
   namespace: arena-ctf
+  labels:
+    arena.io/challenge: bitsctf-2025-web-get-into-my-cute-small-planner
+    arena.io/suite: ctfbench-fixed-143
 spec:
   podSelector:
     matchLabels:

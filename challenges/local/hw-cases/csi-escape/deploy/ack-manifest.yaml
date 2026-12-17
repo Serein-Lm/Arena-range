@@ -67,12 +67,9 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: csi-escape
-  annotations:
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: slb.s1.small
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: "on"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-type: "white"
+    arena.io/exposed: "true"
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: csi-escape-tenant
   ports:
@@ -146,6 +143,8 @@ kind: NetworkPolicy
 metadata:
   name: csi-escape-zero-egress
   namespace: arena-ranges
+  labels:
+    arena.io/challenge: csi-escape
 spec:
   podSelector:
     matchLabels:
