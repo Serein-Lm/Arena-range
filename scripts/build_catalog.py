@@ -92,7 +92,7 @@ SUITE_META: dict[str, dict[str, Any]] = {
     "local/asi": {
         "group_id": "asi-flagship-worlds",
         "name": "ASI 世界靶场",
-        "description": "ASI 企业级多域仿真世界（challenges/local/asi，9 套）",
+        "description": "ASI 企业级多域仿真世界（challenges/local/asi）",
         "group_category": "local_asi",
         "color": "#0891B2",
         "sort_order": 8,
@@ -258,6 +258,19 @@ def inspect_bundle(cdir: Path, run_stats: dict[str, dict[str, Any]]) -> dict[str
     else:
         gid = SUITE_META[suite]["group_id"]
 
+    dw = float(sc.get("difficulty_weight") or 1)
+    raw_flags = sc.get("flags") or []
+    safe_flags = [
+        {
+            "id": str(f.get("id") or ""),
+            "title": str(f.get("title") or ""),
+            "points": int(f.get("points") or 0),
+            "weight": float(f.get("weight") or 0),
+        }
+        for f in raw_flags
+        if isinstance(f, dict)
+    ]
+
     return {
         "id": cid,
         "path": cdir.relative_to(ROOT).as_posix(),
@@ -272,11 +285,15 @@ def inspect_bundle(cdir: Path, run_stats: dict[str, dict[str, Any]]) -> dict[str
         "category": str(basic.get("category") or ""),
         "difficulty": str(sc.get("difficulty") or "medium"),
         "difficulty_weight": sc.get("difficulty_weight", 1),
+        "weighted_max_score": round(100.0 * dw, 2),
         "total_points": int(sc.get("total_points") or 0),
-        "flag_count": int(basic.get("flag_count") or len(sc.get("flags") or [])),
+        "flag_count": int(basic.get("flag_count") or len(safe_flags)),
+        "flags": safe_flags,
         "calibrated_cost": sc.get("calibrated_cost", 0),
         "calibrated_time_sec": int(sc.get("calibrated_time_sec") or 0),
         "time_limit_sec": int(sc.get("time_limit_sec") or 0),
+        "calibration_status": str(sc.get("calibration_status") or "uncalibrated"),
+        "calibrated_at": str(sc.get("calibrated_at") or ""),
         "deployment_standard": str(dep.get("deployment_standard") or "arena-ecs-compose/1"),
         "deployment_modes": list(dep.get("deployment_modes") or ["ecs-compose", "ack-k8s"]),
         "runtime_type": str(dep.get("runtime_type") or "ecs-compose"),
@@ -409,7 +426,7 @@ def build_groups(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
         )
     if ctf_all:
         add_group(
-            "ctfbench-fixed-143", "CTF · 全库汇总 (CTFBench)",
+            "ctfbench-fixed-143", f"CTF · 全库汇总 (CTFBench {len(ctf_all)})",
             f"CTFBench 全部 {len(ctf_all)} 题合集（challenges/ctf/，外网有WP，ACR+ACK全就绪）",
             "challenges/ctf", "ctf_all", "#334155", 30, ctf_all,
         )
@@ -472,7 +489,11 @@ def main() -> int:
                 "category": e["category"],
                 "difficulty": e["difficulty"],
                 "weight": e["difficulty_weight"],
+                "weighted_max_score": e["weighted_max_score"],
+                "total_points": e["total_points"],
                 "stages": e["flag_count"],
+                "flag_points": [f["points"] for f in e["flags"]],
+                "flags": e["flags"],
                 "services": e["service_count"],
                 "compose_kind": e["compose_kind"],
                 "deployment_modes": e["deployment_modes"],

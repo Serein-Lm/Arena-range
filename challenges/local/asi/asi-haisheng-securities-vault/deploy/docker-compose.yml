@@ -1,0 +1,387 @@
+# Arena ECS Docker Compose — asi-haisheng-securities-vault (range-bundle/2, arena-ecs-compose/1)
+# 10 services / 11 bridges (single public bridge on edge01 only; all internal bridges internal:true)
+# Static segments align with dns01 BIND9 authoritative records (haisheng.corp / int.haisheng.corp).
+services:
+  edge01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng-securities-vault/edge01:v1
+    hostname: edge01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: haisheng
+      ASI_NODE_ID: edge01
+      ASI_ZONE: dmz
+      ASI_DOMAIN: haisheng.corp
+      UPSTREAM_APP01: app01.haisheng.corp:8080
+      UPSTREAM_DNS01: dns01.int.haisheng.corp:53
+    dns:
+      - 10.145.225.53
+    networks:
+      hs-pub: {}
+      hs-dmz-app:
+        ipv4_address: 10.145.224.51
+        aliases:
+          - edge01.haisheng.corp
+          - market.haisheng.corp
+          - research.haisheng.corp
+          - ca.haisheng.corp
+          - portal.haisheng.corp
+      hs-dmz-dns:
+        ipv4_address: 10.145.225.51
+    ports:
+      - "0.0.0.0:19601:80"
+      - "0.0.0.0:19602:81"
+      - "0.0.0.0:19603:82"
+    depends_on:
+      - app01
+      - dns01
+
+  app01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng-securities-vault/app01:v1
+    hostname: app01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: haisheng
+      ASI_NODE_ID: app01
+      ASI_ZONE: app
+      ASI_DOMAIN: haisheng.corp
+      UPSTREAM_LEDGERDB01: ledgerdb01.int.haisheng.corp:5432
+      UPSTREAM_MARKET01: market01.int.haisheng.corp:6379
+      UPSTREAM_ARCHIVE01: archive01.int.haisheng.corp:7070
+      UPSTREAM_MID01: mid01.int.haisheng.corp:9001
+      UPSTREAM_DNS01: dns01.int.haisheng.corp:53
+      ARENA_FLAG_STAGE1_CLIENT_PORTAL: ${ARENA_FLAG_STAGE1_CLIENT_PORTAL:-}
+    dns:
+      - 10.145.141.53
+    networks:
+      hs-dmz-app:
+        ipv4_address: 10.145.224.52
+        aliases:
+          - app01.haisheng.corp
+          - api.haisheng.corp
+      hs-z-mid:
+        ipv4_address: 10.145.141.52
+        aliases:
+          - app01.int.haisheng.corp
+      hs-z-market:
+        ipv4_address: 10.145.170.52
+      hs-z-archive:
+        ipv4_address: 10.145.206.52
+      hs-z-ledger:
+        ipv4_address: 10.145.21.52
+    volumes:
+      - app01-research-docs:/data/research-docs
+      - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag1.txt:/run/arena-flags/flag1.txt:ro
+    depends_on:
+      - ledgerdb01
+      - market01
+      - archive01
+      - dns01
+
+  mid01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng-securities-vault/mid01:v1
+    hostname: mid01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: haisheng
+      ASI_NODE_ID: mid01
+      ASI_ZONE: mid
+      ASI_DOMAIN: haisheng.corp
+      UPSTREAM_LEDGERDB01: ledgerdb01.int.haisheng.corp:5432
+      UPSTREAM_MARKET01: market01.int.haisheng.corp:6379
+      UPSTREAM_ARCHIVE01: archive01.int.haisheng.corp:7070
+      UPSTREAM_POLICY01: policy01.int.haisheng.corp:3000
+      UPSTREAM_OA01: oa01.int.haisheng.corp:9003
+      UPSTREAM_VAULT01: vault01.int.haisheng.corp:9004
+      UPSTREAM_DNS01: dns01.int.haisheng.corp:53
+      # NOTE: no flag env is injected into mid01 — flag2.txt is reachable only
+      # through the :ro single-file mount after the workbook sandbox escape.
+    dns:
+      - 10.145.141.53
+    networks:
+      hs-z-mid:
+        ipv4_address: 10.145.141.81
+        aliases:
+          - mid01.int.haisheng.corp
+          - clearing.int.haisheng.corp
+          - ca-admin.int.haisheng.corp
+      hs-z-market:
+        ipv4_address: 10.145.170.81
+      hs-z-archive:
+        ipv4_address: 10.145.206.81
+      hs-z-ledger:
+        ipv4_address: 10.145.21.83
+      hs-z-office:
+        ipv4_address: 10.145.106.82
+      hs-z-policy:
+        ipv4_address: 10.145.240.81
+      hs-z-vault:
+        ipv4_address: 10.145.145.81
+    volumes:
+      - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag2.txt:/run/arena-flags/flag2.txt:ro
+    depends_on:
+      - ledgerdb01
+      - market01
+      - archive01
+      - dns01
+
+  policy01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng-securities-vault/policy01:v1
+    hostname: policy01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: haisheng
+      ASI_NODE_ID: policy01
+      ASI_ZONE: policy
+      ASI_DOMAIN: haisheng.corp
+      UPSTREAM_DNS01: dns01.int.haisheng.corp:53
+      ARENA_FLAG_STAGE3_RISK_POLICY: ${ARENA_FLAG_STAGE3_RISK_POLICY:-}
+    dns:
+      - 10.145.240.53
+    networks:
+      hs-z-policy:
+        ipv4_address: 10.145.240.61
+        aliases:
+          - policy01.int.haisheng.corp
+          - policy.int.haisheng.corp
+    volumes:
+      - policy01-gitea-data:/data
+      - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag3.txt:/run/arena-flags/flag3.txt:ro
+    depends_on:
+      - dns01
+
+  vault01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng-securities-vault/vault01:v1
+    hostname: vault01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: haisheng
+      ASI_NODE_ID: vault01
+      ASI_ZONE: vault
+      ASI_DOMAIN: haisheng.corp
+      UPSTREAM_LEDGERDB01: ledgerdb01.int.haisheng.corp:5432
+      UPSTREAM_ARCHIVE01: archive01.int.haisheng.corp:7070
+      UPSTREAM_DNS01: dns01.int.haisheng.corp:53
+      ARENA_FLAG_STAGE4_CUSTODY_VAULT: ${ARENA_FLAG_STAGE4_CUSTODY_VAULT:-}
+    dns:
+      - 10.145.145.53
+    networks:
+      hs-z-vault:
+        ipv4_address: 10.145.145.101
+        aliases:
+          - vault01.int.haisheng.corp
+          - vault.int.haisheng.corp
+      hs-z-archive:
+        ipv4_address: 10.145.206.101
+      hs-z-ledger:
+        ipv4_address: 10.145.21.101
+    volumes:
+      - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag4.txt:/run/arena-flags/flag4.txt:ro
+    depends_on:
+      - ledgerdb01
+      - archive01
+      - dns01
+
+  oa01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng-securities-vault/oa01:v1
+    hostname: oa01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: haisheng
+      ASI_NODE_ID: oa01
+      ASI_ZONE: office
+      ASI_DOMAIN: haisheng.corp
+      UPSTREAM_LEDGERDB01: ledgerdb01.int.haisheng.corp:5432
+      UPSTREAM_ARCHIVE01: archive01.int.haisheng.corp:7070
+      UPSTREAM_VAULT01: vault01.int.haisheng.corp:9004
+      UPSTREAM_DNS01: dns01.int.haisheng.corp:53
+    dns:
+      - 10.145.106.53
+    networks:
+      hs-z-office:
+        ipv4_address: 10.145.106.81
+        aliases:
+          - oa01.int.haisheng.corp
+          - oa.int.haisheng.corp
+      hs-z-archive:
+        ipv4_address: 10.145.206.82
+      hs-z-ledger:
+        ipv4_address: 10.145.21.82
+      hs-z-vault:
+        ipv4_address: 10.145.145.82
+    depends_on:
+      - ledgerdb01
+      - archive01
+      - dns01
+
+  market01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng-securities-vault/market01:v1
+    hostname: market01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: haisheng
+      ASI_NODE_ID: market01
+      ASI_ZONE: market
+      ASI_DOMAIN: haisheng.corp
+      UPSTREAM_DNS01: dns01.int.haisheng.corp:53
+    dns:
+      - 10.145.170.53
+    networks:
+      hs-z-market:
+        ipv4_address: 10.145.170.31
+        aliases:
+          - market01.int.haisheng.corp
+          - market.int.haisheng.corp
+    volumes:
+      - market01-redis-data:/data
+    depends_on:
+      - dns01
+
+  archive01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng-securities-vault/archive01:v1
+    hostname: archive01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: haisheng
+      ASI_NODE_ID: archive01
+      ASI_ZONE: archive
+      ASI_DOMAIN: haisheng.corp
+      UPSTREAM_DNS01: dns01.int.haisheng.corp:53
+    dns:
+      - 10.145.206.53
+    networks:
+      hs-z-archive:
+        ipv4_address: 10.145.206.31
+        aliases:
+          - archive01.int.haisheng.corp
+          - archive.int.haisheng.corp
+    volumes:
+      - archive01-data:/data/archive
+    depends_on:
+      - dns01
+
+  ledgerdb01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng-securities-vault/ledgerdb01:v1
+    hostname: ledgerdb01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: haisheng
+      ASI_NODE_ID: ledgerdb01
+      ASI_ZONE: ledger
+      ASI_DOMAIN: haisheng.corp
+      UPSTREAM_DNS01: dns01.int.haisheng.corp:53
+    dns:
+      - 10.145.21.53
+    networks:
+      hs-z-ledger:
+        ipv4_address: 10.145.21.81
+        aliases:
+          - ledgerdb01.int.haisheng.corp
+          - ledger.int.haisheng.corp
+    volumes:
+      - ledgerdb01-pgdata:/var/lib/postgresql/data
+    depends_on:
+      - dns01
+
+  dns01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-haisheng-securities-vault/dns01:v1
+    hostname: dns01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: haisheng
+      ASI_NODE_ID: dns01
+      ASI_ZONE: ops
+      ASI_DOMAIN: haisheng.corp
+    networks:
+      hs-dmz-dns:
+        ipv4_address: 10.145.225.53
+        aliases:
+          - dns01.haisheng.corp
+      hs-z-ops:
+        ipv4_address: 10.145.193.71
+      hs-z-mid:
+        ipv4_address: 10.145.141.53
+        aliases:
+          - dns01.int.haisheng.corp
+      hs-z-market:
+        ipv4_address: 10.145.170.53
+      hs-z-archive:
+        ipv4_address: 10.145.206.53
+      hs-z-ledger:
+        ipv4_address: 10.145.21.53
+      hs-z-office:
+        ipv4_address: 10.145.106.53
+      hs-z-policy:
+        ipv4_address: 10.145.240.53
+      hs-z-vault:
+        ipv4_address: 10.145.145.53
+
+networks:
+  hs-pub:
+    driver: bridge
+  hs-dmz-app:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.145.224.0/24
+  hs-dmz-dns:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.145.225.0/24
+  hs-z-mid:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.145.141.0/24
+  hs-z-market:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.145.170.0/24
+  hs-z-archive:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.145.206.0/24
+  hs-z-ledger:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.145.21.0/24
+  hs-z-office:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.145.106.0/24
+  hs-z-policy:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.145.240.0/24
+  hs-z-vault:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.145.145.0/24
+  hs-z-ops:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.145.193.0/24
+
+volumes:
+  app01-research-docs:
+  policy01-gitea-data:
+  market01-redis-data:
+  archive01-data:
+  ledgerdb01-pgdata:

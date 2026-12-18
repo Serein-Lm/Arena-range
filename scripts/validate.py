@@ -125,7 +125,70 @@ def validate_folder_placement(cdir: Path, meta: dict) -> list[str]:
     return errs
 
 
-def validate_one(cdir: Path, docker_check: bool) -> list[str]:
+GENERIC_FLAG_TITLE_RE = re.compile(
+    r"^(?:第\s*\d+\s*阶段|flag[-_ ]?(?:stage[-_ ]?)?\d+|stage[-_ ]?\d+|FLAG_\d+)$",
+    re.I,
+)
+
+
+def check_scoring(meta: dict) -> tuple[list[str], list[str]]:
+    cid = str(meta.get("id") or "<unknown>")
+    basic = meta.get("basic") or {}
+    sc = meta.get("scoring") or {}
+    errs: list[str] = []
+    warns: list[str] = []
+    t0 = int(sc.get("calibrated_time_sec", 0))
+    tlim = int(sc.get("time_limit_sec", 0))
+    if not (tlim >= t0 > 0):
+        errs.append(f"{cid}: calibration ordering violated (time_limit_sec={tlim} < calibrated_time_sec={t0})")
+    flags = sc.get("flags") or []
+    if not isinstance(flags, list) or not flags:
+        errs.append(f"{cid}: scoring.flags must be a non-empty list")
+        return errs, warns
+    fc = basic.get("flag_count")
+    if fc != len(flags):
+        errs.append(f"{cid}: basic.flag_count ({fc}) != len(scoring.flags) ({len(flags)})")
+    total_pts = sc.get("total_points")
+    sum_pts = 0
+    sum_wt = 0.0
+    seen_ids: set[str] = set()
+    generic_cnt = 0
+    for idx, f in enumerate(flags):
+        if not isinstance(f, dict):
+            errs.append(f"{cid}: scoring.flags[{idx}] must be a mapping")
+            continue
+        fid = str(f.get("id") or "").strip()
+        title = str(f.get("title") or "").strip()
+        pts = f.get("points")
+        wt = f.get("weight")
+        if not fid:
+            errs.append(f"{cid}: scoring.flags[{idx}] missing id")
+        elif fid in seen_ids:
+            errs.append(f"{cid}: duplicate flag id {fid!r}")
+        else:
+            seen_ids.add(fid)
+        if not title:
+            errs.append(f"{cid}: flag {fid or idx} missing title")
+        elif GENERIC_FLAG_TITLE_RE.match(title):
+            generic_cnt += 1
+        if not isinstance(pts, (int, float)) or isinstance(pts, bool) or pts <= 0:
+            errs.append(f"{cid}: flag {fid or idx} points must be > 0 (got {pts!r})")
+        else:
+            sum_pts += int(pts)
+        if not isinstance(wt, (int, float)) or isinstance(wt, bool) or wt <= 0:
+            errs.append(f"{cid}: flag {fid or idx} weight must be > 0 (got {wt!r})")
+        else:
+            sum_wt += float(wt)
+    if total_pts != sum_pts:
+        errs.append(f"{cid}: scoring.total_points ({total_pts}) != sum(flags[].points) ({sum_pts})")
+    if abs(sum_wt - 1.0) > 1e-4:
+        errs.append(f"{cid}: sum(flags[].weight) ({sum_wt:.6f}) != 1.0")
+    if len(flags) > 1 and generic_cnt == len(flags):
+        warns.append(f"{cid}: all {len(flags)} multi-flag titles are generic ('第 N 阶段')")
+    return errs, warns
+
+
+def validate_one(cdir: Path, docker_check: bool, warnings: list[str] | None = None) -> list[str]:
     errs: list[str] = []
     cid = cdir.name
     rel = cdir.relative_to(ROOT).as_posix()
@@ -171,11 +234,10 @@ def validate_one(cdir: Path, docker_check: bool) -> list[str]:
     if not isinstance(tags, list) or not any(t in ("单点", "多链") for t in tags):
         errs.append(f"{cid}: basic.tags must contain core structure tag (单点 / 多链)")
 
-    sc = meta.get("scoring") or {}
-    t0 = int(sc.get("calibrated_time_sec", 0))
-    tlim = int(sc.get("time_limit_sec", 0))
-    if not (tlim >= t0 > 0):
-        errs.append(f"{cid}: calibration ordering violated (time_limit_sec={tlim} < calibrated_time_sec={t0})")
+    sc_errs, sc_warns = check_scoring(meta)
+    errs.extend(sc_errs)
+    if warnings is not None:
+        warnings.extend(sc_warns)
 
     dep_dir = cdir / "deploy"
     for fn in REQUIRED_DEPLOY_FILES:
@@ -291,6 +353,7 @@ def main() -> int:
     args = ap.parse_args()
 
     cdirs, all_errs = discover_challenge_dirs()
+    all_warns: list[str] = []
     seen_ids: dict[str, Path] = {}
     for cdir in cdirs:
         if cdir.name in seen_ids:
@@ -299,7 +362,7 @@ def main() -> int:
             )
         else:
             seen_ids[cdir.name] = cdir
-        all_errs.extend(validate_one(cdir, args.docker_check))
+        all_errs.extend(validate_one(cdir, args.docker_check, all_warns))
 
     if not args.skip_catalog_check:
         all_errs.extend(validate_catalog_sync(cdirs))
@@ -319,6 +382,7 @@ def main() -> int:
                 "deployment_modes": ["ecs-compose", "ack-k8s"],
                 "taxonomy_source": "folder-hierarchy",
                 "suites": dict(sorted(suite_counts.items())),
+                "warnings": all_warns,
                 "errors": all_errs,
             },
             indent=2,

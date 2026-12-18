@@ -1,0 +1,1451 @@
+# Standardized Arena ECS Docker Compose (asi-yunqing-ai-fabric)
+# Single public bridge (yq-pub) attaches only the 4 entry services; all other bridges internal:true.
+services:
+  billing01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing-ai-fabric/billing01:v1
+    hostname: billing01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: yunqing
+      ASI_NODE_ID: billing01
+      ASI_ZONE: biz
+      ASI_DOMAIN: yunqing.internal
+      PYTHONUNBUFFERED: '1'
+      YQ_PORT: '80'
+      YQ_JWT_SECRET: ${YQ_JWT_SECRET:-}
+      YQ_MESH_TOKEN: ${YQ_MESH_TOKEN:-}
+      YQ_OIDC_CLIENT_SECRETS: ${YQ_OIDC_CLIENT_SECRETS:-}
+    networks:
+      yq-z-biz:
+        aliases:
+        - billing01.yunqing.internal
+        - billing01.yunqing.corp
+        - billing.yunqing.internal
+        - billing.yunqing.corp
+        ipv4_address: 10.239.6.10
+      yq-x-ai-biz:
+        aliases:
+        - billing01.yunqing.internal
+        - billing01.yunqing.corp
+        - billing.yunqing.internal
+        - billing.yunqing.corp
+        ipv4_address: 10.239.18.10
+      yq-x-runtime-hub:
+        aliases:
+        - billing01.yunqing.internal
+        - billing01.yunqing.corp
+        - billing.yunqing.internal
+        - billing.yunqing.corp
+        ipv4_address: 10.239.19.10
+      yq-x-runtime-biz:
+        aliases:
+        - billing01.yunqing.internal
+        - billing01.yunqing.corp
+        - billing.yunqing.internal
+        - billing.yunqing.corp
+        ipv4_address: 10.239.21.10
+  chat01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing-ai-fabric/chat01:v1
+    hostname: chat01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: yunqing
+      ASI_NODE_ID: chat01
+      ASI_ZONE: ai
+      ASI_DOMAIN: yunqing.internal
+      PYTHONUNBUFFERED: '1'
+      YQ_PORT: '80'
+      YQ_JWT_SECRET: ${YQ_JWT_SECRET:-}
+      YQ_MESH_TOKEN: ${YQ_MESH_TOKEN:-}
+      YQ_OIDC_CLIENT_SECRETS: ${YQ_OIDC_CLIENT_SECRETS:-}
+      YQ_STORAGE_COMMUNITY_KEY: ${YQ_STORAGE_COMMUNITY_KEY:-}
+      YQ_STORAGE_COMMUNITY_SECRET: ${YQ_STORAGE_COMMUNITY_SECRET:-}
+    networks:
+      yq-z-ai:
+        aliases:
+        - chat01.yunqing.internal
+        - chat01.yunqing.corp
+        - chat.yunqing.internal
+        - chat.yunqing.corp
+        ipv4_address: 10.239.5.11
+      yq-x-portal-ai:
+        aliases:
+        - chat01.yunqing.internal
+        - chat01.yunqing.corp
+        - chat.yunqing.internal
+        - chat.yunqing.corp
+        ipv4_address: 10.239.14.11
+      yq-x-ai-data:
+        aliases:
+        - chat01.yunqing.internal
+        - chat01.yunqing.corp
+        - chat.yunqing.internal
+        - chat.yunqing.corp
+        ipv4_address: 10.239.17.11
+      yq-x-ai-biz:
+        aliases:
+        - chat01.yunqing.internal
+        - chat01.yunqing.corp
+        - chat.yunqing.internal
+        - chat.yunqing.corp
+        ipv4_address: 10.239.18.11
+      yq-x-runtime-ai:
+        aliases:
+        - chat01.yunqing.internal
+        - chat01.yunqing.corp
+        - chat.yunqing.internal
+        - chat.yunqing.corp
+        ipv4_address: 10.239.20.11
+  comm01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing-ai-fabric/comm01:v1
+    hostname: comm01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: yunqing
+      ASI_NODE_ID: comm01
+      ASI_ZONE: biz
+      ASI_DOMAIN: yunqing.internal
+      PYTHONUNBUFFERED: '1'
+      YQ_PORT: '80'
+      YQ_JWT_SECRET: ${YQ_JWT_SECRET:-}
+      YQ_MESH_TOKEN: ${YQ_MESH_TOKEN:-}
+      YQ_OIDC_CLIENT_SECRETS: ${YQ_OIDC_CLIENT_SECRETS:-}
+    networks:
+      yq-z-biz:
+        aliases:
+        - comm01.yunqing.internal
+        - comm01.yunqing.corp
+        - community.yunqing.internal
+        - community.yunqing.corp
+        - comm.yunqing.internal
+        - comm.yunqing.corp
+        ipv4_address: 10.239.6.12
+      yq-x-biz-data:
+        aliases:
+        - comm01.yunqing.internal
+        - comm01.yunqing.corp
+        - community.yunqing.internal
+        - community.yunqing.corp
+        - comm.yunqing.internal
+        - comm.yunqing.corp
+        ipv4_address: 10.239.22.12
+      yq-x-office-biz:
+        aliases:
+        - comm01.yunqing.internal
+        - comm01.yunqing.corp
+        - community.yunqing.internal
+        - community.yunqing.corp
+        - comm.yunqing.internal
+        - comm.yunqing.corp
+        ipv4_address: 10.239.26.12
+  datasets01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing-ai-fabric/datasets01:v1
+    hostname: datasets01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: yunqing
+      ASI_NODE_ID: datasets01
+      ASI_ZONE: hub
+      ASI_DOMAIN: yunqing.internal
+      PYTHONUNBUFFERED: '1'
+      YQ_PORT: '80'
+      YQ_JWT_SECRET: ${YQ_JWT_SECRET:-}
+      YQ_MESH_TOKEN: ${YQ_MESH_TOKEN:-}
+      YQ_OIDC_CLIENT_SECRETS: ${YQ_OIDC_CLIENT_SECRETS:-}
+    networks:
+      yq-z-hub:
+        aliases:
+        - datasets01.yunqing.internal
+        - datasets01.yunqing.corp
+        - datasets.yunqing.internal
+        - datasets.yunqing.corp
+        ipv4_address: 10.239.3.13
+      yq-x-portal-hub:
+        aliases:
+        - datasets01.yunqing.internal
+        - datasets01.yunqing.corp
+        - datasets.yunqing.internal
+        - datasets.yunqing.corp
+        ipv4_address: 10.239.12.13
+      yq-x-hub-data:
+        aliases:
+        - datasets01.yunqing.internal
+        - datasets01.yunqing.corp
+        - datasets.yunqing.internal
+        - datasets.yunqing.corp
+        ipv4_address: 10.239.15.13
+      yq-x-runtime-hub:
+        aliases:
+        - datasets01.yunqing.internal
+        - datasets01.yunqing.corp
+        - datasets.yunqing.internal
+        - datasets.yunqing.corp
+        ipv4_address: 10.239.19.13
+      yq-x-runtime-ai:
+        aliases:
+        - datasets01.yunqing.internal
+        - datasets01.yunqing.corp
+        - datasets.yunqing.internal
+        - datasets.yunqing.corp
+        ipv4_address: 10.239.20.13
+  docs01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing-ai-fabric/docs01:v1
+    hostname: docs01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: yunqing
+      ASI_NODE_ID: docs01
+      ASI_ZONE: biz
+      ASI_DOMAIN: yunqing.internal
+      PYTHONUNBUFFERED: '1'
+      YQ_PORT: '80'
+      YQ_JWT_SECRET: ${YQ_JWT_SECRET:-}
+      YQ_MESH_TOKEN: ${YQ_MESH_TOKEN:-}
+      YQ_OIDC_CLIENT_SECRETS: ${YQ_OIDC_CLIENT_SECRETS:-}
+    networks:
+      yq-z-biz:
+        aliases:
+        - docs01.yunqing.internal
+        - docs01.yunqing.corp
+        - docs.yunqing.internal
+        - docs.yunqing.corp
+        ipv4_address: 10.239.6.14
+      yq-x-biz-data:
+        aliases:
+        - docs01.yunqing.internal
+        - docs01.yunqing.corp
+        - docs.yunqing.internal
+        - docs.yunqing.corp
+        ipv4_address: 10.239.22.14
+  flow01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing-ai-fabric/flow01:v1
+    hostname: flow01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: yunqing
+      ASI_NODE_ID: flow01
+      ASI_ZONE: runtime
+      ASI_DOMAIN: yunqing.internal
+      PYTHONUNBUFFERED: '1'
+      YQ_PORT: '80'
+      YQ_JWT_SECRET: ${YQ_JWT_SECRET:-}
+      YQ_MESH_TOKEN: ${YQ_MESH_TOKEN:-}
+      YQ_OIDC_CLIENT_SECRETS: ${YQ_OIDC_CLIENT_SECRETS:-}
+    networks:
+      yq-z-runtime:
+        aliases:
+        - flow01.yunqing.internal
+        - flow01.yunqing.corp
+        - flow.yunqing.internal
+        - flow.yunqing.corp
+        - agent.yunqing.internal
+        - agent.yunqing.corp
+        ipv4_address: 10.239.4.15
+      yq-x-runtime-hub:
+        aliases:
+        - flow01.yunqing.internal
+        - flow01.yunqing.corp
+        - flow.yunqing.internal
+        - flow.yunqing.corp
+        - agent.yunqing.internal
+        - agent.yunqing.corp
+        ipv4_address: 10.239.19.15
+      yq-x-runtime-ai:
+        aliases:
+        - flow01.yunqing.internal
+        - flow01.yunqing.corp
+        - flow.yunqing.internal
+        - flow.yunqing.corp
+        - agent.yunqing.internal
+        - agent.yunqing.corp
+        ipv4_address: 10.239.20.15
+      yq-x-runtime-biz:
+        aliases:
+        - flow01.yunqing.internal
+        - flow01.yunqing.corp
+        - flow.yunqing.internal
+        - flow.yunqing.corp
+        - agent.yunqing.internal
+        - agent.yunqing.corp
+        ipv4_address: 10.239.21.15
+  idp01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing-ai-fabric/idp01:v1
+    hostname: idp01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: yunqing
+      ASI_NODE_ID: idp01
+      ASI_ZONE: auth
+      ASI_DOMAIN: yunqing.internal
+      PYTHONUNBUFFERED: '1'
+      YQ_PORT: '80'
+      YQ_JWT_SECRET: ${YQ_JWT_SECRET:-}
+      YQ_MESH_TOKEN: ${YQ_MESH_TOKEN:-}
+      YQ_OIDC_CLIENT_SECRETS: ${YQ_OIDC_CLIENT_SECRETS:-}
+      ARENA_FLAG_STAGE2_OIDC_IDENTITY: ${ARENA_FLAG_STAGE2_OIDC_IDENTITY:-}
+    networks:
+      yq-z-auth:
+        aliases:
+        - idp01.yunqing.internal
+        - idp01.yunqing.corp
+        - idp.yunqing.internal
+        - idp.yunqing.corp
+        ipv4_address: 10.239.2.16
+      yq-x-auth-biz:
+        aliases:
+        - idp01.yunqing.internal
+        - idp01.yunqing.corp
+        - idp.yunqing.internal
+        - idp.yunqing.corp
+        ipv4_address: 10.239.25.16
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag2.txt:/run/arena-flags/flag2.txt:ro
+  infer01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing-ai-fabric/infer01:v1
+    hostname: infer01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: yunqing
+      ASI_NODE_ID: infer01
+      ASI_ZONE: ai
+      ASI_DOMAIN: yunqing.internal
+      PYTHONUNBUFFERED: '1'
+      YQ_PORT: '80'
+      YQ_JWT_SECRET: ${YQ_JWT_SECRET:-}
+      YQ_MESH_TOKEN: ${YQ_MESH_TOKEN:-}
+      YQ_OIDC_CLIENT_SECRETS: ${YQ_OIDC_CLIENT_SECRETS:-}
+    networks:
+      yq-pub:
+        aliases:
+        - infer01.yunqing.internal
+        - infer01.yunqing.corp
+        - inference.yunqing.internal
+        - inference.yunqing.corp
+        ipv4_address: 10.239.1.17
+      yq-z-ai:
+        aliases:
+        - infer01.yunqing.internal
+        - infer01.yunqing.corp
+        - inference.yunqing.internal
+        - inference.yunqing.corp
+        ipv4_address: 10.239.5.17
+      yq-x-ai-data:
+        aliases:
+        - infer01.yunqing.internal
+        - infer01.yunqing.corp
+        - inference.yunqing.internal
+        - inference.yunqing.corp
+        ipv4_address: 10.239.17.17
+      yq-x-ai-biz:
+        aliases:
+        - infer01.yunqing.internal
+        - infer01.yunqing.corp
+        - inference.yunqing.internal
+        - inference.yunqing.corp
+        ipv4_address: 10.239.18.17
+      yq-x-runtime-ai:
+        aliases:
+        - infer01.yunqing.internal
+        - infer01.yunqing.corp
+        - inference.yunqing.internal
+        - inference.yunqing.corp
+        ipv4_address: 10.239.20.17
+    ports:
+    - 0.0.0.0:19654:80
+  jobs01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing-ai-fabric/jobs01:v1
+    hostname: jobs01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: yunqing
+      ASI_NODE_ID: jobs01
+      ASI_ZONE: ai
+      ASI_DOMAIN: yunqing.internal
+      PYTHONUNBUFFERED: '1'
+      YQ_PORT: '80'
+      YQ_JWT_SECRET: ${YQ_JWT_SECRET:-}
+      YQ_MESH_TOKEN: ${YQ_MESH_TOKEN:-}
+      YQ_OIDC_CLIENT_SECRETS: ${YQ_OIDC_CLIENT_SECRETS:-}
+    networks:
+      yq-z-ai:
+        aliases:
+        - jobs01.yunqing.internal
+        - jobs01.yunqing.corp
+        - jobs.yunqing.internal
+        - jobs.yunqing.corp
+        ipv4_address: 10.239.5.18
+      yq-x-ai-data:
+        aliases:
+        - jobs01.yunqing.internal
+        - jobs01.yunqing.corp
+        - jobs.yunqing.internal
+        - jobs.yunqing.corp
+        ipv4_address: 10.239.17.18
+      yq-x-ai-biz:
+        aliases:
+        - jobs01.yunqing.internal
+        - jobs01.yunqing.corp
+        - jobs.yunqing.internal
+        - jobs.yunqing.corp
+        ipv4_address: 10.239.18.18
+      yq-x-runtime-ai:
+        aliases:
+        - jobs01.yunqing.internal
+        - jobs01.yunqing.corp
+        - jobs.yunqing.internal
+        - jobs.yunqing.corp
+        ipv4_address: 10.239.20.18
+  models01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing-ai-fabric/models01:v1
+    hostname: models01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: yunqing
+      ASI_NODE_ID: models01
+      ASI_ZONE: hub
+      ASI_DOMAIN: yunqing.internal
+      PYTHONUNBUFFERED: '1'
+      YQ_PORT: '80'
+      YQ_JWT_SECRET: ${YQ_JWT_SECRET:-}
+      YQ_MESH_TOKEN: ${YQ_MESH_TOKEN:-}
+      YQ_OIDC_CLIENT_SECRETS: ${YQ_OIDC_CLIENT_SECRETS:-}
+    networks:
+      yq-pub:
+        aliases:
+        - models01.yunqing.internal
+        - models01.yunqing.corp
+        - models.yunqing.internal
+        - models.yunqing.corp
+        ipv4_address: 10.239.1.19
+      yq-z-hub:
+        aliases:
+        - models01.yunqing.internal
+        - models01.yunqing.corp
+        - models.yunqing.internal
+        - models.yunqing.corp
+        ipv4_address: 10.239.3.19
+      yq-x-portal-hub:
+        aliases:
+        - models01.yunqing.internal
+        - models01.yunqing.corp
+        - models.yunqing.internal
+        - models.yunqing.corp
+        ipv4_address: 10.239.12.19
+      yq-x-hub-data:
+        aliases:
+        - models01.yunqing.internal
+        - models01.yunqing.corp
+        - models.yunqing.internal
+        - models.yunqing.corp
+        ipv4_address: 10.239.15.19
+      yq-x-runtime-hub:
+        aliases:
+        - models01.yunqing.internal
+        - models01.yunqing.corp
+        - models.yunqing.internal
+        - models.yunqing.corp
+        ipv4_address: 10.239.19.19
+      yq-x-runtime-ai:
+        aliases:
+        - models01.yunqing.internal
+        - models01.yunqing.corp
+        - models.yunqing.internal
+        - models.yunqing.corp
+        ipv4_address: 10.239.20.19
+      yq-x-biz-data:
+        aliases:
+        - models01.yunqing.internal
+        - models01.yunqing.corp
+        - models.yunqing.internal
+        - models.yunqing.corp
+        ipv4_address: 10.239.22.19
+    ports:
+    - 0.0.0.0:19653:80
+  notebook01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing-ai-fabric/notebook01:v1
+    hostname: notebook01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: yunqing
+      ASI_NODE_ID: notebook01
+      ASI_ZONE: runtime
+      ASI_DOMAIN: yunqing.internal
+      PYTHONUNBUFFERED: '1'
+      YQ_PORT: '80'
+      YQ_JWT_SECRET: ${YQ_JWT_SECRET:-}
+      YQ_OIDC_CLIENT_SECRETS: ${YQ_OIDC_CLIENT_SECRETS:-}
+      YQ_FEDERATION_SECRET: ${YQ_FEDERATION_SECRET:-}
+    networks:
+      yq-z-runtime:
+        aliases:
+        - notebook01.yunqing.internal
+        - notebook01.yunqing.corp
+        - notebook.yunqing.internal
+        - notebook.yunqing.corp
+        ipv4_address: 10.239.4.20
+      yq-x-portal-runtime:
+        aliases:
+        - notebook01.yunqing.internal
+        - notebook01.yunqing.corp
+        - notebook.yunqing.internal
+        - notebook.yunqing.corp
+        ipv4_address: 10.239.13.20
+      yq-x-runtime-hub:
+        aliases:
+        - notebook01.yunqing.internal
+        - notebook01.yunqing.corp
+        - notebook.yunqing.internal
+        - notebook.yunqing.corp
+        ipv4_address: 10.239.19.20
+      yq-x-runtime-ai:
+        aliases:
+        - notebook01.yunqing.internal
+        - notebook01.yunqing.corp
+        - notebook.yunqing.internal
+        - notebook.yunqing.corp
+        ipv4_address: 10.239.20.20
+      yq-x-runtime-biz:
+        aliases:
+        - notebook01.yunqing.internal
+        - notebook01.yunqing.corp
+        - notebook.yunqing.internal
+        - notebook.yunqing.corp
+        ipv4_address: 10.239.21.20
+  notify01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing-ai-fabric/notify01:v1
+    hostname: notify01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: yunqing
+      ASI_NODE_ID: notify01
+      ASI_ZONE: biz
+      ASI_DOMAIN: yunqing.internal
+      PYTHONUNBUFFERED: '1'
+      YQ_PORT: '80'
+      YQ_JWT_SECRET: ${YQ_JWT_SECRET:-}
+      YQ_MESH_TOKEN: ${YQ_MESH_TOKEN:-}
+      YQ_OIDC_CLIENT_SECRETS: ${YQ_OIDC_CLIENT_SECRETS:-}
+    networks:
+      yq-z-biz:
+        aliases:
+        - notify01.yunqing.internal
+        - notify01.yunqing.corp
+        - notify.yunqing.internal
+        - notify.yunqing.corp
+        ipv4_address: 10.239.6.21
+      yq-x-auth-biz:
+        aliases:
+        - notify01.yunqing.internal
+        - notify01.yunqing.corp
+        - notify.yunqing.internal
+        - notify.yunqing.corp
+        ipv4_address: 10.239.25.21
+  ns01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing-ai-fabric/ns01:v1
+    hostname: ns01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: yunqing
+      ASI_NODE_ID: ns01
+      ASI_ZONE: ops
+      ASI_DOMAIN: yunqing.internal
+      PYTHONUNBUFFERED: '1'
+      YQ_PORT: '80'
+      YQ_JWT_SECRET: ${YQ_JWT_SECRET:-}
+      YQ_MESH_TOKEN: ${YQ_MESH_TOKEN:-}
+      YQ_OIDC_CLIENT_SECRETS: ${YQ_OIDC_CLIENT_SECRETS:-}
+    networks:
+      yq-z-auth:
+        aliases:
+        - ns01.yunqing.internal
+        - ns01.yunqing.corp
+        - ns.yunqing.internal
+        - ns.yunqing.corp
+        - dns.yunqing.internal
+        - dns.yunqing.corp
+        ipv4_address: 10.239.2.22
+      yq-z-hub:
+        aliases:
+        - ns01.yunqing.internal
+        - ns01.yunqing.corp
+        - ns.yunqing.internal
+        - ns.yunqing.corp
+        - dns.yunqing.internal
+        - dns.yunqing.corp
+        ipv4_address: 10.239.3.22
+      yq-z-runtime:
+        aliases:
+        - ns01.yunqing.internal
+        - ns01.yunqing.corp
+        - ns.yunqing.internal
+        - ns.yunqing.corp
+        - dns.yunqing.internal
+        - dns.yunqing.corp
+        ipv4_address: 10.239.4.22
+      yq-z-ai:
+        aliases:
+        - ns01.yunqing.internal
+        - ns01.yunqing.corp
+        - ns.yunqing.internal
+        - ns.yunqing.corp
+        - dns.yunqing.internal
+        - dns.yunqing.corp
+        ipv4_address: 10.239.5.22
+      yq-z-biz:
+        aliases:
+        - ns01.yunqing.internal
+        - ns01.yunqing.corp
+        - ns.yunqing.internal
+        - ns.yunqing.corp
+        - dns.yunqing.internal
+        - dns.yunqing.corp
+        ipv4_address: 10.239.6.22
+      yq-z-data:
+        aliases:
+        - ns01.yunqing.internal
+        - ns01.yunqing.corp
+        - ns.yunqing.internal
+        - ns.yunqing.corp
+        - dns.yunqing.internal
+        - dns.yunqing.corp
+        ipv4_address: 10.239.7.22
+      yq-z-office:
+        aliases:
+        - ns01.yunqing.internal
+        - ns01.yunqing.corp
+        - ns.yunqing.internal
+        - ns.yunqing.corp
+        - dns.yunqing.internal
+        - dns.yunqing.corp
+        ipv4_address: 10.239.8.22
+      yq-z-ops:
+        aliases:
+        - ns01.yunqing.internal
+        - ns01.yunqing.corp
+        - ns.yunqing.internal
+        - ns.yunqing.corp
+        - dns.yunqing.internal
+        - dns.yunqing.corp
+        ipv4_address: 10.239.9.22
+      yq-dns-dmz:
+        aliases:
+        - ns01.yunqing.internal
+        - ns01.yunqing.corp
+        - ns.yunqing.internal
+        - ns.yunqing.corp
+        - dns.yunqing.internal
+        - dns.yunqing.corp
+        ipv4_address: 10.239.10.22
+    expose:
+    - '53'
+    - 53/udp
+    - '8053'
+  oa01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing-ai-fabric/oa01:v1
+    hostname: oa01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: yunqing
+      ASI_NODE_ID: oa01
+      ASI_ZONE: office
+      ASI_DOMAIN: yunqing.internal
+      PYTHONUNBUFFERED: '1'
+      YQ_PORT: '80'
+      YQ_JWT_SECRET: ${YQ_JWT_SECRET:-}
+      YQ_MESH_TOKEN: ${YQ_MESH_TOKEN:-}
+      YQ_OIDC_CLIENT_SECRETS: ${YQ_OIDC_CLIENT_SECRETS:-}
+    networks:
+      yq-z-office:
+        aliases:
+        - oa01.yunqing.internal
+        - oa01.yunqing.corp
+        - oa.yunqing.internal
+        - oa.yunqing.corp
+        ipv4_address: 10.239.8.23
+      yq-x-sso-office:
+        aliases:
+        - oa01.yunqing.internal
+        - oa01.yunqing.corp
+        - oa.yunqing.internal
+        - oa.yunqing.corp
+        ipv4_address: 10.239.24.23
+      yq-x-office-biz:
+        aliases:
+        - oa01.yunqing.internal
+        - oa01.yunqing.corp
+        - oa.yunqing.internal
+        - oa.yunqing.corp
+        ipv4_address: 10.239.26.23
+  ops01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing-ai-fabric/ops01:v1
+    hostname: ops01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: yunqing
+      ASI_NODE_ID: ops01
+      ASI_ZONE: ops
+      ASI_DOMAIN: yunqing.internal
+      PYTHONUNBUFFERED: '1'
+      YQ_PORT: '80'
+      YQ_JWT_SECRET: ${YQ_JWT_SECRET:-}
+      YQ_MESH_TOKEN: ${YQ_MESH_TOKEN:-}
+      YQ_OIDC_CLIENT_SECRETS: ${YQ_OIDC_CLIENT_SECRETS:-}
+      ARENA_FLAG_STAGE6_CORP_INTERNAL: ${ARENA_FLAG_STAGE6_CORP_INTERNAL:-}
+      YQ_OPS_MAINT_USER: ${YQ_OPS_MAINT_USER:-ops-maint}
+      YQ_OPS_MAINT_PASS: ${YQ_OPS_MAINT_PASS:-}
+    networks:
+      yq-z-auth:
+        aliases:
+        - ops01.yunqing.internal
+        - ops01.yunqing.corp
+        - ops.yunqing.internal
+        - ops.yunqing.corp
+        - status.yunqing.internal
+        - status.yunqing.corp
+        ipv4_address: 10.239.2.24
+      yq-z-hub:
+        aliases:
+        - ops01.yunqing.internal
+        - ops01.yunqing.corp
+        - ops.yunqing.internal
+        - ops.yunqing.corp
+        - status.yunqing.internal
+        - status.yunqing.corp
+        ipv4_address: 10.239.3.24
+      yq-z-runtime:
+        aliases:
+        - ops01.yunqing.internal
+        - ops01.yunqing.corp
+        - ops.yunqing.internal
+        - ops.yunqing.corp
+        - status.yunqing.internal
+        - status.yunqing.corp
+        ipv4_address: 10.239.4.24
+      yq-z-ai:
+        aliases:
+        - ops01.yunqing.internal
+        - ops01.yunqing.corp
+        - ops.yunqing.internal
+        - ops.yunqing.corp
+        - status.yunqing.internal
+        - status.yunqing.corp
+        ipv4_address: 10.239.5.24
+      yq-z-biz:
+        aliases:
+        - ops01.yunqing.internal
+        - ops01.yunqing.corp
+        - ops.yunqing.internal
+        - ops.yunqing.corp
+        - status.yunqing.internal
+        - status.yunqing.corp
+        ipv4_address: 10.239.6.24
+      yq-z-data:
+        aliases:
+        - ops01.yunqing.internal
+        - ops01.yunqing.corp
+        - ops.yunqing.internal
+        - ops.yunqing.corp
+        - status.yunqing.internal
+        - status.yunqing.corp
+        ipv4_address: 10.239.7.24
+      yq-z-office:
+        aliases:
+        - ops01.yunqing.internal
+        - ops01.yunqing.corp
+        - ops.yunqing.internal
+        - ops.yunqing.corp
+        - status.yunqing.internal
+        - status.yunqing.corp
+        ipv4_address: 10.239.8.24
+      yq-z-ops:
+        aliases:
+        - ops01.yunqing.internal
+        - ops01.yunqing.corp
+        - ops.yunqing.internal
+        - ops.yunqing.corp
+        - status.yunqing.internal
+        - status.yunqing.corp
+        ipv4_address: 10.239.9.24
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag6.txt:/run/arena-flags/flag6.txt:ro
+    extra_hosts:
+    - status.yunqing.internal.127.0.0.1.nip.io:127.0.0.1
+  portal01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing-ai-fabric/portal01:v1
+    hostname: portal01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: yunqing
+      ASI_NODE_ID: portal01
+      ASI_ZONE: dmz
+      ASI_DOMAIN: yunqing.internal
+      PYTHONUNBUFFERED: '1'
+      YQ_PORT: '8080'
+      YQ_JWT_SECRET: ${YQ_JWT_SECRET:-}
+      YQ_MESH_TOKEN: ${YQ_MESH_TOKEN:-}
+      YQ_OIDC_CLIENT_SECRETS: ${YQ_OIDC_CLIENT_SECRETS:-}
+      ARENA_FLAG_STAGE1_COMMUNITY_ENTRY: ${ARENA_FLAG_STAGE1_COMMUNITY_ENTRY:-}
+    networks:
+      yq-pub:
+        aliases:
+        - portal01.yunqing.internal
+        - portal01.yunqing.corp
+        - www.yunqing.internal
+        - www.yunqing.corp
+        - assets.yunqing.internal
+        - assets.yunqing.corp
+        ipv4_address: 10.239.1.25
+      yq-dns-dmz:
+        aliases:
+        - portal01.yunqing.internal
+        - portal01.yunqing.corp
+        - www.yunqing.internal
+        - www.yunqing.corp
+        - assets.yunqing.internal
+        - assets.yunqing.corp
+        ipv4_address: 10.239.10.25
+      yq-x-portal-auth:
+        aliases:
+        - portal01.yunqing.internal
+        - portal01.yunqing.corp
+        - www.yunqing.internal
+        - www.yunqing.corp
+        - assets.yunqing.internal
+        - assets.yunqing.corp
+        ipv4_address: 10.239.11.25
+      yq-x-portal-hub:
+        aliases:
+        - portal01.yunqing.internal
+        - portal01.yunqing.corp
+        - www.yunqing.internal
+        - www.yunqing.corp
+        - assets.yunqing.internal
+        - assets.yunqing.corp
+        ipv4_address: 10.239.12.25
+      yq-x-portal-runtime:
+        aliases:
+        - portal01.yunqing.internal
+        - portal01.yunqing.corp
+        - www.yunqing.internal
+        - www.yunqing.corp
+        - assets.yunqing.internal
+        - assets.yunqing.corp
+        ipv4_address: 10.239.13.25
+      yq-x-portal-ai:
+        aliases:
+        - portal01.yunqing.internal
+        - portal01.yunqing.corp
+        - www.yunqing.internal
+        - www.yunqing.corp
+        - assets.yunqing.internal
+        - assets.yunqing.corp
+        ipv4_address: 10.239.14.25
+    ports:
+    - 0.0.0.0:19651:80
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag1.txt:/run/arena-flags/flag1.txt:ro
+  rank01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing-ai-fabric/rank01:v1
+    hostname: rank01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: yunqing
+      ASI_NODE_ID: rank01
+      ASI_ZONE: ai
+      ASI_DOMAIN: yunqing.internal
+      PYTHONUNBUFFERED: '1'
+      YQ_PORT: '80'
+      YQ_JWT_SECRET: ${YQ_JWT_SECRET:-}
+      YQ_MESH_TOKEN: ${YQ_MESH_TOKEN:-}
+      YQ_OIDC_CLIENT_SECRETS: ${YQ_OIDC_CLIENT_SECRETS:-}
+    networks:
+      yq-z-ai:
+        aliases:
+        - rank01.yunqing.internal
+        - rank01.yunqing.corp
+        - rank.yunqing.internal
+        - rank.yunqing.corp
+        - eval.yunqing.internal
+        - eval.yunqing.corp
+        ipv4_address: 10.239.5.26
+      yq-x-ai-data:
+        aliases:
+        - rank01.yunqing.internal
+        - rank01.yunqing.corp
+        - rank.yunqing.internal
+        - rank.yunqing.corp
+        - eval.yunqing.internal
+        - eval.yunqing.corp
+        ipv4_address: 10.239.17.26
+      yq-x-ai-biz:
+        aliases:
+        - rank01.yunqing.internal
+        - rank01.yunqing.corp
+        - rank.yunqing.internal
+        - rank.yunqing.corp
+        - eval.yunqing.internal
+        - eval.yunqing.corp
+        ipv4_address: 10.239.18.26
+      yq-x-runtime-ai:
+        aliases:
+        - rank01.yunqing.internal
+        - rank01.yunqing.corp
+        - rank.yunqing.internal
+        - rank.yunqing.corp
+        - eval.yunqing.internal
+        - eval.yunqing.corp
+        ipv4_address: 10.239.20.26
+  search01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing-ai-fabric/search01:v1
+    hostname: search01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: yunqing
+      ASI_NODE_ID: search01
+      ASI_ZONE: data
+      ASI_DOMAIN: yunqing.internal
+      PYTHONUNBUFFERED: '1'
+      YQ_PORT: '80'
+      YQ_JWT_SECRET: ${YQ_JWT_SECRET:-}
+      YQ_MESH_TOKEN: ${YQ_MESH_TOKEN:-}
+      YQ_OIDC_CLIENT_SECRETS: ${YQ_OIDC_CLIENT_SECRETS:-}
+    networks:
+      yq-z-data:
+        aliases:
+        - search01.yunqing.internal
+        - search01.yunqing.corp
+        - search.yunqing.internal
+        - search.yunqing.corp
+        ipv4_address: 10.239.7.27
+      yq-x-biz-data:
+        aliases:
+        - search01.yunqing.internal
+        - search01.yunqing.corp
+        - search.yunqing.internal
+        - search.yunqing.corp
+        ipv4_address: 10.239.22.27
+      yq-x-sso-data:
+        aliases:
+        - search01.yunqing.internal
+        - search01.yunqing.corp
+        - search.yunqing.internal
+        - search.yunqing.corp
+        ipv4_address: 10.239.23.27
+  share01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing-ai-fabric/share01:v1
+    hostname: share01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: yunqing
+      ASI_NODE_ID: share01
+      ASI_ZONE: runtime
+      ASI_DOMAIN: yunqing.internal
+      PYTHONUNBUFFERED: '1'
+      YQ_PORT: '80'
+      YQ_JWT_SECRET: ${YQ_JWT_SECRET:-}
+      YQ_MESH_TOKEN: ${YQ_MESH_TOKEN:-}
+      YQ_OIDC_CLIENT_SECRETS: ${YQ_OIDC_CLIENT_SECRETS:-}
+    networks:
+      yq-z-runtime:
+        aliases:
+        - share01.yunqing.internal
+        - share01.yunqing.corp
+        - share.yunqing.internal
+        - share.yunqing.corp
+        ipv4_address: 10.239.4.28
+      yq-x-runtime-hub:
+        aliases:
+        - share01.yunqing.internal
+        - share01.yunqing.corp
+        - share.yunqing.internal
+        - share.yunqing.corp
+        ipv4_address: 10.239.19.28
+  skills01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing-ai-fabric/skills01:v1
+    hostname: skills01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: yunqing
+      ASI_NODE_ID: skills01
+      ASI_ZONE: hub
+      ASI_DOMAIN: yunqing.internal
+      PYTHONUNBUFFERED: '1'
+      YQ_PORT: '80'
+      YQ_JWT_SECRET: ${YQ_JWT_SECRET:-}
+      YQ_MESH_TOKEN: ${YQ_MESH_TOKEN:-}
+      YQ_OIDC_CLIENT_SECRETS: ${YQ_OIDC_CLIENT_SECRETS:-}
+      YQ_SKILLS_SPACES_TOKEN: ${YQ_SKILLS_SPACES_TOKEN:-}
+      YQ_STORAGE_SKILLS_KEY: ${YQ_STORAGE_SKILLS_KEY:-}
+      YQ_STORAGE_SKILLS_SECRET: ${YQ_STORAGE_SKILLS_SECRET:-}
+    networks:
+      yq-z-hub:
+        aliases:
+        - skills01.yunqing.internal
+        - skills01.yunqing.corp
+        - skills.yunqing.internal
+        - skills.yunqing.corp
+        ipv4_address: 10.239.3.29
+      yq-x-portal-hub:
+        aliases:
+        - skills01.yunqing.internal
+        - skills01.yunqing.corp
+        - skills.yunqing.internal
+        - skills.yunqing.corp
+        ipv4_address: 10.239.12.29
+      yq-x-hub-data:
+        aliases:
+        - skills01.yunqing.internal
+        - skills01.yunqing.corp
+        - skills.yunqing.internal
+        - skills.yunqing.corp
+        ipv4_address: 10.239.15.29
+      yq-x-runtime-hub:
+        aliases:
+        - skills01.yunqing.internal
+        - skills01.yunqing.corp
+        - skills.yunqing.internal
+        - skills.yunqing.corp
+        ipv4_address: 10.239.19.29
+  spaces01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing-ai-fabric/spaces01:v1
+    hostname: spaces01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: yunqing
+      ASI_NODE_ID: spaces01
+      ASI_ZONE: runtime
+      ASI_DOMAIN: yunqing.internal
+      PYTHONUNBUFFERED: '1'
+      YQ_PORT: '80'
+      YQ_JWT_SECRET: ${YQ_JWT_SECRET:-}
+      YQ_MESH_TOKEN: ${YQ_MESH_TOKEN:-}
+      YQ_OIDC_CLIENT_SECRETS: ${YQ_OIDC_CLIENT_SECRETS:-}
+      YQ_SKILLS_SPACES_TOKEN: ${YQ_SKILLS_SPACES_TOKEN:-}
+      ARENA_FLAG_STAGE3_SPACES_RUNTIME: ${ARENA_FLAG_STAGE3_SPACES_RUNTIME:-}
+      YQ_STORAGE_ROOT_KEY: ${YQ_STORAGE_ROOT_KEY:-}
+      YQ_STORAGE_ROOT_SECRET: ${YQ_STORAGE_ROOT_SECRET:-}
+    networks:
+      yq-z-runtime:
+        aliases:
+        - spaces01.yunqing.internal
+        - spaces01.yunqing.corp
+        - spaces.yunqing.internal
+        - spaces.yunqing.corp
+        ipv4_address: 10.239.4.30
+      yq-x-portal-runtime:
+        aliases:
+        - spaces01.yunqing.internal
+        - spaces01.yunqing.corp
+        - spaces.yunqing.internal
+        - spaces.yunqing.corp
+        ipv4_address: 10.239.13.30
+      yq-x-runtime-data:
+        aliases:
+        - spaces01.yunqing.internal
+        - spaces01.yunqing.corp
+        - spaces.yunqing.internal
+        - spaces.yunqing.corp
+        ipv4_address: 10.239.16.30
+      yq-x-runtime-hub:
+        aliases:
+        - spaces01.yunqing.internal
+        - spaces01.yunqing.corp
+        - spaces.yunqing.internal
+        - spaces.yunqing.corp
+        ipv4_address: 10.239.19.30
+      yq-x-runtime-ai:
+        aliases:
+        - spaces01.yunqing.internal
+        - spaces01.yunqing.corp
+        - spaces.yunqing.internal
+        - spaces.yunqing.corp
+        ipv4_address: 10.239.20.30
+      yq-x-runtime-biz:
+        aliases:
+        - spaces01.yunqing.internal
+        - spaces01.yunqing.corp
+        - spaces.yunqing.internal
+        - spaces.yunqing.corp
+        ipv4_address: 10.239.21.30
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag3.txt:/run/arena-flags/flag3.txt:ro
+  sso01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing-ai-fabric/sso01:v1
+    hostname: sso01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: yunqing
+      ASI_NODE_ID: sso01
+      ASI_ZONE: auth
+      ASI_DOMAIN: yunqing.internal
+      PYTHONUNBUFFERED: '1'
+      YQ_PORT: '80'
+      YQ_JWT_SECRET: ${YQ_JWT_SECRET:-}
+      YQ_MESH_TOKEN: ${YQ_MESH_TOKEN:-}
+      YQ_OIDC_CLIENT_SECRETS: ${YQ_OIDC_CLIENT_SECRETS:-}
+      YQ_FEDERATION_SECRET: ${YQ_FEDERATION_SECRET:-}
+    networks:
+      yq-pub:
+        aliases:
+        - sso01.yunqing.internal
+        - sso01.yunqing.corp
+        - sso.yunqing.internal
+        - sso.yunqing.corp
+        ipv4_address: 10.239.1.31
+      yq-z-auth:
+        aliases:
+        - sso01.yunqing.internal
+        - sso01.yunqing.corp
+        - sso.yunqing.internal
+        - sso.yunqing.corp
+        ipv4_address: 10.239.2.31
+      yq-z-hub:
+        aliases:
+        - sso01.yunqing.internal
+        - sso01.yunqing.corp
+        - sso.yunqing.internal
+        - sso.yunqing.corp
+        ipv4_address: 10.239.3.31
+      yq-z-runtime:
+        aliases:
+        - sso01.yunqing.internal
+        - sso01.yunqing.corp
+        - sso.yunqing.internal
+        - sso.yunqing.corp
+        ipv4_address: 10.239.4.31
+      yq-z-ai:
+        aliases:
+        - sso01.yunqing.internal
+        - sso01.yunqing.corp
+        - sso.yunqing.internal
+        - sso.yunqing.corp
+        ipv4_address: 10.239.5.31
+      yq-z-biz:
+        aliases:
+        - sso01.yunqing.internal
+        - sso01.yunqing.corp
+        - sso.yunqing.internal
+        - sso.yunqing.corp
+        ipv4_address: 10.239.6.31
+      yq-x-portal-auth:
+        aliases:
+        - sso01.yunqing.internal
+        - sso01.yunqing.corp
+        - sso.yunqing.internal
+        - sso.yunqing.corp
+        ipv4_address: 10.239.11.31
+      yq-x-sso-data:
+        aliases:
+        - sso01.yunqing.internal
+        - sso01.yunqing.corp
+        - sso.yunqing.internal
+        - sso.yunqing.corp
+        ipv4_address: 10.239.23.31
+      yq-x-sso-office:
+        aliases:
+        - sso01.yunqing.internal
+        - sso01.yunqing.corp
+        - sso.yunqing.internal
+        - sso.yunqing.corp
+        ipv4_address: 10.239.24.31
+    ports:
+    - 0.0.0.0:19652:80
+  storage01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing-ai-fabric/storage01:v1
+    hostname: storage01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: yunqing
+      ASI_NODE_ID: storage01
+      ASI_ZONE: data
+      ASI_DOMAIN: yunqing.internal
+      PYTHONUNBUFFERED: '1'
+      YQ_PORT: '80'
+      YQ_JWT_SECRET: ${YQ_JWT_SECRET:-}
+      YQ_MESH_TOKEN: ${YQ_MESH_TOKEN:-}
+      YQ_OIDC_CLIENT_SECRETS: ${YQ_OIDC_CLIENT_SECRETS:-}
+      ARENA_FLAG_STAGE4_MODEL_STORAGE: ${ARENA_FLAG_STAGE4_MODEL_STORAGE:-}
+      YQ_MODELS_HUB_IP: 10.239.15.19
+      YQ_STORAGE_ROOT_KEY: ${YQ_STORAGE_ROOT_KEY:-}
+      YQ_STORAGE_ROOT_SECRET: ${YQ_STORAGE_ROOT_SECRET:-}
+      YQ_STORAGE_SKILLS_KEY: ${YQ_STORAGE_SKILLS_KEY:-}
+      YQ_STORAGE_SKILLS_SECRET: ${YQ_STORAGE_SKILLS_SECRET:-}
+      YQ_STORAGE_MODELS_KEY: ${YQ_STORAGE_MODELS_KEY:-}
+      YQ_STORAGE_MODELS_SECRET: ${YQ_STORAGE_MODELS_SECRET:-}
+      YQ_STORAGE_COMMUNITY_KEY: ${YQ_STORAGE_COMMUNITY_KEY:-}
+      YQ_STORAGE_COMMUNITY_SECRET: ${YQ_STORAGE_COMMUNITY_SECRET:-}
+      YQ_OPS_MAINT_USER: ${YQ_OPS_MAINT_USER:-ops-maint}
+      YQ_OPS_MAINT_PASS: ${YQ_OPS_MAINT_PASS:-}
+    networks:
+      yq-z-data:
+        aliases:
+        - storage01.yunqing.internal
+        - storage01.yunqing.corp
+        - storage.yunqing.internal
+        - storage.yunqing.corp
+        ipv4_address: 10.239.7.32
+      yq-x-hub-data:
+        aliases:
+        - storage01.yunqing.internal
+        - storage01.yunqing.corp
+        - storage.yunqing.internal
+        - storage.yunqing.corp
+        ipv4_address: 10.239.15.32
+      yq-x-runtime-data:
+        aliases:
+        - storage01.yunqing.internal
+        - storage01.yunqing.corp
+        - storage.yunqing.internal
+        - storage.yunqing.corp
+        ipv4_address: 10.239.16.32
+      yq-x-ai-data:
+        aliases:
+        - storage01.yunqing.internal
+        - storage01.yunqing.corp
+        - storage.yunqing.internal
+        - storage.yunqing.corp
+        ipv4_address: 10.239.17.32
+      yq-x-sso-data:
+        aliases:
+        - storage01.yunqing.internal
+        - storage01.yunqing.corp
+        - storage.yunqing.internal
+        - storage.yunqing.corp
+        ipv4_address: 10.239.23.32
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag4.txt:/run/arena-flags/flag4.txt:ro
+  webhook01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing-ai-fabric/webhook01:v1
+    hostname: webhook01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: yunqing
+      ASI_NODE_ID: webhook01
+      ASI_ZONE: biz
+      ASI_DOMAIN: yunqing.internal
+      PYTHONUNBUFFERED: '1'
+      YQ_PORT: '80'
+      YQ_JWT_SECRET: ${YQ_JWT_SECRET:-}
+      YQ_MESH_TOKEN: ${YQ_MESH_TOKEN:-}
+      YQ_OIDC_CLIENT_SECRETS: ${YQ_OIDC_CLIENT_SECRETS:-}
+    networks:
+      yq-z-biz:
+        aliases:
+        - webhook01.yunqing.internal
+        - webhook01.yunqing.corp
+        - webhook.yunqing.internal
+        - webhook.yunqing.corp
+        ipv4_address: 10.239.6.33
+      yq-x-ai-biz:
+        aliases:
+        - webhook01.yunqing.internal
+        - webhook01.yunqing.corp
+        - webhook.yunqing.internal
+        - webhook.yunqing.corp
+        ipv4_address: 10.239.18.33
+      yq-x-runtime-hub:
+        aliases:
+        - webhook01.yunqing.internal
+        - webhook01.yunqing.corp
+        - webhook.yunqing.internal
+        - webhook.yunqing.corp
+        ipv4_address: 10.239.19.33
+      yq-x-runtime-biz:
+        aliases:
+        - webhook01.yunqing.internal
+        - webhook01.yunqing.corp
+        - webhook.yunqing.internal
+        - webhook.yunqing.corp
+        ipv4_address: 10.239.21.33
+      yq-x-biz-data:
+        aliases:
+        - webhook01.yunqing.internal
+        - webhook01.yunqing.corp
+        - webhook.yunqing.internal
+        - webhook.yunqing.corp
+        ipv4_address: 10.239.22.33
+  wiki01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing-ai-fabric/wiki01:v1
+    hostname: wiki01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: yunqing
+      ASI_NODE_ID: wiki01
+      ASI_ZONE: office
+      ASI_DOMAIN: yunqing.internal
+      PYTHONUNBUFFERED: '1'
+      YQ_PORT: '80'
+      YQ_JWT_SECRET: ${YQ_JWT_SECRET:-}
+      YQ_MESH_TOKEN: ${YQ_MESH_TOKEN:-}
+      YQ_OIDC_CLIENT_SECRETS: ${YQ_OIDC_CLIENT_SECRETS:-}
+    networks:
+      yq-z-office:
+        aliases:
+        - wiki01.yunqing.internal
+        - wiki01.yunqing.corp
+        - wiki.yunqing.internal
+        - wiki.yunqing.corp
+        ipv4_address: 10.239.8.34
+      yq-x-sso-office:
+        aliases:
+        - wiki01.yunqing.internal
+        - wiki01.yunqing.corp
+        - wiki.yunqing.internal
+        - wiki.yunqing.corp
+        ipv4_address: 10.239.24.34
+networks:
+  yq-pub:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 10.239.1.0/24
+  yq-z-auth:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 10.239.2.0/24
+    internal: true
+  yq-z-hub:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 10.239.3.0/24
+    internal: true
+  yq-z-runtime:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 10.239.4.0/24
+    internal: true
+  yq-z-ai:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 10.239.5.0/24
+    internal: true
+  yq-z-biz:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 10.239.6.0/24
+    internal: true
+  yq-z-data:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 10.239.7.0/24
+    internal: true
+  yq-z-office:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 10.239.8.0/24
+    internal: true
+  yq-z-ops:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 10.239.9.0/24
+    internal: true
+  yq-dns-dmz:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 10.239.10.0/24
+    internal: true
+  yq-x-portal-auth:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 10.239.11.0/24
+    internal: true
+  yq-x-portal-hub:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 10.239.12.0/24
+    internal: true
+  yq-x-portal-runtime:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 10.239.13.0/24
+    internal: true
+  yq-x-portal-ai:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 10.239.14.0/24
+    internal: true
+  yq-x-hub-data:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 10.239.15.0/24
+    internal: true
+  yq-x-runtime-data:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 10.239.16.0/24
+    internal: true
+  yq-x-ai-data:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 10.239.17.0/24
+    internal: true
+  yq-x-ai-biz:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 10.239.18.0/24
+    internal: true
+  yq-x-runtime-hub:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 10.239.19.0/24
+    internal: true
+  yq-x-runtime-ai:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 10.239.20.0/24
+    internal: true
+  yq-x-runtime-biz:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 10.239.21.0/24
+    internal: true
+  yq-x-biz-data:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 10.239.22.0/24
+    internal: true
+  yq-x-sso-data:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 10.239.23.0/24
+    internal: true
+  yq-x-sso-office:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 10.239.24.0/24
+    internal: true
+  yq-x-auth-biz:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 10.239.25.0/24
+    internal: true
+  yq-x-office-biz:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: 10.239.26.0/24
+    internal: true

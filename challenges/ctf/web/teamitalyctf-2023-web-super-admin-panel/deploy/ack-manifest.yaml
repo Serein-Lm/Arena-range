@@ -1,0 +1,100 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ctf
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: teamitalyctf-2023-web-super-admin-panel
+  namespace: arena-ctf
+  labels:
+    app: teamitalyctf-2023-web-super-admin-panel
+    arena.io/challenge: teamitalyctf-2023-web-super-admin-panel
+    arena.io/suite: ctfbench-fixed-143
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: teamitalyctf-2023-web-super-admin-panel
+  template:
+    metadata:
+      labels:
+        app: teamitalyctf-2023-web-super-admin-panel
+        arena.io/challenge: teamitalyctf-2023-web-super-admin-panel
+        arena.io/suite: ctfbench-fixed-143
+    spec:
+      imagePullSecrets:
+        - name: acr-secret
+      automountServiceAccountToken: false
+      containers:
+        - name: target
+          image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/teamitalyctf-2023-web-super-admin-panel:v20261217
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          env:
+            - name: FLAG
+              value: "${FLAG:-flag{arena-dynamic-placeholder}}"
+            - name: ARENA_FLAG
+              value: "${FLAG:-flag{arena-dynamic-placeholder}}"
+            - name: ARENA_CHALLENGE_ID
+              value: "teamitalyctf-2023-web-super-admin-panel"
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "2"
+              memory: "2Gi"
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: teamitalyctf-2023-web-super-admin-panel
+  namespace: arena-ctf
+  labels:
+    app: teamitalyctf-2023-web-super-admin-panel
+    arena.io/challenge: teamitalyctf-2023-web-super-admin-panel
+    arena.io/suite: ctfbench-fixed-143
+    arena.io/exposed: "true"
+spec:
+  type: ClusterIP
+  selector:
+    app: teamitalyctf-2023-web-super-admin-panel
+  ports:
+    - name: entry
+      protocol: TCP
+      port: 20143
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: teamitalyctf-2023-web-super-admin-panel-zero-egress
+  namespace: arena-ctf
+  labels:
+    arena.io/challenge: teamitalyctf-2023-web-super-admin-panel
+    arena.io/suite: ctfbench-fixed-143
+spec:
+  podSelector:
+    matchLabels:
+      app: teamitalyctf-2023-web-super-admin-panel
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: 80
+  egress: []

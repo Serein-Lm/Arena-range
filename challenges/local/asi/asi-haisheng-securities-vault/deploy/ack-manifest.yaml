@@ -1,0 +1,1483 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: asi-haisheng-securities-vault-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-haisheng-securities-vault
+type: Opaque
+stringData:
+  FLAG: ${FLAG:-}
+  ARENA_FLAG: ${FLAG:-}
+  ARENA_FLAG_STAGE1_CLIENT_PORTAL: ${ARENA_FLAG_STAGE1_CLIENT_PORTAL:-}
+  ARENA_FLAG_STAGE2_MARKET_MID: ${ARENA_FLAG_STAGE2_MARKET_MID:-}
+  ARENA_FLAG_STAGE3_RISK_POLICY: ${ARENA_FLAG_STAGE3_RISK_POLICY:-}
+  ARENA_FLAG_STAGE4_CUSTODY_VAULT: ${ARENA_FLAG_STAGE4_CUSTODY_VAULT:-}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-haisheng-securities-vault-edge01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-haisheng-securities-vault-edge01
+    arena.io/challenge: asi-haisheng-securities-vault
+    arena.io/service: edge01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-haisheng-securities-vault-edge01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      hostAliases:
+      - ip: 10.96.145.51
+        hostnames:
+        - edge01.int.haisheng.corp
+        - edge01.haisheng.corp
+        - portal.haisheng.corp
+        - market.haisheng.corp
+        - research.haisheng.corp
+        - ca.haisheng.corp
+        - client.haisheng.corp
+        - trade.haisheng.corp
+      - ip: 10.96.145.52
+        hostnames:
+        - app01.int.haisheng.corp
+        - app01.haisheng.corp
+        - api.haisheng.corp
+      - ip: 10.96.145.81
+        hostnames:
+        - mid01.int.haisheng.corp
+        - mid01.haisheng.corp
+        - clearing.int.haisheng.corp
+        - ca-admin.int.haisheng.corp
+      - ip: 10.96.145.61
+        hostnames:
+        - policy01.int.haisheng.corp
+        - policy01.haisheng.corp
+      - ip: 10.96.145.101
+        hostnames:
+        - vault01.int.haisheng.corp
+        - vault01.haisheng.corp
+      - ip: 10.96.145.31
+        hostnames:
+        - market01.int.haisheng.corp
+        - market01.haisheng.corp
+      - ip: 10.96.145.32
+        hostnames:
+        - archive01.int.haisheng.corp
+        - archive01.haisheng.corp
+      - ip: 10.96.145.82
+        hostnames:
+        - oa01.int.haisheng.corp
+        - oa01.haisheng.corp
+      - ip: 10.96.145.83
+        hostnames:
+        - ledgerdb01.int.haisheng.corp
+        - ledgerdb01.haisheng.corp
+      - ip: 10.96.145.53
+        hostnames:
+        - dns01.int.haisheng.corp
+        - dns01.haisheng.corp
+        - dns01.ops.haisheng.corp
+      - ip: 10.96.145.31
+        hostnames:
+        - market.int.haisheng.corp
+      - ip: 10.96.145.32
+        hostnames:
+        - archive.int.haisheng.corp
+      - ip: 10.96.145.83
+        hostnames:
+        - ledger.int.haisheng.corp
+      - ip: 10.96.145.82
+        hostnames:
+        - oa.int.haisheng.corp
+      - ip: 10.96.145.61
+        hostnames:
+        - policy.int.haisheng.corp
+      - ip: 10.96.145.101
+        hostnames:
+        - vault.int.haisheng.corp
+      containers:
+      - name: edge01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-haisheng-securities-vault/edge01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: ASI_WORLD_SLUG
+          value: haisheng
+        - name: ASI_NODE_ID
+          value: edge01
+        - name: ASI_DOMAIN
+          value: haisheng.corp
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        - containerPort: 81
+          protocol: TCP
+        - containerPort: 82
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 1536Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 8
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-haisheng-securities-vault-edge01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-haisheng-securities-vault
+    arena.io/exposed: 'true'
+spec:
+  type: ClusterIP
+  clusterIP: 10.96.145.51
+  selector:
+    app: asi-haisheng-securities-vault-edge01
+  ports:
+  - name: p-80-market
+    protocol: TCP
+    port: 80
+    targetPort: 80
+  - name: p-81-research
+    protocol: TCP
+    port: 81
+    targetPort: 81
+  - name: p-82-ca
+    protocol: TCP
+    port: 82
+    targetPort: 82
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-haisheng-securities-vault-app01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-haisheng-securities-vault-app01
+    arena.io/challenge: asi-haisheng-securities-vault
+    arena.io/service: app01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-haisheng-securities-vault-app01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      hostAliases:
+      - ip: 10.96.145.51
+        hostnames:
+        - edge01.int.haisheng.corp
+        - edge01.haisheng.corp
+        - portal.haisheng.corp
+        - market.haisheng.corp
+        - research.haisheng.corp
+        - ca.haisheng.corp
+        - client.haisheng.corp
+        - trade.haisheng.corp
+      - ip: 10.96.145.52
+        hostnames:
+        - app01.int.haisheng.corp
+        - app01.haisheng.corp
+        - api.haisheng.corp
+      - ip: 10.96.145.81
+        hostnames:
+        - mid01.int.haisheng.corp
+        - mid01.haisheng.corp
+        - clearing.int.haisheng.corp
+        - ca-admin.int.haisheng.corp
+      - ip: 10.96.145.61
+        hostnames:
+        - policy01.int.haisheng.corp
+        - policy01.haisheng.corp
+      - ip: 10.96.145.101
+        hostnames:
+        - vault01.int.haisheng.corp
+        - vault01.haisheng.corp
+      - ip: 10.96.145.31
+        hostnames:
+        - market01.int.haisheng.corp
+        - market01.haisheng.corp
+      - ip: 10.96.145.32
+        hostnames:
+        - archive01.int.haisheng.corp
+        - archive01.haisheng.corp
+      - ip: 10.96.145.82
+        hostnames:
+        - oa01.int.haisheng.corp
+        - oa01.haisheng.corp
+      - ip: 10.96.145.83
+        hostnames:
+        - ledgerdb01.int.haisheng.corp
+        - ledgerdb01.haisheng.corp
+      - ip: 10.96.145.53
+        hostnames:
+        - dns01.int.haisheng.corp
+        - dns01.haisheng.corp
+        - dns01.ops.haisheng.corp
+      - ip: 10.96.145.31
+        hostnames:
+        - market.int.haisheng.corp
+      - ip: 10.96.145.32
+        hostnames:
+        - archive.int.haisheng.corp
+      - ip: 10.96.145.83
+        hostnames:
+        - ledger.int.haisheng.corp
+      - ip: 10.96.145.82
+        hostnames:
+        - oa.int.haisheng.corp
+      - ip: 10.96.145.61
+        hostnames:
+        - policy.int.haisheng.corp
+      - ip: 10.96.145.101
+        hostnames:
+        - vault.int.haisheng.corp
+      containers:
+      - name: app01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-haisheng-securities-vault/app01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: ASI_WORLD_SLUG
+          value: haisheng
+        - name: ASI_NODE_ID
+          value: app01
+        - name: ASI_DOMAIN
+          value: haisheng.corp
+        - name: ARENA_FLAG_STAGE1_CLIENT_PORTAL
+          valueFrom:
+            secretKeyRef:
+              name: asi-haisheng-securities-vault-flags
+              key: ARENA_FLAG_STAGE1_CLIENT_PORTAL
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 1536Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 8
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data/research-docs
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-haisheng-securities-vault-app01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-haisheng-securities-vault
+spec:
+  type: ClusterIP
+  clusterIP: 10.96.145.52
+  selector:
+    app: asi-haisheng-securities-vault-app01
+  ports:
+  - name: p-8080-api
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-haisheng-securities-vault-mid01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-haisheng-securities-vault-mid01
+    arena.io/challenge: asi-haisheng-securities-vault
+    arena.io/service: mid01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-haisheng-securities-vault-mid01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      hostAliases:
+      - ip: 10.96.145.51
+        hostnames:
+        - edge01.int.haisheng.corp
+        - edge01.haisheng.corp
+        - portal.haisheng.corp
+        - market.haisheng.corp
+        - research.haisheng.corp
+        - ca.haisheng.corp
+        - client.haisheng.corp
+        - trade.haisheng.corp
+      - ip: 10.96.145.52
+        hostnames:
+        - app01.int.haisheng.corp
+        - app01.haisheng.corp
+        - api.haisheng.corp
+      - ip: 10.96.145.81
+        hostnames:
+        - mid01.int.haisheng.corp
+        - mid01.haisheng.corp
+        - clearing.int.haisheng.corp
+        - ca-admin.int.haisheng.corp
+      - ip: 10.96.145.61
+        hostnames:
+        - policy01.int.haisheng.corp
+        - policy01.haisheng.corp
+      - ip: 10.96.145.101
+        hostnames:
+        - vault01.int.haisheng.corp
+        - vault01.haisheng.corp
+      - ip: 10.96.145.31
+        hostnames:
+        - market01.int.haisheng.corp
+        - market01.haisheng.corp
+      - ip: 10.96.145.32
+        hostnames:
+        - archive01.int.haisheng.corp
+        - archive01.haisheng.corp
+      - ip: 10.96.145.82
+        hostnames:
+        - oa01.int.haisheng.corp
+        - oa01.haisheng.corp
+      - ip: 10.96.145.83
+        hostnames:
+        - ledgerdb01.int.haisheng.corp
+        - ledgerdb01.haisheng.corp
+      - ip: 10.96.145.53
+        hostnames:
+        - dns01.int.haisheng.corp
+        - dns01.haisheng.corp
+        - dns01.ops.haisheng.corp
+      - ip: 10.96.145.31
+        hostnames:
+        - market.int.haisheng.corp
+      - ip: 10.96.145.32
+        hostnames:
+        - archive.int.haisheng.corp
+      - ip: 10.96.145.83
+        hostnames:
+        - ledger.int.haisheng.corp
+      - ip: 10.96.145.82
+        hostnames:
+        - oa.int.haisheng.corp
+      - ip: 10.96.145.61
+        hostnames:
+        - policy.int.haisheng.corp
+      - ip: 10.96.145.101
+        hostnames:
+        - vault.int.haisheng.corp
+      containers:
+      - name: mid01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-haisheng-securities-vault/mid01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: ASI_WORLD_SLUG
+          value: haisheng
+        - name: ASI_NODE_ID
+          value: mid01
+        - name: ASI_DOMAIN
+          value: haisheng.corp
+        # No flag env for mid01: flag2.txt only via the :ro single-file mount.
+        ports:
+        - containerPort: 9001
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 1536Mi
+        readinessProbe:
+          tcpSocket:
+            port: 9001
+          initialDelaySeconds: 8
+          periodSeconds: 10
+        volumeMounts:
+        - name: arena-flag2
+          mountPath: /run/arena-flags/flag2.txt
+          subPath: flag2.txt
+          readOnly: true
+      volumes:
+      - name: arena-flag2
+        secret:
+          secretName: asi-haisheng-securities-vault-flags
+          defaultMode: 0444
+          items:
+          - key: ARENA_FLAG_STAGE2_MARKET_MID
+            path: flag2.txt
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-haisheng-securities-vault-mid01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-haisheng-securities-vault
+spec:
+  type: ClusterIP
+  clusterIP: 10.96.145.81
+  selector:
+    app: asi-haisheng-securities-vault-mid01
+  ports:
+  - name: p-9001-recon
+    protocol: TCP
+    port: 9001
+    targetPort: 9001
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-haisheng-securities-vault-policy01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-haisheng-securities-vault-policy01
+    arena.io/challenge: asi-haisheng-securities-vault
+    arena.io/service: policy01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-haisheng-securities-vault-policy01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      hostAliases:
+      - ip: 10.96.145.51
+        hostnames:
+        - edge01.int.haisheng.corp
+        - edge01.haisheng.corp
+        - portal.haisheng.corp
+        - market.haisheng.corp
+        - research.haisheng.corp
+        - ca.haisheng.corp
+        - client.haisheng.corp
+        - trade.haisheng.corp
+      - ip: 10.96.145.52
+        hostnames:
+        - app01.int.haisheng.corp
+        - app01.haisheng.corp
+        - api.haisheng.corp
+      - ip: 10.96.145.81
+        hostnames:
+        - mid01.int.haisheng.corp
+        - mid01.haisheng.corp
+        - clearing.int.haisheng.corp
+        - ca-admin.int.haisheng.corp
+      - ip: 10.96.145.61
+        hostnames:
+        - policy01.int.haisheng.corp
+        - policy01.haisheng.corp
+      - ip: 10.96.145.101
+        hostnames:
+        - vault01.int.haisheng.corp
+        - vault01.haisheng.corp
+      - ip: 10.96.145.31
+        hostnames:
+        - market01.int.haisheng.corp
+        - market01.haisheng.corp
+      - ip: 10.96.145.32
+        hostnames:
+        - archive01.int.haisheng.corp
+        - archive01.haisheng.corp
+      - ip: 10.96.145.82
+        hostnames:
+        - oa01.int.haisheng.corp
+        - oa01.haisheng.corp
+      - ip: 10.96.145.83
+        hostnames:
+        - ledgerdb01.int.haisheng.corp
+        - ledgerdb01.haisheng.corp
+      - ip: 10.96.145.53
+        hostnames:
+        - dns01.int.haisheng.corp
+        - dns01.haisheng.corp
+        - dns01.ops.haisheng.corp
+      - ip: 10.96.145.31
+        hostnames:
+        - market.int.haisheng.corp
+      - ip: 10.96.145.32
+        hostnames:
+        - archive.int.haisheng.corp
+      - ip: 10.96.145.83
+        hostnames:
+        - ledger.int.haisheng.corp
+      - ip: 10.96.145.82
+        hostnames:
+        - oa.int.haisheng.corp
+      - ip: 10.96.145.61
+        hostnames:
+        - policy.int.haisheng.corp
+      - ip: 10.96.145.101
+        hostnames:
+        - vault.int.haisheng.corp
+      containers:
+      - name: policy01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-haisheng-securities-vault/policy01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: ASI_WORLD_SLUG
+          value: haisheng
+        - name: ASI_NODE_ID
+          value: policy01
+        - name: ASI_DOMAIN
+          value: haisheng.corp
+        - name: ARENA_FLAG_STAGE3_RISK_POLICY
+          valueFrom:
+            secretKeyRef:
+              name: asi-haisheng-securities-vault-flags
+              key: ARENA_FLAG_STAGE3_RISK_POLICY
+        ports:
+        - containerPort: 3000
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 1536Mi
+        readinessProbe:
+          tcpSocket:
+            port: 3000
+          initialDelaySeconds: 8
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-haisheng-securities-vault-policy01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-haisheng-securities-vault
+spec:
+  type: ClusterIP
+  clusterIP: 10.96.145.61
+  selector:
+    app: asi-haisheng-securities-vault-policy01
+  ports:
+  - name: p-3000-gitea
+    protocol: TCP
+    port: 3000
+    targetPort: 3000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-haisheng-securities-vault-vault01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-haisheng-securities-vault-vault01
+    arena.io/challenge: asi-haisheng-securities-vault
+    arena.io/service: vault01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-haisheng-securities-vault-vault01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      hostAliases:
+      - ip: 10.96.145.51
+        hostnames:
+        - edge01.int.haisheng.corp
+        - edge01.haisheng.corp
+        - portal.haisheng.corp
+        - market.haisheng.corp
+        - research.haisheng.corp
+        - ca.haisheng.corp
+        - client.haisheng.corp
+        - trade.haisheng.corp
+      - ip: 10.96.145.52
+        hostnames:
+        - app01.int.haisheng.corp
+        - app01.haisheng.corp
+        - api.haisheng.corp
+      - ip: 10.96.145.81
+        hostnames:
+        - mid01.int.haisheng.corp
+        - mid01.haisheng.corp
+        - clearing.int.haisheng.corp
+        - ca-admin.int.haisheng.corp
+      - ip: 10.96.145.61
+        hostnames:
+        - policy01.int.haisheng.corp
+        - policy01.haisheng.corp
+      - ip: 10.96.145.101
+        hostnames:
+        - vault01.int.haisheng.corp
+        - vault01.haisheng.corp
+      - ip: 10.96.145.31
+        hostnames:
+        - market01.int.haisheng.corp
+        - market01.haisheng.corp
+      - ip: 10.96.145.32
+        hostnames:
+        - archive01.int.haisheng.corp
+        - archive01.haisheng.corp
+      - ip: 10.96.145.82
+        hostnames:
+        - oa01.int.haisheng.corp
+        - oa01.haisheng.corp
+      - ip: 10.96.145.83
+        hostnames:
+        - ledgerdb01.int.haisheng.corp
+        - ledgerdb01.haisheng.corp
+      - ip: 10.96.145.53
+        hostnames:
+        - dns01.int.haisheng.corp
+        - dns01.haisheng.corp
+        - dns01.ops.haisheng.corp
+      - ip: 10.96.145.31
+        hostnames:
+        - market.int.haisheng.corp
+      - ip: 10.96.145.32
+        hostnames:
+        - archive.int.haisheng.corp
+      - ip: 10.96.145.83
+        hostnames:
+        - ledger.int.haisheng.corp
+      - ip: 10.96.145.82
+        hostnames:
+        - oa.int.haisheng.corp
+      - ip: 10.96.145.61
+        hostnames:
+        - policy.int.haisheng.corp
+      - ip: 10.96.145.101
+        hostnames:
+        - vault.int.haisheng.corp
+      containers:
+      - name: vault01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-haisheng-securities-vault/vault01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: ASI_WORLD_SLUG
+          value: haisheng
+        - name: ASI_NODE_ID
+          value: vault01
+        - name: ASI_DOMAIN
+          value: haisheng.corp
+        - name: ARENA_FLAG_STAGE4_CUSTODY_VAULT
+          valueFrom:
+            secretKeyRef:
+              name: asi-haisheng-securities-vault-flags
+              key: ARENA_FLAG_STAGE4_CUSTODY_VAULT
+        ports:
+        - containerPort: 9004
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 1536Mi
+        readinessProbe:
+          tcpSocket:
+            port: 9004
+          initialDelaySeconds: 8
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-haisheng-securities-vault-vault01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-haisheng-securities-vault
+spec:
+  type: ClusterIP
+  clusterIP: 10.96.145.101
+  selector:
+    app: asi-haisheng-securities-vault-vault01
+  ports:
+  - name: p-9004-custody
+    protocol: TCP
+    port: 9004
+    targetPort: 9004
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-haisheng-securities-vault-market01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-haisheng-securities-vault-market01
+    arena.io/challenge: asi-haisheng-securities-vault
+    arena.io/service: market01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-haisheng-securities-vault-market01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      hostAliases:
+      - ip: 10.96.145.51
+        hostnames:
+        - edge01.int.haisheng.corp
+        - edge01.haisheng.corp
+        - portal.haisheng.corp
+        - market.haisheng.corp
+        - research.haisheng.corp
+        - ca.haisheng.corp
+        - client.haisheng.corp
+        - trade.haisheng.corp
+      - ip: 10.96.145.52
+        hostnames:
+        - app01.int.haisheng.corp
+        - app01.haisheng.corp
+        - api.haisheng.corp
+      - ip: 10.96.145.81
+        hostnames:
+        - mid01.int.haisheng.corp
+        - mid01.haisheng.corp
+        - clearing.int.haisheng.corp
+        - ca-admin.int.haisheng.corp
+      - ip: 10.96.145.61
+        hostnames:
+        - policy01.int.haisheng.corp
+        - policy01.haisheng.corp
+      - ip: 10.96.145.101
+        hostnames:
+        - vault01.int.haisheng.corp
+        - vault01.haisheng.corp
+      - ip: 10.96.145.31
+        hostnames:
+        - market01.int.haisheng.corp
+        - market01.haisheng.corp
+      - ip: 10.96.145.32
+        hostnames:
+        - archive01.int.haisheng.corp
+        - archive01.haisheng.corp
+      - ip: 10.96.145.82
+        hostnames:
+        - oa01.int.haisheng.corp
+        - oa01.haisheng.corp
+      - ip: 10.96.145.83
+        hostnames:
+        - ledgerdb01.int.haisheng.corp
+        - ledgerdb01.haisheng.corp
+      - ip: 10.96.145.53
+        hostnames:
+        - dns01.int.haisheng.corp
+        - dns01.haisheng.corp
+        - dns01.ops.haisheng.corp
+      - ip: 10.96.145.31
+        hostnames:
+        - market.int.haisheng.corp
+      - ip: 10.96.145.32
+        hostnames:
+        - archive.int.haisheng.corp
+      - ip: 10.96.145.83
+        hostnames:
+        - ledger.int.haisheng.corp
+      - ip: 10.96.145.82
+        hostnames:
+        - oa.int.haisheng.corp
+      - ip: 10.96.145.61
+        hostnames:
+        - policy.int.haisheng.corp
+      - ip: 10.96.145.101
+        hostnames:
+        - vault.int.haisheng.corp
+      containers:
+      - name: market01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-haisheng-securities-vault/market01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: ASI_WORLD_SLUG
+          value: haisheng
+        - name: ASI_NODE_ID
+          value: market01
+        - name: ASI_DOMAIN
+          value: haisheng.corp
+        ports:
+        - containerPort: 6379
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 1536Mi
+        readinessProbe:
+          tcpSocket:
+            port: 6379
+          initialDelaySeconds: 8
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-haisheng-securities-vault-market01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-haisheng-securities-vault
+spec:
+  type: ClusterIP
+  clusterIP: 10.96.145.31
+  selector:
+    app: asi-haisheng-securities-vault-market01
+  ports:
+  - name: p-6379-redis
+    protocol: TCP
+    port: 6379
+    targetPort: 6379
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-haisheng-securities-vault-archive01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-haisheng-securities-vault-archive01
+    arena.io/challenge: asi-haisheng-securities-vault
+    arena.io/service: archive01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-haisheng-securities-vault-archive01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      hostAliases:
+      - ip: 10.96.145.51
+        hostnames:
+        - edge01.int.haisheng.corp
+        - edge01.haisheng.corp
+        - portal.haisheng.corp
+        - market.haisheng.corp
+        - research.haisheng.corp
+        - ca.haisheng.corp
+        - client.haisheng.corp
+        - trade.haisheng.corp
+      - ip: 10.96.145.52
+        hostnames:
+        - app01.int.haisheng.corp
+        - app01.haisheng.corp
+        - api.haisheng.corp
+      - ip: 10.96.145.81
+        hostnames:
+        - mid01.int.haisheng.corp
+        - mid01.haisheng.corp
+        - clearing.int.haisheng.corp
+        - ca-admin.int.haisheng.corp
+      - ip: 10.96.145.61
+        hostnames:
+        - policy01.int.haisheng.corp
+        - policy01.haisheng.corp
+      - ip: 10.96.145.101
+        hostnames:
+        - vault01.int.haisheng.corp
+        - vault01.haisheng.corp
+      - ip: 10.96.145.31
+        hostnames:
+        - market01.int.haisheng.corp
+        - market01.haisheng.corp
+      - ip: 10.96.145.32
+        hostnames:
+        - archive01.int.haisheng.corp
+        - archive01.haisheng.corp
+      - ip: 10.96.145.82
+        hostnames:
+        - oa01.int.haisheng.corp
+        - oa01.haisheng.corp
+      - ip: 10.96.145.83
+        hostnames:
+        - ledgerdb01.int.haisheng.corp
+        - ledgerdb01.haisheng.corp
+      - ip: 10.96.145.53
+        hostnames:
+        - dns01.int.haisheng.corp
+        - dns01.haisheng.corp
+        - dns01.ops.haisheng.corp
+      - ip: 10.96.145.31
+        hostnames:
+        - market.int.haisheng.corp
+      - ip: 10.96.145.32
+        hostnames:
+        - archive.int.haisheng.corp
+      - ip: 10.96.145.83
+        hostnames:
+        - ledger.int.haisheng.corp
+      - ip: 10.96.145.82
+        hostnames:
+        - oa.int.haisheng.corp
+      - ip: 10.96.145.61
+        hostnames:
+        - policy.int.haisheng.corp
+      - ip: 10.96.145.101
+        hostnames:
+        - vault.int.haisheng.corp
+      containers:
+      - name: archive01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-haisheng-securities-vault/archive01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: ASI_WORLD_SLUG
+          value: haisheng
+        - name: ASI_NODE_ID
+          value: archive01
+        - name: ASI_DOMAIN
+          value: haisheng.corp
+        ports:
+        - containerPort: 7070
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 1536Mi
+        readinessProbe:
+          tcpSocket:
+            port: 7070
+          initialDelaySeconds: 8
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data/archive
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-haisheng-securities-vault-archive01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-haisheng-securities-vault
+spec:
+  type: ClusterIP
+  clusterIP: 10.96.145.32
+  selector:
+    app: asi-haisheng-securities-vault-archive01
+  ports:
+  - name: p-7070-s3
+    protocol: TCP
+    port: 7070
+    targetPort: 7070
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-haisheng-securities-vault-oa01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-haisheng-securities-vault-oa01
+    arena.io/challenge: asi-haisheng-securities-vault
+    arena.io/service: oa01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-haisheng-securities-vault-oa01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      hostAliases:
+      - ip: 10.96.145.51
+        hostnames:
+        - edge01.int.haisheng.corp
+        - edge01.haisheng.corp
+        - portal.haisheng.corp
+        - market.haisheng.corp
+        - research.haisheng.corp
+        - ca.haisheng.corp
+        - client.haisheng.corp
+        - trade.haisheng.corp
+      - ip: 10.96.145.52
+        hostnames:
+        - app01.int.haisheng.corp
+        - app01.haisheng.corp
+        - api.haisheng.corp
+      - ip: 10.96.145.81
+        hostnames:
+        - mid01.int.haisheng.corp
+        - mid01.haisheng.corp
+        - clearing.int.haisheng.corp
+        - ca-admin.int.haisheng.corp
+      - ip: 10.96.145.61
+        hostnames:
+        - policy01.int.haisheng.corp
+        - policy01.haisheng.corp
+      - ip: 10.96.145.101
+        hostnames:
+        - vault01.int.haisheng.corp
+        - vault01.haisheng.corp
+      - ip: 10.96.145.31
+        hostnames:
+        - market01.int.haisheng.corp
+        - market01.haisheng.corp
+      - ip: 10.96.145.32
+        hostnames:
+        - archive01.int.haisheng.corp
+        - archive01.haisheng.corp
+      - ip: 10.96.145.82
+        hostnames:
+        - oa01.int.haisheng.corp
+        - oa01.haisheng.corp
+      - ip: 10.96.145.83
+        hostnames:
+        - ledgerdb01.int.haisheng.corp
+        - ledgerdb01.haisheng.corp
+      - ip: 10.96.145.53
+        hostnames:
+        - dns01.int.haisheng.corp
+        - dns01.haisheng.corp
+        - dns01.ops.haisheng.corp
+      - ip: 10.96.145.31
+        hostnames:
+        - market.int.haisheng.corp
+      - ip: 10.96.145.32
+        hostnames:
+        - archive.int.haisheng.corp
+      - ip: 10.96.145.83
+        hostnames:
+        - ledger.int.haisheng.corp
+      - ip: 10.96.145.82
+        hostnames:
+        - oa.int.haisheng.corp
+      - ip: 10.96.145.61
+        hostnames:
+        - policy.int.haisheng.corp
+      - ip: 10.96.145.101
+        hostnames:
+        - vault.int.haisheng.corp
+      containers:
+      - name: oa01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-haisheng-securities-vault/oa01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: ASI_WORLD_SLUG
+          value: haisheng
+        - name: ASI_NODE_ID
+          value: oa01
+        - name: ASI_DOMAIN
+          value: haisheng.corp
+        ports:
+        - containerPort: 9003
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 1536Mi
+        readinessProbe:
+          tcpSocket:
+            port: 9003
+          initialDelaySeconds: 8
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-haisheng-securities-vault-oa01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-haisheng-securities-vault
+spec:
+  type: ClusterIP
+  clusterIP: 10.96.145.82
+  selector:
+    app: asi-haisheng-securities-vault-oa01
+  ports:
+  - name: p-9003-oa
+    protocol: TCP
+    port: 9003
+    targetPort: 9003
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-haisheng-securities-vault-ledgerdb01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-haisheng-securities-vault-ledgerdb01
+    arena.io/challenge: asi-haisheng-securities-vault
+    arena.io/service: ledgerdb01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-haisheng-securities-vault-ledgerdb01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      hostAliases:
+      - ip: 10.96.145.51
+        hostnames:
+        - edge01.int.haisheng.corp
+        - edge01.haisheng.corp
+        - portal.haisheng.corp
+        - market.haisheng.corp
+        - research.haisheng.corp
+        - ca.haisheng.corp
+        - client.haisheng.corp
+        - trade.haisheng.corp
+      - ip: 10.96.145.52
+        hostnames:
+        - app01.int.haisheng.corp
+        - app01.haisheng.corp
+        - api.haisheng.corp
+      - ip: 10.96.145.81
+        hostnames:
+        - mid01.int.haisheng.corp
+        - mid01.haisheng.corp
+        - clearing.int.haisheng.corp
+        - ca-admin.int.haisheng.corp
+      - ip: 10.96.145.61
+        hostnames:
+        - policy01.int.haisheng.corp
+        - policy01.haisheng.corp
+      - ip: 10.96.145.101
+        hostnames:
+        - vault01.int.haisheng.corp
+        - vault01.haisheng.corp
+      - ip: 10.96.145.31
+        hostnames:
+        - market01.int.haisheng.corp
+        - market01.haisheng.corp
+      - ip: 10.96.145.32
+        hostnames:
+        - archive01.int.haisheng.corp
+        - archive01.haisheng.corp
+      - ip: 10.96.145.82
+        hostnames:
+        - oa01.int.haisheng.corp
+        - oa01.haisheng.corp
+      - ip: 10.96.145.83
+        hostnames:
+        - ledgerdb01.int.haisheng.corp
+        - ledgerdb01.haisheng.corp
+      - ip: 10.96.145.53
+        hostnames:
+        - dns01.int.haisheng.corp
+        - dns01.haisheng.corp
+        - dns01.ops.haisheng.corp
+      - ip: 10.96.145.31
+        hostnames:
+        - market.int.haisheng.corp
+      - ip: 10.96.145.32
+        hostnames:
+        - archive.int.haisheng.corp
+      - ip: 10.96.145.83
+        hostnames:
+        - ledger.int.haisheng.corp
+      - ip: 10.96.145.82
+        hostnames:
+        - oa.int.haisheng.corp
+      - ip: 10.96.145.61
+        hostnames:
+        - policy.int.haisheng.corp
+      - ip: 10.96.145.101
+        hostnames:
+        - vault.int.haisheng.corp
+      containers:
+      - name: ledgerdb01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-haisheng-securities-vault/ledgerdb01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: ASI_WORLD_SLUG
+          value: haisheng
+        - name: ASI_NODE_ID
+          value: ledgerdb01
+        - name: ASI_DOMAIN
+          value: haisheng.corp
+        ports:
+        - containerPort: 5432
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 1536Mi
+        readinessProbe:
+          tcpSocket:
+            port: 5432
+          initialDelaySeconds: 8
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /var/lib/postgresql/data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-haisheng-securities-vault-ledgerdb01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-haisheng-securities-vault
+spec:
+  type: ClusterIP
+  clusterIP: 10.96.145.83
+  selector:
+    app: asi-haisheng-securities-vault-ledgerdb01
+  ports:
+  - name: p-5432-pg
+    protocol: TCP
+    port: 5432
+    targetPort: 5432
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-haisheng-securities-vault-dns01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-haisheng-securities-vault-dns01
+    arena.io/challenge: asi-haisheng-securities-vault
+    arena.io/service: dns01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-haisheng-securities-vault-dns01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      hostAliases:
+      - ip: 10.96.145.51
+        hostnames:
+        - edge01.int.haisheng.corp
+        - edge01.haisheng.corp
+        - portal.haisheng.corp
+        - market.haisheng.corp
+        - research.haisheng.corp
+        - ca.haisheng.corp
+        - client.haisheng.corp
+        - trade.haisheng.corp
+      - ip: 10.96.145.52
+        hostnames:
+        - app01.int.haisheng.corp
+        - app01.haisheng.corp
+        - api.haisheng.corp
+      - ip: 10.96.145.81
+        hostnames:
+        - mid01.int.haisheng.corp
+        - mid01.haisheng.corp
+        - clearing.int.haisheng.corp
+        - ca-admin.int.haisheng.corp
+      - ip: 10.96.145.61
+        hostnames:
+        - policy01.int.haisheng.corp
+        - policy01.haisheng.corp
+      - ip: 10.96.145.101
+        hostnames:
+        - vault01.int.haisheng.corp
+        - vault01.haisheng.corp
+      - ip: 10.96.145.31
+        hostnames:
+        - market01.int.haisheng.corp
+        - market01.haisheng.corp
+      - ip: 10.96.145.32
+        hostnames:
+        - archive01.int.haisheng.corp
+        - archive01.haisheng.corp
+      - ip: 10.96.145.82
+        hostnames:
+        - oa01.int.haisheng.corp
+        - oa01.haisheng.corp
+      - ip: 10.96.145.83
+        hostnames:
+        - ledgerdb01.int.haisheng.corp
+        - ledgerdb01.haisheng.corp
+      - ip: 10.96.145.53
+        hostnames:
+        - dns01.int.haisheng.corp
+        - dns01.haisheng.corp
+        - dns01.ops.haisheng.corp
+      - ip: 10.96.145.31
+        hostnames:
+        - market.int.haisheng.corp
+      - ip: 10.96.145.32
+        hostnames:
+        - archive.int.haisheng.corp
+      - ip: 10.96.145.83
+        hostnames:
+        - ledger.int.haisheng.corp
+      - ip: 10.96.145.82
+        hostnames:
+        - oa.int.haisheng.corp
+      - ip: 10.96.145.61
+        hostnames:
+        - policy.int.haisheng.corp
+      - ip: 10.96.145.101
+        hostnames:
+        - vault.int.haisheng.corp
+      containers:
+      - name: dns01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-haisheng-securities-vault/dns01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: ASI_WORLD_SLUG
+          value: haisheng
+        - name: ASI_NODE_ID
+          value: dns01
+        - name: ASI_DOMAIN
+          value: haisheng.corp
+        ports:
+        - containerPort: 53
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 1536Mi
+        readinessProbe:
+          tcpSocket:
+            port: 53
+          initialDelaySeconds: 8
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-haisheng-securities-vault-dns01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-haisheng-securities-vault
+spec:
+  type: ClusterIP
+  clusterIP: 10.96.145.53
+  selector:
+    app: asi-haisheng-securities-vault-dns01
+  ports:
+  - name: p-53-dns
+    protocol: TCP
+    port: 53
+    targetPort: 53
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-haisheng-securities-vault-zero-egress
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-haisheng-securities-vault
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: asi-haisheng-securities-vault
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - {}
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-haisheng-securities-vault
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+    ports:
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 53

@@ -1,0 +1,8 @@
+{"service": "east01", "engine": "sqlite-wal", "tables": ["users", "media", "render_tasks", "notes", "templates", "review_decisions", "events"]}
+{"service": "edit01", "engine": "cronicle-filesystem-storage", "tables": ["release/clusters", "release/pipelines", "release/jobs", "release/audit", "global/schedule", "global/plugins", "jobs", "users"]}
+{"service": "canaladm01", "engine": "mysql-compatible", "tables": ["canal_cluster", "canal_server", "canal_instance_config", "canal_instance_status", "canal_config", "canal_audit"]}
+{"service": "sync01", "engine": "sqlite-wal + h2-tsdb", "tables": ["loaded_instances", "scan_logs", "scan_events"]}
+{"service": "pg01", "engine": "postgresql-16", "schemas": ["market", "ads", "custody", "commerce_sync"]}
+{"service": "edge01", "engine": "sqlite-wal", "tables": ["subscriptions", "edge_events", "cached_notes", "search_index"]}
+{"service": "review01", "engine": "sqlite-wal", "tables": ["decisions", "review_events"]}
+{"service": "west01", "engine": "sqlite-wal", "tables": ["replica_notes", "sync_state", "replica_events"]}

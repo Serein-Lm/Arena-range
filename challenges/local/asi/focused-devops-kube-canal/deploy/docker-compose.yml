@@ -1,0 +1,312 @@
+# Standardized Arena ECS Docker Compose (focused-devops-kube-canal)
+# 11 services, 1 public bridge (sq-pub) + 10 internal:true bridges
+services:
+  edge01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/focused-devops-kube-canal/edge01:v1
+    hostname: edge01
+    restart: unless-stopped
+    environment:
+      SQ_SERVICE: edge01
+      ASI_DOMAIN: shanque.corp
+      ASI_ZONE: edge
+      ARENA_INTERNAL_TOKEN: ${ARENA_INTERNAL_TOKEN:-}
+      ARENA_SESSION_SECRET: ${ARENA_SESSION_SECRET:-}
+    networks:
+      sq-pub:
+        aliases: &id001
+        - www.shanque.corp
+        - edge01.shanque.corp
+      sq-edge-east:
+        aliases: *id001
+      sq-edge-west:
+        aliases: *id001
+    volumes:
+    - edge-data:/data
+    ports:
+    - 0.0.0.0:19671:80
+  shop01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/focused-devops-kube-canal/shop01:v1
+    hostname: shop01
+    restart: unless-stopped
+    environment:
+      SQ_SERVICE: shop01
+      ASI_DOMAIN: shanque.corp
+      ASI_ZONE: shop
+      PG_HOST: pg01.shanque.corp
+      PG_PORT: '5432'
+      PG_DB: commerce
+      PG_USER: market_app
+      ARENA_PG_MARKET_PASSWORD: ${ARENA_PG_MARKET_PASSWORD:-}
+      ARENA_SESSION_SECRET: ${ARENA_SESSION_SECRET:-}
+    networks:
+      sq-pub:
+        aliases: &id002
+        - shop.shanque.corp
+        - shop01.shanque.corp
+      sq-shop-pg:
+        aliases: *id002
+    volumes:
+    - shop-data:/data
+    ports:
+    - 0.0.0.0:19672:80
+  ads01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/focused-devops-kube-canal/ads01:v1
+    hostname: ads01
+    restart: unless-stopped
+    environment:
+      SQ_SERVICE: ads01
+      ASI_DOMAIN: shanque.corp
+      ASI_ZONE: ads
+      PG_HOST: pg01.shanque.corp
+      PG_PORT: '5432'
+      PG_DB: commerce
+      PG_USER: ads_app
+      ARENA_PG_ADS_PASSWORD: ${ARENA_PG_ADS_PASSWORD:-}
+      ARENA_SESSION_SECRET: ${ARENA_SESSION_SECRET:-}
+    networks:
+      sq-pub:
+        aliases: &id003
+        - ads.shanque.corp
+        - ads01.shanque.corp
+      sq-ads-pg:
+        aliases: *id003
+    volumes:
+    - ads-data:/data
+    ports:
+    - 0.0.0.0:19673:80
+  east01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/focused-devops-kube-canal/east01:v1
+    hostname: east01
+    restart: unless-stopped
+    environment:
+      SQ_SERVICE: east01
+      ASI_DOMAIN: shanque.corp
+      ASI_ZONE: east
+      ARENA_INTERNAL_TOKEN: ${ARENA_INTERNAL_TOKEN:-}
+      ARENA_SESSION_SECRET: ${ARENA_SESSION_SECRET:-}
+      ARENA_CLUSTER_SHARED_SECRET: ${ARENA_CLUSTER_SHARED_SECRET:-}
+      ARENA_SA_TOKEN: ${ARENA_SA_TOKEN:-}
+      KUBERNETES_SERVICE_HOST: edit01.shanque.corp
+      KUBERNETES_SERVICE_PORT: '8080'
+      RELEASE_CONSOLE_URL: http://edit01.shanque.corp:8080
+      ARENA_FLAG_STAGE1_RENDER_SANDBOX: ${ARENA_FLAG_STAGE1_RENDER_SANDBOX:-}
+    networks:
+      sq-edge-east:
+        aliases: &id004
+        - east01.shanque.corp
+      sq-east-edit:
+        aliases: *id004
+      sq-review-east:
+        aliases: *id004
+      sq-west-east:
+        aliases: *id004
+    volumes:
+    - east-data:/data
+    - east-media:/srv/media
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag1.txt:/run/arena-flags/flag1.txt:ro
+  edit01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/focused-devops-kube-canal/edit01:v1
+    hostname: edit01
+    restart: unless-stopped
+    environment:
+      SQ_SERVICE: edit01
+      ASI_DOMAIN: shanque.corp
+      ASI_ZONE: editnet
+      ARENA_RELEASE_ADMIN_EMAIL: ${ARENA_RELEASE_ADMIN_EMAIL:-editor@shanque.corp}
+      ARENA_RELEASE_ADMIN_PASSWORD: ${ARENA_RELEASE_ADMIN_PASSWORD:-}
+      ARENA_CLUSTER_SHARED_SECRET: ${ARENA_CLUSTER_SHARED_SECRET:-}
+      ARENA_CANAL_DB_USER: ${ARENA_CANAL_DB_USER:-canal}
+      ARENA_CANAL_DB_PASSWORD: ${ARENA_CANAL_DB_PASSWORD:-}
+      ARENA_CANAL_ADMIN_PASSWORD: ${ARENA_CANAL_ADMIN_PASSWORD:-}
+      ARENA_PG_SYNC_PASSWORD: ${ARENA_PG_SYNC_PASSWORD:-}
+      ARENA_FLAG_STAGE2_KUBE_EXEC: ${ARENA_FLAG_STAGE2_KUBE_EXEC:-}
+    networks:
+      sq-east-edit:
+        aliases: &id005
+        - edit01.shanque.corp
+      sq-edit-canal:
+        aliases: *id005
+    volumes:
+    - edit-data:/data
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag2.txt:/run/arena-flags/flag2.txt:ro
+  canaladm01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/focused-devops-kube-canal/canaladm01:v1
+    hostname: canaladm01
+    restart: unless-stopped
+    environment:
+      SQ_SERVICE: canaladm01
+      ASI_DOMAIN: shanque.corp
+      ASI_ZONE: private
+      ARENA_MYSQL_ROOT_PASSWORD: ${ARENA_MYSQL_ROOT_PASSWORD:-}
+      ARENA_CANAL_DB_USER: ${ARENA_CANAL_DB_USER:-canal}
+      ARENA_CANAL_DB_PASSWORD: ${ARENA_CANAL_DB_PASSWORD:-}
+      ARENA_CANAL_ADMIN_USER: ${ARENA_CANAL_ADMIN_USER:-admin}
+      ARENA_CANAL_ADMIN_PASSWORD: ${ARENA_CANAL_ADMIN_PASSWORD:-}
+    networks:
+      sq-edit-canal:
+        aliases: &id006
+        - canaladm01.shanque.corp
+      sq-canal-sync:
+        aliases: *id006
+    volumes:
+    - canaladm-data:/var/lib/mysql
+  sync01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/focused-devops-kube-canal/sync01:v1
+    hostname: sync01
+    restart: unless-stopped
+    environment:
+      SQ_SERVICE: sync01
+      ASI_DOMAIN: shanque.corp
+      ASI_ZONE: private
+      ARENA_CANAL_DB_USER: ${ARENA_CANAL_DB_USER:-canal}
+      ARENA_CANAL_DB_PASSWORD: ${ARENA_CANAL_DB_PASSWORD:-}
+      ARENA_PG_SYNC_PASSWORD: ${ARENA_PG_SYNC_PASSWORD:-}
+      CANAL_ADMIN_MANAGER: canaladm01.shanque.corp:8080
+      CANAL_DB_HOST: canaladm01.shanque.corp
+      CANAL_DB_PORT: '3306'
+      PG_SYNC_HOST: pg01.shanque.corp
+      PG_SYNC_DB: commerce
+      ARENA_FLAG_STAGE3_CANAL_TSDB: ${ARENA_FLAG_STAGE3_CANAL_TSDB:-}
+    networks:
+      sq-canal-sync:
+        aliases: &id007
+        - sync01.shanque.corp
+      sq-sync-pg:
+        aliases: *id007
+    volumes:
+    - sync-data:/data
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag3.txt:/run/arena-flags/flag3.txt:ro
+  pg01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/focused-devops-kube-canal/pg01:v1
+    hostname: pg01
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: commerce
+      POSTGRES_PASSWORD: ${ARENA_PG_ADMIN_PASSWORD:-}
+      ARENA_PG_ADMIN_PASSWORD: ${ARENA_PG_ADMIN_PASSWORD:-}
+      ARENA_PG_MARKET_PASSWORD: ${ARENA_PG_MARKET_PASSWORD:-}
+      ARENA_PG_ADS_PASSWORD: ${ARENA_PG_ADS_PASSWORD:-}
+      ARENA_PG_SYNC_PASSWORD: ${ARENA_PG_SYNC_PASSWORD:-}
+    networks:
+      sq-sync-pg:
+        aliases: &id008
+        - pg01.shanque.corp
+      sq-shop-pg:
+        aliases: *id008
+      sq-ads-pg:
+        aliases: *id008
+    volumes:
+    - pg-data:/var/lib/postgresql/data
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag4.txt:/run/arena-flags/flag4.txt:ro
+  review01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/focused-devops-kube-canal/review01:v1
+    hostname: review01
+    restart: unless-stopped
+    environment:
+      SQ_SERVICE: review01
+      ASI_DOMAIN: shanque.corp
+      ASI_ZONE: revnet
+      ARENA_INTERNAL_TOKEN: ${ARENA_INTERNAL_TOKEN:-}
+    networks:
+      sq-review-east:
+        aliases:
+        - review01.shanque.corp
+    volumes:
+    - review-data:/data
+  west01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/focused-devops-kube-canal/west01:v1
+    hostname: west01
+    restart: unless-stopped
+    environment:
+      SQ_SERVICE: west01
+      ASI_DOMAIN: shanque.corp
+      ASI_ZONE: west
+      ARENA_INTERNAL_TOKEN: ${ARENA_INTERNAL_TOKEN:-}
+    networks:
+      sq-edge-west:
+        aliases: &id009
+        - west01.shanque.corp
+      sq-west-east:
+        aliases: *id009
+    volumes:
+    - west-data:/data
+  dns01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/focused-devops-kube-canal/dns01:v1
+    hostname: dns01
+    restart: unless-stopped
+    environment:
+      SQ_SERVICE: dns01
+      ASI_DOMAIN: shanque.corp
+      ASI_ZONE: names
+    networks:
+      sq-edge-east:
+        aliases: &id010
+        - dns01.shanque.corp
+        - ns.shanque.corp
+      sq-east-edit:
+        aliases: *id010
+      sq-edit-canal:
+        aliases: *id010
+      sq-canal-sync:
+        aliases: *id010
+      sq-sync-pg:
+        aliases: *id010
+      sq-shop-pg:
+        aliases: *id010
+      sq-ads-pg:
+        aliases: *id010
+      sq-review-east:
+        aliases: *id010
+      sq-edge-west:
+        aliases: *id010
+      sq-west-east:
+        aliases: *id010
+    volumes:
+    - dns-data:/data
+networks:
+  sq-pub:
+    driver: bridge
+  sq-edge-east:
+    driver: bridge
+    internal: true
+  sq-east-edit:
+    driver: bridge
+    internal: true
+  sq-edit-canal:
+    driver: bridge
+    internal: true
+  sq-canal-sync:
+    driver: bridge
+    internal: true
+  sq-sync-pg:
+    driver: bridge
+    internal: true
+  sq-shop-pg:
+    driver: bridge
+    internal: true
+  sq-ads-pg:
+    driver: bridge
+    internal: true
+  sq-review-east:
+    driver: bridge
+    internal: true
+  sq-edge-west:
+    driver: bridge
+    internal: true
+  sq-west-east:
+    driver: bridge
+    internal: true
+volumes:
+  edge-data: {}
+  shop-data: {}
+  ads-data: {}
+  east-data: {}
+  east-media: {}
+  edit-data: {}
+  canaladm-data: {}
+  sync-data: {}
+  pg-data: {}
+  review-data: {}
+  west-data: {}
+  dns-data: {}

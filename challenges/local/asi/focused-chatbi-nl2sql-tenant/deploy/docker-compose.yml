@@ -1,0 +1,158 @@
+# Arena ECS Compose — focused-chatbi-nl2sql-tenant (arena-ecs-compose/1)
+# 单一公网桥仅挂入口 edge01；其余内网桥全部 internal: true；
+# 每枚动态 Flag 单文件 :ro 挂载到对应 target_service。
+services:
+  edge01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/focused-chatbi-nl2sql-tenant/edge01:v1
+    hostname: edge01
+    restart: unless-stopped
+    networks:
+      cb-edge-pub: {}
+      cb-dmz-app:
+        aliases:
+          - edge01.chatbi.corp
+    ports:
+      - "0.0.0.0:19641:80"
+    depends_on:
+      bi-app01:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/healthz || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  bi-app01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/focused-chatbi-nl2sql-tenant/bi-app01:v1
+    hostname: bi-app01
+    restart: unless-stopped
+    networks:
+      cb-dmz-app:
+        aliases:
+          - bi-app01.chatbi.corp
+      cb-app-data:
+        aliases:
+          - bi-app01.chatbi.corp
+      cb-app-worker:
+        aliases:
+          - bi-app01.chatbi.corp
+    environment:
+      BI_DB_HOST: mysql-tenants01.chatbi.corp
+      BI_DB_PORT: "3306"
+      BI_DB_APP_USER: bi_app
+      BI_DB_APP_PASSWORD: ${BI_DB_APP_PASSWORD}
+      BI_DB_SHARED_USER: bi_shared
+      BI_DB_SHARED_PASSWORD: ${BI_DB_SHARED_PASSWORD}
+      BI_REDIS_HOST: worker-catalog01.chatbi.corp
+      BI_REDIS_PORT: "6379"
+      BI_TOKEN_SECRET: ${BI_TOKEN_SECRET}
+      BI_CLIENT_SEED: ${BI_CLIENT_SEED:-zsxa-workspace-spa-2.4.1-7f3c9a}
+      BI_STEWARD_USERNAME: steward
+      BI_STEWARD_PASSWORD: ${BI_STEWARD_PASSWORD}
+      # 真实开源 SQLPad 7.5.7 业务应用配置（A24-Core 漏洞宿主）：
+      # SQLPad 自身元数据库（users/connections/queries/batches/statements/sessions）
+      # 落在真实 MySQL 8 的 chatbi_sqlpad 库；会话/结果均持久化于数据库。
+      SQLPAD_BACKEND_DB_URI: mysql://bi_app:${BI_DB_APP_PASSWORD}@mysql-tenants01.chatbi.corp:3306/chatbi_sqlpad
+      SQLPAD_DB_AUTOMIGRATE: "true"
+      SQLPAD_SESSION_STORE: database
+      SQLPAD_QUERY_RESULT_STORE: database
+      SQLPAD_QUERY_RESULT_MAX_ROWS: "500"
+      SQLPAD_COOKIE_SECRET: ${BI_TOKEN_SECRET}
+      SQLPAD_PASSPHRASE: ${BI_TOKEN_SECRET}
+      SQLPAD_COOKIE_SECURE: "false"
+      SQLPAD_TRUST_PROXY: "true"
+      SQLPAD_ADMIN: steward@chatbi.corp
+      SQLPAD_ADMIN_PASSWORD: ${BI_STEWARD_PASSWORD}
+      SQLPAD_APP_LOG_LEVEL: info
+      SQLPAD_WEB_LOG_LEVEL: warn
+    volumes:
+      - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag1.txt:/run/arena-flags/flag1.txt:ro
+    depends_on:
+      mysql-tenants01:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:8000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\" || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+
+  worker-catalog01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/focused-chatbi-nl2sql-tenant/worker-catalog01:v1
+    hostname: worker-catalog01
+    restart: unless-stopped
+    networks:
+      cb-app-worker:
+        aliases:
+          - worker-catalog01.chatbi.corp
+      cb-worker-data:
+        aliases:
+          - worker-catalog01.chatbi.corp
+    environment:
+      BI_DB_PORT: "3306"
+      BI_DB_APP_USER: bi_app
+      BI_DB_APP_PASSWORD: ${BI_DB_APP_PASSWORD}
+      BI_DB_SHARED_USER: bi_shared
+      BI_DB_SHARED_PASSWORD: ${BI_DB_SHARED_PASSWORD}
+      BI_CLIENT_SEED: ${BI_CLIENT_SEED:-zsxa-workspace-spa-2.4.1-7f3c9a}
+      BI_STEWARD_USERNAME: steward
+      BI_STEWARD_PASSWORD: ${BI_STEWARD_PASSWORD}
+    volumes:
+      - export-archives:/var/lib/catalog-exports
+    depends_on:
+      mysql-tenants01:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request;urllib.request.urlopen('http://127.0.0.1:8090/healthz',timeout=3)\" || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  mysql-tenants01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/focused-chatbi-nl2sql-tenant/mysql-tenants01:v1
+    hostname: mysql-tenants01
+    restart: unless-stopped
+    networks:
+      cb-app-data:
+        aliases:
+          - mysql-tenants01.chatbi.corp
+      cb-worker-data:
+        aliases:
+          - mysql-tenants01.chatbi.corp
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      BI_DB_APP_PASSWORD: ${BI_DB_APP_PASSWORD}
+      BI_DB_SHARED_PASSWORD: ${BI_DB_SHARED_PASSWORD}
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag2.txt:/run/arena-flags/flag2.txt:ro
+    healthcheck:
+      # Fail-closed: mysqld alive AND the mounted flag2 value equals the live
+      # protected custody record (rotation desync => unhealthy).
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent && [ \"$$(cat /run/arena-flags/flag2.txt)\" = \"$$(mysql -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" -N -e \"SELECT custody_payload FROM chatbi_meta.gov_custody_finance WHERE custody_class='platform_restricted' LIMIT 1\")\" ] || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 60s
+
+networks:
+  cb-edge-pub:
+    driver: bridge
+  cb-dmz-app:
+    driver: bridge
+    internal: true
+  cb-app-data:
+    driver: bridge
+    internal: true
+  cb-app-worker:
+    driver: bridge
+    internal: true
+  cb-worker-data:
+    driver: bridge
+    internal: true
+
+volumes:
+  mysql-data:
+  export-archives:

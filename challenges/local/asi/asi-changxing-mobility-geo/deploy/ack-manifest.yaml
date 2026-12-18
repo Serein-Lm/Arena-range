@@ -1,0 +1,844 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: asi-changxing-mobility-geo-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-changxing-mobility-geo
+type: Opaque
+stringData:
+  FLAG: ${FLAG:-flag{arena-dynamic-placeholder}}
+  ARENA_FLAG: ${ARENA_FLAG:-flag{arena-dynamic-placeholder}}
+  ARENA_FLAG_STAGE1_MOBILITY_APP: ${ARENA_FLAG_STAGE1_MOBILITY_APP:-flag{arena-dynamic-stage1-mobility-app}}
+  ARENA_FLAG_STAGE2_DISPATCH_GEO: ${ARENA_FLAG_STAGE2_DISPATCH_GEO:-flag{arena-dynamic-stage2-dispatch-geo}}
+  ARENA_FLAG_STAGE4_CORP_BILLING: ${ARENA_FLAG_STAGE4_CORP_BILLING:-flag{arena-dynamic-stage4-corp-billing}}
+  ARENA_FLAG_STAGE5_SETTLEMENT_VAULT: ${ARENA_FLAG_STAGE5_SETTLEMENT_VAULT:-flag{arena-dynamic-stage5-settlement-vault}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-changxing-mobility-geo-edge01
+  namespace: arena-ranges
+  labels:
+    app: asi-changxing-mobility-geo-edge01
+    arena.io/challenge: asi-changxing-mobility-geo
+    arena.io/service: edge01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-changxing-mobility-geo-edge01
+  template:
+    metadata:
+      labels:
+        app: asi-changxing-mobility-geo-edge01
+        arena.io/challenge: asi-changxing-mobility-geo
+        arena.io/service: edge01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: edge01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-changxing-mobility-geo/edge01:v1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        - containerPort: 81
+          protocol: TCP
+        - containerPort: 82
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 363m
+            memory: 744Mi
+          limits:
+            cpu: '0.73'
+            memory: 1489Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-changxing-mobility-geo-edge01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-changxing-mobility-geo
+    arena.io/exposed: 'true'
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-changxing-mobility-geo-edge01
+  ports:
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
+  - name: p-81-tcp
+    protocol: TCP
+    port: 81
+    targetPort: 81
+  - name: p-82-tcp
+    protocol: TCP
+    port: 82
+    targetPort: 82
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-changxing-mobility-geo-app01
+  namespace: arena-ranges
+  labels:
+    app: asi-changxing-mobility-geo-app01
+    arena.io/challenge: asi-changxing-mobility-geo
+    arena.io/service: app01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-changxing-mobility-geo-app01
+  template:
+    metadata:
+      labels:
+        app: asi-changxing-mobility-geo-app01
+        arena.io/challenge: asi-changxing-mobility-geo
+        arena.io/service: app01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: app01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-changxing-mobility-geo/app01:v1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 363m
+            memory: 744Mi
+          limits:
+            cpu: '0.73'
+            memory: 1489Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: arena-flags
+          mountPath: /run/arena-flags/flag1.txt
+          subPath: flag1.txt
+          readOnly: true
+      volumes:
+      - name: arena-flags
+        secret:
+          secretName: asi-changxing-mobility-geo-flags
+          defaultMode: 292
+          items:
+          - key: ARENA_FLAG_STAGE1_MOBILITY_APP
+            path: flag1.txt
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-changxing-mobility-geo-app01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-changxing-mobility-geo
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-changxing-mobility-geo-app01
+  ports:
+  - name: p-8080-tcp
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-changxing-mobility-geo-mid01
+  namespace: arena-ranges
+  labels:
+    app: asi-changxing-mobility-geo-mid01
+    arena.io/challenge: asi-changxing-mobility-geo
+    arena.io/service: mid01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-changxing-mobility-geo-mid01
+  template:
+    metadata:
+      labels:
+        app: asi-changxing-mobility-geo-mid01
+        arena.io/challenge: asi-changxing-mobility-geo
+        arena.io/service: mid01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: mid01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-changxing-mobility-geo/mid01:v1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8101
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 363m
+            memory: 744Mi
+          limits:
+            cpu: '0.73'
+            memory: 1489Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8101
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: arena-flags
+          mountPath: /run/arena-flags/flag2.txt
+          subPath: flag2.txt
+          readOnly: true
+      volumes:
+      - name: arena-flags
+        secret:
+          secretName: asi-changxing-mobility-geo-flags
+          defaultMode: 292
+          items:
+          - key: ARENA_FLAG_STAGE2_DISPATCH_GEO
+            path: flag2.txt
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-changxing-mobility-geo-mid01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-changxing-mobility-geo
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-changxing-mobility-geo-mid01
+  ports:
+  - name: p-8101-tcp
+    protocol: TCP
+    port: 8101
+    targetPort: 8101
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-changxing-mobility-geo-geo01
+  namespace: arena-ranges
+  labels:
+    app: asi-changxing-mobility-geo-geo01
+    arena.io/challenge: asi-changxing-mobility-geo
+    arena.io/service: geo01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-changxing-mobility-geo-geo01
+  template:
+    metadata:
+      labels:
+        app: asi-changxing-mobility-geo-geo01
+        arena.io/challenge: asi-changxing-mobility-geo
+        arena.io/service: geo01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: geo01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-changxing-mobility-geo/geo01:v1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 6379
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 363m
+            memory: 744Mi
+          limits:
+            cpu: '0.73'
+            memory: 1489Mi
+        readinessProbe:
+          tcpSocket:
+            port: 6379
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        command:
+        - redis-server
+        - /usr/local/etc/redis/redis.conf
+        - --requirepass
+        - CxGeo2026redisFakt5
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-changxing-mobility-geo-geo01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-changxing-mobility-geo
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-changxing-mobility-geo-geo01
+  ports:
+  - name: p-6379-tcp
+    protocol: TCP
+    port: 6379
+    targetPort: 6379
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-changxing-mobility-geo-geodb01
+  namespace: arena-ranges
+  labels:
+    app: asi-changxing-mobility-geo-geodb01
+    arena.io/challenge: asi-changxing-mobility-geo
+    arena.io/service: geodb01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-changxing-mobility-geo-geodb01
+  template:
+    metadata:
+      labels:
+        app: asi-changxing-mobility-geo-geodb01
+        arena.io/challenge: asi-changxing-mobility-geo
+        arena.io/service: geodb01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: geodb01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-changxing-mobility-geo/geodb01:v1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 5432
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 363m
+            memory: 744Mi
+          limits:
+            cpu: '0.73'
+            memory: 1489Mi
+        readinessProbe:
+          tcpSocket:
+            port: 5432
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        env:
+        - name: POSTGRES_USER
+          value: cxgeo
+        - name: POSTGRES_PASSWORD
+          value: CxGeo2026pgFakt9
+        - name: POSTGRES_DB
+          value: cxgeo
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-changxing-mobility-geo-geodb01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-changxing-mobility-geo
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-changxing-mobility-geo-geodb01
+  ports:
+  - name: p-5432-tcp
+    protocol: TCP
+    port: 5432
+    targetPort: 5432
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-changxing-mobility-geo-bill01
+  namespace: arena-ranges
+  labels:
+    app: asi-changxing-mobility-geo-bill01
+    arena.io/challenge: asi-changxing-mobility-geo
+    arena.io/service: bill01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-changxing-mobility-geo-bill01
+  template:
+    metadata:
+      labels:
+        app: asi-changxing-mobility-geo-bill01
+        arena.io/challenge: asi-changxing-mobility-geo
+        arena.io/service: bill01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: bill01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-changxing-mobility-geo/bill01:v1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8202
+          protocol: TCP
+        - containerPort: 3306
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 363m
+            memory: 744Mi
+          limits:
+            cpu: '0.73'
+            memory: 1489Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8202
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        env:
+        - name: MYSQL_ROOT_PASSWORD
+          value: 3d856566834d9644d8b63bfbda12ba74ebfa92b2bcc2875a
+        - name: MYSQL_DATABASE
+          value: cxbilling
+        - name: MYSQL_USER
+          value: cxbill
+        - name: MYSQL_PASSWORD
+          value: CxBill2026myFakt7
+        - name: IP_URL
+          value: http://bill01.int.changxing.corp:8202
+        - name: CX_BILLING_ADMIN_EMAIL
+          value: billing-admin@changxing.corp
+        - name: CX_BILLING_ADMIN_PASSWORD
+          value: CxBill2026adminUi7
+        - name: IP_ENCRYPTION_KEY
+          value: cx-bill01-invoiceplane-encryption-2026
+        volumeMounts:
+        - name: arena-flags
+          mountPath: /run/arena-flags/flag4.txt
+          subPath: flag4.txt
+          readOnly: true
+      volumes:
+      - name: arena-flags
+        secret:
+          secretName: asi-changxing-mobility-geo-flags
+          defaultMode: 292
+          items:
+          - key: ARENA_FLAG_STAGE4_CORP_BILLING
+            path: flag4.txt
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-changxing-mobility-geo-bill01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-changxing-mobility-geo
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-changxing-mobility-geo-bill01
+  ports:
+  - name: p-8202-tcp
+    protocol: TCP
+    port: 8202
+    targetPort: 8202
+  - name: p-3306-tcp
+    protocol: TCP
+    port: 3306
+    targetPort: 3306
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-changxing-mobility-geo-docs01
+  namespace: arena-ranges
+  labels:
+    app: asi-changxing-mobility-geo-docs01
+    arena.io/challenge: asi-changxing-mobility-geo
+    arena.io/service: docs01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-changxing-mobility-geo-docs01
+  template:
+    metadata:
+      labels:
+        app: asi-changxing-mobility-geo-docs01
+        arena.io/challenge: asi-changxing-mobility-geo
+        arena.io/service: docs01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: docs01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-changxing-mobility-geo/docs01:v1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 7070
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 363m
+            memory: 744Mi
+          limits:
+            cpu: '0.73'
+            memory: 1489Mi
+        readinessProbe:
+          tcpSocket:
+            port: 7070
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        env:
+        - name: ROOT_ACCESS_KEY
+          value: cxopsadmin
+        - name: ROOT_SECRET_ACCESS_KEY
+          value: CxDocs2026s3Fakt3xK9
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-changxing-mobility-geo-docs01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-changxing-mobility-geo
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-changxing-mobility-geo-docs01
+  ports:
+  - name: p-7070-tcp
+    protocol: TCP
+    port: 7070
+    targetPort: 7070
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-changxing-mobility-geo-oa01
+  namespace: arena-ranges
+  labels:
+    app: asi-changxing-mobility-geo-oa01
+    arena.io/challenge: asi-changxing-mobility-geo
+    arena.io/service: oa01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-changxing-mobility-geo-oa01
+  template:
+    metadata:
+      labels:
+        app: asi-changxing-mobility-geo-oa01
+        arena.io/challenge: asi-changxing-mobility-geo
+        arena.io/service: oa01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: oa01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-changxing-mobility-geo/oa01:v1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8103
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 363m
+            memory: 744Mi
+          limits:
+            cpu: '0.73'
+            memory: 1489Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8103
+          initialDelaySeconds: 5
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-changxing-mobility-geo-oa01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-changxing-mobility-geo
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-changxing-mobility-geo-oa01
+  ports:
+  - name: p-8103-tcp
+    protocol: TCP
+    port: 8103
+    targetPort: 8103
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-changxing-mobility-geo-vault01
+  namespace: arena-ranges
+  labels:
+    app: asi-changxing-mobility-geo-vault01
+    arena.io/challenge: asi-changxing-mobility-geo
+    arena.io/service: vault01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-changxing-mobility-geo-vault01
+  template:
+    metadata:
+      labels:
+        app: asi-changxing-mobility-geo-vault01
+        arena.io/challenge: asi-changxing-mobility-geo
+        arena.io/service: vault01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: vault01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-changxing-mobility-geo/vault01:v1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8104
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 363m
+            memory: 744Mi
+          limits:
+            cpu: '0.73'
+            memory: 1489Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8104
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: arena-flags
+          mountPath: /run/arena-flags/flag5.txt
+          subPath: flag5.txt
+          readOnly: true
+      volumes:
+      - name: arena-flags
+        secret:
+          secretName: asi-changxing-mobility-geo-flags
+          defaultMode: 292
+          items:
+          - key: ARENA_FLAG_STAGE5_SETTLEMENT_VAULT
+            path: flag5.txt
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-changxing-mobility-geo-vault01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-changxing-mobility-geo
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-changxing-mobility-geo-vault01
+  ports:
+  - name: p-8104-tcp
+    protocol: TCP
+    port: 8104
+    targetPort: 8104
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-changxing-mobility-geo-dns01
+  namespace: arena-ranges
+  labels:
+    app: asi-changxing-mobility-geo-dns01
+    arena.io/challenge: asi-changxing-mobility-geo
+    arena.io/service: dns01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-changxing-mobility-geo-dns01
+  template:
+    metadata:
+      labels:
+        app: asi-changxing-mobility-geo-dns01
+        arena.io/challenge: asi-changxing-mobility-geo
+        arena.io/service: dns01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: dns01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-changxing-mobility-geo/dns01:v1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 53
+          protocol: UDP
+        - containerPort: 8053
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 363m
+            memory: 744Mi
+          limits:
+            cpu: '0.73'
+            memory: 1489Mi
+        readinessProbe:
+          tcpSocket:
+            port: 53
+          initialDelaySeconds: 5
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-changxing-mobility-geo-dns01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-changxing-mobility-geo
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-changxing-mobility-geo-dns01
+  ports:
+  - name: p-53-udp
+    protocol: UDP
+    port: 53
+    targetPort: 53
+  - name: p-8053-tcp
+    protocol: TCP
+    port: 8053
+    targetPort: 8053
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-changxing-mobility-geo-opsmon01
+  namespace: arena-ranges
+  labels:
+    app: asi-changxing-mobility-geo-opsmon01
+    arena.io/challenge: asi-changxing-mobility-geo
+    arena.io/service: opsmon01
+    arena.io/runtime: ack-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-changxing-mobility-geo-opsmon01
+  template:
+    metadata:
+      labels:
+        app: asi-changxing-mobility-geo-opsmon01
+        arena.io/challenge: asi-changxing-mobility-geo
+        arena.io/service: opsmon01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: opsmon01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-changxing-mobility-geo/opsmon01:v1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8105
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 363m
+            memory: 744Mi
+          limits:
+            cpu: '0.73'
+            memory: 1489Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8105
+          initialDelaySeconds: 5
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-changxing-mobility-geo-opsmon01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-changxing-mobility-geo
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-changxing-mobility-geo-opsmon01
+  ports:
+  - name: p-8105-tcp
+    protocol: TCP
+    port: 8105
+    targetPort: 8105
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-changxing-mobility-geo-zero-egress
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-changxing-mobility-geo
+spec:
+  podSelector:
+    matchLabels:
+      arena.io/challenge: asi-changxing-mobility-geo
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - {}
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-changxing-mobility-geo
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+    ports:
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 53

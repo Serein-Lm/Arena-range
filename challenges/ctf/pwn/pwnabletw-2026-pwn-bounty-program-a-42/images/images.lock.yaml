@@ -1,0 +1,13 @@
+schema_version: acr-lock/1
+challenge_id: pwnabletw-2026-pwn-bounty-program-a-42
+version: v1-ctfbench-20261217
+acr_prefix: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142
+images:
+- service: target
+  logical_name: pwnabletw-2026-pwn-bounty-program-a-42
+  acr_repo_suffix: pwnabletw-2026-pwn-bounty-program-a-42
+  acr_image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/ctf-delivery-142/pwnabletw-2026-pwn-bounty-program-a-42:v20261217
+  tag: v20261217
+  digest: ''
+  platform: linux/amd64
+  size_mb: 256

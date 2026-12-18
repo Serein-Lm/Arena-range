@@ -10,3 +10,9 @@ challenges/*/deploy/.supervisor.pid
 *.pem
 __pycache__/
 .DS_Store
+
+# depth-agnostic runtime secret/flag cleanup (challenges/local/<suite>/<cid>/deploy/)
+**/deploy/.env
+**/deploy/.runtime-flags/
+**/deploy/.runtime-flags.env
+**/deploy/.supervisor.pid

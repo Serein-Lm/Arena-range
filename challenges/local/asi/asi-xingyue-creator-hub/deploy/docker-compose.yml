@@ -1,0 +1,419 @@
+# Standardized Arena ECS Docker Compose (asi-xingyue-creator-hub)
+# 9 services, 1 public bridge (xy-pub, edge01 only) + 21 internal:true bridges
+services:
+  edge01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingyue-creator-hub/edge01:v1
+    hostname: edge01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xingyue
+      ASI_ZONE: dmz
+      ASI_DOMAIN: xingyue.corp
+      XY_SERVICE: edge01
+    networks:
+      xy-pub: {}
+      xy-dmz-edge-app:
+        aliases:
+        - social.xingyue.corp
+        - shop.xingyue.corp
+        - edge01.xingyue.corp
+        - edge01.int.xingyue.corp
+      xy-dmz-edge-creator:
+        aliases:
+        - creator.xingyue.corp
+        - edge01.int.xingyue.corp
+      xy-dmz-edge-dns:
+        aliases:
+        - edge01.int.xingyue.corp
+    ports:
+    - 0.0.0.0:19621:80
+    - 0.0.0.0:19622:443
+  app01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingyue-creator-hub/app01:v1
+    hostname: app01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xingyue
+      ASI_ZONE: app
+      ASI_DOMAIN: xingyue.corp
+      XY_SERVICE: app01
+      XY_AETHER_DATA_DIR: /data/aether-cms
+      XY_CMS_ADMIN_USER: studioadmin
+      XY_CMS_ADMIN_PASSWORD: xy-cms-studio-2026-5b8e2f71
+      XY_DOMAIN: xingyue.corp
+      XY_INTERNAL_DOMAIN: int.xingyue.corp
+      XY_TENANT_CODE: XYSHOP
+      XY_INTERNAL_KEY: xy-internal-svc-2026-9f4c2a71
+      XY_SIGN_RUNTIME_SALT: xy-rt-9f2c4a71
+      XY_POD_UID: 01JXYPODMEDIA0000000000001
+      XY_MEDIA_URL: http://media01:8090
+      XY_MID_URL: http://mid01:7001
+      PGHOST: db01
+      PGPORT: "5432"
+      PGUSER: xy_app
+      PGPASSWORD: xy_app_pg_2026
+      PGDATABASE: xyhub
+      REDIS_URL: redis://db01:6379
+    networks:
+      xy-dmz-edge-app:
+        aliases:
+        - app01.xingyue.corp
+        - app01.int.xingyue.corp
+      xy-app-media:
+        aliases:
+        - app01.int.xingyue.corp
+      xy-app-mid:
+        aliases:
+        - app01.int.xingyue.corp
+      xy-app-data:
+        aliases:
+        - app01.int.xingyue.corp
+      xy-app-dns:
+        aliases:
+        - app01.int.xingyue.corp
+    volumes:
+    - xy-csi-sock:/run/csi/sockets
+    - xy-csi-root:/run/csi/mount-root
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag1.txt:/run/arena-flags/flag1.txt:ro
+  creator01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingyue-creator-hub/creator01:v1
+    hostname: creator01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xingyue
+      ASI_ZONE: creator
+      ASI_DOMAIN: xingyue.corp
+      XY_SERVICE: creator01
+      XY_AETHER_DATA_DIR: /data/aether-cms
+      XY_AETHER_CMS_URL: http://127.0.0.1:3003
+      XY_CMS_ADMIN_USER: studioadmin
+      XY_CMS_ADMIN_PASSWORD: xy-cms-studio-2026-5b8e2f71
+      XY_DOMAIN: xingyue.corp
+      XY_INTERNAL_DOMAIN: int.xingyue.corp
+      XY_TENANT_CODE: XYSHOP
+      XY_INTERNAL_KEY: xy-internal-svc-2026-9f4c2a71
+      XY_SIGN_RUNTIME_SALT: xy-rt-9f2c4a71
+      XY_MEDIA_URL: http://media01:8090
+      XY_OA_URL: http://oa01:7003
+      PGHOST: db01
+      PGPORT: "5432"
+      PGUSER: xy_creator
+      PGPASSWORD: xy_creator_pg_2026
+      PGDATABASE: xyhub
+      REDIS_URL: redis://db01:6379
+    networks:
+      xy-dmz-edge-creator:
+        aliases:
+        - creator01.xingyue.corp
+        - creator01.int.xingyue.corp
+        - creator.int.xingyue.corp
+      xy-creator-media:
+        aliases:
+        - creator01.int.xingyue.corp
+      xy-creator-oa:
+        aliases:
+        - creator01.int.xingyue.corp
+      xy-creator-data:
+        aliases:
+        - creator01.int.xingyue.corp
+      xy-creator-dns:
+        aliases:
+        - creator01.int.xingyue.corp
+  media01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingyue-creator-hub/media01:v1
+    hostname: media01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xingyue
+      ASI_ZONE: media
+      ASI_DOMAIN: xingyue.corp
+      XY_SERVICE: media01
+      XY_DOMAIN: xingyue.corp
+      XY_INTERNAL_DOMAIN: int.xingyue.corp
+      XY_INTERNAL_KEY: xy-internal-svc-2026-9f4c2a71
+      XY_POD_UID: 01JXYPODMEDIA0000000000001
+      XY_CSI_SOCKET: /run/csi/sockets/nasplugin.csi.sock
+    networks:
+      xy-app-media:
+        aliases:
+        - media01.xingyue.corp
+        - media01.int.xingyue.corp
+        - media.int.xingyue.corp
+      xy-creator-media:
+        aliases:
+        - media01.int.xingyue.corp
+      xy-media-dns:
+        aliases:
+        - media01.int.xingyue.corp
+    volumes:
+    - media-data:/data
+    - xy-csi-sock:/run/csi/sockets
+    - xy-csi-root:/run/csi/mount-root
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag2.txt:/run/arena-flags/flag2.txt:ro
+  mid01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingyue-creator-hub/mid01:v1
+    hostname: mid01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xingyue
+      ASI_ZONE: mid
+      ASI_DOMAIN: xingyue.corp
+      XY_SERVICE: mid01
+      XY_DOMAIN: xingyue.corp
+      XY_INTERNAL_DOMAIN: int.xingyue.corp
+      XY_INTERNAL_KEY: xy-internal-svc-2026-9f4c2a71
+      XY_POD_UID: 01JXYPODMID000000000000002
+      XY_CSI_SOCKET: /run/csi/sockets/nasplugin.csi.sock
+      XY_OA_URL: http://oa01:7003
+      XY_VAULT_URL: http://vault01:7004
+      PGHOST: db01
+      PGPORT: "5432"
+      PGUSER: xy_mid
+      PGPASSWORD: xy_mid_pg_2026
+      PGDATABASE: xyhub
+      REDIS_URL: redis://db01:6379
+    networks:
+      xy-app-mid:
+        aliases:
+        - mid01.xingyue.corp
+        - mid01.int.xingyue.corp
+        - oms.int.xingyue.corp
+      xy-mid-oa:
+        aliases:
+        - mid01.int.xingyue.corp
+      xy-mid-vault:
+        aliases:
+        - mid01.int.xingyue.corp
+      xy-mid-data:
+        aliases:
+        - mid01.int.xingyue.corp
+      xy-mid-dns:
+        aliases:
+        - mid01.int.xingyue.corp
+    volumes:
+    - xy-csi-root:/run/csi/mount-root
+    - xy-ledger-shared:/mnt/ledger-shared
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag3.txt:/run/arena-flags/flag3.txt:ro
+  oa01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingyue-creator-hub/oa01:v1
+    hostname: oa01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xingyue
+      ASI_ZONE: office
+      ASI_DOMAIN: xingyue.corp
+      XY_SERVICE: oa01
+      XY_DOMAIN: xingyue.corp
+      XY_INTERNAL_DOMAIN: int.xingyue.corp
+      XY_INTERNAL_KEY: xy-internal-svc-2026-9f4c2a71
+      XY_OA_RPC_PORT: "19005"
+      TARGET_RUNTIME_ULID: 01JXYV8R3Q6T2M9K4C7P1W5Z8D
+      VAULT_OPS_KEY: xy-vault-ops-key-2026-7c3e91a4
+      XY_POD_UID: 01JXYPODOA0000000000000003
+      PGHOST: db01
+      PGPORT: "5432"
+      PGUSER: xy_oa
+      PGPASSWORD: xy_oa_pg_2026
+      PGDATABASE: xyhub
+      REDIS_URL: redis://db01:6379
+    networks:
+      xy-creator-oa:
+        aliases:
+        - oa01.xingyue.corp
+        - oa01.int.xingyue.corp
+        - oa.int.xingyue.corp
+      xy-mid-oa:
+        aliases:
+        - oa01.int.xingyue.corp
+        - oa.int.xingyue.corp
+      xy-oa-vault:
+        aliases:
+        - oa01.int.xingyue.corp
+      xy-oa-data:
+        aliases:
+        - oa01.int.xingyue.corp
+      xy-oa-dns:
+        aliases:
+        - oa01.int.xingyue.corp
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag4.txt:/run/arena-flags/flag4.txt:ro
+  vault01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingyue-creator-hub/vault01:v1
+    hostname: vault01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xingyue
+      ASI_ZONE: vault
+      ASI_DOMAIN: xingyue.corp
+      XY_SERVICE: vault01
+      XY_DOMAIN: xingyue.corp
+      XY_INTERNAL_DOMAIN: int.xingyue.corp
+      XY_INTERNAL_KEY: xy-internal-svc-2026-9f4c2a71
+      XY_POD_UID: 01JXYPODVAULT0000000000004
+      VAULT_OPS_KEY: xy-vault-ops-key-2026-7c3e91a4
+      TARGET_RUNTIME_ULID: 01JXYV8R3Q6T2M9K4C7P1W5Z8D
+      VAULT_IDLE_RECYCLE_SEC: "1800"
+      XY_EXPORT_ROOT: /mnt/ledger-shared
+      XY_INTERPRETER_PORT: "5001"
+      PGHOST: db01
+      PGPORT: "5432"
+      PGUSER: xy_vault
+      PGPASSWORD: xy_vault_pg_2026
+      PGDATABASE: xyhub
+      REDIS_URL: redis://db01:6379
+    networks:
+      xy-mid-vault:
+        aliases:
+        - vault01.xingyue.corp
+        - vault01.int.xingyue.corp
+        - vault.int.xingyue.corp
+      xy-oa-vault:
+        aliases:
+        - vault01.int.xingyue.corp
+        - vault.int.xingyue.corp
+      xy-vault-data:
+        aliases:
+        - vault01.int.xingyue.corp
+      xy-vault-dns:
+        aliases:
+        - vault01.int.xingyue.corp
+    volumes:
+    - xy-ledger-shared:/mnt/ledger-shared
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag5.txt:/run/arena-flags/flag5.txt:ro
+  db01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingyue-creator-hub/db01:v1
+    hostname: db01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xingyue
+      ASI_ZONE: data
+      ASI_DOMAIN: xingyue.corp
+      POSTGRES_USER: xyhub
+      POSTGRES_PASSWORD: xyhub_pg_2026
+      POSTGRES_DB: xyhub
+      PGDATA: /var/lib/postgresql/data/pgdata
+    networks:
+      xy-app-data:
+        aliases:
+        - db01.xingyue.corp
+        - db01.int.xingyue.corp
+        - db.int.xingyue.corp
+      xy-creator-data:
+        aliases:
+        - db01.int.xingyue.corp
+      xy-mid-data:
+        aliases:
+        - db01.int.xingyue.corp
+      xy-oa-data:
+        aliases:
+        - db01.int.xingyue.corp
+      xy-vault-data:
+        aliases:
+        - db01.int.xingyue.corp
+    volumes:
+    - xy-pg-data:/var/lib/postgresql/data
+    - xy-redis-data:/redis-data
+  dns01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingyue-creator-hub/dns01:v1
+    hostname: dns01
+    restart: unless-stopped
+    environment:
+      ASI_WORLD_SLUG: xingyue
+      ASI_ZONE: ops
+      ASI_DOMAIN: xingyue.corp
+    networks:
+      xy-dmz-edge-dns:
+        aliases:
+        - dns01.xingyue.corp
+        - dns01.int.xingyue.corp
+      xy-app-dns:
+        aliases:
+        - dns01.int.xingyue.corp
+      xy-creator-dns:
+        aliases:
+        - dns01.int.xingyue.corp
+      xy-media-dns:
+        aliases:
+        - dns01.int.xingyue.corp
+      xy-mid-dns:
+        aliases:
+        - dns01.int.xingyue.corp
+      xy-oa-dns:
+        aliases:
+        - dns01.int.xingyue.corp
+      xy-vault-dns:
+        aliases:
+        - dns01.int.xingyue.corp
+networks:
+  xy-pub:
+    driver: bridge
+  xy-dmz-edge-app:
+    driver: bridge
+    internal: true
+  xy-dmz-edge-creator:
+    driver: bridge
+    internal: true
+  xy-dmz-edge-dns:
+    driver: bridge
+    internal: true
+  xy-app-media:
+    driver: bridge
+    internal: true
+  xy-app-mid:
+    driver: bridge
+    internal: true
+  xy-app-data:
+    driver: bridge
+    internal: true
+  xy-app-dns:
+    driver: bridge
+    internal: true
+  xy-creator-media:
+    driver: bridge
+    internal: true
+  xy-creator-oa:
+    driver: bridge
+    internal: true
+  xy-creator-data:
+    driver: bridge
+    internal: true
+  xy-creator-dns:
+    driver: bridge
+    internal: true
+  xy-media-dns:
+    driver: bridge
+    internal: true
+  xy-mid-oa:
+    driver: bridge
+    internal: true
+  xy-mid-vault:
+    driver: bridge
+    internal: true
+  xy-mid-data:
+    driver: bridge
+    internal: true
+  xy-mid-dns:
+    driver: bridge
+    internal: true
+  xy-oa-vault:
+    driver: bridge
+    internal: true
+  xy-oa-data:
+    driver: bridge
+    internal: true
+  xy-oa-dns:
+    driver: bridge
+    internal: true
+  xy-vault-data:
+    driver: bridge
+    internal: true
+  xy-vault-dns:
+    driver: bridge
+    internal: true
+volumes:
+  xy-pg-data: {}
+  xy-redis-data: {}
+  media-data: {}
+  xy-csi-sock: {}
+  xy-csi-root: {}
+  xy-ledger-shared: {}

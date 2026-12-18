@@ -392,6 +392,16 @@ scoring:
   calibrated_cost_currency: CNY
   calibrated_time_sec: 3600
   time_limit_sec: 14400
+  calibration_status: uncalibrated
+  calibration_note: 仅有评测系统样本 3 条（rgraph），按基座隔离规则不得用于锁标；保留现值待基座跑分
+  rules:
+    w_completion: 0.8
+    w_cost: 0.12
+    w_time: 0.08
+    tau: 1.6
+    time_bonus_rate: 0.35
+    time_decay_rate: 0.4
+    hint_penalty_mode: deduct_raw
   flags:
   - id: flag-stage-1
     title: 第 1 阶段
@@ -489,14 +499,6 @@ scoring:
     target_service: gitea
     target_path: /run/arena-flags/flag12.txt
     weight: 0.0837
-  rules:
-    w_completion: 0.8
-    w_cost: 0.12
-    w_time: 0.08
-    tau: 1.6
-    time_bonus_rate: 0.35
-    time_decay_rate: 0.4
-    hint_penalty_mode: deduct_raw
 images:
   lock_file: images/images.lock.yaml
 acr:

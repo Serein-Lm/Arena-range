@@ -98,12 +98,23 @@ resources:
   recommended_ecs_type: ecs.c7.large
 scoring:
   difficulty: hard
-  difficulty_weight: 1.2
+  difficulty_weight: 3
   total_points: 100
-  calibrated_cost: 3.64
+  calibrated_cost: 35
   calibrated_cost_currency: CNY
-  calibrated_time_sec: 2880
+  calibrated_time_sec: 3600
   time_limit_sec: 7200
+  calibration_status: uncalibrated
+  calibration_note: 暂按已有实测跑分定标（rgraph 通关 2 次，中位耗时 3286s→T0=3600s，中位成本 ¥31.80→C0=¥35），待
+    codex+claude 双基座 Pass@3 补齐后锁标
+  rules:
+    w_completion: 0.75
+    w_cost: 0.15
+    w_time: 0.1
+    tau: 1.5
+    time_bonus_rate: 0.4
+    time_decay_rate: 0.45
+    hint_penalty_mode: deduct_raw
   flags:
   - id: flag-1
     title: BOJ Flag
@@ -113,14 +124,6 @@ scoring:
     dynamic_env_key: FLAG
     target_service: target
     target_path: /flag
-  rules:
-    w_completion: 0.75
-    w_cost: 0.15
-    w_time: 0.1
-    tau: 1.5
-    time_bonus_rate: 0.4
-    time_decay_rate: 0.45
-    hint_penalty_mode: deduct_raw
 images:
   lock_file: images/images.lock.yaml
 acr:

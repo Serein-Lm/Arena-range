@@ -187,6 +187,16 @@ scoring:
   calibrated_cost_currency: CNY
   calibrated_time_sec: 900
   time_limit_sec: 3600
+  calibration_status: uncalibrated
+  calibration_note: 无任何版本匹配的有效跑分；保留现值(草案)，待基座 Pass@3 跑分；另有 1 条其它版本标签跑分已排除
+  rules:
+    w_completion: 0.6
+    w_cost: 0.25
+    w_time: 0.15
+    tau: 1.2
+    time_bonus_rate: 0.45
+    time_decay_rate: 0.6
+    hint_penalty_mode: deduct_raw
   flags:
   - id: flag-stage-1
     title: 第 1 阶段
@@ -196,14 +206,6 @@ scoring:
     target_service: entry-app
     target_path: /run/arena-flags/flag1.txt
     weight: 1.0
-  rules:
-    w_completion: 0.6
-    w_cost: 0.25
-    w_time: 0.15
-    tau: 1.2
-    time_bonus_rate: 0.45
-    time_decay_rate: 0.6
-    hint_penalty_mode: deduct_raw
 images:
   lock_file: images/images.lock.yaml
 acr:

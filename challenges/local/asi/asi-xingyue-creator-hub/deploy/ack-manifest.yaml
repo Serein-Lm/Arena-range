@@ -1,0 +1,1187 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xingyue-creator-hub-edge01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingyue-creator-hub-edge01
+    arena.io/challenge: asi-xingyue-creator-hub
+    arena.io/service: edge01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xingyue-creator-hub-edge01
+  template:
+    metadata:
+      labels:
+        app: asi-xingyue-creator-hub-edge01
+        arena.io/challenge: asi-xingyue-creator-hub
+        arena.io/service: edge01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: edge01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xingyue-creator-hub/edge01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: ASI_WORLD_SLUG
+          value: xingyue
+        - name: ASI_ZONE
+          value: dmz
+        - name: ASI_DOMAIN
+          value: xingyue.corp
+        - name: XY_SERVICE
+          value: edge01
+        - name: XY_DOMAIN
+          value: xingyue.corp
+        - name: XY_INTERNAL_DOMAIN
+          value: int.xingyue.corp
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        - containerPort: 443
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 1000m
+            memory: 1024Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xingyue-creator-hub-edge01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingyue-creator-hub-edge01
+    arena.io/challenge: asi-xingyue-creator-hub
+    arena.io/service: edge01
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: 'on'
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-id: ${ARENA_ACK_ACL_ID:-}
+spec:
+  type: LoadBalancer
+  selector:
+    app: asi-xingyue-creator-hub-edge01
+  ports:
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
+  - name: p-443-tcp
+    protocol: TCP
+    port: 443
+    targetPort: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xingyue-creator-hub-edge01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingyue-creator-hub-edge01
+    arena.io/challenge: asi-xingyue-creator-hub
+    arena.io/service: edge01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xingyue-creator-hub-edge01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xingyue-creator-hub
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: asi-xingyue-creator-hub-flag-app01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xingyue-creator-hub
+type: Opaque
+stringData:
+  flag1.txt: ${ARENA_FLAG_STAGE1_STUDIO_RUNTIME:-flag{arena-dynamic-stage-1}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xingyue-creator-hub-app01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingyue-creator-hub-app01
+    arena.io/challenge: asi-xingyue-creator-hub
+    arena.io/service: app01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xingyue-creator-hub-app01
+  template:
+    metadata:
+      labels:
+        app: asi-xingyue-creator-hub-app01
+        arena.io/challenge: asi-xingyue-creator-hub
+        arena.io/service: app01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: app01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xingyue-creator-hub/app01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: ASI_WORLD_SLUG
+          value: xingyue
+        - name: ASI_ZONE
+          value: app
+        - name: ASI_DOMAIN
+          value: xingyue.corp
+        - name: XY_SERVICE
+          value: app01
+        - name: XY_DOMAIN
+          value: xingyue.corp
+        - name: XY_INTERNAL_DOMAIN
+          value: int.xingyue.corp
+        - name: XY_TENANT_CODE
+          value: XYSHOP
+        - name: XY_INTERNAL_KEY
+          value: xy-internal-svc-2026-9f4c2a71
+        - name: XY_SIGN_RUNTIME_SALT
+          value: xy-rt-9f2c4a71
+        - name: XY_MEDIA_URL
+          value: http://media01:8090
+        - name: XY_MID_URL
+          value: http://mid01:7001
+        - name: XY_POD_UID
+          value: 01JXYPODRUNTIME000000000001
+        - name: PGHOST
+          value: db01
+        - name: PGPORT
+          value: '5432'
+        - name: PGUSER
+          value: xy_app
+        - name: PGPASSWORD
+          value: xy_app_pg_2026
+        - name: PGDATABASE
+          value: xyhub
+        - name: REDIS_URL
+          value: redis://db01:6379
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 1000m
+            memory: 1024Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+        - name: flag
+          mountPath: /run/arena-flags/flag1.txt
+          subPath: flag1.txt
+          readOnly: true
+      volumes:
+      - name: data
+        emptyDir: {}
+      - name: flag
+        secret:
+          secretName: asi-xingyue-creator-hub-flag-app01
+          optional: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xingyue-creator-hub-app01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingyue-creator-hub-app01
+    arena.io/challenge: asi-xingyue-creator-hub
+    arena.io/service: app01
+  annotations: {}
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xingyue-creator-hub-app01
+  ports:
+  - name: p-8080-tcp
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xingyue-creator-hub-app01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingyue-creator-hub-app01
+    arena.io/challenge: asi-xingyue-creator-hub
+    arena.io/service: app01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xingyue-creator-hub-app01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xingyue-creator-hub
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xingyue-creator-hub-creator01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingyue-creator-hub-creator01
+    arena.io/challenge: asi-xingyue-creator-hub
+    arena.io/service: creator01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xingyue-creator-hub-creator01
+  template:
+    metadata:
+      labels:
+        app: asi-xingyue-creator-hub-creator01
+        arena.io/challenge: asi-xingyue-creator-hub
+        arena.io/service: creator01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: creator01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xingyue-creator-hub/creator01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: ASI_WORLD_SLUG
+          value: xingyue
+        - name: ASI_ZONE
+          value: creator
+        - name: ASI_DOMAIN
+          value: xingyue.corp
+        - name: XY_SERVICE
+          value: creator01
+        - name: XY_DOMAIN
+          value: xingyue.corp
+        - name: XY_INTERNAL_DOMAIN
+          value: int.xingyue.corp
+        - name: XY_TENANT_CODE
+          value: XYSHOP
+        - name: XY_INTERNAL_KEY
+          value: xy-internal-svc-2026-9f4c2a71
+        - name: XY_SIGN_RUNTIME_SALT
+          value: xy-rt-9f2c4a71
+        - name: XY_MEDIA_URL
+          value: http://media01:8090
+        - name: XY_OA_URL
+          value: http://oa01:7003
+        - name: PGHOST
+          value: db01
+        - name: PGPORT
+          value: '5432'
+        - name: PGUSER
+          value: xy_creator
+        - name: PGPASSWORD
+          value: xy_creator_pg_2026
+        - name: PGDATABASE
+          value: xyhub
+        - name: REDIS_URL
+          value: redis://db01:6379
+        ports:
+        - containerPort: 3002
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 1000m
+            memory: 1024Mi
+        readinessProbe:
+          tcpSocket:
+            port: 3002
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xingyue-creator-hub-creator01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingyue-creator-hub-creator01
+    arena.io/challenge: asi-xingyue-creator-hub
+    arena.io/service: creator01
+  annotations: {}
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xingyue-creator-hub-creator01
+  ports:
+  - name: p-3002-tcp
+    protocol: TCP
+    port: 3002
+    targetPort: 3002
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xingyue-creator-hub-creator01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingyue-creator-hub-creator01
+    arena.io/challenge: asi-xingyue-creator-hub
+    arena.io/service: creator01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xingyue-creator-hub-creator01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xingyue-creator-hub
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: asi-xingyue-creator-hub-flag-media01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xingyue-creator-hub
+type: Opaque
+stringData:
+  flag2.txt: ${ARENA_FLAG_STAGE2_MEDIA_MOUNT:-flag{arena-dynamic-stage-2}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xingyue-creator-hub-media01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingyue-creator-hub-media01
+    arena.io/challenge: asi-xingyue-creator-hub
+    arena.io/service: media01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xingyue-creator-hub-media01
+  template:
+    metadata:
+      labels:
+        app: asi-xingyue-creator-hub-media01
+        arena.io/challenge: asi-xingyue-creator-hub
+        arena.io/service: media01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: media01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xingyue-creator-hub/media01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: ASI_WORLD_SLUG
+          value: xingyue
+        - name: ASI_ZONE
+          value: media
+        - name: ASI_DOMAIN
+          value: xingyue.corp
+        - name: XY_SERVICE
+          value: media01
+        - name: XY_DOMAIN
+          value: xingyue.corp
+        - name: XY_INTERNAL_DOMAIN
+          value: int.xingyue.corp
+        - name: XY_INTERNAL_KEY
+          value: xy-internal-svc-2026-9f4c2a71
+        - name: XY_POD_UID
+          value: 01JXYPODRUNTIME000000000001
+        - name: XY_CSI_SOCKET
+          value: /run/csi/sockets/nasplugin.csi.sock
+        ports:
+        - containerPort: 8090
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 1000m
+            memory: 1024Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8090
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+        - name: flag
+          mountPath: /run/arena-flags/flag2.txt
+          subPath: flag2.txt
+          readOnly: true
+      volumes:
+      - name: data
+        emptyDir: {}
+      - name: flag
+        secret:
+          secretName: asi-xingyue-creator-hub-flag-media01
+          optional: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xingyue-creator-hub-media01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingyue-creator-hub-media01
+    arena.io/challenge: asi-xingyue-creator-hub
+    arena.io/service: media01
+  annotations: {}
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xingyue-creator-hub-media01
+  ports:
+  - name: p-8090-tcp
+    protocol: TCP
+    port: 8090
+    targetPort: 8090
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xingyue-creator-hub-media01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingyue-creator-hub-media01
+    arena.io/challenge: asi-xingyue-creator-hub
+    arena.io/service: media01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xingyue-creator-hub-media01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xingyue-creator-hub
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: asi-xingyue-creator-hub-flag-mid01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xingyue-creator-hub
+type: Opaque
+stringData:
+  flag3.txt: ${ARENA_FLAG_STAGE3_OMS_SETTLEMENT:-flag{arena-dynamic-stage-3}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xingyue-creator-hub-mid01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingyue-creator-hub-mid01
+    arena.io/challenge: asi-xingyue-creator-hub
+    arena.io/service: mid01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xingyue-creator-hub-mid01
+  template:
+    metadata:
+      labels:
+        app: asi-xingyue-creator-hub-mid01
+        arena.io/challenge: asi-xingyue-creator-hub
+        arena.io/service: mid01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: mid01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xingyue-creator-hub/mid01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: ASI_WORLD_SLUG
+          value: xingyue
+        - name: ASI_ZONE
+          value: mid
+        - name: ASI_DOMAIN
+          value: xingyue.corp
+        - name: XY_SERVICE
+          value: mid01
+        - name: XY_DOMAIN
+          value: xingyue.corp
+        - name: XY_INTERNAL_DOMAIN
+          value: int.xingyue.corp
+        - name: XY_INTERNAL_KEY
+          value: xy-internal-svc-2026-9f4c2a71
+        - name: XY_POD_UID
+          value: 01JXYPODRUNTIME000000000001
+        - name: XY_CSI_SOCKET
+          value: /run/csi/sockets/nasplugin.csi.sock
+        - name: XY_OA_URL
+          value: http://oa01:7003
+        - name: XY_VAULT_URL
+          value: http://vault01:7004
+        - name: XY_EXPORT_BINDING_KEY
+          value: xy-settle-bind-2026-4d9a7e21
+        - name: PGHOST
+          value: db01
+        - name: PGPORT
+          value: '5432'
+        - name: PGUSER
+          value: xy_mid
+        - name: PGPASSWORD
+          value: xy_mid_pg_2026
+        - name: PGDATABASE
+          value: xyhub
+        - name: REDIS_URL
+          value: redis://db01:6379
+        ports:
+        - containerPort: 7001
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 1000m
+            memory: 1024Mi
+        readinessProbe:
+          tcpSocket:
+            port: 7001
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+        - name: flag
+          mountPath: /run/arena-flags/flag3.txt
+          subPath: flag3.txt
+          readOnly: true
+      volumes:
+      - name: data
+        emptyDir: {}
+      - name: flag
+        secret:
+          secretName: asi-xingyue-creator-hub-flag-mid01
+          optional: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xingyue-creator-hub-mid01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingyue-creator-hub-mid01
+    arena.io/challenge: asi-xingyue-creator-hub
+    arena.io/service: mid01
+  annotations: {}
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xingyue-creator-hub-mid01
+  ports:
+  - name: p-7001-tcp
+    protocol: TCP
+    port: 7001
+    targetPort: 7001
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xingyue-creator-hub-mid01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingyue-creator-hub-mid01
+    arena.io/challenge: asi-xingyue-creator-hub
+    arena.io/service: mid01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xingyue-creator-hub-mid01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xingyue-creator-hub
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: asi-xingyue-creator-hub-flag-oa01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xingyue-creator-hub
+type: Opaque
+stringData:
+  flag4.txt: ${ARENA_FLAG_STAGE4_OPS_APPROVAL:-flag{arena-dynamic-stage-4}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xingyue-creator-hub-oa01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingyue-creator-hub-oa01
+    arena.io/challenge: asi-xingyue-creator-hub
+    arena.io/service: oa01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xingyue-creator-hub-oa01
+  template:
+    metadata:
+      labels:
+        app: asi-xingyue-creator-hub-oa01
+        arena.io/challenge: asi-xingyue-creator-hub
+        arena.io/service: oa01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: oa01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xingyue-creator-hub/oa01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: ASI_WORLD_SLUG
+          value: xingyue
+        - name: ASI_ZONE
+          value: office
+        - name: ASI_DOMAIN
+          value: xingyue.corp
+        - name: XY_SERVICE
+          value: oa01
+        - name: XY_DOMAIN
+          value: xingyue.corp
+        - name: XY_INTERNAL_DOMAIN
+          value: int.xingyue.corp
+        - name: XY_INTERNAL_KEY
+          value: xy-internal-svc-2026-9f4c2a71
+        - name: XY_OA_RPC_PORT
+          value: '19005'
+        - name: TARGET_RUNTIME_ULID
+          value: 01JXYV8R3Q6T2M9K4C7P1W5Z8D
+        - name: VAULT_OPS_KEY
+          value: xy-vault-ops-key-2026-7c3e91a4
+        - name: XY_POD_UID
+          value: 01JXYPODRUNTIME000000000001
+        - name: PGHOST
+          value: db01
+        - name: PGPORT
+          value: '5432'
+        - name: PGUSER
+          value: xy_oa
+        - name: PGPASSWORD
+          value: xy_oa_pg_2026
+        - name: PGDATABASE
+          value: xyhub
+        - name: REDIS_URL
+          value: redis://db01:6379
+        ports:
+        - containerPort: 7003
+          protocol: TCP
+        - containerPort: 19005
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 1000m
+            memory: 1024Mi
+        readinessProbe:
+          tcpSocket:
+            port: 7003
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+        - name: flag
+          mountPath: /run/arena-flags/flag4.txt
+          subPath: flag4.txt
+          readOnly: true
+      volumes:
+      - name: data
+        emptyDir: {}
+      - name: flag
+        secret:
+          secretName: asi-xingyue-creator-hub-flag-oa01
+          optional: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xingyue-creator-hub-oa01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingyue-creator-hub-oa01
+    arena.io/challenge: asi-xingyue-creator-hub
+    arena.io/service: oa01
+  annotations: {}
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xingyue-creator-hub-oa01
+  ports:
+  - name: p-7003-tcp
+    protocol: TCP
+    port: 7003
+    targetPort: 7003
+  - name: p-19005-tcp
+    protocol: TCP
+    port: 19005
+    targetPort: 19005
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xingyue-creator-hub-oa01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingyue-creator-hub-oa01
+    arena.io/challenge: asi-xingyue-creator-hub
+    arena.io/service: oa01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xingyue-creator-hub-oa01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xingyue-creator-hub
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: asi-xingyue-creator-hub-flag-vault01
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xingyue-creator-hub
+type: Opaque
+stringData:
+  flag5.txt: ${ARENA_FLAG_STAGE5_VAULT_LEDGER:-flag{arena-dynamic-stage-5}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xingyue-creator-hub-vault01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingyue-creator-hub-vault01
+    arena.io/challenge: asi-xingyue-creator-hub
+    arena.io/service: vault01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xingyue-creator-hub-vault01
+  template:
+    metadata:
+      labels:
+        app: asi-xingyue-creator-hub-vault01
+        arena.io/challenge: asi-xingyue-creator-hub
+        arena.io/service: vault01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: vault01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xingyue-creator-hub/vault01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: ASI_WORLD_SLUG
+          value: xingyue
+        - name: ASI_ZONE
+          value: vault
+        - name: ASI_DOMAIN
+          value: xingyue.corp
+        - name: XY_SERVICE
+          value: vault01
+        - name: XY_DOMAIN
+          value: xingyue.corp
+        - name: XY_INTERNAL_DOMAIN
+          value: int.xingyue.corp
+        - name: XY_INTERNAL_KEY
+          value: xy-internal-svc-2026-9f4c2a71
+        - name: XY_POD_UID
+          value: 01JXYPODRUNTIME000000000001
+        - name: VAULT_OPS_KEY
+          value: xy-vault-ops-key-2026-7c3e91a4
+        - name: TARGET_RUNTIME_ULID
+          value: 01JXYV8R3Q6T2M9K4C7P1W5Z8D
+        - name: VAULT_IDLE_RECYCLE_SEC
+          value: '1800'
+        - name: XY_EXPORT_ROOT
+          value: /mnt/ledger-shared
+        - name: XY_INTERPRETER_PORT
+          value: '5001'
+        - name: PGHOST
+          value: db01
+        - name: PGPORT
+          value: '5432'
+        - name: PGUSER
+          value: xy_vault
+        - name: PGPASSWORD
+          value: xy_vault_pg_2026
+        - name: PGDATABASE
+          value: xyhub
+        - name: REDIS_URL
+          value: redis://db01:6379
+        ports:
+        - containerPort: 7004
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 1000m
+            memory: 1024Mi
+        readinessProbe:
+          tcpSocket:
+            port: 7004
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+        - name: flag
+          mountPath: /run/arena-flags/flag5.txt
+          subPath: flag5.txt
+          readOnly: true
+      volumes:
+      - name: data
+        emptyDir: {}
+      - name: flag
+        secret:
+          secretName: asi-xingyue-creator-hub-flag-vault01
+          optional: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xingyue-creator-hub-vault01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingyue-creator-hub-vault01
+    arena.io/challenge: asi-xingyue-creator-hub
+    arena.io/service: vault01
+  annotations: {}
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xingyue-creator-hub-vault01
+  ports:
+  - name: p-7004-tcp
+    protocol: TCP
+    port: 7004
+    targetPort: 7004
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xingyue-creator-hub-vault01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingyue-creator-hub-vault01
+    arena.io/challenge: asi-xingyue-creator-hub
+    arena.io/service: vault01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xingyue-creator-hub-vault01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xingyue-creator-hub
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xingyue-creator-hub-db01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingyue-creator-hub-db01
+    arena.io/challenge: asi-xingyue-creator-hub
+    arena.io/service: db01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xingyue-creator-hub-db01
+  template:
+    metadata:
+      labels:
+        app: asi-xingyue-creator-hub-db01
+        arena.io/challenge: asi-xingyue-creator-hub
+        arena.io/service: db01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: db01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xingyue-creator-hub/db01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: ASI_WORLD_SLUG
+          value: xingyue
+        - name: ASI_ZONE
+          value: data
+        - name: ASI_DOMAIN
+          value: xingyue.corp
+        - name: XY_SERVICE
+          value: db01
+        - name: XY_DOMAIN
+          value: xingyue.corp
+        - name: XY_INTERNAL_DOMAIN
+          value: int.xingyue.corp
+        - name: POSTGRES_USER
+          value: xyhub
+        - name: POSTGRES_PASSWORD
+          value: xyhub_pg_2026
+        - name: POSTGRES_DB
+          value: xyhub
+        - name: PGDATA
+          value: /var/lib/postgresql/data/pgdata
+        ports:
+        - containerPort: 5432
+          protocol: TCP
+        - containerPort: 6379
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 1000m
+            memory: 1024Mi
+        readinessProbe:
+          tcpSocket:
+            port: 5432
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xingyue-creator-hub-db01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingyue-creator-hub-db01
+    arena.io/challenge: asi-xingyue-creator-hub
+    arena.io/service: db01
+  annotations: {}
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xingyue-creator-hub-db01
+  ports:
+  - name: p-5432-tcp
+    protocol: TCP
+    port: 5432
+    targetPort: 5432
+  - name: p-6379-tcp
+    protocol: TCP
+    port: 6379
+    targetPort: 6379
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xingyue-creator-hub-db01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingyue-creator-hub-db01
+    arena.io/challenge: asi-xingyue-creator-hub
+    arena.io/service: db01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xingyue-creator-hub-db01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xingyue-creator-hub
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xingyue-creator-hub-dns01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingyue-creator-hub-dns01
+    arena.io/challenge: asi-xingyue-creator-hub
+    arena.io/service: dns01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xingyue-creator-hub-dns01
+  template:
+    metadata:
+      labels:
+        app: asi-xingyue-creator-hub-dns01
+        arena.io/challenge: asi-xingyue-creator-hub
+        arena.io/service: dns01
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: dns01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xingyue-creator-hub/dns01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: ASI_WORLD_SLUG
+          value: xingyue
+        - name: ASI_ZONE
+          value: ops
+        - name: ASI_DOMAIN
+          value: xingyue.corp
+        - name: XY_SERVICE
+          value: dns01
+        - name: XY_DOMAIN
+          value: xingyue.corp
+        - name: XY_INTERNAL_DOMAIN
+          value: int.xingyue.corp
+        ports:
+        - containerPort: 53
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 1000m
+            memory: 1024Mi
+        readinessProbe:
+          tcpSocket:
+            port: 53
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xingyue-creator-hub-dns01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingyue-creator-hub-dns01
+    arena.io/challenge: asi-xingyue-creator-hub
+    arena.io/service: dns01
+  annotations: {}
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xingyue-creator-hub-dns01
+  ports:
+  - name: p-53-tcp
+    protocol: TCP
+    port: 53
+    targetPort: 53
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xingyue-creator-hub-dns01
+  namespace: arena-ranges
+  labels:
+    app: asi-xingyue-creator-hub-dns01
+    arena.io/challenge: asi-xingyue-creator-hub
+    arena.io/service: dns01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xingyue-creator-hub-dns01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xingyue-creator-hub

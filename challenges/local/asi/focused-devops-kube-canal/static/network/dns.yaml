@@ -1,0 +1,39 @@
+world_id: shanque
+domain: shanque.corp
+independent_dns: true
+records:
+  origin: shanque.corp
+  ns: ns.shanque.corp
+  admin: hostmaster.shanque.corp
+  a:
+    shanque.corp: 10.40.169.10
+    www.shanque.corp: 10.40.169.71
+    edge01.shanque.corp: 10.40.169.71
+    shop.shanque.corp: 10.40.119.11
+    shop01.shanque.corp: 10.40.119.11
+    ads.shanque.corp: 10.40.92.11
+    ads01.shanque.corp: 10.40.92.11
+    east01.shanque.corp: 10.40.188.21
+    edit01.shanque.corp: 10.40.76.81
+    canaladm01.shanque.corp: 10.40.235.31
+    sync01.shanque.corp: 10.40.235.32
+    pg01.shanque.corp: 10.40.8.11
+    review01.shanque.corp: 10.40.108.41
+    west01.shanque.corp: 10.40.13.21
+    ns.shanque.corp: 10.40.68.21
+    dns01.shanque.corp: 10.40.68.21
+  cname:
+    studio.shanque.corp: www.shanque.corp
+    market.shanque.corp: shop.shanque.corp
+    promo.shanque.corp: ads.shanque.corp
+  txt:
+    www.shanque.corp: v=portal1; gateway=edge01; studio=www.shanque.corp
+    east01.shanque.corp: role=content-compute; render=ghostscript:9.26; media=/srv/media
+    edit01.shanque.corp: role=release-console; cluster=editorial-prod-cn; ci=build-job
+    canaladm01.shanque.corp: role=canal-admin; mysql=3306; db=canal_manager; manager=canal-instance-scan
+    sync01.shanque.corp: role=canal-server; mode=manager; tsdb=h2:2.1.210; ports=11111,22110,22112
+    pg01.shanque.corp: role=commerce-pg; port=5432; db=commerce; syncrole=canal_sync
+    review01.shanque.corp: role=review-seat; queue=editorial
+    west01.shanque.corp: role=read-replica; source=east01.shanque.corp
+    shop.shanque.corp: role=market-gateway; db=pg01.shanque.corp
+    ads.shanque.corp: role=promo-gateway; db=pg01.shanque.corp

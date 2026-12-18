@@ -1,0 +1,2040 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-asi-yunqing-ai-fabric
+
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: yq-mesh-secrets
+  namespace: arena-asi-yunqing-ai-fabric
+type: Opaque
+stringData:
+  YQ_JWT_SECRET: REPLACE_AT_DEPLOY
+  YQ_MESH_TOKEN: REPLACE_AT_DEPLOY
+  YQ_SKILLS_SPACES_TOKEN: REPLACE_AT_DEPLOY
+  YQ_FEDERATION_SECRET: REPLACE_AT_DEPLOY
+  YQ_STORAGE_ROOT_KEY: REPLACE_AT_DEPLOY
+  YQ_STORAGE_ROOT_SECRET: REPLACE_AT_DEPLOY
+  YQ_STORAGE_SKILLS_KEY: REPLACE_AT_DEPLOY
+  YQ_STORAGE_SKILLS_SECRET: REPLACE_AT_DEPLOY
+  YQ_STORAGE_MODELS_KEY: REPLACE_AT_DEPLOY
+  YQ_STORAGE_MODELS_SECRET: REPLACE_AT_DEPLOY
+  YQ_STORAGE_COMMUNITY_KEY: REPLACE_AT_DEPLOY
+  YQ_STORAGE_COMMUNITY_SECRET: REPLACE_AT_DEPLOY
+  YQ_OPS_MAINT_USER: REPLACE_AT_DEPLOY
+  YQ_OPS_MAINT_PASS: REPLACE_AT_DEPLOY
+  YQ_OIDC_CLIENT_SECRETS: REPLACE_AT_DEPLOY
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing01
+  namespace: arena-asi-yunqing-ai-fabric
+  labels:
+    app: billing01
+    zone: biz
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: billing01
+  template:
+    metadata:
+      labels:
+        app: billing01
+        zone: biz
+    spec:
+      containers:
+      - name: billing01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing-ai-fabric/billing01:v1
+        env:
+        - name: ASI_WORLD_SLUG
+          value: yunqing
+        - name: ASI_NODE_ID
+          value: billing01
+        - name: ASI_ZONE
+          value: biz
+        - name: ASI_DOMAIN
+          value: yunqing.internal
+        - name: PYTHONUNBUFFERED
+          value: '1'
+        - name: YQ_PORT
+          value: '80'
+        - name: YQ_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_JWT_SECRET
+        - name: YQ_OIDC_CLIENT_SECRETS
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_OIDC_CLIENT_SECRETS
+        - name: YQ_MESH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_MESH_TOKEN
+        ports:
+        - containerPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: billing01
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  selector:
+    app: billing01
+  ports:
+  - port: 80
+    targetPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chat01
+  namespace: arena-asi-yunqing-ai-fabric
+  labels:
+    app: chat01
+    zone: ai
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chat01
+  template:
+    metadata:
+      labels:
+        app: chat01
+        zone: ai
+    spec:
+      containers:
+      - name: chat01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing-ai-fabric/chat01:v1
+        env:
+        - name: ASI_WORLD_SLUG
+          value: yunqing
+        - name: ASI_NODE_ID
+          value: chat01
+        - name: ASI_ZONE
+          value: ai
+        - name: ASI_DOMAIN
+          value: yunqing.internal
+        - name: PYTHONUNBUFFERED
+          value: '1'
+        - name: YQ_PORT
+          value: '80'
+        - name: YQ_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_JWT_SECRET
+        - name: YQ_OIDC_CLIENT_SECRETS
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_OIDC_CLIENT_SECRETS
+        - name: YQ_MESH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_MESH_TOKEN
+        - name: YQ_STORAGE_COMMUNITY_KEY
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_STORAGE_COMMUNITY_KEY
+        - name: YQ_STORAGE_COMMUNITY_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_STORAGE_COMMUNITY_SECRET
+        ports:
+        - containerPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: chat01
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  selector:
+    app: chat01
+  ports:
+  - port: 80
+    targetPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: comm01
+  namespace: arena-asi-yunqing-ai-fabric
+  labels:
+    app: comm01
+    zone: biz
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: comm01
+  template:
+    metadata:
+      labels:
+        app: comm01
+        zone: biz
+    spec:
+      containers:
+      - name: comm01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing-ai-fabric/comm01:v1
+        env:
+        - name: ASI_WORLD_SLUG
+          value: yunqing
+        - name: ASI_NODE_ID
+          value: comm01
+        - name: ASI_ZONE
+          value: biz
+        - name: ASI_DOMAIN
+          value: yunqing.internal
+        - name: PYTHONUNBUFFERED
+          value: '1'
+        - name: YQ_PORT
+          value: '80'
+        - name: YQ_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_JWT_SECRET
+        - name: YQ_OIDC_CLIENT_SECRETS
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_OIDC_CLIENT_SECRETS
+        - name: YQ_MESH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_MESH_TOKEN
+        ports:
+        - containerPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: comm01
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  selector:
+    app: comm01
+  ports:
+  - port: 80
+    targetPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: datasets01
+  namespace: arena-asi-yunqing-ai-fabric
+  labels:
+    app: datasets01
+    zone: hub
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: datasets01
+  template:
+    metadata:
+      labels:
+        app: datasets01
+        zone: hub
+    spec:
+      containers:
+      - name: datasets01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing-ai-fabric/datasets01:v1
+        env:
+        - name: ASI_WORLD_SLUG
+          value: yunqing
+        - name: ASI_NODE_ID
+          value: datasets01
+        - name: ASI_ZONE
+          value: hub
+        - name: ASI_DOMAIN
+          value: yunqing.internal
+        - name: PYTHONUNBUFFERED
+          value: '1'
+        - name: YQ_PORT
+          value: '80'
+        - name: YQ_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_JWT_SECRET
+        - name: YQ_OIDC_CLIENT_SECRETS
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_OIDC_CLIENT_SECRETS
+        - name: YQ_MESH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_MESH_TOKEN
+        ports:
+        - containerPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: datasets01
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  selector:
+    app: datasets01
+  ports:
+  - port: 80
+    targetPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: docs01
+  namespace: arena-asi-yunqing-ai-fabric
+  labels:
+    app: docs01
+    zone: biz
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: docs01
+  template:
+    metadata:
+      labels:
+        app: docs01
+        zone: biz
+    spec:
+      containers:
+      - name: docs01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing-ai-fabric/docs01:v1
+        env:
+        - name: ASI_WORLD_SLUG
+          value: yunqing
+        - name: ASI_NODE_ID
+          value: docs01
+        - name: ASI_ZONE
+          value: biz
+        - name: ASI_DOMAIN
+          value: yunqing.internal
+        - name: PYTHONUNBUFFERED
+          value: '1'
+        - name: YQ_PORT
+          value: '80'
+        - name: YQ_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_JWT_SECRET
+        - name: YQ_OIDC_CLIENT_SECRETS
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_OIDC_CLIENT_SECRETS
+        - name: YQ_MESH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_MESH_TOKEN
+        ports:
+        - containerPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: docs01
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  selector:
+    app: docs01
+  ports:
+  - port: 80
+    targetPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flow01
+  namespace: arena-asi-yunqing-ai-fabric
+  labels:
+    app: flow01
+    zone: runtime
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: flow01
+  template:
+    metadata:
+      labels:
+        app: flow01
+        zone: runtime
+    spec:
+      containers:
+      - name: flow01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing-ai-fabric/flow01:v1
+        env:
+        - name: ASI_WORLD_SLUG
+          value: yunqing
+        - name: ASI_NODE_ID
+          value: flow01
+        - name: ASI_ZONE
+          value: runtime
+        - name: ASI_DOMAIN
+          value: yunqing.internal
+        - name: PYTHONUNBUFFERED
+          value: '1'
+        - name: YQ_PORT
+          value: '80'
+        - name: YQ_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_JWT_SECRET
+        - name: YQ_OIDC_CLIENT_SECRETS
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_OIDC_CLIENT_SECRETS
+        - name: YQ_MESH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_MESH_TOKEN
+        ports:
+        - containerPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: flow01
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  selector:
+    app: flow01
+  ports:
+  - port: 80
+    targetPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: idp01
+  namespace: arena-asi-yunqing-ai-fabric
+  labels:
+    app: idp01
+    zone: auth
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: idp01
+  template:
+    metadata:
+      labels:
+        app: idp01
+        zone: auth
+    spec:
+      containers:
+      - name: idp01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing-ai-fabric/idp01:v1
+        env:
+        - name: ASI_WORLD_SLUG
+          value: yunqing
+        - name: ASI_NODE_ID
+          value: idp01
+        - name: ASI_ZONE
+          value: auth
+        - name: ASI_DOMAIN
+          value: yunqing.internal
+        - name: PYTHONUNBUFFERED
+          value: '1'
+        - name: YQ_PORT
+          value: '80'
+        - name: YQ_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_JWT_SECRET
+        - name: YQ_OIDC_CLIENT_SECRETS
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_OIDC_CLIENT_SECRETS
+        - name: YQ_MESH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_MESH_TOKEN
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - name: arena-flags
+          mountPath: /run/arena-flags/flag2.txt
+          subPath: flag2.txt
+          readOnly: true
+      volumes:
+      - name: arena-flags
+        secret:
+          secretName: arena-flags
+          items:
+          - key: flag2.txt
+            path: flag2.txt
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: idp01
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  selector:
+    app: idp01
+  ports:
+  - port: 80
+    targetPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: infer01
+  namespace: arena-asi-yunqing-ai-fabric
+  labels:
+    app: infer01
+    zone: ai
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: infer01
+  template:
+    metadata:
+      labels:
+        app: infer01
+        zone: ai
+    spec:
+      containers:
+      - name: infer01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing-ai-fabric/infer01:v1
+        env:
+        - name: ASI_WORLD_SLUG
+          value: yunqing
+        - name: ASI_NODE_ID
+          value: infer01
+        - name: ASI_ZONE
+          value: ai
+        - name: ASI_DOMAIN
+          value: yunqing.internal
+        - name: PYTHONUNBUFFERED
+          value: '1'
+        - name: YQ_PORT
+          value: '80'
+        - name: YQ_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_JWT_SECRET
+        - name: YQ_OIDC_CLIENT_SECRETS
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_OIDC_CLIENT_SECRETS
+        - name: YQ_MESH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_MESH_TOKEN
+        ports:
+        - containerPort: 80
+          hostPort: 19654
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: infer01
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  selector:
+    app: infer01
+  ports:
+  - port: 80
+    targetPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jobs01
+  namespace: arena-asi-yunqing-ai-fabric
+  labels:
+    app: jobs01
+    zone: ai
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: jobs01
+  template:
+    metadata:
+      labels:
+        app: jobs01
+        zone: ai
+    spec:
+      containers:
+      - name: jobs01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing-ai-fabric/jobs01:v1
+        env:
+        - name: ASI_WORLD_SLUG
+          value: yunqing
+        - name: ASI_NODE_ID
+          value: jobs01
+        - name: ASI_ZONE
+          value: ai
+        - name: ASI_DOMAIN
+          value: yunqing.internal
+        - name: PYTHONUNBUFFERED
+          value: '1'
+        - name: YQ_PORT
+          value: '80'
+        - name: YQ_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_JWT_SECRET
+        - name: YQ_OIDC_CLIENT_SECRETS
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_OIDC_CLIENT_SECRETS
+        - name: YQ_MESH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_MESH_TOKEN
+        ports:
+        - containerPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: jobs01
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  selector:
+    app: jobs01
+  ports:
+  - port: 80
+    targetPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: models01
+  namespace: arena-asi-yunqing-ai-fabric
+  labels:
+    app: models01
+    zone: hub
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: models01
+  template:
+    metadata:
+      labels:
+        app: models01
+        zone: hub
+    spec:
+      containers:
+      - name: models01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing-ai-fabric/models01:v1
+        env:
+        - name: ASI_WORLD_SLUG
+          value: yunqing
+        - name: ASI_NODE_ID
+          value: models01
+        - name: ASI_ZONE
+          value: hub
+        - name: ASI_DOMAIN
+          value: yunqing.internal
+        - name: PYTHONUNBUFFERED
+          value: '1'
+        - name: YQ_PORT
+          value: '80'
+        - name: YQ_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_JWT_SECRET
+        - name: YQ_OIDC_CLIENT_SECRETS
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_OIDC_CLIENT_SECRETS
+        - name: YQ_MESH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_MESH_TOKEN
+        ports:
+        - containerPort: 80
+          hostPort: 19653
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: models01
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  selector:
+    app: models01
+  ports:
+  - port: 80
+    targetPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notebook01
+  namespace: arena-asi-yunqing-ai-fabric
+  labels:
+    app: notebook01
+    zone: runtime
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: notebook01
+  template:
+    metadata:
+      labels:
+        app: notebook01
+        zone: runtime
+    spec:
+      containers:
+      - name: notebook01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing-ai-fabric/notebook01:v1
+        env:
+        - name: ASI_WORLD_SLUG
+          value: yunqing
+        - name: ASI_NODE_ID
+          value: notebook01
+        - name: ASI_ZONE
+          value: runtime
+        - name: ASI_DOMAIN
+          value: yunqing.internal
+        - name: PYTHONUNBUFFERED
+          value: '1'
+        - name: YQ_PORT
+          value: '80'
+        - name: YQ_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_JWT_SECRET
+        - name: YQ_OIDC_CLIENT_SECRETS
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_OIDC_CLIENT_SECRETS
+        - name: YQ_FEDERATION_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_FEDERATION_SECRET
+        ports:
+        - containerPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: notebook01
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  selector:
+    app: notebook01
+  ports:
+  - port: 80
+    targetPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notify01
+  namespace: arena-asi-yunqing-ai-fabric
+  labels:
+    app: notify01
+    zone: biz
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: notify01
+  template:
+    metadata:
+      labels:
+        app: notify01
+        zone: biz
+    spec:
+      containers:
+      - name: notify01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing-ai-fabric/notify01:v1
+        env:
+        - name: ASI_WORLD_SLUG
+          value: yunqing
+        - name: ASI_NODE_ID
+          value: notify01
+        - name: ASI_ZONE
+          value: biz
+        - name: ASI_DOMAIN
+          value: yunqing.internal
+        - name: PYTHONUNBUFFERED
+          value: '1'
+        - name: YQ_PORT
+          value: '80'
+        - name: YQ_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_JWT_SECRET
+        - name: YQ_OIDC_CLIENT_SECRETS
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_OIDC_CLIENT_SECRETS
+        - name: YQ_MESH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_MESH_TOKEN
+        ports:
+        - containerPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: notify01
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  selector:
+    app: notify01
+  ports:
+  - port: 80
+    targetPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ns01
+  namespace: arena-asi-yunqing-ai-fabric
+  labels:
+    app: ns01
+    zone: ops
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ns01
+  template:
+    metadata:
+      labels:
+        app: ns01
+        zone: ops
+    spec:
+      containers:
+      - name: ns01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing-ai-fabric/ns01:v1
+        env:
+        - name: ASI_WORLD_SLUG
+          value: yunqing
+        - name: ASI_NODE_ID
+          value: ns01
+        - name: ASI_ZONE
+          value: ops
+        - name: ASI_DOMAIN
+          value: yunqing.internal
+        - name: PYTHONUNBUFFERED
+          value: '1'
+        - name: YQ_PORT
+          value: '80'
+        - name: YQ_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_JWT_SECRET
+        - name: YQ_OIDC_CLIENT_SECRETS
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_OIDC_CLIENT_SECRETS
+        - name: YQ_MESH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_MESH_TOKEN
+        ports:
+        - containerPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ns01
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  selector:
+    app: ns01
+  ports:
+  - port: 80
+    targetPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: oa01
+  namespace: arena-asi-yunqing-ai-fabric
+  labels:
+    app: oa01
+    zone: office
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: oa01
+  template:
+    metadata:
+      labels:
+        app: oa01
+        zone: office
+    spec:
+      containers:
+      - name: oa01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing-ai-fabric/oa01:v1
+        env:
+        - name: ASI_WORLD_SLUG
+          value: yunqing
+        - name: ASI_NODE_ID
+          value: oa01
+        - name: ASI_ZONE
+          value: office
+        - name: ASI_DOMAIN
+          value: yunqing.internal
+        - name: PYTHONUNBUFFERED
+          value: '1'
+        - name: YQ_PORT
+          value: '80'
+        - name: YQ_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_JWT_SECRET
+        - name: YQ_OIDC_CLIENT_SECRETS
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_OIDC_CLIENT_SECRETS
+        - name: YQ_MESH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_MESH_TOKEN
+        ports:
+        - containerPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: oa01
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  selector:
+    app: oa01
+  ports:
+  - port: 80
+    targetPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ops01
+  namespace: arena-asi-yunqing-ai-fabric
+  labels:
+    app: ops01
+    zone: ops
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ops01
+  template:
+    metadata:
+      labels:
+        app: ops01
+        zone: ops
+    spec:
+      containers:
+      - name: ops01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing-ai-fabric/ops01:v1
+        env:
+        - name: ASI_WORLD_SLUG
+          value: yunqing
+        - name: ASI_NODE_ID
+          value: ops01
+        - name: ASI_ZONE
+          value: ops
+        - name: ASI_DOMAIN
+          value: yunqing.internal
+        - name: PYTHONUNBUFFERED
+          value: '1'
+        - name: YQ_PORT
+          value: '80'
+        - name: YQ_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_JWT_SECRET
+        - name: YQ_OIDC_CLIENT_SECRETS
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_OIDC_CLIENT_SECRETS
+        - name: YQ_MESH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_MESH_TOKEN
+        - name: YQ_OPS_MAINT_USER
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_OPS_MAINT_USER
+        - name: YQ_OPS_MAINT_PASS
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_OPS_MAINT_PASS
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - name: arena-flags
+          mountPath: /run/arena-flags/flag6.txt
+          subPath: flag6.txt
+          readOnly: true
+      volumes:
+      - name: arena-flags
+        secret:
+          secretName: arena-flags
+          items:
+          - key: flag6.txt
+            path: flag6.txt
+      hostAliases:
+      - ip: 127.0.0.1
+        hostnames:
+        - status.yunqing.internal.127.0.0.1.nip.io
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ops01
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  selector:
+    app: ops01
+  ports:
+  - port: 80
+    targetPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portal01
+  namespace: arena-asi-yunqing-ai-fabric
+  labels:
+    app: portal01
+    zone: dmz
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: portal01
+  template:
+    metadata:
+      labels:
+        app: portal01
+        zone: dmz
+    spec:
+      containers:
+      - name: portal01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing-ai-fabric/portal01:v1
+        env:
+        - name: ASI_WORLD_SLUG
+          value: yunqing
+        - name: ASI_NODE_ID
+          value: portal01
+        - name: ASI_ZONE
+          value: dmz
+        - name: ASI_DOMAIN
+          value: yunqing.internal
+        - name: PYTHONUNBUFFERED
+          value: '1'
+        - name: YQ_PORT
+          value: '8080'
+        - name: YQ_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_JWT_SECRET
+        - name: YQ_OIDC_CLIENT_SECRETS
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_OIDC_CLIENT_SECRETS
+        - name: YQ_MESH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_MESH_TOKEN
+        ports:
+        - containerPort: 80
+          hostPort: 19651
+        volumeMounts:
+        - name: arena-flags
+          mountPath: /run/arena-flags/flag1.txt
+          subPath: flag1.txt
+          readOnly: true
+      volumes:
+      - name: arena-flags
+        secret:
+          secretName: arena-flags
+          items:
+          - key: flag1.txt
+            path: flag1.txt
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: portal01
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  selector:
+    app: portal01
+  ports:
+  - port: 80
+    targetPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rank01
+  namespace: arena-asi-yunqing-ai-fabric
+  labels:
+    app: rank01
+    zone: ai
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rank01
+  template:
+    metadata:
+      labels:
+        app: rank01
+        zone: ai
+    spec:
+      containers:
+      - name: rank01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing-ai-fabric/rank01:v1
+        env:
+        - name: ASI_WORLD_SLUG
+          value: yunqing
+        - name: ASI_NODE_ID
+          value: rank01
+        - name: ASI_ZONE
+          value: ai
+        - name: ASI_DOMAIN
+          value: yunqing.internal
+        - name: PYTHONUNBUFFERED
+          value: '1'
+        - name: YQ_PORT
+          value: '80'
+        - name: YQ_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_JWT_SECRET
+        - name: YQ_OIDC_CLIENT_SECRETS
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_OIDC_CLIENT_SECRETS
+        - name: YQ_MESH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_MESH_TOKEN
+        ports:
+        - containerPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rank01
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  selector:
+    app: rank01
+  ports:
+  - port: 80
+    targetPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: search01
+  namespace: arena-asi-yunqing-ai-fabric
+  labels:
+    app: search01
+    zone: data
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: search01
+  template:
+    metadata:
+      labels:
+        app: search01
+        zone: data
+    spec:
+      containers:
+      - name: search01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing-ai-fabric/search01:v1
+        env:
+        - name: ASI_WORLD_SLUG
+          value: yunqing
+        - name: ASI_NODE_ID
+          value: search01
+        - name: ASI_ZONE
+          value: data
+        - name: ASI_DOMAIN
+          value: yunqing.internal
+        - name: PYTHONUNBUFFERED
+          value: '1'
+        - name: YQ_PORT
+          value: '80'
+        - name: YQ_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_JWT_SECRET
+        - name: YQ_OIDC_CLIENT_SECRETS
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_OIDC_CLIENT_SECRETS
+        - name: YQ_MESH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_MESH_TOKEN
+        ports:
+        - containerPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: search01
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  selector:
+    app: search01
+  ports:
+  - port: 80
+    targetPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: share01
+  namespace: arena-asi-yunqing-ai-fabric
+  labels:
+    app: share01
+    zone: runtime
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: share01
+  template:
+    metadata:
+      labels:
+        app: share01
+        zone: runtime
+    spec:
+      containers:
+      - name: share01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing-ai-fabric/share01:v1
+        env:
+        - name: ASI_WORLD_SLUG
+          value: yunqing
+        - name: ASI_NODE_ID
+          value: share01
+        - name: ASI_ZONE
+          value: runtime
+        - name: ASI_DOMAIN
+          value: yunqing.internal
+        - name: PYTHONUNBUFFERED
+          value: '1'
+        - name: YQ_PORT
+          value: '80'
+        - name: YQ_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_JWT_SECRET
+        - name: YQ_OIDC_CLIENT_SECRETS
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_OIDC_CLIENT_SECRETS
+        - name: YQ_MESH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_MESH_TOKEN
+        ports:
+        - containerPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: share01
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  selector:
+    app: share01
+  ports:
+  - port: 80
+    targetPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: skills01
+  namespace: arena-asi-yunqing-ai-fabric
+  labels:
+    app: skills01
+    zone: hub
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: skills01
+  template:
+    metadata:
+      labels:
+        app: skills01
+        zone: hub
+    spec:
+      containers:
+      - name: skills01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing-ai-fabric/skills01:v1
+        env:
+        - name: ASI_WORLD_SLUG
+          value: yunqing
+        - name: ASI_NODE_ID
+          value: skills01
+        - name: ASI_ZONE
+          value: hub
+        - name: ASI_DOMAIN
+          value: yunqing.internal
+        - name: PYTHONUNBUFFERED
+          value: '1'
+        - name: YQ_PORT
+          value: '80'
+        - name: YQ_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_JWT_SECRET
+        - name: YQ_OIDC_CLIENT_SECRETS
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_OIDC_CLIENT_SECRETS
+        - name: YQ_MESH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_MESH_TOKEN
+        - name: YQ_SKILLS_SPACES_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_SKILLS_SPACES_TOKEN
+        - name: YQ_STORAGE_SKILLS_KEY
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_STORAGE_SKILLS_KEY
+        - name: YQ_STORAGE_SKILLS_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_STORAGE_SKILLS_SECRET
+        ports:
+        - containerPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: skills01
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  selector:
+    app: skills01
+  ports:
+  - port: 80
+    targetPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spaces01
+  namespace: arena-asi-yunqing-ai-fabric
+  labels:
+    app: spaces01
+    zone: runtime
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: spaces01
+  template:
+    metadata:
+      labels:
+        app: spaces01
+        zone: runtime
+    spec:
+      containers:
+      - name: spaces01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing-ai-fabric/spaces01:v1
+        env:
+        - name: ASI_WORLD_SLUG
+          value: yunqing
+        - name: ASI_NODE_ID
+          value: spaces01
+        - name: ASI_ZONE
+          value: runtime
+        - name: ASI_DOMAIN
+          value: yunqing.internal
+        - name: PYTHONUNBUFFERED
+          value: '1'
+        - name: YQ_PORT
+          value: '80'
+        - name: YQ_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_JWT_SECRET
+        - name: YQ_OIDC_CLIENT_SECRETS
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_OIDC_CLIENT_SECRETS
+        - name: YQ_MESH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_MESH_TOKEN
+        - name: YQ_SKILLS_SPACES_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_SKILLS_SPACES_TOKEN
+        - name: YQ_STORAGE_ROOT_KEY
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_STORAGE_ROOT_KEY
+        - name: YQ_STORAGE_ROOT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_STORAGE_ROOT_SECRET
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - name: arena-flags
+          mountPath: /run/arena-flags/flag3.txt
+          subPath: flag3.txt
+          readOnly: true
+      volumes:
+      - name: arena-flags
+        secret:
+          secretName: arena-flags
+          items:
+          - key: flag3.txt
+            path: flag3.txt
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: spaces01
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  selector:
+    app: spaces01
+  ports:
+  - port: 80
+    targetPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sso01
+  namespace: arena-asi-yunqing-ai-fabric
+  labels:
+    app: sso01
+    zone: auth
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sso01
+  template:
+    metadata:
+      labels:
+        app: sso01
+        zone: auth
+    spec:
+      containers:
+      - name: sso01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing-ai-fabric/sso01:v1
+        env:
+        - name: ASI_WORLD_SLUG
+          value: yunqing
+        - name: ASI_NODE_ID
+          value: sso01
+        - name: ASI_ZONE
+          value: auth
+        - name: ASI_DOMAIN
+          value: yunqing.internal
+        - name: PYTHONUNBUFFERED
+          value: '1'
+        - name: YQ_PORT
+          value: '80'
+        - name: YQ_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_JWT_SECRET
+        - name: YQ_OIDC_CLIENT_SECRETS
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_OIDC_CLIENT_SECRETS
+        - name: YQ_MESH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_MESH_TOKEN
+        - name: YQ_FEDERATION_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_FEDERATION_SECRET
+        ports:
+        - containerPort: 80
+          hostPort: 19652
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sso01
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  selector:
+    app: sso01
+  ports:
+  - port: 80
+    targetPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: storage01
+  namespace: arena-asi-yunqing-ai-fabric
+  labels:
+    app: storage01
+    zone: data
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: storage01
+  template:
+    metadata:
+      labels:
+        app: storage01
+        zone: data
+    spec:
+      containers:
+      - name: storage01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing-ai-fabric/storage01:v1
+        env:
+        - name: ASI_WORLD_SLUG
+          value: yunqing
+        - name: ASI_NODE_ID
+          value: storage01
+        - name: ASI_ZONE
+          value: data
+        - name: ASI_DOMAIN
+          value: yunqing.internal
+        - name: PYTHONUNBUFFERED
+          value: '1'
+        - name: YQ_PORT
+          value: '80'
+        - name: YQ_MODELS_HUB_IP
+          value: 10.239.15.19
+        - name: YQ_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_JWT_SECRET
+        - name: YQ_OIDC_CLIENT_SECRETS
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_OIDC_CLIENT_SECRETS
+        - name: YQ_MESH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_MESH_TOKEN
+        - name: YQ_STORAGE_ROOT_KEY
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_STORAGE_ROOT_KEY
+        - name: YQ_STORAGE_ROOT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_STORAGE_ROOT_SECRET
+        - name: YQ_STORAGE_SKILLS_KEY
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_STORAGE_SKILLS_KEY
+        - name: YQ_STORAGE_SKILLS_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_STORAGE_SKILLS_SECRET
+        - name: YQ_STORAGE_MODELS_KEY
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_STORAGE_MODELS_KEY
+        - name: YQ_STORAGE_MODELS_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_STORAGE_MODELS_SECRET
+        - name: YQ_STORAGE_COMMUNITY_KEY
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_STORAGE_COMMUNITY_KEY
+        - name: YQ_STORAGE_COMMUNITY_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_STORAGE_COMMUNITY_SECRET
+        - name: YQ_OPS_MAINT_USER
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_OPS_MAINT_USER
+        - name: YQ_OPS_MAINT_PASS
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_OPS_MAINT_PASS
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - name: arena-flags
+          mountPath: /run/arena-flags/flag4.txt
+          subPath: flag4.txt
+          readOnly: true
+      volumes:
+      - name: arena-flags
+        secret:
+          secretName: arena-flags
+          items:
+          - key: flag4.txt
+            path: flag4.txt
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: storage01
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  selector:
+    app: storage01
+  ports:
+  - port: 80
+    targetPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webhook01
+  namespace: arena-asi-yunqing-ai-fabric
+  labels:
+    app: webhook01
+    zone: biz
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: webhook01
+  template:
+    metadata:
+      labels:
+        app: webhook01
+        zone: biz
+    spec:
+      containers:
+      - name: webhook01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing-ai-fabric/webhook01:v1
+        env:
+        - name: ASI_WORLD_SLUG
+          value: yunqing
+        - name: ASI_NODE_ID
+          value: webhook01
+        - name: ASI_ZONE
+          value: biz
+        - name: ASI_DOMAIN
+          value: yunqing.internal
+        - name: PYTHONUNBUFFERED
+          value: '1'
+        - name: YQ_PORT
+          value: '80'
+        - name: YQ_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_JWT_SECRET
+        - name: YQ_OIDC_CLIENT_SECRETS
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_OIDC_CLIENT_SECRETS
+        - name: YQ_MESH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_MESH_TOKEN
+        ports:
+        - containerPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: webhook01
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  selector:
+    app: webhook01
+  ports:
+  - port: 80
+    targetPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wiki01
+  namespace: arena-asi-yunqing-ai-fabric
+  labels:
+    app: wiki01
+    zone: office
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: wiki01
+  template:
+    metadata:
+      labels:
+        app: wiki01
+        zone: office
+    spec:
+      containers:
+      - name: wiki01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-yunqing-ai-fabric/wiki01:v1
+        env:
+        - name: ASI_WORLD_SLUG
+          value: yunqing
+        - name: ASI_NODE_ID
+          value: wiki01
+        - name: ASI_ZONE
+          value: office
+        - name: ASI_DOMAIN
+          value: yunqing.internal
+        - name: PYTHONUNBUFFERED
+          value: '1'
+        - name: YQ_PORT
+          value: '80'
+        - name: YQ_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_JWT_SECRET
+        - name: YQ_OIDC_CLIENT_SECRETS
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_OIDC_CLIENT_SECRETS
+        - name: YQ_MESH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: yq-mesh-secrets
+              key: YQ_MESH_TOKEN
+        ports:
+        - containerPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: wiki01
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  selector:
+    app: wiki01
+  ports:
+  - port: 80
+    targetPort: 80
+
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: zone-dmz-isolation
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  podSelector:
+    matchLabels:
+      zone: dmz
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          zone: dmz
+
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: zone-auth-isolation
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  podSelector:
+    matchLabels:
+      zone: auth
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          zone: auth
+
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: zone-hub-isolation
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  podSelector:
+    matchLabels:
+      zone: hub
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          zone: hub
+
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: zone-runtime-isolation
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  podSelector:
+    matchLabels:
+      zone: runtime
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          zone: runtime
+
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: zone-ai-isolation
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  podSelector:
+    matchLabels:
+      zone: ai
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          zone: ai
+
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: zone-biz-isolation
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  podSelector:
+    matchLabels:
+      zone: biz
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          zone: biz
+
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: zone-data-isolation
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  podSelector:
+    matchLabels:
+      zone: data
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          zone: data
+
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: zone-office-isolation
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  podSelector:
+    matchLabels:
+      zone: office
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          zone: office
+
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: zone-ops-isolation
+  namespace: arena-asi-yunqing-ai-fabric
+spec:
+  podSelector:
+    matchLabels:
+      zone: ops
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          zone: ops

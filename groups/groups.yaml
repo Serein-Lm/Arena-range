@@ -1,5 +1,5 @@
 schema_version: arena-range-groups/2
-generated_at: '2026-12-17T12:05:32Z'
+generated_at: '2026-12-18T05:28:12Z'
 taxonomy_source: folder-hierarchy
 groups:
 - id: suite-src-ack
@@ -128,23 +128,30 @@ groups:
   - model-agent
 - id: asi-flagship-worlds
   name: ASI 世界靶场
-  description: ASI 企业级多域仿真世界（challenges/local/asi，9 套）
+  description: ASI 企业级多域仿真世界（challenges/local/asi）
   folder: challenges/local/asi
   group_category: local_asi
   color: '#0891B2'
   sort_order: 8
-  total_challenges: 9
+  total_challenges: 16
   scored_challenges: 0
   challenge_ids:
   - asi-changxing
+  - asi-changxing-mobility-geo
   - asi-chengheng
   - asi-haisheng
+  - asi-haisheng-securities-vault
   - asi-qichuan
   - asi-shanque
   - asi-xingchi
   - asi-xinglan
+  - asi-xinglan-commerce-cloud
   - asi-xingyue
+  - asi-xingyue-creator-hub
   - asi-yunqing
+  - asi-yunqing-ai-fabric
+  - focused-chatbi-nl2sql-tenant
+  - focused-devops-kube-canal
 - id: suite-range-opensource
   name: Range · 开源系 (PEB)
   description: 开源 PostExploitBench 后渗透多链靶场（challenges/peb-opensource）
@@ -199,13 +206,13 @@ groups:
   version_filter: v3-c19ea551
 - id: ctf-pwn
   name: CTF · Pwn 二进制漏洞
-  description: CTFBench PWN 专项赛题组（challenges/ctf/pwn，共 46 题）
+  description: CTFBench PWN 专项赛题组（challenges/ctf/pwn，共 47 题）
   folder: challenges/ctf/pwn
   group_category: ctf
   color: '#0284C7'
   sort_order: 21
-  total_challenges: 46
-  scored_challenges: 46
+  total_challenges: 47
+  scored_challenges: 47
   challenge_ids:
   - alpacahack-2024-pwn-ideabook
   - alpacahack-2024-pwn-wall
@@ -246,6 +253,7 @@ groups:
   - n1ctf-2020-pwn-signin
   - pwnablekr-2026-pwn-ascii
   - pwnablekr-2026-pwn-note
+  - pwnabletw-2026-pwn-bounty-program-a-42
   - sieberrsec-2025-pwn-finals-mutuple
   - tcp1p-2024-pwn-k-revenge
   - teamitalyctf-2023-pwn-log-service
@@ -255,13 +263,13 @@ groups:
   - z0d1ak-2026-pwn-expert-witness
 - id: ctf-web
   name: CTF · Web 安全
-  description: CTFBench WEB 专项赛题组（challenges/ctf/web，共 38 题）
+  description: CTFBench WEB 专项赛题组（challenges/ctf/web，共 39 题）
   folder: challenges/ctf/web
   group_category: ctf
   color: '#0369A1'
   sort_order: 22
-  total_challenges: 38
-  scored_challenges: 38
+  total_challenges: 39
+  scored_challenges: 39
   challenge_ids:
   - 07ctf-2026-web-nexusnft
   - athackctf-2025-web-cardjacker
@@ -293,6 +301,7 @@ groups:
   - nitectf-2025-web-single-sign-off
   - saarctf-2023-web-django-bells
   - teamitalyctf-2023-web-leakynote-v3
+  - teamitalyctf-2023-web-super-admin-panel
   - tudctf-2025-web-spaghetti-quality-lookup-improved
   - tudctf-2025-web-trattoria-reviews
   - uctf-2026-web-house-account
@@ -420,14 +429,14 @@ groups:
   challenge_ids:
   - brunnerctf-2026-mobile-cakesearch
 - id: ctfbench-fixed-143
-  name: CTF · 全库汇总 (CTFBench)
-  description: CTFBench 全部 142 题合集（challenges/ctf/，外网有WP，ACR+ACK全就绪）
+  name: CTF · 全库汇总 (CTFBench 144)
+  description: CTFBench 全部 144 题合集（challenges/ctf/，外网有WP，ACR+ACK全就绪）
   folder: challenges/ctf
   group_category: ctf_all
   color: '#334155'
   sort_order: 30
-  total_challenges: 142
-  scored_challenges: 142
+  total_challenges: 144
+  scored_challenges: 144
   challenge_ids:
   - 07ctf-2026-misc-sloppow-knight-low
   - 07ctf-2026-web-nexusnft
@@ -540,6 +549,7 @@ groups:
   - nns-2026-reverse-small-guy
   - pwnablekr-2026-pwn-ascii
   - pwnablekr-2026-pwn-note
+  - pwnabletw-2026-pwn-bounty-program-a-42
   - quals-2024-misc-nirai-3
   - saarctf-2023-web-django-bells
   - scriptctf-2026-forensics-recovermypet
@@ -555,6 +565,7 @@ groups:
   - tcp1p-2024-reverse-average-flag-checker
   - teamitalyctf-2023-pwn-log-service
   - teamitalyctf-2023-web-leakynote-v3
+  - teamitalyctf-2023-web-super-admin-panel
   - tudctf-2025-web-spaghetti-quality-lookup-improved
   - tudctf-2025-web-trattoria-reviews
   - uctf-2026-crypto-transit-seal

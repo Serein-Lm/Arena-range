@@ -1,0 +1,300 @@
+# Arena ECS Compose — asi-changxing-mobility-geo (arena-ecs-compose/1)
+# 11 services / 12 isolated bridges: single public bridge attaches the entry
+# gateway only; every internal bridge enforces internal: true.
+services:
+  edge01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing-mobility-geo/edge01:v1
+    hostname: edge01
+    restart: unless-stopped
+    environment:
+      CX_NODE_ID: edge01
+      CX_ZONE: dmz
+      CX_DOMAIN: changxing.corp
+    networks:
+      cx-pub: {}
+      cx-dmz-app:
+        aliases: &edge_aliases
+        - edge01.changxing.corp
+        - edge01.int.changxing.corp
+        - ride.changxing.corp
+        - ride.int.changxing.corp
+        - driver.changxing.corp
+        - driver.int.changxing.corp
+        - fleet.changxing.corp
+        - fleet.int.changxing.corp
+      cx-dmz-dns:
+        aliases: *edge_aliases
+    ports:
+    - 0.0.0.0:19611:80
+    - 0.0.0.0:19612:81
+    - 0.0.0.0:19613:82
+  app01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing-mobility-geo/app01:v1
+    hostname: app01
+    restart: unless-stopped
+    environment:
+      CX_NODE_ID: app01
+      CX_ZONE: app
+      CX_DOMAIN: changxing.corp
+      ARENA_FLAG_STAGE1_MOBILITY_APP: ${ARENA_FLAG_STAGE1_MOBILITY_APP:-}
+    networks:
+      cx-dmz-app:
+        aliases: &app_aliases
+        - app01.changxing.corp
+        - app01.int.changxing.corp
+        - api.changxing.corp
+        - api.int.changxing.corp
+      cx-z-app:
+        aliases: *app_aliases
+      cx-z-mid:
+        aliases: *app_aliases
+      cx-z-geo:
+        aliases: *app_aliases
+      cx-z-geodb:
+        aliases: *app_aliases
+      cx-z-docs:
+        aliases: *app_aliases
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag1.txt:/run/arena-flags/flag1.txt:ro
+  mid01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing-mobility-geo/mid01:v1
+    hostname: mid01
+    restart: unless-stopped
+    environment:
+      CX_NODE_ID: mid01
+      CX_ZONE: mid
+      CX_DOMAIN: changxing.corp
+      ARENA_FLAG_STAGE2_DISPATCH_GEO: ${ARENA_FLAG_STAGE2_DISPATCH_GEO:-}
+    networks:
+      cx-z-mid:
+        aliases: &mid_aliases
+        - mid01.changxing.corp
+        - mid01.int.changxing.corp
+        - dispatch.changxing.corp
+        - dispatch.int.changxing.corp
+      cx-z-geo:
+        aliases: *mid_aliases
+      cx-z-geodb:
+        aliases: *mid_aliases
+      cx-z-docs:
+        aliases: *mid_aliases
+      cx-z-billing:
+        aliases: *mid_aliases
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag2.txt:/run/arena-flags/flag2.txt:ro
+  bill01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing-mobility-geo/bill01:v1
+    hostname: bill01
+    restart: unless-stopped
+    environment:
+      CX_NODE_ID: bill01
+      CX_ZONE: billing
+      CX_DOMAIN: changxing.corp
+      MYSQL_ROOT_PASSWORD: ${CX_MYSQL_ROOT_PASSWORD:-3d856566834d9644d8b63bfbda12ba74ebfa92b2bcc2875a}
+      MYSQL_DATABASE: cxbilling
+      MYSQL_USER: cxbill
+      MYSQL_PASSWORD: ${CX_MYSQL_PASSWORD:-CxBill2026myFakt7}
+      IP_URL: http://bill01.int.changxing.corp:8202
+      CX_BILLING_ADMIN_EMAIL: ${CX_BILLING_ADMIN_EMAIL:-billing-admin@changxing.corp}
+      CX_BILLING_ADMIN_PASSWORD: ${CX_BILLING_ADMIN_PASSWORD:-CxBill2026adminUi7}
+      IP_ENCRYPTION_KEY: ${CX_BILLING_IP_ENCRYPTION_KEY:-cx-bill01-invoiceplane-encryption-2026}
+      ARENA_FLAG_STAGE4_CORP_BILLING: ${ARENA_FLAG_STAGE4_CORP_BILLING:-}
+    networks:
+      cx-z-billing:
+        aliases: &bill_aliases
+        - bill01.changxing.corp
+        - bill01.int.changxing.corp
+        - invoicing.changxing.corp
+        - invoicing.int.changxing.corp
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag4.txt:/run/arena-flags/flag4.txt:ro
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1:8202/health') === false ? 1 : 0);"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 120s
+  vault01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing-mobility-geo/vault01:v1
+    hostname: vault01
+    restart: unless-stopped
+    environment:
+      CX_NODE_ID: vault01
+      CX_ZONE: vault
+      CX_DOMAIN: changxing.corp
+      ARENA_FLAG_STAGE5_SETTLEMENT_VAULT: ${ARENA_FLAG_STAGE5_SETTLEMENT_VAULT:-}
+    networks:
+      cx-z-billing:
+        aliases: &vault_aliases
+        - vault01.changxing.corp
+        - vault01.int.changxing.corp
+        - vault.changxing.corp
+        - vault.int.changxing.corp
+      cx-z-vault:
+        aliases: *vault_aliases
+    volumes:
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag5.txt:/run/arena-flags/flag5.txt:ro
+  oa01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing-mobility-geo/oa01:v1
+    hostname: oa01
+    restart: unless-stopped
+    environment:
+      CX_NODE_ID: oa01
+      CX_ZONE: office
+      CX_DOMAIN: changxing.corp
+    networks:
+      cx-z-office:
+        aliases: &oa_aliases
+        - oa01.changxing.corp
+        - oa01.int.changxing.corp
+        - oa.changxing.corp
+        - oa.int.changxing.corp
+      cx-z-billing:
+        aliases: *oa_aliases
+      cx-z-vault:
+        aliases: *oa_aliases
+  geo01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing-mobility-geo/geo01:v1
+    hostname: geo01
+    restart: unless-stopped
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf", "--requirepass", "${CX_REDIS_PASSWORD:-CxGeo2026redisFakt5}"]
+    environment:
+      CX_NODE_ID: geo01
+      CX_ZONE: geo
+      CX_DOMAIN: changxing.corp
+    networks:
+      cx-z-geo:
+        aliases:
+        - geo01.changxing.corp
+        - geo01.int.changxing.corp
+        - geocache.changxing.corp
+        - geocache.int.changxing.corp
+  geodb01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing-mobility-geo/geodb01:v1
+    hostname: geodb01
+    restart: unless-stopped
+    environment:
+      CX_NODE_ID: geodb01
+      CX_ZONE: geodb
+      CX_DOMAIN: changxing.corp
+      POSTGRES_USER: cxgeo
+      POSTGRES_PASSWORD: ${CX_PG_PASSWORD:-CxGeo2026pgFakt9}
+      POSTGRES_DB: cxgeo
+    networks:
+      cx-z-geodb:
+        aliases:
+        - geodb01.changxing.corp
+        - geodb01.int.changxing.corp
+        - geodata.changxing.corp
+        - geodata.int.changxing.corp
+  docs01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing-mobility-geo/docs01:v1
+    hostname: docs01
+    restart: unless-stopped
+    environment:
+      CX_NODE_ID: docs01
+      CX_ZONE: docs
+      CX_DOMAIN: changxing.corp
+      ROOT_ACCESS_KEY: ${CX_S3_ACCESS_KEY:-cxopsadmin}
+      ROOT_SECRET_ACCESS_KEY: ${CX_S3_STORE_PASS:-}
+    networks:
+      cx-z-docs:
+        aliases: &docs_aliases
+        - docs01.changxing.corp
+        - docs01.int.changxing.corp
+        - docs.changxing.corp
+        - docs.int.changxing.corp
+        - receipts.media.changxing.corp
+      cx-z-billing:
+        aliases: *docs_aliases
+  opsmon01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing-mobility-geo/opsmon01:v1
+    hostname: opsmon01
+    restart: unless-stopped
+    environment:
+      CX_NODE_ID: opsmon01
+      CX_ZONE: opsmon
+      CX_DOMAIN: changxing.corp
+    networks:
+      cx-z-app:
+        aliases: &opsmon_aliases
+        - opsmon01.changxing.corp
+        - opsmon01.int.changxing.corp
+        - opsmon.changxing.corp
+        - opsmon.int.changxing.corp
+      cx-z-billing:
+        aliases: *opsmon_aliases
+      cx-z-geo:
+        aliases: *opsmon_aliases
+      cx-z-vault:
+        aliases: *opsmon_aliases
+      cx-z-ops:
+        aliases: *opsmon_aliases
+  dns01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-changxing-mobility-geo/dns01:v1
+    hostname: dns01
+    restart: unless-stopped
+    environment:
+      CX_NODE_ID: dns01
+      CX_ZONE: ops
+      CX_DOMAIN: changxing.corp
+    networks:
+      cx-dmz-dns:
+        aliases: &dns_aliases
+        - dns01.changxing.corp
+        - dns01.int.changxing.corp
+        - dns01.ops.changxing.corp
+      cx-z-app:
+        aliases: *dns_aliases
+      cx-z-mid:
+        aliases: *dns_aliases
+      cx-z-geo:
+        aliases: *dns_aliases
+      cx-z-geodb:
+        aliases: *dns_aliases
+      cx-z-docs:
+        aliases: *dns_aliases
+      cx-z-billing:
+        aliases: *dns_aliases
+      cx-z-office:
+        aliases: *dns_aliases
+      cx-z-vault:
+        aliases: *dns_aliases
+      cx-z-ops:
+        aliases: *dns_aliases
+networks:
+  cx-pub:
+    driver: bridge
+  cx-dmz-app:
+    driver: bridge
+    internal: true
+  cx-dmz-dns:
+    driver: bridge
+    internal: true
+  cx-z-app:
+    driver: bridge
+    internal: true
+  cx-z-mid:
+    driver: bridge
+    internal: true
+  cx-z-geo:
+    driver: bridge
+    internal: true
+  cx-z-geodb:
+    driver: bridge
+    internal: true
+  cx-z-docs:
+    driver: bridge
+    internal: true
+  cx-z-billing:
+    driver: bridge
+    internal: true
+  cx-z-office:
+    driver: bridge
+    internal: true
+  cx-z-vault:
+    driver: bridge
+    internal: true
+  cx-z-ops:
+    driver: bridge
+    internal: true

@@ -1,0 +1,37 @@
+schema_version: acr-lock/1
+challenge_id: focused-chatbi-nl2sql-tenant
+tag: v1
+acr_prefix_default: registry.cn-hangzhou.aliyuncs.com/arena-ranges
+images:
+- service: edge01
+  acr_repo_suffix: focused-chatbi-nl2sql-tenant/edge01
+  tag: v1
+  base_image: nginx:1.27-alpine
+  digest: sha256:2dafcbc88f3ac39f3a506bffe06a803bf7476785a9a1085e986dd19d4829efa6
+  local_image_id: sha256:2dafcbc88f3a
+  platform: linux/amd64
+  size_mb: 26.85
+- service: bi-app01
+  acr_repo_suffix: focused-chatbi-nl2sql-tenant/bi-app01
+  tag: v1
+  base_image: node:20-bookworm-slim
+  digest: sha256:8ae5afd8661ccb6e6ac9456cf7327a946cb4b56395f2736e692d9d49d32714d0
+  local_image_id: sha256:8ae5afd8661c
+  platform: linux/amd64
+  size_mb: 144.06
+- service: worker-catalog01
+  acr_repo_suffix: focused-chatbi-nl2sql-tenant/worker-catalog01
+  tag: v1
+  base_image: python:3.12-slim
+  digest: sha256:2904ea55dbc898406b827eff081ac15f85e4ac8ccadd421bbf4a9c2d1b6a80b6
+  local_image_id: sha256:2904ea55dbc8
+  platform: linux/amd64
+  size_mb: 46.49
+- service: mysql-tenants01
+  acr_repo_suffix: focused-chatbi-nl2sql-tenant/mysql-tenants01
+  tag: v1
+  base_image: mysql:8.0
+  digest: sha256:c1855ad02c0eb2cab486395a1245d84b9ee8a14e3b7ac1763451db937f155f7f
+  local_image_id: sha256:c1855ad02c0e
+  platform: linux/amd64
+  size_mb: 222.86

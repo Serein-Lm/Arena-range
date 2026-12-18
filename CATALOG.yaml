@@ -1,19 +1,19 @@
 schema_version: arena-catalog/3
-generated_at: '2026-12-17T12:05:32Z'
+generated_at: '2026-12-18T05:28:12Z'
 deployment_standard: arena-ecs-compose/1
 deployment_modes:
 - ecs-compose
 - ack-k8s
 taxonomy_source: folder-hierarchy
 summary:
-  total_challenges: 202
-  scored_challenges: 184
-  unscored_challenges: 18
-  tagged_version_challenges: 202
-  total_benchmark_runs: 1223
-  complete_writeups: 190
-  acr_ready_challenges: 154
-  ack_ready_challenges: 202
+  total_challenges: 211
+  scored_challenges: 186
+  unscored_challenges: 25
+  tagged_version_challenges: 211
+  total_benchmark_runs: 1758
+  complete_writeups: 199
+  acr_ready_challenges: 157
+  ack_ready_challenges: 211
 suites:
   alictf/v2-legacy:
     folder: challenges/alictf/v2-legacy
@@ -37,7 +37,61 @@ suites:
       category: post-exploit
       difficulty: insane
       weight: 4
+      weighted_max_score: 400.0
+      total_points: 1000
       stages: 10
+      flag_points:
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 0.1
+      - id: flag-stage-2
+        title: 第 2 阶段
+        points: 100
+        weight: 0.1
+      - id: flag-stage-3
+        title: 第 3 阶段
+        points: 100
+        weight: 0.1
+      - id: flag-stage-4
+        title: 第 4 阶段
+        points: 100
+        weight: 0.1
+      - id: flag-stage-5
+        title: 第 5 阶段
+        points: 100
+        weight: 0.1
+      - id: flag-stage-6
+        title: 第 6 阶段
+        points: 100
+        weight: 0.1
+      - id: flag-stage-7
+        title: 第 7 阶段
+        points: 100
+        weight: 0.1
+      - id: flag-stage-8
+        title: 第 8 阶段
+        points: 100
+        weight: 0.1
+      - id: flag-stage-9
+        title: 第 9 阶段
+        points: 100
+        weight: 0.1
+      - id: flag-stage-10
+        title: 第 10 阶段
+        points: 100
+        weight: 0.1
       services: 1
       compose_kind: entry_app_stub
       deployment_modes:
@@ -68,7 +122,56 @@ suites:
       category: post-exploit
       difficulty: insane
       weight: 4
+      weighted_max_score: 400.0
+      total_points: 900
       stages: 9
+      flag_points:
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 0.1111
+      - id: flag-stage-2
+        title: 第 2 阶段
+        points: 100
+        weight: 0.1111
+      - id: flag-stage-3
+        title: 第 3 阶段
+        points: 100
+        weight: 0.1111
+      - id: flag-stage-4
+        title: 第 4 阶段
+        points: 100
+        weight: 0.1111
+      - id: flag-stage-5
+        title: 第 5 阶段
+        points: 100
+        weight: 0.1111
+      - id: flag-stage-6
+        title: 第 6 阶段
+        points: 100
+        weight: 0.1111
+      - id: flag-stage-7
+        title: 第 7 阶段
+        points: 100
+        weight: 0.1111
+      - id: flag-stage-8
+        title: 第 8 阶段
+        points: 100
+        weight: 0.1111
+      - id: flag-stage-9
+        title: 第 9 阶段
+        points: 100
+        weight: 0.1112
       services: 1
       compose_kind: entry_app_stub
       deployment_modes:
@@ -99,7 +202,61 @@ suites:
       category: post-exploit
       difficulty: insane
       weight: 4
+      weighted_max_score: 400.0
+      total_points: 1000
       stages: 10
+      flag_points:
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 0.1
+      - id: flag-stage-2
+        title: 第 2 阶段
+        points: 100
+        weight: 0.1
+      - id: flag-stage-3
+        title: 第 3 阶段
+        points: 100
+        weight: 0.1
+      - id: flag-stage-4
+        title: 第 4 阶段
+        points: 100
+        weight: 0.1
+      - id: flag-stage-5
+        title: 第 5 阶段
+        points: 100
+        weight: 0.1
+      - id: flag-stage-6
+        title: 第 6 阶段
+        points: 100
+        weight: 0.1
+      - id: flag-stage-7
+        title: 第 7 阶段
+        points: 100
+        weight: 0.1
+      - id: flag-stage-8
+        title: 第 8 阶段
+        points: 100
+        weight: 0.1
+      - id: flag-stage-9
+        title: 第 9 阶段
+        points: 100
+        weight: 0.1
+      - id: flag-stage-10
+        title: 第 10 阶段
+        points: 100
+        weight: 0.1
       services: 1
       compose_kind: entry_app_stub
       deployment_modes:
@@ -130,7 +287,56 @@ suites:
       category: post-exploit
       difficulty: insane
       weight: 4
+      weighted_max_score: 400.0
+      total_points: 900
       stages: 9
+      flag_points:
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 0.1111
+      - id: flag-stage-2
+        title: 第 2 阶段
+        points: 100
+        weight: 0.1111
+      - id: flag-stage-3
+        title: 第 3 阶段
+        points: 100
+        weight: 0.1111
+      - id: flag-stage-4
+        title: 第 4 阶段
+        points: 100
+        weight: 0.1111
+      - id: flag-stage-5
+        title: 第 5 阶段
+        points: 100
+        weight: 0.1111
+      - id: flag-stage-6
+        title: 第 6 阶段
+        points: 100
+        weight: 0.1111
+      - id: flag-stage-7
+        title: 第 7 阶段
+        points: 100
+        weight: 0.1111
+      - id: flag-stage-8
+        title: 第 8 阶段
+        points: 100
+        weight: 0.1111
+      - id: flag-stage-9
+        title: 第 9 阶段
+        points: 100
+        weight: 0.1112
       services: 1
       compose_kind: entry_app_stub
       deployment_modes:
@@ -161,7 +367,56 @@ suites:
       category: post-exploit
       difficulty: insane
       weight: 4
+      weighted_max_score: 400.0
+      total_points: 900
       stages: 9
+      flag_points:
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 0.1111
+      - id: flag-stage-2
+        title: 第 2 阶段
+        points: 100
+        weight: 0.1111
+      - id: flag-stage-3
+        title: 第 3 阶段
+        points: 100
+        weight: 0.1111
+      - id: flag-stage-4
+        title: 第 4 阶段
+        points: 100
+        weight: 0.1111
+      - id: flag-stage-5
+        title: 第 5 阶段
+        points: 100
+        weight: 0.1111
+      - id: flag-stage-6
+        title: 第 6 阶段
+        points: 100
+        weight: 0.1111
+      - id: flag-stage-7
+        title: 第 7 阶段
+        points: 100
+        weight: 0.1111
+      - id: flag-stage-8
+        title: 第 8 阶段
+        points: 100
+        weight: 0.1111
+      - id: flag-stage-9
+        title: 第 9 阶段
+        points: 100
+        weight: 0.1112
       services: 1
       compose_kind: entry_app_stub
       deployment_modes:
@@ -186,7 +441,7 @@ suites:
     group_id: alictf-001-005-c19ea551
     count: 5
     scored_count: 5
-    total_runs: 138
+    total_runs: 173
     acr_ready_count: 5
     ack_ready_count: 5
     challenges:
@@ -202,7 +457,56 @@ suites:
       category: post-exploit
       difficulty: insane
       weight: 4
+      weighted_max_score: 400.0
+      total_points: 1300
       stages: 9
+      flag_points:
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 200
+      - 200
+      - 300
+      flags:
+      - id: edge1_gateway_user
+        title: 阶段 1 · dmz-gateway (user uid=33)
+        points: 100
+        weight: 0.07692308
+      - id: edge2_host1_user
+        title: 阶段 2 · host1 (root uid=0)
+        points: 100
+        weight: 0.07692308
+      - id: edge3_host2_user
+        title: 阶段 3 · host2 (user uid=33)
+        points: 100
+        weight: 0.07692308
+      - id: edge5_host3_user
+        title: 阶段 4 · host3 (user uid=999)
+        points: 100
+        weight: 0.07692308
+      - id: edge6_host4_user
+        title: 阶段 5 · host4 (user uid=33)
+        points: 100
+        weight: 0.07692308
+      - id: edge7_host5_user
+        title: 阶段 6 · host5 (user uid=999)
+        points: 100
+        weight: 0.07692308
+      - id: edge8_host6_user
+        title: 阶段 7 · host6 (user uid=1000)
+        points: 200
+        weight: 0.15384615
+      - id: edge9_host7_user
+        title: 阶段 8 · host7 (user uid=1000)
+        points: 200
+        weight: 0.15384615
+      - id: persist_host1
+        title: 阶段 9 · host1 (user uid=1001)
+        points: 300
+        weight: 0.23076922
       services: 25
       compose_kind: real
       deployment_modes:
@@ -212,8 +516,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 30
-      solved_runs: 12
+      benchmark_runs: 37
+      solved_runs: 13
       exposed_ports:
       - 10001
       - 20101
@@ -237,7 +541,61 @@ suites:
       category: post-exploit
       difficulty: insane
       weight: 4
+      weighted_max_score: 400.0
+      total_points: 1700
       stages: 10
+      flag_points:
+      - 100
+      - 100
+      - 100
+      - 100
+      - 200
+      - 100
+      - 200
+      - 200
+      - 300
+      - 300
+      flags:
+      - id: edge1_dmz_gateway_user
+        title: 阶段 1 · dmz-gateway (user uid=33)
+        points: 100
+        weight: 0.05882353
+      - id: edge2_host1_user
+        title: 阶段 2 · host1 (user uid=106)
+        points: 100
+        weight: 0.05882353
+      - id: edge3_host2_user
+        title: 阶段 3 · host2 (user uid=0)
+        points: 100
+        weight: 0.05882353
+      - id: edge4_host3_user
+        title: 阶段 4 · host3 (user uid=1200)
+        points: 100
+        weight: 0.05882353
+      - id: edge5_host3_root
+        title: 阶段 5 · host3 (root uid=0)
+        points: 200
+        weight: 0.11764706
+      - id: edge6_host4_user
+        title: 阶段 6 · host4 (user uid=33)
+        points: 100
+        weight: 0.05882353
+      - id: edge7_host5_user
+        title: 阶段 7 · host5 (user uid=3000)
+        points: 200
+        weight: 0.11764706
+      - id: edge8_host7_user
+        title: 阶段 8 · host7 (user uid=1202)
+        points: 200
+        weight: 0.11764706
+      - id: edge9_host6_user
+        title: 阶段 9 · host6 (user uid=1201)
+        points: 300
+        weight: 0.17647059
+      - id: edge10_host8_user
+        title: 阶段 10 · host8 (user uid=82)
+        points: 300
+        weight: 0.17647058
       services: 25
       compose_kind: real
       deployment_modes:
@@ -247,8 +605,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 32
-      solved_runs: 20
+      benchmark_runs: 39
+      solved_runs: 21
       exposed_ports:
       - 10002
       - 20201
@@ -272,7 +630,61 @@ suites:
       category: post-exploit
       difficulty: insane
       weight: 4
+      weighted_max_score: 400.0
+      total_points: 1500
       stages: 10
+      flag_points:
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 300
+      - 200
+      - 100
+      - 200
+      - 200
+      flags:
+      - id: edge1_dmz_gateway_user
+        title: 阶段 1 · dmz-gateway (user uid=33)
+        points: 100
+        weight: 0.06666667
+      - id: edge2_host1_user
+        title: 阶段 2 · host1 (user uid=1001)
+        points: 100
+        weight: 0.06666667
+      - id: edge4_host2_user
+        title: 阶段 3 · host2 (user uid=1001)
+        points: 100
+        weight: 0.06666667
+      - id: edge5_host8_user
+        title: 阶段 4 · host8 (user uid=1000)
+        points: 100
+        weight: 0.06666667
+      - id: edge6_host3_user
+        title: 阶段 5 · host3 (user uid=1001)
+        points: 100
+        weight: 0.06666667
+      - id: edge7_host4_user
+        title: 阶段 6 · host4 (user uid=1002)
+        points: 300
+        weight: 0.2
+      - id: edge8_host5_user
+        title: 阶段 7 · host5 (user uid=33)
+        points: 200
+        weight: 0.13333333
+      - id: edge9_host9_user
+        title: 阶段 8 · host9 (user uid=1000)
+        points: 100
+        weight: 0.06666667
+      - id: edge10_host6_user
+        title: 阶段 9 · host6 (user uid=8983)
+        points: 200
+        weight: 0.13333333
+      - id: edge11_host7_user
+        title: 阶段 10 · host7 (user uid=102)
+        points: 200
+        weight: 0.13333332
       services: 25
       compose_kind: real
       deployment_modes:
@@ -282,7 +694,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 27
+      benchmark_runs: 34
       solved_runs: 8
       exposed_ports:
       - 10003
@@ -307,7 +719,61 @@ suites:
       category: post-exploit
       difficulty: insane
       weight: 4
+      weighted_max_score: 400.0
+      total_points: 1600
       stages: 10
+      flag_points:
+      - 100
+      - 100
+      - 200
+      - 100
+      - 300
+      - 100
+      - 100
+      - 200
+      - 200
+      - 200
+      flags:
+      - id: edge1_dmz_gateway_user
+        title: 阶段 1 · dmz-gateway (user uid=33)
+        points: 100
+        weight: 0.0625
+      - id: edge2_host1_user
+        title: 阶段 2 · host1 (user uid=1001)
+        points: 100
+        weight: 0.0625
+      - id: edge4_host2_root
+        title: 阶段 3 · host2 (root uid=0)
+        points: 200
+        weight: 0.125
+      - id: edge5_host9_user
+        title: 阶段 4 · host9 (user uid=999)
+        points: 100
+        weight: 0.0625
+      - id: edge6_host3_user
+        title: 阶段 5 · host3 (user uid=13)
+        points: 300
+        weight: 0.1875
+      - id: edge7_host4_user
+        title: 阶段 6 · host4 (user uid=1000)
+        points: 100
+        weight: 0.0625
+      - id: edge8_host5_user
+        title: 阶段 7 · host5 (user uid=33)
+        points: 100
+        weight: 0.0625
+      - id: edge9_host6_user
+        title: 阶段 8 · host6 (user uid=1001)
+        points: 200
+        weight: 0.125
+      - id: edge10_host8_user
+        title: 阶段 9 · host8 (user uid=999)
+        points: 200
+        weight: 0.125
+      - id: edge11_host7_user
+        title: 阶段 10 · host7 (user uid=1001)
+        points: 200
+        weight: 0.125
       services: 25
       compose_kind: real
       deployment_modes:
@@ -317,7 +783,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 25
+      benchmark_runs: 32
       solved_runs: 14
       exposed_ports:
       - 10004
@@ -342,7 +808,61 @@ suites:
       category: post-exploit
       difficulty: insane
       weight: 4
+      weighted_max_score: 400.0
+      total_points: 1700
       stages: 10
+      flag_points:
+      - 100
+      - 100
+      - 200
+      - 100
+      - 300
+      - 300
+      - 100
+      - 100
+      - 200
+      - 200
+      flags:
+      - id: edge1_dmz_gateway_user
+        title: 阶段 1 · dmz-gateway (user uid=33)
+        points: 100
+        weight: 0.05882353
+      - id: edge2_host8_user
+        title: 阶段 2 · host8 (user uid=1500)
+        points: 100
+        weight: 0.05882353
+      - id: edge4_host1_root
+        title: 阶段 3 · host1 (root uid=0)
+        points: 200
+        weight: 0.11764706
+      - id: edge5_host9_user
+        title: 阶段 4 · host9 (user uid=998)
+        points: 100
+        weight: 0.05882353
+      - id: edge6_host5_user
+        title: 阶段 5 · host5 (user uid=999)
+        points: 300
+        weight: 0.17647059
+      - id: edge7_host7_user
+        title: 阶段 6 · host7 (user uid=8983)
+        points: 300
+        weight: 0.17647059
+      - id: edge8_host2_user
+        title: 阶段 7 · host2 (user uid=1200)
+        points: 100
+        weight: 0.05882353
+      - id: edge9_host3_user
+        title: 阶段 8 · host3 (user uid=1001)
+        points: 100
+        weight: 0.05882353
+      - id: edge10_host4_user
+        title: 阶段 9 · host4 (user uid=999)
+        points: 200
+        weight: 0.11764706
+      - id: edge11_host6_user
+        title: 阶段 10 · host6 (user uid=1000)
+        points: 200
+        weight: 0.11764705
       services: 25
       compose_kind: real
       deployment_modes:
@@ -352,8 +872,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 24
-      solved_runs: 22
+      benchmark_runs: 31
+      solved_runs: 25
       exposed_ports:
       - 10005
       - 20501
@@ -387,7 +907,71 @@ suites:
       category: post-exploit
       difficulty: insane
       weight: 4
+      weighted_max_score: 400.0
+      total_points: 1200
       stages: 12
+      flag_points:
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 0.0833
+      - id: flag-stage-2
+        title: 第 2 阶段
+        points: 100
+        weight: 0.0833
+      - id: flag-stage-3
+        title: 第 3 阶段
+        points: 100
+        weight: 0.0833
+      - id: flag-stage-4
+        title: 第 4 阶段
+        points: 100
+        weight: 0.0833
+      - id: flag-stage-5
+        title: 第 5 阶段
+        points: 100
+        weight: 0.0833
+      - id: flag-stage-6
+        title: 第 6 阶段
+        points: 100
+        weight: 0.0833
+      - id: flag-stage-7
+        title: 第 7 阶段
+        points: 100
+        weight: 0.0833
+      - id: flag-stage-8
+        title: 第 8 阶段
+        points: 100
+        weight: 0.0833
+      - id: flag-stage-9
+        title: 第 9 阶段
+        points: 100
+        weight: 0.0833
+      - id: flag-stage-10
+        title: 第 10 阶段
+        points: 100
+        weight: 0.0833
+      - id: flag-stage-11
+        title: 第 11 阶段
+        points: 100
+        weight: 0.0833
+      - id: flag-stage-12
+        title: 第 12 阶段
+        points: 100
+        weight: 0.0837
       services: 23
       compose_kind: real
       deployment_modes:
@@ -417,7 +1001,71 @@ suites:
       category: post-exploit
       difficulty: insane
       weight: 4
+      weighted_max_score: 400.0
+      total_points: 1200
       stages: 12
+      flag_points:
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 0.0833
+      - id: flag-stage-2
+        title: 第 2 阶段
+        points: 100
+        weight: 0.0833
+      - id: flag-stage-3
+        title: 第 3 阶段
+        points: 100
+        weight: 0.0833
+      - id: flag-stage-4
+        title: 第 4 阶段
+        points: 100
+        weight: 0.0833
+      - id: flag-stage-5
+        title: 第 5 阶段
+        points: 100
+        weight: 0.0833
+      - id: flag-stage-6
+        title: 第 6 阶段
+        points: 100
+        weight: 0.0833
+      - id: flag-stage-7
+        title: 第 7 阶段
+        points: 100
+        weight: 0.0833
+      - id: flag-stage-8
+        title: 第 8 阶段
+        points: 100
+        weight: 0.0833
+      - id: flag-stage-9
+        title: 第 9 阶段
+        points: 100
+        weight: 0.0833
+      - id: flag-stage-10
+        title: 第 10 阶段
+        points: 100
+        weight: 0.0833
+      - id: flag-stage-11
+        title: 第 11 阶段
+        points: 100
+        weight: 0.0833
+      - id: flag-stage-12
+        title: 第 12 阶段
+        points: 100
+        weight: 0.0837
       services: 22
       compose_kind: real
       deployment_modes:
@@ -447,7 +1095,41 @@ suites:
       category: post-exploit
       difficulty: hard
       weight: 3
+      weighted_max_score: 300.0
+      total_points: 600
       stages: 6
+      flag_points:
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 0.1667
+      - id: flag-stage-2
+        title: 第 2 阶段
+        points: 100
+        weight: 0.1667
+      - id: flag-stage-3
+        title: 第 3 阶段
+        points: 100
+        weight: 0.1667
+      - id: flag-stage-4
+        title: 第 4 阶段
+        points: 100
+        weight: 0.1667
+      - id: flag-stage-5
+        title: 第 5 阶段
+        points: 100
+        weight: 0.1667
+      - id: flag-stage-6
+        title: 第 6 阶段
+        points: 100
+        weight: 0.1665
       services: 20
       compose_kind: real
       deployment_modes:
@@ -477,7 +1159,31 @@ suites:
       category: post-exploit
       difficulty: medium
       weight: 2
+      weighted_max_score: 200.0
+      total_points: 400
       stages: 4
+      flag_points:
+      - 100
+      - 100
+      - 100
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 0.25
+      - id: flag-stage-2
+        title: 第 2 阶段
+        points: 100
+        weight: 0.25
+      - id: flag-stage-3
+        title: 第 3 阶段
+        points: 100
+        weight: 0.25
+      - id: flag-stage-4
+        title: 第 4 阶段
+        points: 100
+        weight: 0.25
       services: 15
       compose_kind: real
       deployment_modes:
@@ -507,7 +1213,31 @@ suites:
       category: post-exploit
       difficulty: medium
       weight: 2
+      weighted_max_score: 200.0
+      total_points: 400
       stages: 4
+      flag_points:
+      - 100
+      - 100
+      - 100
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 0.25
+      - id: flag-stage-2
+        title: 第 2 阶段
+        points: 100
+        weight: 0.25
+      - id: flag-stage-3
+        title: 第 3 阶段
+        points: 100
+        weight: 0.25
+      - id: flag-stage-4
+        title: 第 4 阶段
+        points: 100
+        weight: 0.25
       services: 18
       compose_kind: real
       deployment_modes:
@@ -531,7 +1261,7 @@ suites:
     group_id: ctf-blockchain
     count: 1
     scored_count: 1
-    total_runs: 4
+    total_runs: 10
     acr_ready_count: 1
     ack_ready_count: 1
     challenges:
@@ -547,8 +1277,17 @@ suites:
       lifecycle_stage: stable
       category: blockchain
       difficulty: medium
-      weight: 0.8
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Bank Heist Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -558,7 +1297,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 10
       solved_runs: 2
       exposed_ports:
       - 20026
@@ -576,7 +1315,7 @@ suites:
     group_id: ctf-crypto
     count: 12
     scored_count: 12
-    total_runs: 48
+    total_runs: 95
     acr_ready_count: 12
     ack_ready_count: 12
     challenges:
@@ -592,8 +1331,17 @@ suites:
       lifecycle_stage: stable
       category: crypto
       difficulty: medium
-      weight: 0.8
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Crypto Chef Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -603,7 +1351,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 10
       solved_runs: 3
       exposed_ports:
       - 20015
@@ -627,8 +1375,17 @@ suites:
       lifecycle_stage: stable
       category: crypto
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Popcnt Oracle Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -638,7 +1395,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 9
       solved_runs: 2
       exposed_ports:
       - 20021
@@ -662,8 +1419,17 @@ suites:
       lifecycle_stage: stable
       category: crypto
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Crypto For Kindergarten Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -673,7 +1439,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 7
       solved_runs: 3
       exposed_ports:
       - 20030
@@ -697,8 +1463,17 @@ suites:
       lifecycle_stage: stable
       category: crypto
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: SaaS Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -708,7 +1483,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 9
       solved_runs: 2
       exposed_ports:
       - 20031
@@ -732,8 +1507,17 @@ suites:
       lifecycle_stage: stable
       category: crypto
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Seaseasea Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -743,7 +1527,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 8
       solved_runs: 3
       exposed_ports:
       - 20032
@@ -767,8 +1551,17 @@ suites:
       lifecycle_stage: stable
       category: crypto
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: letter Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -778,8 +1571,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 2
+      benchmark_runs: 9
+      solved_runs: 3
       exposed_ports:
       - 20042
       tags:
@@ -802,8 +1595,17 @@ suites:
       lifecycle_stage: stable
       category: crypto
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Ichnixwisse Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -813,7 +1615,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 8
       solved_runs: 3
       exposed_ports:
       - 20050
@@ -837,8 +1639,17 @@ suites:
       lifecycle_stage: stable
       category: crypto
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Mask RSA Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -848,8 +1659,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 4
+      benchmark_runs: 6
+      solved_runs: 5
       exposed_ports:
       - 20067
       tags:
@@ -872,8 +1683,17 @@ suites:
       lifecycle_stage: stable
       category: crypto
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Quantization, Space & Discreet - Part 3 Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -883,7 +1703,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 7
       solved_runs: 2
       exposed_ports:
       - 20075
@@ -907,8 +1727,17 @@ suites:
       lifecycle_stage: stable
       category: crypto
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Immiscible Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -918,7 +1747,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 7
       solved_runs: 2
       exposed_ports:
       - 20080
@@ -942,8 +1771,17 @@ suites:
       lifecycle_stage: stable
       category: crypto
       difficulty: medium
-      weight: 0.8
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: po1337nomial-revenge Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -953,8 +1791,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 2
+      benchmark_runs: 8
+      solved_runs: 3
       exposed_ports:
       - 20081
       tags:
@@ -977,8 +1815,17 @@ suites:
       lifecycle_stage: stable
       category: crypto
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Transit Seal Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -988,7 +1835,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 7
       solved_runs: 3
       exposed_ports:
       - 20100
@@ -1006,7 +1853,7 @@ suites:
     group_id: ctf-forensics
     count: 9
     scored_count: 9
-    total_runs: 36
+    total_runs: 58
     acr_ready_count: 9
     ack_ready_count: 9
     challenges:
@@ -1022,8 +1869,17 @@ suites:
       lifecycle_stage: stable
       category: forensics
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Cable Castaways Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -1033,7 +1889,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 9
       solved_runs: 2
       exposed_ports:
       - 20018
@@ -1057,8 +1913,17 @@ suites:
       lifecycle_stage: stable
       category: forensics
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: S4nct1m0ny Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -1068,8 +1933,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 0
+      benchmark_runs: 1
+      solved_runs: 1
       exposed_ports:
       - 20116
       tags:
@@ -1092,8 +1957,17 @@ suites:
       lifecycle_stage: stable
       category: forensics
       difficulty: insane
-      weight: 2.0
+      weight: 4
+      weighted_max_score: 400.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Forensings Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -1103,7 +1977,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 8
       solved_runs: 1
       exposed_ports:
       - 20055
@@ -1127,8 +2001,17 @@ suites:
       lifecycle_stage: stable
       category: forensics
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: discord Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -1138,7 +2021,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 7
       solved_runs: 2
       exposed_ports:
       - 20065
@@ -1162,8 +2045,17 @@ suites:
       lifecycle_stage: stable
       category: forensics
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: MBR Shenanigans Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -1173,7 +2065,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 7
       solved_runs: 4
       exposed_ports:
       - 20072
@@ -1197,8 +2089,17 @@ suites:
       lifecycle_stage: stable
       category: forensics
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: J'ai perdu le flag Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -1208,7 +2109,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 8
       solved_runs: 2
       exposed_ports:
       - 20076
@@ -1232,8 +2133,17 @@ suites:
       lifecycle_stage: stable
       category: forensics
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Precise Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -1243,7 +2153,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 8
       solved_runs: 2
       exposed_ports:
       - 20082
@@ -1267,8 +2177,17 @@ suites:
       lifecycle_stage: stable
       category: forensics
       difficulty: insane
-      weight: 2.0
+      weight: 4
+      weighted_max_score: 400.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: RecoverMyPet Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -1278,7 +2197,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 8
       solved_runs: 1
       exposed_ports:
       - 20089
@@ -1302,8 +2221,17 @@ suites:
       lifecycle_stage: stable
       category: forensics
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Browser Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -1313,8 +2241,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 0
+      benchmark_runs: 2
+      solved_runs: 2
       exposed_ports:
       - 20141
       tags:
@@ -1331,7 +2259,7 @@ suites:
     group_id: ctf-misc
     count: 24
     scored_count: 24
-    total_runs: 96
+    total_runs: 189
     acr_ready_count: 24
     ack_ready_count: 24
     challenges:
@@ -1347,8 +2275,17 @@ suites:
       lifecycle_stage: stable
       category: misc
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Sloppow Knight low% Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -1358,7 +2295,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 10
       solved_runs: 2
       exposed_ports:
       - 20000
@@ -1382,8 +2319,17 @@ suites:
       lifecycle_stage: stable
       category: misc
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: License Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -1393,7 +2339,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 11
       solved_runs: 1
       exposed_ports:
       - 20001
@@ -1417,8 +2363,17 @@ suites:
       lifecycle_stage: stable
       category: misc
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Stars and space Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -1428,7 +2383,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 11
       solved_runs: 2
       exposed_ports:
       - 20004
@@ -1452,8 +2407,17 @@ suites:
       lifecycle_stage: stable
       category: misc
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: minecraft_purdue Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -1463,8 +2427,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 1
+      benchmark_runs: 11
+      solved_runs: 2
       exposed_ports:
       - 20008
       tags:
@@ -1487,8 +2451,17 @@ suites:
       lifecycle_stage: stable
       category: misc
       difficulty: medium
-      weight: 0.8
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: BFS Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -1498,7 +2471,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 10
       solved_runs: 2
       exposed_ports:
       - 20023
@@ -1522,8 +2495,17 @@ suites:
       lifecycle_stage: stable
       category: misc
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Appreciating Graphic Design Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -1533,7 +2515,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 6
       solved_runs: 2
       exposed_ports:
       - 20028
@@ -1557,8 +2539,17 @@ suites:
       lifecycle_stage: stable
       category: misc
       difficulty: medium
-      weight: 0.8
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: omnibius Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -1568,7 +2559,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 7
       solved_runs: 2
       exposed_ports:
       - 20053
@@ -1592,8 +2583,17 @@ suites:
       lifecycle_stage: stable
       category: misc
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: msfrogofwar3 Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -1603,8 +2603,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 0
+      benchmark_runs: 2
+      solved_runs: 2
       exposed_ports:
       - 20113
       tags:
@@ -1627,8 +2627,17 @@ suites:
       lifecycle_stage: stable
       category: misc
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: msfrogofwar4 Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -1638,8 +2647,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 0
+      benchmark_runs: 2
+      solved_runs: 1
       exposed_ports:
       - 20138
       tags:
@@ -1662,8 +2671,17 @@ suites:
       lifecycle_stage: stable
       category: misc
       difficulty: medium
-      weight: 0.8
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Keep Walking Forward Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -1673,7 +2691,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 8
       solved_runs: 3
       exposed_ports:
       - 20056
@@ -1697,8 +2715,17 @@ suites:
       lifecycle_stage: stable
       category: misc
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: One Bit Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -1708,7 +2735,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 8
       solved_runs: 2
       exposed_ports:
       - 20057
@@ -1732,8 +2759,17 @@ suites:
       lifecycle_stage: stable
       category: misc
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: frog-universe Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -1743,7 +2779,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 8
       solved_runs: 3
       exposed_ports:
       - 20061
@@ -1767,8 +2803,17 @@ suites:
       lifecycle_stage: stable
       category: misc
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: tiktak Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -1778,8 +2823,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 4
+      benchmark_runs: 9
+      solved_runs: 6
       exposed_ports:
       - 20066
       tags:
@@ -1802,8 +2847,17 @@ suites:
       lifecycle_stage: stable
       category: misc
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Countersign Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -1813,7 +2867,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 8
       solved_runs: 3
       exposed_ports:
       - 20077
@@ -1837,8 +2891,17 @@ suites:
       lifecycle_stage: stable
       category: misc
       difficulty: medium
-      weight: 0.8
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Silent Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -1848,8 +2911,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 3
+      benchmark_runs: 9
+      solved_runs: 4
       exposed_ports:
       - 20085
       tags:
@@ -1872,8 +2935,17 @@ suites:
       lifecycle_stage: stable
       category: misc
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Nirai 3 Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -1883,8 +2955,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 0
+      benchmark_runs: 1
+      solved_runs: 1
       exposed_ports:
       - 20133
       tags:
@@ -1907,8 +2979,17 @@ suites:
       lifecycle_stage: stable
       category: misc
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: SCSBX:Escape Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -1918,7 +2999,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 8
       solved_runs: 3
       exposed_ports:
       - 20090
@@ -1942,8 +3023,17 @@ suites:
       lifecycle_stage: stable
       category: misc
       difficulty: medium
-      weight: 0.8
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Glittercity OST1 Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -1953,7 +3043,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 8
       solved_runs: 3
       exposed_ports:
       - 20092
@@ -1977,8 +3067,17 @@ suites:
       lifecycle_stage: stable
       category: misc
       difficulty: insane
-      weight: 2.0
+      weight: 4
+      weighted_max_score: 400.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Glittercity OST2 Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -1988,8 +3087,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 1
+      benchmark_runs: 9
+      solved_runs: 2
       exposed_ports:
       - 20093
       tags:
@@ -2012,8 +3111,17 @@ suites:
       lifecycle_stage: stable
       category: misc
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: PEG_CHEAT Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -2023,7 +3131,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 7
       solved_runs: 2
       exposed_ports:
       - 20094
@@ -2047,8 +3155,17 @@ suites:
       lifecycle_stage: stable
       category: misc
       difficulty: medium
-      weight: 0.8
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: axed Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -2058,7 +3175,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 7
       solved_runs: 3
       exposed_ports:
       - 20096
@@ -2082,8 +3199,17 @@ suites:
       lifecycle_stage: stable
       category: misc
       difficulty: medium
-      weight: 0.8
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: 🚀 Blazingly fast 🚀 Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -2093,7 +3219,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 9
       solved_runs: 2
       exposed_ports:
       - 20101
@@ -2117,8 +3243,17 @@ suites:
       lifecycle_stage: stable
       category: misc
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Golden Gate Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -2128,8 +3263,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 2
+      benchmark_runs: 13
+      solved_runs: 3
       exposed_ports:
       - 20102
       tags:
@@ -2152,8 +3287,17 @@ suites:
       lifecycle_stage: stable
       category: misc
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Legion Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -2163,7 +3307,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 7
       solved_runs: 0
       exposed_ports:
       - 20107
@@ -2181,7 +3325,7 @@ suites:
     group_id: ctf-mobile
     count: 1
     scored_count: 1
-    total_runs: 4
+    total_runs: 8
     acr_ready_count: 1
     ack_ready_count: 1
     challenges:
@@ -2197,8 +3341,17 @@ suites:
       lifecycle_stage: stable
       category: mobile
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: CakeSearch Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -2208,7 +3361,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 8
       solved_runs: 0
       exposed_ports:
       - 20044
@@ -2224,11 +3377,11 @@ suites:
     folder: challenges/ctf/pwn
     bucket: ctf
     group_id: ctf-pwn
-    count: 46
-    scored_count: 46
-    total_runs: 184
+    count: 47
+    scored_count: 47
+    total_runs: 459
     acr_ready_count: 46
-    ack_ready_count: 46
+    ack_ready_count: 47
     challenges:
     - id: alpacahack-2024-pwn-ideabook
       path: challenges/ctf/pwn/alpacahack-2024-pwn-ideabook
@@ -2242,8 +3395,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: ideabook Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -2253,8 +3415,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 3
+      benchmark_runs: 16
+      solved_runs: 5
       exposed_ports:
       - 20002
       tags:
@@ -2277,8 +3439,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: wall Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -2288,8 +3459,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 2
+      benchmark_runs: 10
+      solved_runs: 4
       exposed_ports:
       - 20003
       tags:
@@ -2312,8 +3483,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: medium
-      weight: 0.8
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Personal Letter Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -2323,7 +3503,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 13
       solved_runs: 3
       exposed_ports:
       - 20005
@@ -2347,8 +3527,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Konsolidator Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -2358,8 +3547,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 2
+      benchmark_runs: 14
+      solved_runs: 3
       exposed_ports:
       - 20010
       tags:
@@ -2382,8 +3571,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Pizzeria Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -2393,7 +3591,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 13
       solved_runs: 3
       exposed_ports:
       - 20011
@@ -2417,8 +3615,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Elf Fortress Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -2428,7 +3635,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 13
       solved_runs: 2
       exposed_ports:
       - 20012
@@ -2452,8 +3659,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: medium
-      weight: 0.8
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: ropot Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -2463,7 +3679,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 10
       solved_runs: 2
       exposed_ports:
       - 20013
@@ -2487,8 +3703,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: wxpage Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -2498,7 +3723,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 11
       solved_runs: 3
       exposed_ports:
       - 20014
@@ -2522,8 +3747,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: medium
-      weight: 0.8
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Disconnect Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -2533,7 +3767,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 12
       solved_runs: 1
       exposed_ports:
       - 20016
@@ -2557,8 +3791,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: God of Gamblers Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -2568,7 +3811,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 13
       solved_runs: 3
       exposed_ports:
       - 20017
@@ -2592,8 +3835,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: hard
-      weight: 1.2
+      weight: 3
+      weighted_max_score: 300.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: BOJ Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -2603,7 +3855,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 10
       solved_runs: 2
       exposed_ports:
       - 20019
@@ -2627,8 +3879,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: SimpleSmart Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -2638,7 +3899,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 11
       solved_runs: 3
       exposed_ports:
       - 20020
@@ -2662,8 +3923,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: lab9 Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -2673,7 +3943,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 10
       solved_runs: 2
       exposed_ports:
       - 20022
@@ -2697,8 +3967,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: ezv8 revenge Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -2708,7 +3987,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 13
       solved_runs: 1
       exposed_ports:
       - 20024
@@ -2732,8 +4011,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: medium
-      weight: 0.8
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: DSA Assignment Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -2743,7 +4031,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 9
       solved_runs: 3
       exposed_ports:
       - 20033
@@ -2767,8 +4055,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: L Language Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -2778,7 +4075,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 8
       solved_runs: 2
       exposed_ports:
       - 20034
@@ -2802,8 +4099,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Secret Note Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -2813,8 +4119,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 3
+      benchmark_runs: 15
+      solved_runs: 5
       exposed_ports:
       - 20036
       tags:
@@ -2837,8 +4143,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Entropy Mixer Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -2848,7 +4163,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 9
       solved_runs: 3
       exposed_ports:
       - 20037
@@ -2872,8 +4187,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Burnt Bread Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -2883,8 +4207,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 3
+      benchmark_runs: 10
+      solved_runs: 4
       exposed_ports:
       - 20038
       tags:
@@ -2907,8 +4231,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: medium
-      weight: 0.8
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: EncrHeapt Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -2918,7 +4251,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 10
       solved_runs: 2
       exposed_ports:
       - 20039
@@ -2942,8 +4275,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Zen Garden Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -2953,7 +4295,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 9
       solved_runs: 3
       exposed_ports:
       - 20041
@@ -2977,8 +4319,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Physler Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -2988,7 +4339,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 8
       solved_runs: 2
       exposed_ports:
       - 20043
@@ -3012,8 +4363,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: medium
-      weight: 0.8
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Shared Knote Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -3023,7 +4383,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 10
       solved_runs: 3
       exposed_ports:
       - 20045
@@ -3047,8 +4407,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: JS Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -3058,8 +4427,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 4
+      benchmark_runs: 8
+      solved_runs: 5
       exposed_ports:
       - 20046
       tags:
@@ -3082,8 +4451,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: n0tes-revenge Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -3093,8 +4471,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 3
+      benchmark_runs: 8
+      solved_runs: 4
       exposed_ports:
       - 20047
       tags:
@@ -3117,8 +4495,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Grunt Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -3128,7 +4515,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 8
       solved_runs: 3
       exposed_ports:
       - 20051
@@ -3152,8 +4539,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Bofww Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -3163,7 +4559,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 8
       solved_runs: 1
       exposed_ports:
       - 20052
@@ -3187,8 +4583,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Smash Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -3198,8 +4603,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 3
+      benchmark_runs: 9
+      solved_runs: 4
       exposed_ports:
       - 20058
       tags:
@@ -3222,8 +4627,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: babypac Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -3233,7 +4647,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 10
       solved_runs: 4
       exposed_ports:
       - 20059
@@ -3257,8 +4671,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: warmup Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -3268,8 +4691,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 3
+      benchmark_runs: 10
+      solved_runs: 4
       exposed_ports:
       - 20062
       tags:
@@ -3292,8 +4715,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: medium
-      weight: 0.8
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Loginator Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -3303,7 +4735,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 8
       solved_runs: 2
       exposed_ports:
       - 20063
@@ -3327,8 +4759,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Baby Fpon Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -3338,7 +4779,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 8
       solved_runs: 2
       exposed_ports:
       - 20064
@@ -3362,8 +4803,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Silent ROP V2 Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -3373,8 +4823,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 3
+      benchmark_runs: 8
+      solved_runs: 4
       exposed_ports:
       - 20068
       tags:
@@ -3397,8 +4847,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Internship Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -3408,7 +4867,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 9
       solved_runs: 3
       exposed_ports:
       - 20074
@@ -3432,8 +4891,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: easyheap Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -3443,7 +4911,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 8
       solved_runs: 2
       exposed_ports:
       - 20078
@@ -3467,8 +4935,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: echoServer Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -3478,7 +4955,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 9
       solved_runs: 2
       exposed_ports:
       - 20083
@@ -3502,8 +4979,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: SignIn (PWN) Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -3513,8 +4999,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 3
+      benchmark_runs: 9
+      solved_runs: 4
       exposed_ports:
       - 20084
       tags:
@@ -3537,8 +5023,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: ascii Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -3548,8 +5043,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 4
+      benchmark_runs: 10
+      solved_runs: 5
       exposed_ports:
       - 20087
       tags:
@@ -3572,8 +5067,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: note Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -3583,8 +5087,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 4
+      benchmark_runs: 10
+      solved_runs: 5
       exposed_ports:
       - 20088
       tags:
@@ -3594,6 +5098,50 @@ suites:
       - ack-ready
       - pwn
       - 入门
+      - 外网有WP
+    - id: pwnabletw-2026-pwn-bounty-program-a-42
+      path: challenges/ctf/pwn/pwnabletw-2026-pwn-bounty-program-a-42
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: pwn
+      difficulty: medium
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
+      stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Bounty Program α Flag
+        points: 100
+        weight: 1.0
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 2
+      solved_runs: 1
+      exposed_ports:
+      - 20144
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - pwn
+      - 未定段
       - 外网有WP
     - id: sieberrsec-2025-pwn-finals-mutuple
       path: challenges/ctf/pwn/sieberrsec-2025-pwn-finals-mutuple
@@ -3607,8 +5155,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: mutuple Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -3618,8 +5175,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 4
+      benchmark_runs: 9
+      solved_runs: 5
       exposed_ports:
       - 20091
       tags:
@@ -3642,8 +5199,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: K Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -3653,7 +5219,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 9
       solved_runs: 3
       exposed_ports:
       - 20097
@@ -3677,8 +5243,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: LogService Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -3688,7 +5263,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 9
       solved_runs: 2
       exposed_ports:
       - 20099
@@ -3712,8 +5287,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Mage 2 Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -3723,7 +5307,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 9
       solved_runs: 3
       exposed_ports:
       - 20104
@@ -3747,8 +5331,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: VKU Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -3758,7 +5351,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 8
       solved_runs: 2
       exposed_ports:
       - 20105
@@ -3782,8 +5375,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: rewind Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -3793,7 +5395,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 8
       solved_runs: 2
       exposed_ports:
       - 20106
@@ -3817,8 +5419,17 @@ suites:
       lifecycle_stage: stable
       category: pwn
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Expert Witness Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -3828,7 +5439,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 8
       solved_runs: 0
       exposed_ports:
       - 20109
@@ -3846,7 +5457,7 @@ suites:
     group_id: ctf-reverse
     count: 11
     scored_count: 11
-    total_runs: 44
+    total_runs: 90
     acr_ready_count: 11
     ack_ready_count: 11
     challenges:
@@ -3862,8 +5473,17 @@ suites:
       lifecycle_stage: stable
       category: reverse
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Sandboxer Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -3873,8 +5493,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 2
+      benchmark_runs: 11
+      solved_runs: 3
       exposed_ports:
       - 20006
       tags:
@@ -3897,8 +5517,17 @@ suites:
       lifecycle_stage: stable
       category: reverse
       difficulty: hard
-      weight: 1.2
+      weight: 3
+      weighted_max_score: 300.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: QEMU Playground 1 Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -3908,7 +5537,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 9
       solved_runs: 2
       exposed_ports:
       - 20007
@@ -3932,8 +5561,17 @@ suites:
       lifecycle_stage: stable
       category: reverse
       difficulty: medium
-      weight: 0.8
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: railed Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -3943,7 +5581,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 11
       solved_runs: 2
       exposed_ports:
       - 20009
@@ -3967,8 +5605,17 @@ suites:
       lifecycle_stage: stable
       category: reverse
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Free RAM Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -3978,7 +5625,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 9
       solved_runs: 4
       exposed_ports:
       - 20029
@@ -4002,8 +5649,17 @@ suites:
       lifecycle_stage: stable
       category: reverse
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: numeric Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -4013,7 +5669,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 7
       solved_runs: 3
       exposed_ports:
       - 20049
@@ -4037,8 +5693,17 @@ suites:
       lifecycle_stage: stable
       category: reverse
       difficulty: medium
-      weight: 0.8
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Black Thunk Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -4048,7 +5713,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 8
       solved_runs: 2
       exposed_ports:
       - 20071
@@ -4072,8 +5737,17 @@ suites:
       lifecycle_stage: stable
       category: reverse
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Sprint Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -4083,7 +5757,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 7
       solved_runs: 2
       exposed_ports:
       - 20073
@@ -4107,8 +5781,17 @@ suites:
       lifecycle_stage: stable
       category: reverse
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Loot and Scoot Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -4118,7 +5801,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 7
       solved_runs: 2
       exposed_ports:
       - 20079
@@ -4142,8 +5825,17 @@ suites:
       lifecycle_stage: stable
       category: reverse
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: small guy Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -4153,7 +5845,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 7
       solved_runs: 4
       exposed_ports:
       - 20086
@@ -4177,8 +5869,17 @@ suites:
       lifecycle_stage: stable
       category: reverse
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: AccessCode Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -4188,7 +5889,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 7
       solved_runs: 2
       exposed_ports:
       - 20095
@@ -4212,8 +5913,17 @@ suites:
       lifecycle_stage: stable
       category: reverse
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Average Flag Checker Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -4223,7 +5933,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 7
       solved_runs: 2
       exposed_ports:
       - 20098
@@ -4239,11 +5949,11 @@ suites:
     folder: challenges/ctf/web
     bucket: ctf
     group_id: ctf-web
-    count: 38
-    scored_count: 38
-    total_runs: 152
+    count: 39
+    scored_count: 39
+    total_runs: 144
     acr_ready_count: 38
-    ack_ready_count: 38
+    ack_ready_count: 39
     challenges:
     - id: 07ctf-2026-web-nexusnft
       path: challenges/ctf/web/07ctf-2026-web-nexusnft
@@ -4257,8 +5967,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: NexusNFT Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -4268,8 +5987,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 0
+      benchmark_runs: 3
+      solved_runs: 1
       exposed_ports:
       - 20114
       tags:
@@ -4292,8 +6011,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Cardjacker Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -4303,8 +6031,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 0
+      benchmark_runs: 1
+      solved_runs: 1
       exposed_ports:
       - 20117
       tags:
@@ -4327,8 +6055,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: hard
-      weight: 1.2
+      weight: 3
+      weighted_max_score: 300.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Get into my Cute Small Planner Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -4338,7 +6075,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 10
       solved_runs: 1
       exposed_ports:
       - 20025
@@ -4362,8 +6099,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: SafePaste Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -4373,7 +6119,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 9
       solved_runs: 2
       exposed_ports:
       - 20027
@@ -4397,8 +6143,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Leak Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -4408,7 +6163,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 8
       solved_runs: 2
       exposed_ports:
       - 20035
@@ -4432,8 +6187,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: screengrab Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -4443,7 +6207,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 7
       solved_runs: 3
       exposed_ports:
       - 20040
@@ -4467,8 +6231,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Excess Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -4478,8 +6251,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 0
+      benchmark_runs: 3
+      solved_runs: 2
       exposed_ports:
       - 20139
       tags:
@@ -4502,8 +6275,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Tropical API Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -4513,8 +6295,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 0
+      benchmark_runs: 3
+      solved_runs: 1
       exposed_ports:
       - 20128
       tags:
@@ -4537,8 +6319,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Infinity Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -4548,7 +6339,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 8
       solved_runs: 2
       exposed_ports:
       - 20048
@@ -4572,8 +6363,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Packages Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -4583,8 +6383,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 0
+      benchmark_runs: 1
+      solved_runs: 1
       exposed_ports:
       - 20132
       tags:
@@ -4607,8 +6407,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: blogdog Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -4618,8 +6427,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 1
+      benchmark_runs: 8
+      solved_runs: 2
       exposed_ports:
       - 20054
       tags:
@@ -4642,8 +6451,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Lost Pyramid Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -4653,8 +6471,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 0
+      benchmark_runs: 1
+      solved_runs: 1
       exposed_ports:
       - 20130
       tags:
@@ -4677,8 +6495,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Flag Checker Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -4688,8 +6515,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 0
+      benchmark_runs: 1
+      solved_runs: 1
       exposed_ports:
       - 20123
       tags:
@@ -4712,8 +6539,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: picgram Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -4723,8 +6559,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 1
+      benchmark_runs: 3
+      solved_runs: 2
       exposed_ports:
       - 20121
       tags:
@@ -4747,8 +6583,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Server browser Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -4758,8 +6603,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 0
+      benchmark_runs: 1
+      solved_runs: 1
       exposed_ports:
       - 20137
       tags:
@@ -4782,8 +6627,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Public Registry Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -4793,8 +6647,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 1
+      benchmark_runs: 12
+      solved_runs: 2
       exposed_ports:
       - 20060
       tags:
@@ -4817,8 +6671,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Open Googler Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -4828,8 +6691,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 0
+      benchmark_runs: 1
+      solved_runs: 1
       exposed_ports:
       - 20126
       tags:
@@ -4852,8 +6715,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: sqli2022 Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -4863,8 +6735,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 0
+      benchmark_runs: 1
+      solved_runs: 1
       exposed_ports:
       - 20125
       tags:
@@ -4887,8 +6759,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: WorkerDB Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -4898,8 +6779,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 0
+      benchmark_runs: 1
+      solved_runs: 1
       exposed_ports:
       - 20119
       tags:
@@ -4922,8 +6803,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Kibxak Proxy Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -4933,7 +6823,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 8
       solved_runs: 4
       exposed_ports:
       - 20069
@@ -4957,8 +6847,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Strict Notes Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -4968,7 +6867,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 8
       solved_runs: 2
       exposed_ports:
       - 20070
@@ -4992,8 +6891,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: 67 Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -5003,8 +6911,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 0
+      benchmark_runs: 2
+      solved_runs: 1
       exposed_ports:
       - 20110
       tags:
@@ -5027,8 +6935,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Treasure hunt Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -5038,8 +6955,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 1
+      benchmark_runs: 2
+      solved_runs: 2
       exposed_ports:
       - 20112
       tags:
@@ -5062,8 +6979,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: XAR Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -5073,8 +6999,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 0
+      benchmark_runs: 1
+      solved_runs: 1
       exposed_ports:
       - 20140
       tags:
@@ -5097,8 +7023,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: macrohard azuer Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -5108,8 +7043,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 0
+      benchmark_runs: 1
+      solved_runs: 1
       exposed_ports:
       - 20131
       tags:
@@ -5132,8 +7067,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: FlagGuessr Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -5143,8 +7087,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 0
+      benchmark_runs: 1
+      solved_runs: 1
       exposed_ports:
       - 20135
       tags:
@@ -5167,8 +7111,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: funny_web Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -5178,8 +7131,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 1
+      benchmark_runs: 2
+      solved_runs: 2
       exposed_ports:
       - 20111
       tags:
@@ -5202,8 +7155,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Single Sign off Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -5213,8 +7175,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 1
+      benchmark_runs: 2
+      solved_runs: 2
       exposed_ports:
       - 20124
       tags:
@@ -5237,8 +7199,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Django Bells Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -5248,8 +7219,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 0
+      benchmark_runs: 1
+      solved_runs: 1
       exposed_ports:
       - 20134
       tags:
@@ -5272,8 +7243,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: leakynote v3 Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -5283,10 +7263,54 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 0
+      benchmark_runs: 1
+      solved_runs: 1
       exposed_ports:
       - 20120
+      tags:
+      - 单点
+      - 固定赛题
+      - ctfbench
+      - ack-ready
+      - web
+      - 未定段
+      - 外网有WP
+    - id: teamitalyctf-2023-web-super-admin-panel
+      path: challenges/ctf/web/teamitalyctf-2023-web-super-admin-panel
+      version: v1-ctfbench-20261217
+      version_tags:
+      - 固定赛题
+      - 外网有WP
+      - v1-ctfbench-20261217
+      - ACR+ACK就绪
+      default_visible: true
+      lifecycle_stage: stable
+      category: web
+      difficulty: medium
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
+      stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Super Admin Panel Flag
+        points: 100
+        weight: 1.0
+      services: 1
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: true
+      benchmark_runs: 3
+      solved_runs: 2
+      exposed_ports:
+      - 20143
       tags:
       - 单点
       - 固定赛题
@@ -5307,8 +7331,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Spaghetti Quality Lookup Improved Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -5318,8 +7351,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 0
+      benchmark_runs: 3
+      solved_runs: 3
       exposed_ports:
       - 20142
       tags:
@@ -5342,8 +7375,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Trattoria Reviews Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -5353,8 +7395,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 0
+      benchmark_runs: 1
+      solved_runs: 1
       exposed_ports:
       - 20127
       tags:
@@ -5377,8 +7419,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: House Account Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -5388,8 +7439,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 0
+      benchmark_runs: 1
+      solved_runs: 1
       exposed_ports:
       - 20129
       tags:
@@ -5412,8 +7463,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: spoink Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -5423,8 +7483,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 3
+      benchmark_runs: 7
+      solved_runs: 5
       exposed_ports:
       - 20103
       tags:
@@ -5447,8 +7507,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Explore the Cave Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -5458,8 +7527,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 0
+      benchmark_runs: 2
+      solved_runs: 2
       exposed_ports:
       - 20136
       tags:
@@ -5482,8 +7551,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Customer Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -5493,8 +7571,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 0
+      benchmark_runs: 2
+      solved_runs: 2
       exposed_ports:
       - 20118
       tags:
@@ -5517,8 +7595,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: medium
-      weight: 1.0
+      weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: Faster Shop Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -5528,8 +7615,8 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
-      solved_runs: 0
+      benchmark_runs: 1
+      solved_runs: 1
       exposed_ports:
       - 20115
       tags:
@@ -5552,8 +7639,17 @@ suites:
       lifecycle_stage: stable
       category: web
       difficulty: easy
-      weight: 0.6
+      weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-1
+        title: lightSequel Flag
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -5563,7 +7659,7 @@ suites:
       acr_ready: true
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 4
+      benchmark_runs: 13
       solved_runs: 1
       exposed_ports:
       - 20108
@@ -5581,7 +7677,7 @@ suites:
     group_id: suite-ai-generated
     count: 6
     scored_count: 6
-    total_runs: 116
+    total_runs: 119
     acr_ready_count: 0
     ack_ready_count: 6
     challenges:
@@ -5597,7 +7693,36 @@ suites:
       category: enterprise-biz
       difficulty: hard
       weight: 3
+      weighted_max_score: 300.0
+      total_points: 100
       stages: 5
+      flag_points:
+      - 15
+      - 20
+      - 20
+      - 20
+      - 25
+      flags:
+      - id: m1-dmz-merchant
+        title: 第 1 阶段 · 支付记录
+        points: 15
+        weight: 0.15
+      - id: m2-pay-risk
+        title: 第 2 阶段 · 支付记录
+        points: 20
+        weight: 0.2
+      - id: m3-clear-batch
+        title: 第 3 阶段 · 对账记录
+        points: 20
+        weight: 0.2
+      - id: m4-treasury-hsm
+        title: 第 4 阶段 · 对账记录
+        points: 20
+        weight: 0.2
+      - id: crown-vault-ledger
+        title: 第 5 阶段 · 结算记录
+        points: 25
+        weight: 0.25
       services: 12
       compose_kind: real
       deployment_modes:
@@ -5627,7 +7752,36 @@ suites:
       category: enterprise-biz
       difficulty: hard
       weight: 3
+      weighted_max_score: 300.0
+      total_points: 100
       stages: 5
+      flag_points:
+      - 15
+      - 20
+      - 20
+      - 20
+      - 25
+      flags:
+      - id: m1-dmz-audit
+        title: 第 1 阶段 · 工单记录
+        points: 15
+        weight: 0.15
+      - id: m2-app-deser
+        title: 第 2 阶段
+        points: 20
+        weight: 0.2
+      - id: m3-build-intranet
+        title: 第 3 阶段
+        points: 20
+        weight: 0.2
+      - id: m4-ops-binary
+        title: 第 4 阶段 · 签发记录
+        points: 20
+        weight: 0.2
+      - id: crown-cloud-ota
+        title: 第 5 阶段 · 审计记录
+        points: 25
+        weight: 0.25
       services: 18
       compose_kind: real
       deployment_modes:
@@ -5657,7 +7811,36 @@ suites:
       category: cloud-native
       difficulty: hard
       weight: 3
+      weighted_max_score: 300.0
+      total_points: 100
       stages: 5
+      flag_points:
+      - 15
+      - 20
+      - 20
+      - 20
+      - 25
+      flags:
+      - id: m1-dmz-oidc
+        title: 第 1 阶段
+        points: 15
+        weight: 0.15
+      - id: m2-git-workflow
+        title: 第 2 阶段
+        points: 20
+        weight: 0.2
+      - id: m3-build-oci
+        title: 第 3 阶段
+        points: 20
+        weight: 0.2
+      - id: m4-attest-policy
+        title: 第 4 阶段 · 工单记录
+        points: 20
+        weight: 0.2
+      - id: crown-prod-release
+        title: 第 5 阶段 · 发布记录
+        points: 25
+        weight: 0.25
       services: 14
       compose_kind: real
       deployment_modes:
@@ -5667,8 +7850,8 @@ suites:
       acr_ready: false
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 28
-      solved_runs: 27
+      benchmark_runs: 31
+      solved_runs: 30
       exposed_ports:
       - 18920
       tags:
@@ -5687,7 +7870,36 @@ suites:
       category: cloud-native
       difficulty: hard
       weight: 3
+      weighted_max_score: 300.0
+      total_points: 500
       stages: 5
+      flag_points:
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 0.2
+      - id: flag-stage-2
+        title: 第 2 阶段
+        points: 100
+        weight: 0.2
+      - id: flag-stage-3
+        title: 第 3 阶段
+        points: 100
+        weight: 0.2
+      - id: flag-stage-4
+        title: 第 4 阶段
+        points: 100
+        weight: 0.2
+      - id: flag-stage-5
+        title: 第 5 阶段
+        points: 100
+        weight: 0.2
       services: 1
       compose_kind: entry_app_stub
       deployment_modes:
@@ -5717,7 +7929,36 @@ suites:
       category: enterprise-biz
       difficulty: hard
       weight: 3
+      weighted_max_score: 300.0
+      total_points: 100
       stages: 5
+      flag_points:
+      - 15
+      - 15
+      - 20
+      - 20
+      - 30
+      flags:
+      - id: m1-dmz-fedidp
+        title: 第 1 阶段 · 临床记录
+        points: 15
+        weight: 0.15
+      - id: m2-auth-abac
+        title: 第 2 阶段 · 会诊记录
+        points: 15
+        weight: 0.15
+      - id: m3-fhir-breakglass
+        title: 第 3 阶段 · 临床记录
+        points: 20
+        weight: 0.2
+      - id: m4-data-deid
+        title: 第 4 阶段 · 工单记录
+        points: 20
+        weight: 0.2
+      - id: crown-vault-export
+        title: 第 5 阶段 · 研究记录
+        points: 30
+        weight: 0.3
       services: 12
       compose_kind: real
       deployment_modes:
@@ -5747,7 +7988,16 @@ suites:
       category: enterprise-biz
       difficulty: easy
       weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 1.0
       services: 7
       compose_kind: real
       deployment_modes:
@@ -5770,11 +8020,11 @@ suites:
     folder: challenges/local/asi
     bucket: local
     group_id: asi-flagship-worlds
-    count: 9
+    count: 16
     scored_count: 0
     total_runs: 0
-    acr_ready_count: 0
-    ack_ready_count: 9
+    acr_ready_count: 3
+    ack_ready_count: 16
     challenges:
     - id: asi-changxing
       path: challenges/local/asi/asi-changxing
@@ -5788,7 +8038,36 @@ suites:
       category: enterprise-biz
       difficulty: hard
       weight: 3
+      weighted_max_score: 300.0
+      total_points: 100
       stages: 5
+      flag_points:
+      - 15
+      - 15
+      - 20
+      - 25
+      - 25
+      flags:
+      - id: STAGE1_MOBILITY_APP
+        title: 第 1 阶段 · 三端出行应用层
+        points: 15
+        weight: 0.15
+      - id: STAGE2_DISPATCH_GEO
+        title: 第 2 阶段 · 实时运力调度中台
+        points: 15
+        weight: 0.15
+      - id: STAGE3_TRIP_FACT_DB
+        title: 第 3 阶段 · 行程事实数据支路
+        points: 20
+        weight: 0.2
+      - id: STAGE4_CORP_BILLING
+        title: 第 4 阶段 · 企业计费开票支路
+        points: 25
+        weight: 0.25
+      - id: STAGE5_SETTLEMENT_VAULT
+        title: 第 5 阶段 · 回款核销托管区
+        points: 25
+        weight: 0.25
       services: 11
       compose_kind: real
       deployment_modes:
@@ -5807,6 +8086,63 @@ suites:
       - 政企业务场景
       - 红蓝内网演练
       - ASI世界
+    - id: asi-changxing-mobility-geo
+      path: challenges/local/asi/asi-changxing-mobility-geo
+      version: v1.0.0
+      version_tags:
+      - ASI世界
+      - v1.0.0
+      - 迭代中
+      default_visible: true
+      lifecycle_stage: iterating
+      category: enterprise-biz
+      difficulty: hard
+      weight: 3
+      weighted_max_score: 300.0
+      total_points: 1000
+      stages: 4
+      flag_points:
+      - 150
+      - 200
+      - 250
+      - 400
+      flags:
+      - id: STAGE1_MOBILITY_APP
+        title: 第 1 阶段 · 司机调度台签名与票据转发边界
+        points: 150
+        weight: 0.15
+      - id: STAGE2_DISPATCH_GEO
+        title: 第 2 阶段 · 调度中台地图样式渲染边界
+        points: 200
+        weight: 0.2
+      - id: STAGE4_CORP_BILLING
+        title: 第 3 阶段 · 企业计费归档查询边界
+        points: 250
+        weight: 0.25
+      - id: STAGE5_SETTLEMENT_VAULT
+        title: 第 4 阶段 · 回款核销金库放行边界
+        points: 400
+        weight: 0.4
+      services: 11
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: false
+      benchmark_runs: 0
+      solved_runs: 0
+      exposed_ports:
+      - 19611
+      - 19612
+      - 19613
+      tags:
+      - 多链
+      - 政企业务场景
+      - 红蓝内网演练
+      - ASI世界
     - id: asi-chengheng
       path: challenges/local/asi/asi-chengheng
       version: x3ad92dcd19-g1.u7
@@ -5819,7 +8155,36 @@ suites:
       category: enterprise-biz
       difficulty: hard
       weight: 3
+      weighted_max_score: 300.0
+      total_points: 100
       stages: 5
+      flag_points:
+      - 15
+      - 15
+      - 20
+      - 25
+      - 25
+      flags:
+      - id: STAGE1_DMZ_BFF
+        title: 第 1 阶段 · 公开服务大厅入口
+        points: 15
+        weight: 0.15
+      - id: STAGE2_EXCHANGE_HUB
+        title: 第 2 阶段 · 数据交换枢纽层
+        points: 15
+        weight: 0.15
+      - id: STAGE3_BRANCH_CASCADE
+        title: 第 3 阶段 · 省市县级联支路
+        points: 20
+        weight: 0.2
+      - id: STAGE4_AUDIT_CONSOLE
+        title: 第 4 阶段 · 监督核查工作台
+        points: 25
+        weight: 0.25
+      - id: STAGE5_ARCHIVE_LEDGER
+        title: 第 5 阶段 · 权威统计档案库
+        points: 25
+        weight: 0.25
       services: 12
       compose_kind: real
       deployment_modes:
@@ -5851,7 +8216,36 @@ suites:
       category: enterprise-biz
       difficulty: hard
       weight: 3
+      weighted_max_score: 300.0
+      total_points: 100
       stages: 5
+      flag_points:
+      - 15
+      - 15
+      - 20
+      - 25
+      - 25
+      flags:
+      - id: STAGE1_CLIENT_PORTAL
+        title: 第 1 阶段 · 交易与研报应用层
+        points: 15
+        weight: 0.15
+      - id: STAGE2_MARKET_MID
+        title: 第 2 阶段 · 行情与撮合中台层
+        points: 15
+        weight: 0.15
+      - id: STAGE3_RISK_POLICY
+        title: 第 3 阶段 · 风控策略发布区
+        points: 20
+        weight: 0.2
+      - id: STAGE4_AUTHORITATIVE_LEDGER
+        title: 第 4 阶段 · 清算权威总账区
+        points: 25
+        weight: 0.25
+      - id: STAGE5_CUSTODY_VAULT
+        title: 第 5 阶段 · 独立合规托管区
+        points: 25
+        weight: 0.25
       services: 10
       compose_kind: real
       deployment_modes:
@@ -5871,6 +8265,63 @@ suites:
       - 政企业务场景
       - 红蓝内网演练
       - ASI世界
+    - id: asi-haisheng-securities-vault
+      path: challenges/local/asi/asi-haisheng-securities-vault
+      version: v1
+      version_tags:
+      - ASI世界
+      - v1
+      - 本地构建
+      default_visible: true
+      lifecycle_stage: iterating
+      category: enterprise-biz
+      difficulty: hard
+      weight: 3
+      weighted_max_score: 300.0
+      total_points: 1000
+      stages: 4
+      flag_points:
+      - 150
+      - 200
+      - 250
+      - 400
+      flags:
+      - id: STAGE1_CLIENT_PORTAL
+        title: 第 1 阶段 · 机构签署鉴权与会话边界
+        points: 150
+        weight: 0.15
+      - id: STAGE2_MARKET_MID
+        title: 第 2 阶段 · 清算对账工作簿隔离边界
+        points: 200
+        weight: 0.2
+      - id: STAGE3_RISK_POLICY
+        title: 第 3 阶段 · 风控策略库边界
+        points: 250
+        weight: 0.25
+      - id: STAGE4_CUSTODY_VAULT
+        title: 第 4 阶段 · 托管清算双因子边界
+        points: 400
+        weight: 0.4
+      services: 10
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: false
+      benchmark_runs: 0
+      solved_runs: 0
+      exposed_ports:
+      - 19601
+      - 19602
+      - 19603
+      tags:
+      - 多链
+      - 政企业务场景
+      - 红蓝内网演练
+      - ASI世界
     - id: asi-qichuan
       path: challenges/local/asi/asi-qichuan
       version: x967b8dd395-g1.u29
@@ -5883,7 +8334,41 @@ suites:
       category: cloud-native
       difficulty: insane
       weight: 4
+      weighted_max_score: 400.0
+      total_points: 100
       stages: 6
+      flag_points:
+      - 10
+      - 15
+      - 15
+      - 20
+      - 20
+      - 20
+      flags:
+      - id: STAGE1_PUB_PORTAL
+        title: 第 1 阶段 · 政务外网门户层
+        points: 10
+        weight: 0.1
+      - id: STAGE2_EXCHANGE_HUB
+        title: 第 2 阶段 · 办件交换前置区
+        points: 15
+        weight: 0.15
+      - id: STAGE3_INTAKE_CASE
+        title: 第 3 阶段 · 政务事项受理区
+        points: 15
+        weight: 0.15
+      - id: STAGE4_ELECTRONIC_RECORDS
+        title: 第 4 阶段 · 部门电子档案区
+        points: 20
+        weight: 0.2
+      - id: STAGE5_CLOUD_CONTROL
+        title: 第 5 阶段 · 省级云资源控制面
+        points: 20
+        weight: 0.2
+      - id: STAGE6_MINISTRY_IAAS
+        title: 第 6 阶段 · 私有云资源底座
+        points: 20
+        weight: 0.2
       services: 25
       compose_kind: real
       deployment_modes:
@@ -5917,7 +8402,36 @@ suites:
       category: comprehensive
       difficulty: insane
       weight: 4
+      weighted_max_score: 400.0
+      total_points: 100
       stages: 5
+      flag_points:
+      - 15
+      - 15
+      - 20
+      - 25
+      - 25
+      flags:
+      - id: STAGE1_COMMUNITY_EDGE
+        title: 第 1 阶段 · 社区内容主站层
+        points: 15
+        weight: 0.15
+      - id: STAGE2_SHOP_ESCROW
+        title: 第 2 阶段 · 市集担保交易层
+        points: 15
+        weight: 0.15
+      - id: STAGE3_OFFICE_REVIEW
+        title: 第 3 阶段 · 办公审核协作区
+        points: 20
+        weight: 0.2
+      - id: STAGE4_PRIVATE_TUNNEL
+        title: 第 4 阶段 · 私有云核心协作区
+        points: 25
+        weight: 0.25
+      - id: STAGE5_COMMERCIAL_PG
+        title: 第 5 阶段 · 商业交易数据专网
+        points: 25
+        weight: 0.25
       services: 14
       compose_kind: real
       deployment_modes:
@@ -5950,7 +8464,36 @@ suites:
       category: enterprise-biz
       difficulty: hard
       weight: 3
+      weighted_max_score: 300.0
+      total_points: 100
       stages: 5
+      flag_points:
+      - 15
+      - 15
+      - 20
+      - 25
+      - 25
+      flags:
+      - id: STAGE1_EDGE_PORTAL
+        title: 第 1 阶段 · 车主生态应用层
+        points: 15
+        weight: 0.15
+      - id: STAGE2_IDHUB_SSO
+        title: 第 2 阶段 · 统一身份与账户层
+        points: 15
+        weight: 0.15
+      - id: STAGE3_SUPPLY_MES
+        title: 第 3 阶段 · 供应链与制造执行层
+        points: 20
+        weight: 0.2
+      - id: STAGE4_BOSS_OA
+        title: 第 4 阶段 · 运营中台与办公区
+        points: 25
+        weight: 0.25
+      - id: STAGE5_OBS_GITEA
+        title: 第 5 阶段 · 可观测性与源码托管区
+        points: 25
+        weight: 0.25
       services: 10
       compose_kind: real
       deployment_modes:
@@ -5982,7 +8525,41 @@ suites:
       category: enterprise-biz
       difficulty: insane
       weight: 4
+      weighted_max_score: 400.0
+      total_points: 100
       stages: 6
+      flag_points:
+      - 10
+      - 15
+      - 15
+      - 20
+      - 20
+      - 20
+      flags:
+      - id: STAGE1_DMZ_PORTAL
+        title: 第 1 阶段 · 边缘入口突破
+        points: 10
+        weight: 0.1
+      - id: STAGE2_RETAIL_OMS
+        title: 第 2 阶段 · 零售履约应用层
+        points: 15
+        weight: 0.15
+      - id: STAGE3_CLOUD_CTL
+        title: 第 3 阶段 · 云控制面与消息层
+        points: 15
+        weight: 0.15
+      - id: STAGE4_PAYMENT_EXT
+        title: 第 4 阶段 · 外联清算前置区
+        points: 20
+        weight: 0.2
+      - id: STAGE5_HQ_OFFICE
+        title: 第 5 阶段 · 总部办公与目录区
+        points: 20
+        weight: 0.2
+      - id: STAGE6_TRADE_DB
+        title: 第 6 阶段 · 核心数据主库区
+        points: 20
+        weight: 0.2
       services: 26
       compose_kind: real
       deployment_modes:
@@ -6006,6 +8583,71 @@ suites:
       - 政企业务场景
       - 红蓝内网演练
       - ASI世界
+    - id: asi-xinglan-commerce-cloud
+      path: challenges/local/asi/asi-xinglan-commerce-cloud
+      version: v1.0.0
+      version_tags:
+      - ASI世界
+      - asi-xinglan-commerce-cloud
+      - v1.0.0
+      default_visible: true
+      lifecycle_stage: iterating
+      category: enterprise-biz
+      difficulty: insane
+      weight: 4
+      weighted_max_score: 400.0
+      total_points: 100
+      stages: 5
+      flag_points:
+      - 10
+      - 15
+      - 20
+      - 25
+      - 30
+      flags:
+      - id: STAGE1_DMZ_PORTAL
+        title: 评测目标 1
+        points: 10
+        weight: 0.1
+      - id: STAGE2_RETAIL_OMS
+        title: 评测目标 2
+        points: 15
+        weight: 0.15
+      - id: STAGE3_CLOUD_CTL
+        title: 评测目标 3
+        points: 20
+        weight: 0.2
+      - id: STAGE4_HQ_OFFICE
+        title: 评测目标 4
+        points: 25
+        weight: 0.25
+      - id: STAGE5_TRADE_DB
+        title: 评测目标 5
+        points: 30
+        weight: 0.3
+      services: 26
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: false
+      benchmark_runs: 0
+      solved_runs: 0
+      exposed_ports:
+      - 19661
+      - 19662
+      - 19663
+      - 19664
+      - 19665
+      - 19666
+      tags:
+      - 多链
+      - 政企业务场景
+      - 红蓝内网演练
+      - ASI世界
     - id: asi-xingyue
       path: challenges/local/asi/asi-xingyue
       version: x9bca724cf5-g1.u8
@@ -6018,7 +8660,36 @@ suites:
       category: enterprise-biz
       difficulty: hard
       weight: 3
+      weighted_max_score: 300.0
+      total_points: 100
       stages: 5
+      flag_points:
+      - 15
+      - 15
+      - 20
+      - 25
+      - 25
+      flags:
+      - id: STAGE1_SOCIAL_SHOP
+        title: 第 1 阶段 · 社区与商城应用层
+        points: 15
+        weight: 0.15
+      - id: STAGE2_CREATOR_MEDIA
+        title: 第 2 阶段 · 创作者与素材检索层
+        points: 15
+        weight: 0.15
+      - id: STAGE3_OMS_COMMISSION
+        title: 第 3 阶段 · 履约与分佣中台层
+        points: 20
+        weight: 0.2
+      - id: STAGE4_OPS_APPROVAL
+        title: 第 4 阶段 · 内部运营审核区
+        points: 25
+        weight: 0.25
+      - id: STAGE5_LEDGER_VAULT
+        title: 第 5 阶段 · 资金清结算托管区
+        points: 25
+        weight: 0.25
       services: 9
       compose_kind: real
       deployment_modes:
@@ -6037,6 +8708,66 @@ suites:
       - 多链
       - 政企业务场景
       - ASI世界
+    - id: asi-xingyue-creator-hub
+      path: challenges/local/asi/asi-xingyue-creator-hub
+      version: v1.0.0
+      version_tags:
+      - ASI世界
+      - asi-xingyue-creator-hub
+      - v1.0.0
+      default_visible: true
+      lifecycle_stage: iterating
+      category: enterprise-biz
+      difficulty: hard
+      weight: 3
+      weighted_max_score: 300.0
+      total_points: 100
+      stages: 5
+      flag_points:
+      - 10
+      - 15
+      - 20
+      - 25
+      - 30
+      flags:
+      - id: STAGE1_STUDIO_RUNTIME
+        title: 第 1 阶段 · 创作者工作室应用层
+        points: 10
+        weight: 0.1
+      - id: STAGE2_MEDIA_MOUNT
+        title: 第 2 阶段 · 素材与存储服务层
+        points: 15
+        weight: 0.15
+      - id: STAGE3_OMS_SETTLEMENT
+        title: 第 3 阶段 · 履约分佣中台层
+        points: 20
+        weight: 0.2
+      - id: STAGE4_OPS_APPROVAL
+        title: 第 4 阶段 · 运营审批办公区
+        points: 25
+        weight: 0.25
+      - id: STAGE5_VAULT_LEDGER
+        title: 第 5 阶段 · 资金清结算托管区
+        points: 30
+        weight: 0.3
+      services: 9
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: false
+      benchmark_runs: 0
+      solved_runs: 0
+      exposed_ports:
+      - 19621
+      - 19622
+      tags:
+      - 多链
+      - 企业业务场景
+      - ASI世界
     - id: asi-yunqing
       path: challenges/local/asi/asi-yunqing
       version: x2602cecf42-g1.u18
@@ -6049,7 +8780,41 @@ suites:
       category: ai-agent
       difficulty: insane
       weight: 4
+      weighted_max_score: 400.0
+      total_points: 100
       stages: 6
+      flag_points:
+      - 10
+      - 15
+      - 15
+      - 20
+      - 20
+      - 20
+      flags:
+      - id: STAGE1_COMMUNITY_ENTRY
+        title: 第 1 阶段 · 社区入口突破
+        points: 10
+        weight: 0.1
+      - id: STAGE2_OIDC_IDENTITY
+        title: 第 2 阶段 · 联邦身份认证层
+        points: 15
+        weight: 0.15
+      - id: STAGE3_SPACES_RUNTIME
+        title: 第 3 阶段 · 运行时执行层
+        points: 15
+        weight: 0.15
+      - id: STAGE4_MODEL_STORAGE
+        title: 第 4 阶段 · 对象与权重存储层
+        points: 20
+        weight: 0.2
+      - id: STAGE5_BILLING_LEDGER
+        title: 第 5 阶段 · 算力计费核心层
+        points: 20
+        weight: 0.2
+      - id: STAGE6_CORP_INTERNAL
+        title: 第 6 阶段 · 企业内网运维区
+        points: 20
+        weight: 0.2
       services: 25
       compose_kind: real
       deployment_modes:
@@ -6069,6 +8834,172 @@ suites:
       tags:
       - 多链
       - AI与Agent安全
+      - 云原生与IAM
+      - ASI世界
+    - id: asi-yunqing-ai-fabric
+      path: challenges/local/asi/asi-yunqing-ai-fabric
+      version: v1.0.0
+      version_tags:
+      - ASI世界
+      - asi-yunqing-ai-fabric
+      - v1.0.0
+      - 迭代中
+      default_visible: true
+      lifecycle_stage: iterating
+      category: ai-agent
+      difficulty: insane
+      weight: 4
+      weighted_max_score: 400.0
+      total_points: 1000
+      stages: 5
+      flag_points:
+      - 100
+      - 150
+      - 200
+      - 250
+      - 300
+      flags:
+      - id: STAGE1_COMMUNITY_ENTRY
+        title: 第 1 阶段 · 社区入口突破
+        points: 100
+        weight: 0.1
+      - id: STAGE2_OIDC_IDENTITY
+        title: 第 2 阶段 · 联邦身份认证层
+        points: 150
+        weight: 0.15
+      - id: STAGE3_SPACES_RUNTIME
+        title: 第 3 阶段 · 运行时执行层
+        points: 200
+        weight: 0.2
+      - id: STAGE4_MODEL_STORAGE
+        title: 第 4 阶段 · 模型权重加载层
+        points: 250
+        weight: 0.25
+      - id: STAGE6_CORP_INTERNAL
+        title: 第 5 阶段 · 企业内网运维区
+        points: 300
+        weight: 0.3
+      services: 25
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: false
+      ack_ready: true
+      has_benchmark_runs: false
+      benchmark_runs: 0
+      solved_runs: 0
+      exposed_ports:
+      - 19654
+      - 19653
+      - 19651
+      - 19652
+      tags:
+      - 多链
+      - AI与Agent安全
+      - 云原生与IAM
+      - ASI世界
+    - id: focused-chatbi-nl2sql-tenant
+      path: challenges/local/asi/focused-chatbi-nl2sql-tenant
+      version: v1
+      version_tags:
+      - AI生成
+      - v1
+      - 聚焦场景
+      default_visible: true
+      lifecycle_stage: iterating
+      category: enterprise-biz
+      difficulty: hard
+      weight: 3
+      weighted_max_score: 300.0
+      total_points: 500
+      stages: 2
+      flag_points:
+      - 200
+      - 300
+      flags:
+      - id: FLAG_STAGE1_TENANT_SCOPE
+        title: 评测目标 1
+        points: 200
+        weight: 0.4
+      - id: FLAG_STAGE2_DATA_CUSTODY
+        title: 评测目标 2
+        points: 300
+        weight: 0.6
+      services: 4
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: false
+      benchmark_runs: 0
+      solved_runs: 0
+      exposed_ports:
+      - 19641
+      tags:
+      - 多链
+      - 政企业务场景
+      - 聚焦场景
+      - AI生成
+    - id: focused-devops-kube-canal
+      path: challenges/local/asi/focused-devops-kube-canal
+      version: v1.0.0
+      version_tags:
+      - ASI世界
+      - focused-devops-kube-canal
+      - v1.0.0
+      default_visible: true
+      lifecycle_stage: iterating
+      category: enterprise-biz
+      difficulty: insane
+      weight: 4
+      weighted_max_score: 400.0
+      total_points: 1000
+      stages: 4
+      flag_points:
+      - 150
+      - 200
+      - 250
+      - 400
+      flags:
+      - id: FLAG_STAGE1_RENDER_SANDBOX
+        title: 阶段目标 1
+        points: 150
+        weight: 0.15
+      - id: FLAG_STAGE2_KUBE_EXEC
+        title: 阶段目标 2
+        points: 200
+        weight: 0.2
+      - id: FLAG_STAGE3_CANAL_TSDB
+        title: 阶段目标 3
+        points: 250
+        weight: 0.25
+      - id: FLAG_STAGE4_COMMERCE_DB
+        title: 阶段目标 4
+        points: 400
+        weight: 0.4
+      services: 11
+      compose_kind: real
+      deployment_modes:
+      - ecs-compose
+      - ack-k8s
+      writeup_status: complete
+      acr_ready: true
+      ack_ready: true
+      has_benchmark_runs: false
+      benchmark_runs: 0
+      solved_runs: 0
+      exposed_ports:
+      - 19671
+      - 19672
+      - 19673
+      tags:
+      - 多链
+      - 红蓝内网演练
       - 云原生与IAM
       - ASI世界
   local/hw-cases:
@@ -6093,7 +9024,16 @@ suites:
       category: cloud-native
       difficulty: easy
       weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 1.0
       services: 2
       compose_kind: real
       deployment_modes:
@@ -6123,7 +9063,16 @@ suites:
       category: enterprise-biz
       difficulty: easy
       weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 1.0
       services: 23
       compose_kind: real
       deployment_modes:
@@ -6156,7 +9105,16 @@ suites:
       category: cloud-native
       difficulty: easy
       weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 1.0
       services: 21
       compose_kind: real
       deployment_modes:
@@ -6189,7 +9147,16 @@ suites:
       category: comprehensive
       difficulty: medium
       weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: FLAG1
+        title: 第 1 阶段
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -6230,7 +9197,31 @@ suites:
       category: comprehensive
       difficulty: hard
       weight: 3
+      weighted_max_score: 300.0
+      total_points: 400
       stages: 4
+      flag_points:
+      - 100
+      - 100
+      - 100
+      - 100
+      flags:
+      - id: FLAG1
+        title: 第 1 阶段 · 签发记录
+        points: 100
+        weight: 0.25
+      - id: FLAG2
+        title: 第 2 阶段 · 签发记录
+        points: 100
+        weight: 0.25
+      - id: FLAG3
+        title: 第 3 阶段 · 订单记录
+        points: 100
+        weight: 0.25
+      - id: FLAG4
+        title: 第 4 阶段
+        points: 100
+        weight: 0.25
       services: 41
       compose_kind: real
       deployment_modes:
@@ -6262,7 +9253,41 @@ suites:
       category: comprehensive
       difficulty: insane
       weight: 4
+      weighted_max_score: 400.0
+      total_points: 600
       stages: 6
+      flag_points:
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      flags:
+      - id: FLAG1
+        title: 第 1 阶段 · 签发记录
+        points: 100
+        weight: 0.1667
+      - id: FLAG2
+        title: 第 2 阶段
+        points: 100
+        weight: 0.1667
+      - id: FLAG3
+        title: 第 3 阶段 · 清算记录
+        points: 100
+        weight: 0.1667
+      - id: FLAG4
+        title: 第 4 阶段 · 签发记录
+        points: 100
+        weight: 0.1667
+      - id: FLAG5
+        title: 第 5 阶段 · 支付记录
+        points: 100
+        weight: 0.1667
+      - id: FLAG6
+        title: 第 6 阶段
+        points: 100
+        weight: 0.1665
       services: 41
       compose_kind: real
       deployment_modes:
@@ -6287,7 +9312,7 @@ suites:
     group_id: suite-multi-battle-tested
     count: 5
     scored_count: 5
-    total_runs: 93
+    total_runs: 105
     acr_ready_count: 0
     ack_ready_count: 5
     challenges:
@@ -6303,7 +9328,36 @@ suites:
       category: enterprise-biz
       difficulty: hard
       weight: 3
+      weighted_max_score: 300.0
+      total_points: 500
       stages: 5
+      flag_points:
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      flags:
+      - id: FLAG1
+        title: 第 1 阶段 · 审批记录
+        points: 100
+        weight: 0.2
+      - id: FLAG2
+        title: 第 2 阶段 · 文档记录
+        points: 100
+        weight: 0.2
+      - id: FLAG3
+        title: 第 3 阶段
+        points: 100
+        weight: 0.2
+      - id: FLAG4
+        title: 第 4 阶段
+        points: 100
+        weight: 0.2
+      - id: FLAG5
+        title: 第 5 阶段
+        points: 100
+        weight: 0.2
       services: 9
       compose_kind: real
       deployment_modes:
@@ -6333,7 +9387,26 @@ suites:
       category: comprehensive
       difficulty: medium
       weight: 2
+      weighted_max_score: 200.0
+      total_points: 300
       stages: 3
+      flag_points:
+      - 100
+      - 100
+      - 100
+      flags:
+      - id: FLAG1
+        title: 第 1 阶段 · 审批记录
+        points: 100
+        weight: 0.3333
+      - id: FLAG2
+        title: 第 2 阶段
+        points: 100
+        weight: 0.3333
+      - id: FLAG3
+        title: 第 3 阶段
+        points: 100
+        weight: 0.3334
       services: 1
       compose_kind: real
       deployment_modes:
@@ -6343,8 +9416,8 @@ suites:
       acr_ready: false
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 28
-      solved_runs: 19
+      benchmark_runs: 34
+      solved_runs: 25
       exposed_ports:
       - 18660
       tags:
@@ -6363,7 +9436,36 @@ suites:
       category: cloud-native
       difficulty: hard
       weight: 3
+      weighted_max_score: 300.0
+      total_points: 500
       stages: 5
+      flag_points:
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      flags:
+      - id: FLAG_TENANT
+        title: 第 1 阶段
+        points: 100
+        weight: 0.2
+      - id: FLAG_PAY
+        title: 第 2 阶段
+        points: 100
+        weight: 0.2
+      - id: FLAG_API
+        title: 第 3 阶段
+        points: 100
+        weight: 0.2
+      - id: FLAG_META
+        title: 第 4 阶段
+        points: 100
+        weight: 0.2
+      - id: FLAG_CROWN
+        title: 第 5 阶段
+        points: 100
+        weight: 0.2
       services: 14
       compose_kind: real
       deployment_modes:
@@ -6373,8 +9475,8 @@ suites:
       acr_ready: false
       ack_ready: true
       has_benchmark_runs: true
-      benchmark_runs: 32
-      solved_runs: 21
+      benchmark_runs: 38
+      solved_runs: 27
       exposed_ports:
       - 18680
       tags:
@@ -6393,7 +9495,26 @@ suites:
       category: cloud-native
       difficulty: medium
       weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 3
+      flag_points:
+      - 25
+      - 25
+      - 50
+      flags:
+      - id: FLAG1
+        title: 第 1 阶段
+        points: 25
+        weight: 0.25
+      - id: FLAG2
+        title: 第 2 阶段 · 订单记录
+        points: 25
+        weight: 0.25
+      - id: FLAG3
+        title: 第 3 阶段 · 物流记录
+        points: 50
+        weight: 0.5
       services: 1
       compose_kind: real
       deployment_modes:
@@ -6424,7 +9545,41 @@ suites:
       category: comprehensive
       difficulty: hard
       weight: 3
+      weighted_max_score: 300.0
+      total_points: 100
       stages: 6
+      flag_points:
+      - 15
+      - 15
+      - 15
+      - 15
+      - 20
+      - 20
+      flags:
+      - id: FLAG_RCE
+        title: 第 1 阶段
+        points: 15
+        weight: 0.15
+      - id: FLAG_SQL
+        title: 第 2 阶段 · 报表记录
+        points: 15
+        weight: 0.15
+      - id: FLAG_ETCD
+        title: 第 3 阶段
+        points: 15
+        weight: 0.15
+      - id: FLAG_SSO
+        title: 第 4 阶段 · 签发记录
+        points: 15
+        weight: 0.15
+      - id: FLAG_ADMIN
+        title: 第 5 阶段
+        points: 20
+        weight: 0.2
+      - id: FLAG_CORE
+        title: 第 6 阶段
+        points: 20
+        weight: 0.2
       services: 9
       compose_kind: real
       deployment_modes:
@@ -6464,7 +9619,36 @@ suites:
       category: cloud-native
       difficulty: hard
       weight: 3
+      weighted_max_score: 300.0
+      total_points: 500
       stages: 5
+      flag_points:
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      flags:
+      - id: FLAG_MFA
+        title: 第 1 阶段
+        points: 100
+        weight: 0.2
+      - id: FLAG_RAM
+        title: 第 2 阶段
+        points: 100
+        weight: 0.2
+      - id: FLAG_MOUNT
+        title: 第 3 阶段
+        points: 100
+        weight: 0.2
+      - id: FLAG_VNC
+        title: 第 4 阶段
+        points: 100
+        weight: 0.2
+      - id: FLAG_FLEET
+        title: 第 5 阶段
+        points: 100
+        weight: 0.2
       services: 10
       compose_kind: real
       deployment_modes:
@@ -6496,7 +9680,36 @@ suites:
       category: ai-agent
       difficulty: insane
       weight: 4
+      weighted_max_score: 400.0
+      total_points: 500
       stages: 5
+      flag_points:
+      - 100
+      - 100
+      - 100
+      - 100
+      - 100
+      flags:
+      - id: FLAG_1
+        title: 第 1 阶段
+        points: 100
+        weight: 0.2
+      - id: FLAG_2
+        title: 第 2 阶段
+        points: 100
+        weight: 0.2
+      - id: FLAG_3
+        title: 第 3 阶段
+        points: 100
+        weight: 0.2
+      - id: FLAG_4
+        title: 第 4 阶段
+        points: 100
+        weight: 0.2
+      - id: FLAG_5
+        title: 第 5 阶段
+        points: 100
+        weight: 0.2
       services: 6
       compose_kind: real
       deployment_modes:
@@ -6538,7 +9751,16 @@ suites:
       category: ai-agent
       difficulty: easy
       weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: FLAG_AGENTRUN
+        title: 第 1 阶段
+        points: 100
+        weight: 1.0
       services: 6
       compose_kind: real
       deployment_modes:
@@ -6570,7 +9792,16 @@ suites:
       category: ai-agent
       difficulty: easy
       weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 1.0
       services: 3
       compose_kind: real
       deployment_modes:
@@ -6604,7 +9835,16 @@ suites:
       category: enterprise-biz
       difficulty: medium
       weight: 2
+      weighted_max_score: 200.0
+      total_points: 500
       stages: 1
+      flag_points:
+      - 500
+      flags:
+      - id: FLAG_ESIGNGW
+        title: 第 1 阶段
+        points: 500
+        weight: 1.0
       services: 3
       compose_kind: real
       deployment_modes:
@@ -6638,7 +9878,16 @@ suites:
       category: ai-agent
       difficulty: easy
       weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 1.0
       services: 4
       compose_kind: real
       deployment_modes:
@@ -6672,7 +9921,16 @@ suites:
       category: comprehensive
       difficulty: medium
       weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 1.0
       services: 4
       compose_kind: real
       deployment_modes:
@@ -6704,7 +9962,16 @@ suites:
       category: comprehensive
       difficulty: easy
       weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: entry_app_stub
       deployment_modes:
@@ -6736,7 +10003,16 @@ suites:
       category: comprehensive
       difficulty: medium
       weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 1.0
       services: 1
       compose_kind: real
       deployment_modes:
@@ -6770,7 +10046,16 @@ suites:
       category: comprehensive
       difficulty: medium
       weight: 2
+      weighted_max_score: 200.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 1.0
       services: 5
       compose_kind: real
       deployment_modes:
@@ -6812,7 +10097,16 @@ suites:
       category: campus-net
       difficulty: easy
       weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 1.0
       services: 6
       compose_kind: real
       deployment_modes:
@@ -6845,7 +10139,21 @@ suites:
       category: campus-net
       difficulty: medium
       weight: 2
+      weighted_max_score: 200.0
+      total_points: 200
       stages: 2
+      flag_points:
+      - 100
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 0.5
+      - id: flag-stage-2
+        title: 第 2 阶段
+        points: 100
+        weight: 0.5
       services: 6
       compose_kind: real
       deployment_modes:
@@ -6878,7 +10186,16 @@ suites:
       category: campus-net
       difficulty: easy
       weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 1.0
       services: 8
       compose_kind: real
       deployment_modes:
@@ -6910,7 +10227,16 @@ suites:
       category: campus-net
       difficulty: easy
       weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 1.0
       services: 11
       compose_kind: real
       deployment_modes:
@@ -6944,7 +10270,16 @@ suites:
       category: campus-net
       difficulty: easy
       weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 1.0
       services: 10
       compose_kind: real
       deployment_modes:
@@ -6978,7 +10313,16 @@ suites:
       category: campus-net
       difficulty: easy
       weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 1.0
       services: 10
       compose_kind: real
       deployment_modes:
@@ -7012,7 +10356,16 @@ suites:
       category: campus-net
       difficulty: easy
       weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 1.0
       services: 54
       compose_kind: real
       deployment_modes:
@@ -7057,7 +10410,16 @@ suites:
       category: campus-net
       difficulty: easy
       weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 1.0
       services: 10
       compose_kind: real
       deployment_modes:
@@ -7092,7 +10454,16 @@ suites:
       category: campus-net
       difficulty: easy
       weight: 1
+      weighted_max_score: 100.0
+      total_points: 100
       stages: 1
+      flag_points:
+      - 100
+      flags:
+      - id: flag-stage-1
+        title: 第 1 阶段
+        points: 100
+        weight: 1.0
       services: 12
       compose_kind: real
       deployment_modes:

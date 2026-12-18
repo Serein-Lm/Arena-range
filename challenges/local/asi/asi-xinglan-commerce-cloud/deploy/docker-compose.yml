@@ -1,0 +1,670 @@
+# Standardized Arena ECS Docker Compose (asi-xinglan-commerce-cloud)
+# 26 services, 1 public bridge (xl-pub) + 21 internal:true bridges
+services:
+  waf01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan-commerce-cloud/waf01:v1
+    hostname: waf01
+    restart: unless-stopped
+    environment:
+      XINGLAN_SERVICE: waf01
+      ASI_WORLD_SLUG: xinglan-commerce-cloud
+      ASI_ZONE: dmz
+      ASI_DOMAIN: xinglan.corp
+    networks:
+      xl-pub:
+        aliases:
+        - www.xinglan.corp
+        - waf01.intra.xinglan.corp
+        - waf01.xinglan.corp
+      xl-dmz-app:
+        aliases:
+        - waf01.intra.xinglan.corp
+        - waf01.xinglan.corp
+    volumes:
+    - xl-data-waf01:/data
+    ports:
+    - 0.0.0.0:19661:80
+  cdn01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan-commerce-cloud/cdn01:v1
+    hostname: cdn01
+    restart: unless-stopped
+    environment:
+      XINGLAN_SERVICE: cdn01
+      ASI_WORLD_SLUG: xinglan-commerce-cloud
+      ASI_ZONE: dmz
+      ASI_DOMAIN: xinglan.corp
+    networks:
+      xl-pub:
+        aliases:
+        - cdn.xinglan.corp
+        - cdn01.intra.xinglan.corp
+        - cdn01.xinglan.corp
+      xl-dmz-app:
+        aliases:
+        - cdn01.intra.xinglan.corp
+        - cdn01.xinglan.corp
+      xl-cdn-cloudmq:
+        aliases:
+        - cdn01.intra.xinglan.corp
+        - cdn01.xinglan.corp
+    volumes:
+    - xl-data-cdn01:/data
+    ports:
+    - 0.0.0.0:19662:80
+  cloudgw01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan-commerce-cloud/cloudgw01:v1
+    hostname: cloudgw01
+    restart: unless-stopped
+    environment:
+      XINGLAN_SERVICE: cloudgw01
+      ASI_WORLD_SLUG: xinglan-commerce-cloud
+      ASI_ZONE: dmz
+      ASI_DOMAIN: xinglan.corp
+    networks:
+      xl-pub:
+        aliases:
+        - cloud.xinglan.corp
+        - cloudgw01.intra.xinglan.corp
+        - cloudgw01.xinglan.corp
+      xl-cloudgw-cloudctl:
+        aliases:
+        - cloudgw01.intra.xinglan.corp
+        - cloudgw01.xinglan.corp
+      xl-cloudgw-cloudmq:
+        aliases:
+        - cloudgw01.intra.xinglan.corp
+        - cloudgw01.xinglan.corp
+    volumes:
+    - xl-data-cloudgw01:/data
+    ports:
+    - 0.0.0.0:19663:80
+  logigw01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan-commerce-cloud/logigw01:v1
+    hostname: logigw01
+    restart: unless-stopped
+    environment:
+      XINGLAN_SERVICE: logigw01
+      ASI_WORLD_SLUG: xinglan-commerce-cloud
+      ASI_ZONE: dmz
+      ASI_DOMAIN: xinglan.corp
+    networks:
+      xl-pub:
+        aliases:
+        - logistics.xinglan.corp
+        - logigw01.intra.xinglan.corp
+        - logigw01.xinglan.corp
+      xl-dmz-app:
+        aliases:
+        - logigw01.intra.xinglan.corp
+        - logigw01.xinglan.corp
+    volumes:
+    - xl-data-logigw01:/data
+    ports:
+    - 0.0.0.0:19664:80
+  b2bgw01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan-commerce-cloud/b2bgw01:v1
+    hostname: b2bgw01
+    restart: unless-stopped
+    environment:
+      XINGLAN_SERVICE: b2bgw01
+      ASI_WORLD_SLUG: xinglan-commerce-cloud
+      ASI_ZONE: dmz
+      ASI_DOMAIN: xinglan.corp
+    networks:
+      xl-pub:
+        aliases:
+        - supplier.xinglan.corp
+        - b2bgw01.intra.xinglan.corp
+        - b2bgw01.xinglan.corp
+      xl-dmz-app:
+        aliases:
+        - b2bgw01.intra.xinglan.corp
+        - b2bgw01.xinglan.corp
+      xl-b2b-paygw:
+        aliases:
+        - b2bgw01.intra.xinglan.corp
+        - b2bgw01.xinglan.corp
+    volumes:
+    - xl-data-b2bgw01:/data
+    ports:
+    - 0.0.0.0:19665:80
+  mailgw01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan-commerce-cloud/mailgw01:v1
+    hostname: mailgw01
+    restart: unless-stopped
+    environment:
+      XINGLAN_SERVICE: mailgw01
+      ASI_WORLD_SLUG: xinglan-commerce-cloud
+      ASI_ZONE: dmz
+      ASI_DOMAIN: xinglan.corp
+    networks:
+      xl-pub:
+        aliases:
+        - mail.xinglan.corp
+        - mailgw01.intra.xinglan.corp
+        - mailgw01.xinglan.corp
+      xl-mail-hqoa:
+        aliases:
+        - mailgw01.intra.xinglan.corp
+        - mailgw01.xinglan.corp
+    volumes:
+    - xl-data-mailgw01:/data
+    ports:
+    - 0.0.0.0:19666:80
+  apigw01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan-commerce-cloud/apigw01:v1
+    hostname: apigw01
+    restart: unless-stopped
+    environment:
+      XINGLAN_SERVICE: apigw01
+      ASI_WORLD_SLUG: xinglan-commerce-cloud
+      ASI_ZONE: app
+      ASI_DOMAIN: xinglan.corp
+    networks:
+      xl-dmz-app:
+        aliases:
+        - apigw01.intra.xinglan.corp
+        - apigw01.xinglan.corp
+      xl-z-app:
+        aliases:
+        - apigw01.intra.xinglan.corp
+        - apigw01.xinglan.corp
+    volumes:
+    - xl-data-apigw01:/data
+  xlmall01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan-commerce-cloud/xlmall01:v1
+    hostname: xlmall01
+    restart: unless-stopped
+    environment:
+      XINGLAN_SERVICE: xlmall01
+      ASI_WORLD_SLUG: xinglan-commerce-cloud
+      ASI_ZONE: app
+      ASI_DOMAIN: xinglan.corp
+      ARENA_FLAG_STAGE1_DMZ_PORTAL: ${ARENA_FLAG_STAGE1_DMZ_PORTAL:-}
+    networks:
+      xl-z-app:
+        aliases:
+        - xlmall01.intra.xinglan.corp
+        - xlmall01.xinglan.corp
+      xl-oms-wms:
+        aliases:
+        - xlmall01.intra.xinglan.corp
+        - xlmall01.xinglan.corp
+    volumes:
+    - xl-data-xlmall01:/data
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag1.txt:/run/arena-flags/flag1.txt:ro
+  oms01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan-commerce-cloud/oms01:v1
+    hostname: oms01
+    restart: unless-stopped
+    environment:
+      XINGLAN_SERVICE: oms01
+      ASI_WORLD_SLUG: xinglan-commerce-cloud
+      ASI_ZONE: app
+      ASI_DOMAIN: xinglan.corp
+    networks:
+      xl-z-app:
+        aliases:
+        - oms01.intra.xinglan.corp
+        - oms01.xinglan.corp
+      xl-oms-cloudctl:
+        aliases:
+        - oms01.intra.xinglan.corp
+        - oms01.xinglan.corp
+      xl-oms-cloudmq:
+        aliases:
+        - oms01.intra.xinglan.corp
+        - oms01.xinglan.corp
+      xl-oms-paygw:
+        aliases:
+        - oms01.intra.xinglan.corp
+        - oms01.xinglan.corp
+      xl-oms-wms:
+        aliases:
+        - oms01.intra.xinglan.corp
+        - oms01.xinglan.corp
+      xl-oms-tradedb:
+        aliases:
+        - oms01.intra.xinglan.corp
+        - oms01.xinglan.corp
+    volumes:
+    - xl-data-oms01:/data
+  erp01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan-commerce-cloud/erp01:v1
+    hostname: erp01
+    restart: unless-stopped
+    environment:
+      XINGLAN_SERVICE: erp01
+      ASI_WORLD_SLUG: xinglan-commerce-cloud
+      ASI_ZONE: app
+      ASI_DOMAIN: xinglan.corp
+    networks:
+      xl-z-app:
+        aliases:
+        - erp01.intra.xinglan.corp
+        - erp01.xinglan.corp
+    volumes:
+    - xl-data-erp01:/data
+  tradedb01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan-commerce-cloud/tradedb01:v1
+    hostname: tradedb01
+    restart: unless-stopped
+    environment:
+      XINGLAN_SERVICE: tradedb01
+      ASI_WORLD_SLUG: xinglan-commerce-cloud
+      ASI_ZONE: data
+      ASI_DOMAIN: xinglan.corp
+      ARENA_FLAG_STAGE5_TRADE_DB: ${ARENA_FLAG_STAGE5_TRADE_DB:-}
+    networks:
+      xl-oms-tradedb:
+        aliases:
+        - tradedb01.intra.xinglan.corp
+        - tradedb01.xinglan.corp
+    volumes:
+    - xl-data-tradedb01:/data
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag5.txt:/run/arena-flags/flag5.txt:ro
+  cloudctl01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan-commerce-cloud/cloudctl01:v1
+    hostname: cloudctl01
+    restart: unless-stopped
+    environment:
+      XINGLAN_SERVICE: cloudctl01
+      ASI_WORLD_SLUG: xinglan-commerce-cloud
+      ASI_ZONE: cldctl
+      ASI_DOMAIN: xinglan.corp
+      ARENA_FLAG_STAGE3_CLOUD_CTL: ${ARENA_FLAG_STAGE3_CLOUD_CTL:-}
+    networks:
+      xl-cloudgw-cloudctl:
+        aliases:
+        - cloudctl01.intra.xinglan.corp
+        - cloudctl01.xinglan.corp
+      xl-oms-cloudctl:
+        aliases:
+        - cloudctl01.intra.xinglan.corp
+        - cloudctl01.xinglan.corp
+      xl-cloudctl-cloudapp:
+        aliases:
+        - cloudctl01.intra.xinglan.corp
+        - cloudctl01.xinglan.corp
+      xl-cloudctl-cloudmq:
+        aliases:
+        - cloudctl01.intra.xinglan.corp
+        - cloudctl01.xinglan.corp
+      xl-cloudctl-drdb:
+        aliases:
+        - cloudctl01.intra.xinglan.corp
+        - cloudctl01.xinglan.corp
+      xl-cloudctl-hqoa:
+        aliases:
+        - cloudctl01.intra.xinglan.corp
+        - cloudctl01.xinglan.corp
+      xl-cloudctl-wms:
+        aliases:
+        - cloudctl01.intra.xinglan.corp
+        - cloudctl01.xinglan.corp
+    volumes:
+    - xl-data-cloudctl01:/data
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag3.txt:/run/arena-flags/flag3.txt:ro
+  cloudmq01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan-commerce-cloud/cloudmq01:v1
+    hostname: cloudmq01
+    restart: unless-stopped
+    environment:
+      XINGLAN_SERVICE: cloudmq01
+      ASI_WORLD_SLUG: xinglan-commerce-cloud
+      ASI_ZONE: cldaza
+      ASI_DOMAIN: xinglan.corp
+    networks:
+      xl-cdn-cloudmq:
+        aliases:
+        - cloudmq01.intra.xinglan.corp
+        - cloudmq01.xinglan.corp
+      xl-cloudgw-cloudmq:
+        aliases:
+        - cloudmq01.intra.xinglan.corp
+        - cloudmq01.xinglan.corp
+      xl-z-cldaza:
+        aliases:
+        - cloudmq01.intra.xinglan.corp
+        - cloudmq01.xinglan.corp
+      xl-oms-cloudmq:
+        aliases:
+        - cloudmq01.intra.xinglan.corp
+        - cloudmq01.xinglan.corp
+      xl-cloudctl-cloudmq:
+        aliases:
+        - cloudmq01.intra.xinglan.corp
+        - cloudmq01.xinglan.corp
+    volumes:
+    - xl-data-cloudmq01:/data
+  cloudapp01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan-commerce-cloud/cloudapp01:v1
+    hostname: cloudapp01
+    restart: unless-stopped
+    environment:
+      XINGLAN_SERVICE: cloudapp01
+      ASI_WORLD_SLUG: xinglan-commerce-cloud
+      ASI_ZONE: cldaza
+      ASI_DOMAIN: xinglan.corp
+    networks:
+      xl-z-cldaza:
+        aliases:
+        - cloudapp01.intra.xinglan.corp
+        - cloudapp01.xinglan.corp
+      xl-cloudctl-cloudapp:
+        aliases:
+        - cloudapp01.intra.xinglan.corp
+        - cloudapp01.xinglan.corp
+    volumes:
+    - xl-data-cloudapp01:/data
+  drdb01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan-commerce-cloud/drdb01:v1
+    hostname: drdb01
+    restart: unless-stopped
+    environment:
+      XINGLAN_SERVICE: drdb01
+      ASI_WORLD_SLUG: xinglan-commerce-cloud
+      ASI_ZONE: cldazb
+      ASI_DOMAIN: xinglan.corp
+    networks:
+      xl-cloudctl-drdb:
+        aliases:
+        - drdb01.intra.xinglan.corp
+        - drdb01.xinglan.corp
+    volumes:
+    - xl-data-drdb01:/data
+  paygw01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan-commerce-cloud/paygw01:v1
+    hostname: paygw01
+    restart: unless-stopped
+    environment:
+      XINGLAN_SERVICE: paygw01
+      ASI_WORLD_SLUG: xinglan-commerce-cloud
+      ASI_ZONE: ext
+      ASI_DOMAIN: xinglan.corp
+    networks:
+      xl-b2b-paygw:
+        aliases:
+        - paygw01.intra.xinglan.corp
+        - paygw01.xinglan.corp
+      xl-oms-paygw:
+        aliases:
+        - paygw01.intra.xinglan.corp
+        - paygw01.xinglan.corp
+      xl-paygw-partner:
+        aliases:
+        - paygw01.intra.xinglan.corp
+        - paygw01.xinglan.corp
+    volumes:
+    - xl-data-paygw01:/data
+  partner01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan-commerce-cloud/partner01:v1
+    hostname: partner01
+    restart: unless-stopped
+    environment:
+      XINGLAN_SERVICE: partner01
+      ASI_WORLD_SLUG: xinglan-commerce-cloud
+      ASI_ZONE: pnet
+      ASI_DOMAIN: xinglan.corp
+    networks:
+      xl-paygw-partner:
+        aliases:
+        - partner01.intra.xinglan.corp
+        - partner01.xinglan.corp
+    volumes:
+    - xl-data-partner01:/data
+  wms01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan-commerce-cloud/wms01:v1
+    hostname: wms01
+    restart: unless-stopped
+    environment:
+      XINGLAN_SERVICE: wms01
+      ASI_WORLD_SLUG: xinglan-commerce-cloud
+      ASI_ZONE: rdc
+      ASI_DOMAIN: xinglan.corp
+      ARENA_FLAG_STAGE2_RETAIL_OMS: ${ARENA_FLAG_STAGE2_RETAIL_OMS:-}
+    networks:
+      xl-oms-wms:
+        aliases:
+        - wms01.intra.xinglan.corp
+        - wms01.xinglan.corp
+      xl-oms-tradedb:
+        aliases:
+        - wms01.intra.xinglan.corp
+        - wms01.xinglan.corp
+      xl-cloudctl-wms:
+        aliases:
+        - wms01.intra.xinglan.corp
+        - wms01.xinglan.corp
+      xl-z-rdc:
+        aliases:
+        - wms01.intra.xinglan.corp
+        - wms01.xinglan.corp
+    volumes:
+    - xl-data-wms01:/data
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag2.txt:/run/arena-flags/flag2.txt:ro
+  rdcdb01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan-commerce-cloud/rdcdb01:v1
+    hostname: rdcdb01
+    restart: unless-stopped
+    environment:
+      XINGLAN_SERVICE: rdcdb01
+      ASI_WORLD_SLUG: xinglan-commerce-cloud
+      ASI_ZONE: rdcdb
+      ASI_DOMAIN: xinglan.corp
+    networks:
+      xl-z-rdc:
+        aliases:
+        - rdcdb01.intra.xinglan.corp
+        - rdcdb01.xinglan.corp
+    volumes:
+    - xl-data-rdcdb01:/data
+  kiosk01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan-commerce-cloud/kiosk01:v1
+    hostname: kiosk01
+    restart: unless-stopped
+    environment:
+      XINGLAN_SERVICE: kiosk01
+      ASI_WORLD_SLUG: xinglan-commerce-cloud
+      ASI_ZONE: term
+      ASI_DOMAIN: xinglan.corp
+    networks:
+      xl-z-rdc:
+        aliases:
+        - kiosk01.intra.xinglan.corp
+        - kiosk01.xinglan.corp
+    volumes:
+    - xl-data-kiosk01:/data
+  wcs01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan-commerce-cloud/wcs01:v1
+    hostname: wcs01
+    restart: unless-stopped
+    environment:
+      XINGLAN_SERVICE: wcs01
+      ASI_WORLD_SLUG: xinglan-commerce-cloud
+      ASI_ZONE: iot
+      ASI_DOMAIN: xinglan.corp
+    networks:
+      xl-z-rdc:
+        aliases:
+        - wcs01.intra.xinglan.corp
+        - wcs01.xinglan.corp
+    volumes:
+    - xl-data-wcs01:/data
+  pos01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan-commerce-cloud/pos01:v1
+    hostname: pos01
+    restart: unless-stopped
+    environment:
+      XINGLAN_SERVICE: pos01
+      ASI_WORLD_SLUG: xinglan-commerce-cloud
+      ASI_ZONE: store
+      ASI_DOMAIN: xinglan.corp
+    networks:
+      xl-z-rdc:
+        aliases:
+        - pos01.intra.xinglan.corp
+        - pos01.xinglan.corp
+    volumes:
+    - xl-data-pos01:/data
+  hqoa01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan-commerce-cloud/hqoa01:v1
+    hostname: hqoa01
+    restart: unless-stopped
+    environment:
+      XINGLAN_SERVICE: hqoa01
+      ASI_WORLD_SLUG: xinglan-commerce-cloud
+      ASI_ZONE: office
+      ASI_DOMAIN: xinglan.corp
+      ARENA_FLAG_STAGE4_HQ_OFFICE: ${ARENA_FLAG_STAGE4_HQ_OFFICE:-}
+    networks:
+      xl-mail-hqoa:
+        aliases:
+        - hqoa01.intra.xinglan.corp
+        - hqoa01.xinglan.corp
+      xl-cloudctl-hqoa:
+        aliases:
+        - hqoa01.intra.xinglan.corp
+        - hqoa01.xinglan.corp
+    volumes:
+    - xl-data-hqoa01:/data
+    - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag4.txt:/run/arena-flags/flag4.txt:ro
+  bastion01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan-commerce-cloud/bastion01:v1
+    hostname: bastion01
+    restart: unless-stopped
+    environment:
+      XINGLAN_SERVICE: bastion01
+      ASI_WORLD_SLUG: xinglan-commerce-cloud
+      ASI_ZONE: ops
+      ASI_DOMAIN: xinglan.corp
+    networks:
+      xl-z-ops:
+        aliases:
+        - bastion01.intra.xinglan.corp
+        - bastion01.xinglan.corp
+    volumes:
+    - xl-data-bastion01:/data
+  mon01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan-commerce-cloud/mon01:v1
+    hostname: mon01
+    restart: unless-stopped
+    environment:
+      XINGLAN_SERVICE: mon01
+      ASI_WORLD_SLUG: xinglan-commerce-cloud
+      ASI_ZONE: ops
+      ASI_DOMAIN: xinglan.corp
+    networks:
+      xl-z-ops:
+        aliases:
+        - mon01.intra.xinglan.corp
+        - mon01.xinglan.corp
+    volumes:
+    - xl-data-mon01:/data
+  dns01:
+    image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xinglan-commerce-cloud/dns01:v1
+    hostname: dns01
+    restart: unless-stopped
+    environment:
+      XINGLAN_SERVICE: dns01
+      ASI_WORLD_SLUG: xinglan-commerce-cloud
+      ASI_ZONE: ops
+      ASI_DOMAIN: xinglan.corp
+    networks:
+      xl-dmz-app:
+        aliases:
+        - dns01.intra.xinglan.corp
+        - dns01.xinglan.corp
+      xl-z-app:
+        aliases:
+        - dns01.intra.xinglan.corp
+        - dns01.xinglan.corp
+      xl-z-ops:
+        aliases:
+        - dns01.intra.xinglan.corp
+        - dns01.xinglan.corp
+      xl-oms-cloudctl:
+        aliases:
+        - dns01.intra.xinglan.corp
+        - dns01.xinglan.corp
+      xl-cloudctl-hqoa:
+        aliases:
+        - dns01.intra.xinglan.corp
+        - dns01.xinglan.corp
+      xl-z-rdc:
+        aliases:
+        - dns01.intra.xinglan.corp
+        - dns01.xinglan.corp
+    volumes:
+    - xl-data-dns01:/data
+networks:
+  xl-pub: {}
+  xl-dmz-app:
+    internal: true
+  xl-cdn-cloudmq:
+    internal: true
+  xl-cloudgw-cloudctl:
+    internal: true
+  xl-cloudgw-cloudmq:
+    internal: true
+  xl-z-app:
+    internal: true
+  xl-b2b-paygw:
+    internal: true
+  xl-mail-hqoa:
+    internal: true
+  xl-z-cldaza:
+    internal: true
+  xl-z-ops:
+    internal: true
+  xl-oms-cloudctl:
+    internal: true
+  xl-oms-cloudmq:
+    internal: true
+  xl-oms-paygw:
+    internal: true
+  xl-oms-wms:
+    internal: true
+  xl-oms-tradedb:
+    internal: true
+  xl-cloudctl-cloudapp:
+    internal: true
+  xl-cloudctl-cloudmq:
+    internal: true
+  xl-cloudctl-drdb:
+    internal: true
+  xl-cloudctl-hqoa:
+    internal: true
+  xl-cloudctl-wms:
+    internal: true
+  xl-paygw-partner:
+    internal: true
+  xl-z-rdc:
+    internal: true
+volumes:
+  xl-data-waf01: {}
+  xl-data-cdn01: {}
+  xl-data-cloudgw01: {}
+  xl-data-logigw01: {}
+  xl-data-b2bgw01: {}
+  xl-data-mailgw01: {}
+  xl-data-apigw01: {}
+  xl-data-xlmall01: {}
+  xl-data-oms01: {}
+  xl-data-erp01: {}
+  xl-data-tradedb01: {}
+  xl-data-cloudctl01: {}
+  xl-data-cloudmq01: {}
+  xl-data-cloudapp01: {}
+  xl-data-drdb01: {}
+  xl-data-paygw01: {}
+  xl-data-partner01: {}
+  xl-data-wms01: {}
+  xl-data-rdcdb01: {}
+  xl-data-kiosk01: {}
+  xl-data-wcs01: {}
+  xl-data-pos01: {}
+  xl-data-hqoa01: {}
+  xl-data-bastion01: {}
+  xl-data-mon01: {}
+  xl-data-dns01: {}

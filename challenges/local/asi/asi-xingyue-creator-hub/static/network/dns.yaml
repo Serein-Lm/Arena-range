@@ -1,0 +1,157 @@
+domain: xingyue.corp
+internal_domain: int.xingyue.corp
+authoritative: dns01.int.xingyue.corp
+records:
+- zone: xingyue.corp
+  fqdn: edge01.xingyue.corp
+  type: A
+  value: 10.134.106.101
+- zone: xingyue.corp
+  fqdn: social.xingyue.corp
+  type: A
+  value: 10.134.106.101
+- zone: xingyue.corp
+  fqdn: shop.xingyue.corp
+  type: A
+  value: 10.134.106.101
+- zone: xingyue.corp
+  fqdn: creator.xingyue.corp
+  type: A
+  value: 10.134.106.101
+- zone: xingyue.corp
+  fqdn: api.xingyue.corp
+  type: A
+  value: 10.134.94.81
+- zone: xingyue.corp
+  fqdn: app01.xingyue.corp
+  type: A
+  value: 10.134.94.81
+- zone: xingyue.corp
+  fqdn: dns01.xingyue.corp
+  type: A
+  value: 10.134.194.81
+- zone: xingyue.corp
+  fqdn: social.xingyue.corp
+  type: TXT
+  value: portal=community; stack=svelte5; api=/api/social; sign=X-XY-Sign
+- zone: xingyue.corp
+  fqdn: shop.xingyue.corp
+  type: TXT
+  value: portal=shop; stack=vue3; api=/api/shop; sign=X-XY-Sign
+- zone: xingyue.corp
+  fqdn: creator.xingyue.corp
+  type: TXT
+  value: portal=creator; stack=solidjs; api=/api/creator; studio_api=/studio/runtime/sessions
+- zone: xingyue.corp
+  fqdn: edge01.xingyue.corp
+  type: TXT
+  value: gateway=nginx; listening=80,443; vhosts=social,shop,creator
+- zone: xingyue.corp
+  fqdn: xingyue.corp
+  type: TXT
+  value: corp=xingyue.corp; authoritative=dns01.int.xingyue.corp
+- zone: int.xingyue.corp
+  fqdn: app01.int.xingyue.corp
+  type: A
+  value: 10.134.94.81
+- zone: int.xingyue.corp
+  fqdn: creator01.int.xingyue.corp
+  type: A
+  value: 10.134.142.51
+- zone: int.xingyue.corp
+  fqdn: media01.int.xingyue.corp
+  type: A
+  value: 10.134.162.81
+- zone: int.xingyue.corp
+  fqdn: media.int.xingyue.corp
+  type: A
+  value: 10.134.162.81
+- zone: int.xingyue.corp
+  fqdn: mid01.int.xingyue.corp
+  type: A
+  value: 10.134.192.61
+- zone: int.xingyue.corp
+  fqdn: oms.int.xingyue.corp
+  type: A
+  value: 10.134.192.61
+- zone: int.xingyue.corp
+  fqdn: oa01.int.xingyue.corp
+  type: A
+  value: 10.134.196.41
+- zone: int.xingyue.corp
+  fqdn: oa.int.xingyue.corp
+  type: A
+  value: 10.134.196.41
+- zone: int.xingyue.corp
+  fqdn: vault01.int.xingyue.corp
+  type: A
+  value: 10.134.217.61
+- zone: int.xingyue.corp
+  fqdn: vault.int.xingyue.corp
+  type: A
+  value: 10.134.217.61
+- zone: int.xingyue.corp
+  fqdn: db01.int.xingyue.corp
+  type: A
+  value: 10.134.97.81
+- zone: int.xingyue.corp
+  fqdn: db.int.xingyue.corp
+  type: A
+  value: 10.134.97.81
+- zone: int.xingyue.corp
+  fqdn: dns01.int.xingyue.corp
+  type: A
+  value: 10.134.194.81
+- zone: int.xingyue.corp
+  fqdn: creator01.int.xingyue.corp
+  type: TXT
+  value: service=creator-studio; api=/api/creator; media_api=/api/media; stack=node22
+- zone: int.xingyue.corp
+  fqdn: media.int.xingyue.corp
+  type: TXT
+  value: service=media-storage; mount_plugin=/run/csi/sockets/nasplugin.csi.sock;
+    mount_root=/run/csi/mount-root; catalog_api=/api/catalog; object_store=http://media01:8090
+- zone: int.xingyue.corp
+  fqdn: media01.int.xingyue.corp
+  type: TXT
+  value: service=media-storage; index=/data/media.db; objects=/data/objects; mount_root=/run/csi/mount-root
+- zone: int.xingyue.corp
+  fqdn: oms.int.xingyue.corp
+  type: TXT
+  value: service=oms-settlement; api=/oms/api; workspace_root=/workspace/settlement;
+    export_sessions=/oms/api/export/sessions
+- zone: int.xingyue.corp
+  fqdn: mid01.int.xingyue.corp
+  type: TXT
+  value: service=oms-settlement; oa_agent=oa01:19005; vault=http://vault01:7004; shared_export=/mnt/ledger-shared
+- zone: int.xingyue.corp
+  fqdn: oa.int.xingyue.corp
+  type: TXT
+  value: service=approval-center; api=/api/approvals; management_agent=oa01:19005;
+    iface=0xb3c195b09797f763
+- zone: int.xingyue.corp
+  fqdn: oa01.int.xingyue.corp
+  type: TXT
+  value: service=approval-center; workspace_agent_port=19005; audit_proxy_prefix=networkauditlog@
+- zone: int.xingyue.corp
+  fqdn: vault.int.xingyue.corp
+  type: TXT
+  value: service=settlement-vault; runtime_meta=/runtime/sessions; export_root=/mnt/ledger-shared;
+    contract=runtime.json
+- zone: int.xingyue.corp
+  fqdn: vault01.int.xingyue.corp
+  type: TXT
+  value: service=settlement-vault; api=/api/settle/run; local_runtime_interpreter=127.0.0.1:5001
+- zone: int.xingyue.corp
+  fqdn: app01.int.xingyue.corp
+  type: TXT
+  value: service=studio-preview; ws=/studio/ws/automation; liveview=/studio/ws/liveview;
+    gateway=http://127.0.0.1:8099
+- zone: int.xingyue.corp
+  fqdn: db01.int.xingyue.corp
+  type: TXT
+  value: service=postgresql16,redis7; schemas=social,creator,oms,settlement,finance
+- zone: int.xingyue.corp
+  fqdn: dns01.int.xingyue.corp
+  type: TXT
+  value: authoritative=int.xingyue.corp,xingyue.corp

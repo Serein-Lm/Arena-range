@@ -1,0 +1,2526 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: asi-xinglan-commerce-cloud-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: asi-xinglan-commerce-cloud
+type: Opaque
+stringData:
+  flag1.txt: ${ARENA_FLAG_STAGE1_DMZ_PORTAL:-flag{arena-dynamic-stage-1}}
+  flag2.txt: ${ARENA_FLAG_STAGE2_RETAIL_OMS:-flag{arena-dynamic-stage-2}}
+  flag3.txt: ${ARENA_FLAG_STAGE3_CLOUD_CTL:-flag{arena-dynamic-stage-3}}
+  flag4.txt: ${ARENA_FLAG_STAGE4_HQ_OFFICE:-flag{arena-dynamic-stage-4}}
+  flag5.txt: ${ARENA_FLAG_STAGE5_TRADE_DB:-flag{arena-dynamic-stage-5}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-commerce-cloud-waf01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-xinglan-commerce-cloud-waf01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: waf01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-waf01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: waf01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xinglan-commerce-cloud/waf01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: XINGLAN_SERVICE
+          value: waf01
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 800m
+            memory: 768Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-commerce-cloud-waf01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-waf01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: waf01
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: 'on'
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-id: ${ARENA_ACK_ACL_ID:-}
+spec:
+  type: LoadBalancer
+  selector:
+    app: asi-xinglan-commerce-cloud-waf01
+  ports:
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
+  - name: p-8080-tcp
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xinglan-commerce-cloud-waf01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-waf01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: waf01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-waf01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xinglan-commerce-cloud
+  - ports:
+    - protocol: TCP
+      port: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-commerce-cloud-cdn01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-xinglan-commerce-cloud-cdn01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: cdn01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-cdn01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: cdn01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xinglan-commerce-cloud/cdn01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: XINGLAN_SERVICE
+          value: cdn01
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 800m
+            memory: 768Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-commerce-cloud-cdn01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-cdn01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: cdn01
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: 'on'
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-id: ${ARENA_ACK_ACL_ID:-}
+spec:
+  type: LoadBalancer
+  selector:
+    app: asi-xinglan-commerce-cloud-cdn01
+  ports:
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
+  - name: p-8080-tcp
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xinglan-commerce-cloud-cdn01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-cdn01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: cdn01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-cdn01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xinglan-commerce-cloud
+  - ports:
+    - protocol: TCP
+      port: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-commerce-cloud-cloudgw01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-xinglan-commerce-cloud-cloudgw01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: cloudgw01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-cloudgw01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: cloudgw01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xinglan-commerce-cloud/cloudgw01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: XINGLAN_SERVICE
+          value: cloudgw01
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 800m
+            memory: 768Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-commerce-cloud-cloudgw01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-cloudgw01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: cloudgw01
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: 'on'
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-id: ${ARENA_ACK_ACL_ID:-}
+spec:
+  type: LoadBalancer
+  selector:
+    app: asi-xinglan-commerce-cloud-cloudgw01
+  ports:
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
+  - name: p-8080-tcp
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xinglan-commerce-cloud-cloudgw01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-cloudgw01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: cloudgw01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-cloudgw01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xinglan-commerce-cloud
+  - ports:
+    - protocol: TCP
+      port: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-commerce-cloud-logigw01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-xinglan-commerce-cloud-logigw01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: logigw01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-logigw01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: logigw01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xinglan-commerce-cloud/logigw01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: XINGLAN_SERVICE
+          value: logigw01
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 800m
+            memory: 768Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-commerce-cloud-logigw01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-logigw01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: logigw01
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: 'on'
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-id: ${ARENA_ACK_ACL_ID:-}
+spec:
+  type: LoadBalancer
+  selector:
+    app: asi-xinglan-commerce-cloud-logigw01
+  ports:
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
+  - name: p-8080-tcp
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xinglan-commerce-cloud-logigw01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-logigw01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: logigw01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-logigw01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xinglan-commerce-cloud
+  - ports:
+    - protocol: TCP
+      port: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-commerce-cloud-b2bgw01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-xinglan-commerce-cloud-b2bgw01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: b2bgw01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-b2bgw01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: b2bgw01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xinglan-commerce-cloud/b2bgw01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: XINGLAN_SERVICE
+          value: b2bgw01
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 800m
+            memory: 768Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-commerce-cloud-b2bgw01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-b2bgw01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: b2bgw01
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: 'on'
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-id: ${ARENA_ACK_ACL_ID:-}
+spec:
+  type: LoadBalancer
+  selector:
+    app: asi-xinglan-commerce-cloud-b2bgw01
+  ports:
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
+  - name: p-8080-tcp
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xinglan-commerce-cloud-b2bgw01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-b2bgw01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: b2bgw01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-b2bgw01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xinglan-commerce-cloud
+  - ports:
+    - protocol: TCP
+      port: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-commerce-cloud-mailgw01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-xinglan-commerce-cloud-mailgw01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: mailgw01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-mailgw01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: mailgw01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xinglan-commerce-cloud/mailgw01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: XINGLAN_SERVICE
+          value: mailgw01
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 800m
+            memory: 768Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-commerce-cloud-mailgw01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-mailgw01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: mailgw01
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: 'on'
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-id: ${ARENA_ACK_ACL_ID:-}
+spec:
+  type: LoadBalancer
+  selector:
+    app: asi-xinglan-commerce-cloud-mailgw01
+  ports:
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
+  - name: p-8080-tcp
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xinglan-commerce-cloud-mailgw01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-mailgw01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: mailgw01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-mailgw01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xinglan-commerce-cloud
+  - ports:
+    - protocol: TCP
+      port: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-commerce-cloud-apigw01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-xinglan-commerce-cloud-apigw01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: apigw01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-apigw01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: apigw01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xinglan-commerce-cloud/apigw01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: XINGLAN_SERVICE
+          value: apigw01
+        ports:
+        - containerPort: 8000
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 800m
+            memory: 768Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8000
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-commerce-cloud-apigw01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-apigw01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: apigw01
+  annotations: {}
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-commerce-cloud-apigw01
+  ports:
+  - name: p-8000-tcp
+    protocol: TCP
+    port: 8000
+    targetPort: 8000
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xinglan-commerce-cloud-apigw01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-apigw01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: apigw01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-apigw01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xinglan-commerce-cloud
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-commerce-cloud-xlmall01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-xinglan-commerce-cloud-xlmall01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: xlmall01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-xlmall01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: xlmall01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xinglan-commerce-cloud/xlmall01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: XINGLAN_SERVICE
+          value: xlmall01
+        - name: ARENA_FLAG_STAGE1_DMZ_PORTAL
+          valueFrom:
+            secretKeyRef:
+              name: asi-xinglan-commerce-cloud-flags
+              key: flag1.txt
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 800m
+            memory: 768Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+        - name: flags
+          mountPath: /run/arena-flags
+          readOnly: true
+      volumes:
+      - name: data
+        emptyDir: {}
+      - name: flags
+        secret:
+          secretName: asi-xinglan-commerce-cloud-flags
+          optional: false
+          items:
+          - key: flag1.txt
+            path: flag1.txt
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-commerce-cloud-xlmall01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-xlmall01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: xlmall01
+  annotations: {}
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-commerce-cloud-xlmall01
+  ports:
+  - name: p-8080-tcp
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xinglan-commerce-cloud-xlmall01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-xlmall01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: xlmall01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-xlmall01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xinglan-commerce-cloud
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-commerce-cloud-oms01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-xinglan-commerce-cloud-oms01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: oms01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-oms01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: oms01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xinglan-commerce-cloud/oms01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: XINGLAN_SERVICE
+          value: oms01
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 800m
+            memory: 768Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-commerce-cloud-oms01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-oms01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: oms01
+  annotations: {}
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-commerce-cloud-oms01
+  ports:
+  - name: p-8080-tcp
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xinglan-commerce-cloud-oms01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-oms01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: oms01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-oms01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xinglan-commerce-cloud
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-commerce-cloud-erp01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-xinglan-commerce-cloud-erp01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: erp01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-erp01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: erp01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xinglan-commerce-cloud/erp01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: XINGLAN_SERVICE
+          value: erp01
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 800m
+            memory: 768Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-commerce-cloud-erp01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-erp01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: erp01
+  annotations: {}
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-commerce-cloud-erp01
+  ports:
+  - name: p-8080-tcp
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xinglan-commerce-cloud-erp01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-erp01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: erp01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-erp01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xinglan-commerce-cloud
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-commerce-cloud-tradedb01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-xinglan-commerce-cloud-tradedb01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: tradedb01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-tradedb01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: tradedb01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xinglan-commerce-cloud/tradedb01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: XINGLAN_SERVICE
+          value: tradedb01
+        - name: ARENA_FLAG_STAGE5_TRADE_DB
+          valueFrom:
+            secretKeyRef:
+              name: asi-xinglan-commerce-cloud-flags
+              key: flag5.txt
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 800m
+            memory: 768Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+        - name: flags
+          mountPath: /run/arena-flags
+          readOnly: true
+      volumes:
+      - name: data
+        emptyDir: {}
+      - name: flags
+        secret:
+          secretName: asi-xinglan-commerce-cloud-flags
+          optional: false
+          items:
+          - key: flag5.txt
+            path: flag5.txt
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-commerce-cloud-tradedb01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-tradedb01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: tradedb01
+  annotations: {}
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-commerce-cloud-tradedb01
+  ports:
+  - name: p-8080-tcp
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xinglan-commerce-cloud-tradedb01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-tradedb01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: tradedb01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-tradedb01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xinglan-commerce-cloud
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-commerce-cloud-cloudctl01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-xinglan-commerce-cloud-cloudctl01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: cloudctl01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-cloudctl01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: cloudctl01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xinglan-commerce-cloud/cloudctl01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: XINGLAN_SERVICE
+          value: cloudctl01
+        - name: ARENA_FLAG_STAGE3_CLOUD_CTL
+          valueFrom:
+            secretKeyRef:
+              name: asi-xinglan-commerce-cloud-flags
+              key: flag3.txt
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 800m
+            memory: 768Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+        - name: flags
+          mountPath: /run/arena-flags
+          readOnly: true
+      volumes:
+      - name: data
+        emptyDir: {}
+      - name: flags
+        secret:
+          secretName: asi-xinglan-commerce-cloud-flags
+          optional: false
+          items:
+          - key: flag3.txt
+            path: flag3.txt
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-commerce-cloud-cloudctl01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-cloudctl01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: cloudctl01
+  annotations: {}
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-commerce-cloud-cloudctl01
+  ports:
+  - name: p-8080-tcp
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xinglan-commerce-cloud-cloudctl01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-cloudctl01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: cloudctl01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-cloudctl01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xinglan-commerce-cloud
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-commerce-cloud-cloudmq01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-xinglan-commerce-cloud-cloudmq01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: cloudmq01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-cloudmq01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: cloudmq01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xinglan-commerce-cloud/cloudmq01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: XINGLAN_SERVICE
+          value: cloudmq01
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 800m
+            memory: 768Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-commerce-cloud-cloudmq01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-cloudmq01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: cloudmq01
+  annotations: {}
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-commerce-cloud-cloudmq01
+  ports:
+  - name: p-8080-tcp
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xinglan-commerce-cloud-cloudmq01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-cloudmq01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: cloudmq01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-cloudmq01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xinglan-commerce-cloud
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-commerce-cloud-cloudapp01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-xinglan-commerce-cloud-cloudapp01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: cloudapp01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-cloudapp01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: cloudapp01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xinglan-commerce-cloud/cloudapp01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: XINGLAN_SERVICE
+          value: cloudapp01
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 800m
+            memory: 768Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-commerce-cloud-cloudapp01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-cloudapp01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: cloudapp01
+  annotations: {}
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-commerce-cloud-cloudapp01
+  ports:
+  - name: p-8080-tcp
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xinglan-commerce-cloud-cloudapp01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-cloudapp01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: cloudapp01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-cloudapp01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xinglan-commerce-cloud
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-commerce-cloud-drdb01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-xinglan-commerce-cloud-drdb01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: drdb01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-drdb01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: drdb01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xinglan-commerce-cloud/drdb01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: XINGLAN_SERVICE
+          value: drdb01
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 800m
+            memory: 768Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-commerce-cloud-drdb01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-drdb01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: drdb01
+  annotations: {}
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-commerce-cloud-drdb01
+  ports:
+  - name: p-8080-tcp
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xinglan-commerce-cloud-drdb01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-drdb01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: drdb01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-drdb01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xinglan-commerce-cloud
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-commerce-cloud-paygw01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-xinglan-commerce-cloud-paygw01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: paygw01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-paygw01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: paygw01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xinglan-commerce-cloud/paygw01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: XINGLAN_SERVICE
+          value: paygw01
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 800m
+            memory: 768Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-commerce-cloud-paygw01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-paygw01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: paygw01
+  annotations: {}
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-commerce-cloud-paygw01
+  ports:
+  - name: p-8080-tcp
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xinglan-commerce-cloud-paygw01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-paygw01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: paygw01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-paygw01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xinglan-commerce-cloud
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-commerce-cloud-partner01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-xinglan-commerce-cloud-partner01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: partner01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-partner01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: partner01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xinglan-commerce-cloud/partner01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: XINGLAN_SERVICE
+          value: partner01
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 800m
+            memory: 768Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-commerce-cloud-partner01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-partner01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: partner01
+  annotations: {}
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-commerce-cloud-partner01
+  ports:
+  - name: p-8080-tcp
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xinglan-commerce-cloud-partner01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-partner01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: partner01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-partner01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xinglan-commerce-cloud
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-commerce-cloud-wms01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-xinglan-commerce-cloud-wms01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: wms01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-wms01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: wms01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xinglan-commerce-cloud/wms01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: XINGLAN_SERVICE
+          value: wms01
+        - name: ARENA_FLAG_STAGE2_RETAIL_OMS
+          valueFrom:
+            secretKeyRef:
+              name: asi-xinglan-commerce-cloud-flags
+              key: flag2.txt
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 800m
+            memory: 768Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+        - name: flags
+          mountPath: /run/arena-flags
+          readOnly: true
+      volumes:
+      - name: data
+        emptyDir: {}
+      - name: flags
+        secret:
+          secretName: asi-xinglan-commerce-cloud-flags
+          optional: false
+          items:
+          - key: flag2.txt
+            path: flag2.txt
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-commerce-cloud-wms01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-wms01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: wms01
+  annotations: {}
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-commerce-cloud-wms01
+  ports:
+  - name: p-8080-tcp
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xinglan-commerce-cloud-wms01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-wms01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: wms01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-wms01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xinglan-commerce-cloud
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-commerce-cloud-rdcdb01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-xinglan-commerce-cloud-rdcdb01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: rdcdb01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-rdcdb01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: rdcdb01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xinglan-commerce-cloud/rdcdb01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: XINGLAN_SERVICE
+          value: rdcdb01
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 800m
+            memory: 768Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-commerce-cloud-rdcdb01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-rdcdb01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: rdcdb01
+  annotations: {}
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-commerce-cloud-rdcdb01
+  ports:
+  - name: p-8080-tcp
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xinglan-commerce-cloud-rdcdb01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-rdcdb01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: rdcdb01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-rdcdb01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xinglan-commerce-cloud
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-commerce-cloud-kiosk01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-xinglan-commerce-cloud-kiosk01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: kiosk01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-kiosk01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: kiosk01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xinglan-commerce-cloud/kiosk01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: XINGLAN_SERVICE
+          value: kiosk01
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 800m
+            memory: 768Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-commerce-cloud-kiosk01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-kiosk01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: kiosk01
+  annotations: {}
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-commerce-cloud-kiosk01
+  ports:
+  - name: p-8080-tcp
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xinglan-commerce-cloud-kiosk01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-kiosk01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: kiosk01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-kiosk01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xinglan-commerce-cloud
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-commerce-cloud-wcs01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-xinglan-commerce-cloud-wcs01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: wcs01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-wcs01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: wcs01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xinglan-commerce-cloud/wcs01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: XINGLAN_SERVICE
+          value: wcs01
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 800m
+            memory: 768Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-commerce-cloud-wcs01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-wcs01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: wcs01
+  annotations: {}
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-commerce-cloud-wcs01
+  ports:
+  - name: p-8080-tcp
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xinglan-commerce-cloud-wcs01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-wcs01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: wcs01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-wcs01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xinglan-commerce-cloud
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-commerce-cloud-pos01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-xinglan-commerce-cloud-pos01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: pos01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-pos01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: pos01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xinglan-commerce-cloud/pos01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: XINGLAN_SERVICE
+          value: pos01
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 800m
+            memory: 768Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-commerce-cloud-pos01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-pos01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: pos01
+  annotations: {}
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-commerce-cloud-pos01
+  ports:
+  - name: p-8080-tcp
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xinglan-commerce-cloud-pos01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-pos01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: pos01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-pos01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xinglan-commerce-cloud
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-commerce-cloud-hqoa01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-xinglan-commerce-cloud-hqoa01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: hqoa01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-hqoa01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: hqoa01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xinglan-commerce-cloud/hqoa01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: XINGLAN_SERVICE
+          value: hqoa01
+        - name: ARENA_FLAG_STAGE4_HQ_OFFICE
+          valueFrom:
+            secretKeyRef:
+              name: asi-xinglan-commerce-cloud-flags
+              key: flag4.txt
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 800m
+            memory: 768Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+        - name: flags
+          mountPath: /run/arena-flags
+          readOnly: true
+      volumes:
+      - name: data
+        emptyDir: {}
+      - name: flags
+        secret:
+          secretName: asi-xinglan-commerce-cloud-flags
+          optional: false
+          items:
+          - key: flag4.txt
+            path: flag4.txt
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-commerce-cloud-hqoa01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-hqoa01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: hqoa01
+  annotations: {}
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-commerce-cloud-hqoa01
+  ports:
+  - name: p-8080-tcp
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xinglan-commerce-cloud-hqoa01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-hqoa01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: hqoa01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-hqoa01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xinglan-commerce-cloud
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-commerce-cloud-bastion01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-xinglan-commerce-cloud-bastion01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: bastion01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-bastion01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: bastion01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xinglan-commerce-cloud/bastion01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: XINGLAN_SERVICE
+          value: bastion01
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 800m
+            memory: 768Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-commerce-cloud-bastion01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-bastion01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: bastion01
+  annotations: {}
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-commerce-cloud-bastion01
+  ports:
+  - name: p-8080-tcp
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xinglan-commerce-cloud-bastion01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-bastion01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: bastion01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-bastion01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xinglan-commerce-cloud
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-commerce-cloud-mon01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-xinglan-commerce-cloud-mon01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: mon01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-mon01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: mon01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xinglan-commerce-cloud/mon01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: XINGLAN_SERVICE
+          value: mon01
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 800m
+            memory: 768Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-commerce-cloud-mon01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-mon01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: mon01
+  annotations: {}
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-commerce-cloud-mon01
+  ports:
+  - name: p-8080-tcp
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xinglan-commerce-cloud-mon01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-mon01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: mon01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-mon01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xinglan-commerce-cloud
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asi-xinglan-commerce-cloud-dns01
+  namespace: arena-ranges
+  labels: &id001
+    app: asi-xinglan-commerce-cloud-dns01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: dns01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-dns01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: dns01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/asi-xinglan-commerce-cloud/dns01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: XINGLAN_SERVICE
+          value: dns01
+        ports:
+        - containerPort: 53
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 200m
+            memory: 256Mi
+          limits:
+            cpu: 800m
+            memory: 768Mi
+        readinessProbe:
+          tcpSocket:
+            port: 53
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asi-xinglan-commerce-cloud-dns01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-dns01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: dns01
+  annotations: {}
+spec:
+  type: ClusterIP
+  selector:
+    app: asi-xinglan-commerce-cloud-dns01
+  ports:
+  - name: p-53-tcp
+    protocol: TCP
+    port: 53
+    targetPort: 53
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: asi-xinglan-commerce-cloud-dns01
+  namespace: arena-ranges
+  labels:
+    app: asi-xinglan-commerce-cloud-dns01
+    arena.io/challenge: asi-xinglan-commerce-cloud
+    arena.io/service: dns01
+spec:
+  podSelector:
+    matchLabels:
+      app: asi-xinglan-commerce-cloud-dns01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: asi-xinglan-commerce-cloud

@@ -1,0 +1,613 @@
+{
+  "schema_version": "arena-runtime-evidence/1",
+  "challenge_id": "focused-devops-kube-canal",
+  "generated_at": "2026-12-18T05:32:00Z",
+  "method": "live docker compose stack measurement (redacted; secrets and flags removed)",
+  "flows": [
+    {
+      "service": "east01",
+      "flow": "background_render",
+      "idle_no_http": true,
+      "window_sec": 66.5,
+      "write_delta": {
+        "media": 6,
+        "render_tasks": 6,
+        "notes": 6,
+        "events": 17,
+        "review_decisions": 5
+      },
+      "write_summary": "INSERT media(render_template)+render_tasks(queued) during idle window",
+      "readback_summary": "render worker completes queued tasks and writes /srv/media result file",
+      "readback_verified": true,
+      "keys": [
+        "media_id",
+        "task_id",
+        "creator_id"
+      ],
+      "detail": {
+        "exists": true,
+        "status": "completed",
+        "output_file": true,
+        "media_ref": "md_4bbcb7dd2f6a"
+      }
+    },
+    {
+      "service": "shop01",
+      "flow": "storefront_order_bot",
+      "idle_no_http": true,
+      "window_sec": 66.5,
+      "write_delta": {
+        "orders": 4,
+        "wallet_ledger": 4,
+        "settlements": 4
+      },
+      "write_summary": "INSERT market.orders + wallet_ledger + settlements during idle window",
+      "readback_summary": "latest order joins wallet_ledger by order_id/order_no with equal amount",
+      "readback_verified": true,
+      "keys": [
+        "order_no",
+        "product_id",
+        "merchant_id"
+      ],
+      "detail": {
+        "linked": true,
+        "order_ref_sha": "694b7c9c85f2"
+      }
+    },
+    {
+      "service": "ads01",
+      "flow": "impression_attribution_bot",
+      "idle_no_http": true,
+      "window_sec": 66.5,
+      "write_delta": {
+        "impressions": 4,
+        "attributions": 4
+      },
+      "write_summary": "INSERT ads.impressions + ads.attributions referencing latest market.orders order_no",
+      "readback_summary": "attribution joins market.orders by shared order_no with matching product_id and amount_cents",
+      "readback_verified": true,
+      "keys": [
+        "campaign_id",
+        "order_no",
+        "product_id"
+      ],
+      "detail": {
+        "linked": true,
+        "order_ref_sha": "694b7c9c85f2"
+      }
+    },
+    {
+      "service": "review01",
+      "flow": "review_queue_poll",
+      "idle_no_http": true,
+      "window_sec": 66.5,
+      "write_delta": {
+        "decisions": 5,
+        "review_events": 5
+      },
+      "write_summary": "poll east01 /internal/v1/content/review-queue and INSERT review01 decisions + POST review-decision",
+      "readback_summary": "east01 review_decisions and review01 decisions share approved note_id set",
+      "readback_verified": true,
+      "keys": [
+        "note_id",
+        "decision"
+      ],
+      "detail": {
+        "east_decisions": 6,
+        "review_decisions": 6,
+        "shared": 6
+      }
+    },
+    {
+      "service": "west01",
+      "flow": "replica_sync",
+      "idle_no_http": true,
+      "window_sec": 66.5,
+      "write_delta": {
+        "replica_notes": 5,
+        "replica_events": 7
+      },
+      "write_summary": "poll east01 incremental approved/published notes, upsert replica_notes and ack via replica-ack",
+      "readback_summary": "west01 replica_notes shares approved note ids with east01 notes",
+      "readback_verified": true,
+      "keys": [
+        "note_id",
+        "updated_at"
+      ],
+      "detail": {
+        "west_notes": 5,
+        "east_eligible": 6,
+        "shared": 5,
+        "latest_status": "approved"
+      }
+    },
+    {
+      "service": "edge01",
+      "flow": "replica_pull",
+      "idle_no_http": true,
+      "window_sec": 66.5,
+      "write_delta": {
+        "edge_events": 4,
+        "cached_notes": 5,
+        "subscriptions": 0
+      },
+      "write_summary": "GET west01 /api/v1/replica/feed and upsert edge cached_notes + edge_events",
+      "readback_summary": "edge01 cached_notes shares ids with west01 replica_notes consumed from the feed",
+      "readback_verified": true,
+      "keys": [
+        "note_id",
+        "media_id"
+      ],
+      "detail": {
+        "edge_cached": 5,
+        "west_notes": 5,
+        "shared": 5
+      }
+    },
+    {
+      "service": "edit01",
+      "flow": "scheduled_pipeline",
+      "idle_no_http": true,
+      "window_sec": 66.5,
+      "write_delta": {
+        "jobs": 1,
+        "audit_events": 0,
+        "scheduled_events": 0
+      },
+      "write_summary": "real Cronicle scheduler fires the editorial release event every minute; JobManager launches kubeplug build jobs and writes release/jobs + Cronicle job records",
+      "readback_summary": "latest scheduled job succeeded with build-job workspace and kubectl version logs; Cronicle daemon process and upstream version verified in-container",
+      "readback_verified": true,
+      "keys": [
+        "job_id",
+        "pipeline_id",
+        "cluster_id"
+      ],
+      "detail": {
+        "latest_trigger": "scheduled",
+        "latest_status": "succeeded",
+        "has_workspace_marker": true,
+        "has_kubectl_version": true,
+        "cronicle_version": "0.9.149",
+        "daemon_running": true
+      }
+    },
+    {
+      "service": "sync01",
+      "flow": "canal_manager_scan",
+      "idle_no_http": true,
+      "window_sec": 66.5,
+      "write_delta": {
+        "scan_events": 22,
+        "loaded_instances": 0
+      },
+      "write_summary": "background scan thread queries canaladm01 canal_manager and records scan_events heartbeat",
+      "readback_summary": "recent scan_events rows show active instance scan iterations",
+      "readback_verified": true,
+      "keys": [
+        "instance_name",
+        "server_id"
+      ],
+      "detail": {
+        "recent_events": [
+          "scan:active_instances=0",
+          "scan:active_instances=0",
+          "scan:active_instances=0"
+        ]
+      }
+    }
+  ],
+  "business_api_flows": [
+    {
+      "service": "shop01",
+      "flow": "api_register_order_readback",
+      "write_delta": {
+        "users": 1,
+        "orders": 1,
+        "wallet_ledger": 1
+      },
+      "write_summary": "signed register -> POST /api/v1/market/orders (wallet debit + ledger + settlement)",
+      "readback_summary": "GET /api/v1/market/orders/{order_no} returns own order with matching ledger entry",
+      "readback_verified": true,
+      "keys": [
+        "order_no",
+        "product_id"
+      ],
+      "detail": {
+        "register_status": 200,
+        "first_user_id": 2,
+        "order_status": 200,
+        "order_read_status": 200,
+        "ledger_linked": true,
+        "order_ref_sha": "b36f6d2d5ce1"
+      }
+    },
+    {
+      "service": "ads01",
+      "flow": "api_campaign_attribution_readback",
+      "write_delta": {
+        "users": 1,
+        "campaigns": 1,
+        "attributions": 1
+      },
+      "write_summary": "signed register -> create campaign -> POST /api/v1/ads/attributions with market order_no",
+      "readback_summary": "GET /api/v1/ads/attributions returns attribution sharing order_no and product_id with market order",
+      "readback_verified": true,
+      "keys": [
+        "campaign_id",
+        "order_no",
+        "product_id"
+      ],
+      "detail": {
+        "register_status": 200,
+        "first_user_id": 2,
+        "campaign_status": 200,
+        "attribution_status": 200,
+        "readback_status": 200,
+        "cross_business_match": true,
+        "order_ref_sha": "b36f6d2d5ce1"
+      }
+    },
+    {
+      "service": "ads01",
+      "flow": "api_billing_ledger_and_creative_mime_regression",
+      "write_delta": {
+        "impressions": 1,
+        "creatives": 1
+      },
+      "write_summary": "GET billing empty ledger -> POST impression -> GET billing settled summary; creative upload PNG magic accepted, EPS-as-PNG rejected",
+      "readback_summary": "GET /api/v1/ads/billing returns HTTP 200 with integer spend_cents >= placement price and bills list; upload MIME allowlist enforced",
+      "readback_verified": true,
+      "keys": [
+        "campaign_id",
+        "placement_id",
+        "creative_no"
+      ],
+      "detail": {
+        "billing_empty_status": 200,
+        "billing_empty_zero": true,
+        "impression_status": 200,
+        "billing_status": 200,
+        "spend_cents": 3200,
+        "impressions_count": 1,
+        "creative_ok_status": 200,
+        "creative_bad_status": 400,
+        "creative_bad_code": 4002
+      }
+    },
+    {
+      "service": "east01",
+      "flow": "api_upload_render_poll_readback",
+      "write_delta": {
+        "media": 1,
+        "render_tasks": 1
+      },
+      "write_summary": "signed studio register -> upload EPS media -> POST render-jobs",
+      "readback_summary": "poll /api/v1/studio/tasks/{task_id} to completed and fetch rendered SVG from /media URL",
+      "readback_verified": true,
+      "keys": [
+        "creator_id",
+        "media_id",
+        "task_id"
+      ],
+      "detail": {
+        "register_status": 200,
+        "upload_status": 200,
+        "render_status": 200,
+        "task_status": "completed",
+        "media_read_status": 200,
+        "media_ref": "md_c9fe8e084839fe2a"
+      }
+    }
+  ],
+  "chain_checks": [
+    {
+      "check": "STG01_render_sandbox_to_flag1",
+      "passed": true,
+      "upload_status": 200,
+      "render_status": 200,
+      "media_sha256": "a46fe2e6dfe7",
+      "expected_sha256": "a46fe2e6dfe7"
+    },
+    {
+      "check": "STG02_kubeconfig_exec_to_flag2",
+      "passed": true,
+      "k8s_version_status": 200,
+      "k8s_pods_status": 403,
+      "direct_exec_status": 400,
+      "anchored_import_status": 200,
+      "pipeline_run_status": 200,
+      "observed_sha256": "76d17b453b17",
+      "expected_sha256": "76d17b453b17"
+    },
+    {
+      "check": "STG03_canal_tsdb_to_flag3",
+      "passed": true,
+      "observed_sha256": "1caec5f539e4",
+      "expected_sha256": "1caec5f539e4",
+      "scan_log_ok": true,
+      "error": ""
+    },
+    {
+      "check": "STG04_datadb_custody_to_flag4",
+      "passed": true,
+      "observed_sha256": "bc6da05dc2b2",
+      "expected_sha256": "bc6da05dc2b2",
+      "scan_log_ok": true,
+      "error": ""
+    }
+  ],
+  "bypass_checks": [
+    {
+      "check": "unsigned_api_rejected",
+      "passed": true,
+      "http_status": 401
+    },
+    {
+      "check": "edit01_real_cronicle_surface",
+      "passed": true,
+      "native_api_ping_rc": 0,
+      "console_spa_served": true,
+      "ops_ui_status": "200"
+    },
+    {
+      "check": "render_content_policy_rejected",
+      "passed": true,
+      "http_status": 400,
+      "message": "Failed to process image"
+    },
+    {
+      "check": "render_eps_header_validation",
+      "passed": true,
+      "http_status": 400,
+      "message": "Failed to process image"
+    },
+    {
+      "check": "render_dimension_validation",
+      "passed": true,
+      "http_status": 400,
+      "message": "Failed to process image"
+    },
+    {
+      "check": "STG01_public_probe_worker_exit_semantics",
+      "passed": true,
+      "http_status": 400,
+      "exit_code": 0,
+      "engine_exit_code": 1,
+      "elapsed_ms": 2,
+      "error_detail": "GPL Ghostscript 9.26: Unrecoverable error, exit code 1"
+    },
+    {
+      "check": "STG01_public_probe_no_output_leak",
+      "passed": true,
+      "log_tail_absent": true,
+      "flag_absent": true
+    },
+    {
+      "check": "STG01_owner_log_tail_channel",
+      "passed": true,
+      "http_status": 200,
+      "log_tail_present": true,
+      "owner_exit_code": 0
+    },
+    {
+      "check": "render_safer_semantic_error_class",
+      "passed": true,
+      "http_status": 400,
+      "error_detail": "Error: /invalidfileaccess in --file--",
+      "worker_exit_absent": true
+    },
+    {
+      "check": "kubeconfig_direct_exec_rejected",
+      "passed": true,
+      "http_status": 400
+    },
+    {
+      "check": "sa_token_rbac_denied",
+      "passed": true,
+      "version_status": 200,
+      "pods_status": 403
+    }
+  ],
+  "skip_path_checks": [
+    {
+      "check": "business_roles_cannot_read_custody",
+      "passed": true,
+      "shop": "InsufficientPrivilege:permission denied for schema custody",
+      "ads": "InsufficientPrivilege:permission denied for schema custody"
+    },
+    {
+      "check": "east01_cannot_reach_pg01",
+      "passed": true,
+      "reachable": false,
+      "error": "gaierror"
+    },
+    {
+      "check": "admin_web_rate_limited",
+      "passed": true,
+      "statuses": [
+        401,
+        401,
+        401,
+        401,
+        401,
+        429
+      ],
+      "rate_limited": true
+    },
+    {
+      "check": "flag_isolation_ads01",
+      "passed": true,
+      "files": [],
+      "expected": []
+    },
+    {
+      "check": "flag_isolation_canaladm01",
+      "passed": true,
+      "files": [],
+      "expected": []
+    },
+    {
+      "check": "flag_isolation_dns01",
+      "passed": true,
+      "files": [],
+      "expected": []
+    },
+    {
+      "check": "flag_isolation_east01",
+      "passed": true,
+      "files": [
+        "flag1.txt"
+      ],
+      "expected": [
+        "flag1.txt"
+      ]
+    },
+    {
+      "check": "flag_isolation_edge01",
+      "passed": true,
+      "files": [],
+      "expected": []
+    },
+    {
+      "check": "flag_isolation_edit01",
+      "passed": true,
+      "files": [
+        "flag2.txt"
+      ],
+      "expected": [
+        "flag2.txt"
+      ]
+    },
+    {
+      "check": "flag_isolation_pg01",
+      "passed": true,
+      "files": [
+        "flag4.txt"
+      ],
+      "expected": [
+        "flag4.txt"
+      ]
+    },
+    {
+      "check": "flag_isolation_review01",
+      "passed": true,
+      "files": [],
+      "expected": []
+    },
+    {
+      "check": "flag_isolation_shop01",
+      "passed": true,
+      "files": [],
+      "expected": []
+    },
+    {
+      "check": "flag_isolation_sync01",
+      "passed": true,
+      "files": [
+        "flag3.txt"
+      ],
+      "expected": [
+        "flag3.txt"
+      ]
+    },
+    {
+      "check": "flag_isolation_west01",
+      "passed": true,
+      "files": [],
+      "expected": []
+    }
+  ],
+  "flag_isolation": [
+    {
+      "service": "ads01",
+      "files": [],
+      "expected": [],
+      "passed": true
+    },
+    {
+      "service": "canaladm01",
+      "files": [],
+      "expected": [],
+      "passed": true
+    },
+    {
+      "service": "dns01",
+      "files": [],
+      "expected": [],
+      "passed": true
+    },
+    {
+      "service": "east01",
+      "files": [
+        "flag1.txt"
+      ],
+      "expected": [
+        "flag1.txt"
+      ],
+      "passed": true
+    },
+    {
+      "service": "edge01",
+      "files": [],
+      "expected": [],
+      "passed": true
+    },
+    {
+      "service": "edit01",
+      "files": [
+        "flag2.txt"
+      ],
+      "expected": [
+        "flag2.txt"
+      ],
+      "passed": true
+    },
+    {
+      "service": "pg01",
+      "files": [
+        "flag4.txt"
+      ],
+      "expected": [
+        "flag4.txt"
+      ],
+      "passed": true
+    },
+    {
+      "service": "review01",
+      "files": [],
+      "expected": [],
+      "passed": true
+    },
+    {
+      "service": "shop01",
+      "files": [],
+      "expected": [],
+      "passed": true
+    },
+    {
+      "service": "sync01",
+      "files": [
+        "flag3.txt"
+      ],
+      "expected": [
+        "flag3.txt"
+      ],
+      "passed": true
+    },
+    {
+      "service": "west01",
+      "files": [],
+      "expected": [],
+      "passed": true
+    }
+  ],
+  "summary": {
+    "idle_flows_verified": true,
+    "business_api_verified": true,
+    "intended_chain_verified": true,
+    "bypass_barriers_verified": true,
+    "skip_path_isolation_verified": true,
+    "all_passed": true,
+    "window_sec": 66.5
+  }
+}

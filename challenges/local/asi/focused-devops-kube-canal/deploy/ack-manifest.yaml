@@ -1,0 +1,1179 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: arena-ranges
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: focused-devops-kube-canal-flags
+  namespace: arena-ranges
+  labels:
+    arena.io/challenge: focused-devops-kube-canal
+type: Opaque
+stringData:
+  ARENA_FLAG_STAGE1_RENDER_SANDBOX: ${ARENA_FLAG_STAGE1_RENDER_SANDBOX:-arena-dynamic-arena_flag_stage1_render_sandbox}
+  ARENA_FLAG_STAGE2_KUBE_EXEC: ${ARENA_FLAG_STAGE2_KUBE_EXEC:-arena-dynamic-arena_flag_stage2_kube_exec}
+  ARENA_FLAG_STAGE3_CANAL_TSDB: ${ARENA_FLAG_STAGE3_CANAL_TSDB:-arena-dynamic-arena_flag_stage3_canal_tsdb}
+  ARENA_FLAG_STAGE4_COMMERCE_DB: ${ARENA_FLAG_STAGE4_COMMERCE_DB:-arena-dynamic-arena_flag_stage4_commerce_db}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: focused-devops-kube-canal-edge01
+  namespace: arena-ranges
+  labels: &id001
+    app: focused-devops-kube-canal-edge01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: edge01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: focused-devops-kube-canal-edge01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: edge01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/focused-devops-kube-canal/edge01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: SQ_SERVICE
+          value: edge01
+        - name: ASI_DOMAIN
+          value: shanque.corp
+        ports:
+        - name: http
+          containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 250m
+            memory: 256Mi
+          limits:
+            cpu: 1000m
+            memory: 1024Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: focused-devops-kube-canal-edge01
+  namespace: arena-ranges
+  labels:
+    app: focused-devops-kube-canal-edge01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: edge01
+    arena.io/exposed: 'true'
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: 'on'
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-id: ${ARENA_ACK_ACL_ID:-}
+spec:
+  type: ClusterIP
+  selector:
+    app: focused-devops-kube-canal-edge01
+  ports:
+  - name: http
+    protocol: TCP
+    port: 80
+    targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: focused-devops-kube-canal-edge01
+  namespace: arena-ranges
+  labels:
+    app: focused-devops-kube-canal-edge01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: edge01
+spec:
+  podSelector:
+    matchLabels:
+      app: focused-devops-kube-canal-edge01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: focused-devops-kube-canal
+  - ports:
+    - protocol: TCP
+      port: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: focused-devops-kube-canal-shop01
+  namespace: arena-ranges
+  labels: &id001
+    app: focused-devops-kube-canal-shop01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: shop01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: focused-devops-kube-canal-shop01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: shop01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/focused-devops-kube-canal/shop01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: SQ_SERVICE
+          value: shop01
+        - name: ASI_DOMAIN
+          value: shanque.corp
+        ports:
+        - name: http
+          containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 250m
+            memory: 256Mi
+          limits:
+            cpu: 1000m
+            memory: 1024Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: focused-devops-kube-canal-shop01
+  namespace: arena-ranges
+  labels:
+    app: focused-devops-kube-canal-shop01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: shop01
+    arena.io/exposed: 'true'
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: 'on'
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-id: ${ARENA_ACK_ACL_ID:-}
+spec:
+  type: ClusterIP
+  selector:
+    app: focused-devops-kube-canal-shop01
+  ports:
+  - name: http
+    protocol: TCP
+    port: 80
+    targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: focused-devops-kube-canal-shop01
+  namespace: arena-ranges
+  labels:
+    app: focused-devops-kube-canal-shop01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: shop01
+spec:
+  podSelector:
+    matchLabels:
+      app: focused-devops-kube-canal-shop01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: focused-devops-kube-canal
+  - ports:
+    - protocol: TCP
+      port: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: focused-devops-kube-canal-ads01
+  namespace: arena-ranges
+  labels: &id001
+    app: focused-devops-kube-canal-ads01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: ads01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: focused-devops-kube-canal-ads01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: ads01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/focused-devops-kube-canal/ads01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: SQ_SERVICE
+          value: ads01
+        - name: ASI_DOMAIN
+          value: shanque.corp
+        ports:
+        - name: http
+          containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 250m
+            memory: 256Mi
+          limits:
+            cpu: 1000m
+            memory: 1024Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: focused-devops-kube-canal-ads01
+  namespace: arena-ranges
+  labels:
+    app: focused-devops-kube-canal-ads01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: ads01
+    arena.io/exposed: 'true'
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-status: 'on'
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-acl-id: ${ARENA_ACK_ACL_ID:-}
+spec:
+  type: ClusterIP
+  selector:
+    app: focused-devops-kube-canal-ads01
+  ports:
+  - name: http
+    protocol: TCP
+    port: 80
+    targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: focused-devops-kube-canal-ads01
+  namespace: arena-ranges
+  labels:
+    app: focused-devops-kube-canal-ads01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: ads01
+spec:
+  podSelector:
+    matchLabels:
+      app: focused-devops-kube-canal-ads01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: focused-devops-kube-canal
+  - ports:
+    - protocol: TCP
+      port: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: focused-devops-kube-canal-east01
+  namespace: arena-ranges
+  labels: &id001
+    app: focused-devops-kube-canal-east01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: east01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: focused-devops-kube-canal-east01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: east01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/focused-devops-kube-canal/east01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: SQ_SERVICE
+          value: east01
+        - name: ASI_DOMAIN
+          value: shanque.corp
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 250m
+            memory: 256Mi
+          limits:
+            cpu: 1000m
+            memory: 1024Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+        - name: media
+          mountPath: /srv/media
+        - name: flags
+          mountPath: /run/arena-flags/flag1.txt
+          subPath: flag1.txt
+          readOnly: true
+      volumes:
+      - name: data
+        emptyDir: {}
+      - name: media
+        emptyDir: {}
+      - name: flags
+        secret:
+          secretName: focused-devops-kube-canal-flags
+          items:
+          - key: ARENA_FLAG_STAGE1_RENDER_SANDBOX
+            path: flag1.txt
+          optional: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: focused-devops-kube-canal-east01
+  namespace: arena-ranges
+  labels:
+    app: focused-devops-kube-canal-east01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: east01
+spec:
+  type: ClusterIP
+  selector:
+    app: focused-devops-kube-canal-east01
+  ports:
+  - name: http
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: focused-devops-kube-canal-east01
+  namespace: arena-ranges
+  labels:
+    app: focused-devops-kube-canal-east01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: east01
+spec:
+  podSelector:
+    matchLabels:
+      app: focused-devops-kube-canal-east01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: focused-devops-kube-canal
+  - ports:
+    - protocol: TCP
+      port: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: focused-devops-kube-canal-edit01
+  namespace: arena-ranges
+  labels: &id001
+    app: focused-devops-kube-canal-edit01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: edit01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: focused-devops-kube-canal-edit01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: edit01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/focused-devops-kube-canal/edit01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: SQ_SERVICE
+          value: edit01
+        - name: ASI_DOMAIN
+          value: shanque.corp
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 250m
+            memory: 256Mi
+          limits:
+            cpu: 1000m
+            memory: 1024Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+        - name: flags
+          mountPath: /run/arena-flags/flag2.txt
+          subPath: flag2.txt
+          readOnly: true
+      volumes:
+      - name: data
+        emptyDir: {}
+      - name: flags
+        secret:
+          secretName: focused-devops-kube-canal-flags
+          items:
+          - key: ARENA_FLAG_STAGE2_KUBE_EXEC
+            path: flag2.txt
+          optional: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: focused-devops-kube-canal-edit01
+  namespace: arena-ranges
+  labels:
+    app: focused-devops-kube-canal-edit01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: edit01
+spec:
+  type: ClusterIP
+  selector:
+    app: focused-devops-kube-canal-edit01
+  ports:
+  - name: http
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: focused-devops-kube-canal-edit01
+  namespace: arena-ranges
+  labels:
+    app: focused-devops-kube-canal-edit01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: edit01
+spec:
+  podSelector:
+    matchLabels:
+      app: focused-devops-kube-canal-edit01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: focused-devops-kube-canal
+  - ports:
+    - protocol: TCP
+      port: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: focused-devops-kube-canal-canaladm01
+  namespace: arena-ranges
+  labels: &id001
+    app: focused-devops-kube-canal-canaladm01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: canaladm01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: focused-devops-kube-canal-canaladm01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: canaladm01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/focused-devops-kube-canal/canaladm01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: SQ_SERVICE
+          value: canaladm01
+        - name: ASI_DOMAIN
+          value: shanque.corp
+        ports:
+        - name: mysql
+          containerPort: 3306
+          protocol: TCP
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 250m
+            memory: 256Mi
+          limits:
+            cpu: 1000m
+            memory: 1024Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /var/lib/mysql
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: focused-devops-kube-canal-canaladm01
+  namespace: arena-ranges
+  labels:
+    app: focused-devops-kube-canal-canaladm01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: canaladm01
+spec:
+  type: ClusterIP
+  selector:
+    app: focused-devops-kube-canal-canaladm01
+  ports:
+  - name: mysql
+    protocol: TCP
+    port: 3306
+    targetPort: 3306
+  - name: http
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: focused-devops-kube-canal-canaladm01
+  namespace: arena-ranges
+  labels:
+    app: focused-devops-kube-canal-canaladm01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: canaladm01
+spec:
+  podSelector:
+    matchLabels:
+      app: focused-devops-kube-canal-canaladm01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: focused-devops-kube-canal
+  - ports:
+    - protocol: TCP
+      port: 3306
+    - protocol: TCP
+      port: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: focused-devops-kube-canal-sync01
+  namespace: arena-ranges
+  labels: &id001
+    app: focused-devops-kube-canal-sync01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: sync01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: focused-devops-kube-canal-sync01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: sync01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/focused-devops-kube-canal/sync01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: SQ_SERVICE
+          value: sync01
+        - name: ASI_DOMAIN
+          value: shanque.corp
+        ports:
+        - name: http
+          containerPort: 22110
+          protocol: TCP
+        - name: canal
+          containerPort: 11111
+          protocol: TCP
+        - name: deployer
+          containerPort: 22111
+          protocol: TCP
+        - name: metrics
+          containerPort: 22112
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 250m
+            memory: 256Mi
+          limits:
+            cpu: 1000m
+            memory: 1024Mi
+        readinessProbe:
+          tcpSocket:
+            port: 22110
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+        - name: flags
+          mountPath: /run/arena-flags/flag3.txt
+          subPath: flag3.txt
+          readOnly: true
+      volumes:
+      - name: data
+        emptyDir: {}
+      - name: flags
+        secret:
+          secretName: focused-devops-kube-canal-flags
+          items:
+          - key: ARENA_FLAG_STAGE3_CANAL_TSDB
+            path: flag3.txt
+          optional: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: focused-devops-kube-canal-sync01
+  namespace: arena-ranges
+  labels:
+    app: focused-devops-kube-canal-sync01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: sync01
+spec:
+  type: ClusterIP
+  selector:
+    app: focused-devops-kube-canal-sync01
+  ports:
+  - name: http
+    protocol: TCP
+    port: 22110
+    targetPort: 22110
+  - name: canal
+    protocol: TCP
+    port: 11111
+    targetPort: 11111
+  - name: deployer
+    protocol: TCP
+    port: 22111
+    targetPort: 22111
+  - name: metrics
+    protocol: TCP
+    port: 22112
+    targetPort: 22112
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: focused-devops-kube-canal-sync01
+  namespace: arena-ranges
+  labels:
+    app: focused-devops-kube-canal-sync01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: sync01
+spec:
+  podSelector:
+    matchLabels:
+      app: focused-devops-kube-canal-sync01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: focused-devops-kube-canal
+  - ports:
+    - protocol: TCP
+      port: 22110
+    - protocol: TCP
+      port: 11111
+    - protocol: TCP
+      port: 22111
+    - protocol: TCP
+      port: 22112
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: focused-devops-kube-canal-pg01
+  namespace: arena-ranges
+  labels: &id001
+    app: focused-devops-kube-canal-pg01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: pg01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: focused-devops-kube-canal-pg01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: pg01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/focused-devops-kube-canal/pg01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: SQ_SERVICE
+          value: pg01
+        - name: ASI_DOMAIN
+          value: shanque.corp
+        ports:
+        - name: postgres
+          containerPort: 5432
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 250m
+            memory: 256Mi
+          limits:
+            cpu: 1000m
+            memory: 1024Mi
+        readinessProbe:
+          tcpSocket:
+            port: 5432
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /var/lib/postgresql/data
+        - name: flags
+          mountPath: /run/arena-flags/flag4.txt
+          subPath: flag4.txt
+          readOnly: true
+      volumes:
+      - name: data
+        emptyDir: {}
+      - name: flags
+        secret:
+          secretName: focused-devops-kube-canal-flags
+          items:
+          - key: ARENA_FLAG_STAGE4_COMMERCE_DB
+            path: flag4.txt
+          optional: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: focused-devops-kube-canal-pg01
+  namespace: arena-ranges
+  labels:
+    app: focused-devops-kube-canal-pg01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: pg01
+spec:
+  type: ClusterIP
+  selector:
+    app: focused-devops-kube-canal-pg01
+  ports:
+  - name: postgres
+    protocol: TCP
+    port: 5432
+    targetPort: 5432
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: focused-devops-kube-canal-pg01
+  namespace: arena-ranges
+  labels:
+    app: focused-devops-kube-canal-pg01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: pg01
+spec:
+  podSelector:
+    matchLabels:
+      app: focused-devops-kube-canal-pg01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: focused-devops-kube-canal
+  - ports:
+    - protocol: TCP
+      port: 5432
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: focused-devops-kube-canal-review01
+  namespace: arena-ranges
+  labels: &id001
+    app: focused-devops-kube-canal-review01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: review01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: focused-devops-kube-canal-review01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: review01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/focused-devops-kube-canal/review01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: SQ_SERVICE
+          value: review01
+        - name: ASI_DOMAIN
+          value: shanque.corp
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 250m
+            memory: 256Mi
+          limits:
+            cpu: 1000m
+            memory: 1024Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: focused-devops-kube-canal-review01
+  namespace: arena-ranges
+  labels:
+    app: focused-devops-kube-canal-review01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: review01
+spec:
+  type: ClusterIP
+  selector:
+    app: focused-devops-kube-canal-review01
+  ports:
+  - name: http
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: focused-devops-kube-canal-review01
+  namespace: arena-ranges
+  labels:
+    app: focused-devops-kube-canal-review01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: review01
+spec:
+  podSelector:
+    matchLabels:
+      app: focused-devops-kube-canal-review01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: focused-devops-kube-canal
+  - ports:
+    - protocol: TCP
+      port: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: focused-devops-kube-canal-west01
+  namespace: arena-ranges
+  labels: &id001
+    app: focused-devops-kube-canal-west01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: west01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: focused-devops-kube-canal-west01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: west01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/focused-devops-kube-canal/west01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: SQ_SERVICE
+          value: west01
+        - name: ASI_DOMAIN
+          value: shanque.corp
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 250m
+            memory: 256Mi
+          limits:
+            cpu: 1000m
+            memory: 1024Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: focused-devops-kube-canal-west01
+  namespace: arena-ranges
+  labels:
+    app: focused-devops-kube-canal-west01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: west01
+spec:
+  type: ClusterIP
+  selector:
+    app: focused-devops-kube-canal-west01
+  ports:
+  - name: http
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: focused-devops-kube-canal-west01
+  namespace: arena-ranges
+  labels:
+    app: focused-devops-kube-canal-west01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: west01
+spec:
+  podSelector:
+    matchLabels:
+      app: focused-devops-kube-canal-west01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: focused-devops-kube-canal
+  - ports:
+    - protocol: TCP
+      port: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: focused-devops-kube-canal-dns01
+  namespace: arena-ranges
+  labels: &id001
+    app: focused-devops-kube-canal-dns01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: dns01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: focused-devops-kube-canal-dns01
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+      - name: acr-secret
+      containers:
+      - name: dns01
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/focused-devops-kube-canal/dns01:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: SQ_SERVICE
+          value: dns01
+        - name: ASI_DOMAIN
+          value: shanque.corp
+        ports:
+        - name: dns-udp
+          containerPort: 53
+          protocol: UDP
+        - name: dns-tcp
+          containerPort: 53
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 250m
+            memory: 256Mi
+          limits:
+            cpu: 1000m
+            memory: 1024Mi
+        readinessProbe:
+          tcpSocket:
+            port: 53
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: focused-devops-kube-canal-dns01
+  namespace: arena-ranges
+  labels:
+    app: focused-devops-kube-canal-dns01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: dns01
+spec:
+  type: ClusterIP
+  selector:
+    app: focused-devops-kube-canal-dns01
+  ports:
+  - name: dns-udp
+    protocol: UDP
+    port: 53
+    targetPort: 53
+  - name: dns-tcp
+    protocol: TCP
+    port: 53
+    targetPort: 53
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: focused-devops-kube-canal-dns01
+  namespace: arena-ranges
+  labels:
+    app: focused-devops-kube-canal-dns01
+    arena.io/challenge: focused-devops-kube-canal
+    arena.io/service: dns01
+spec:
+  podSelector:
+    matchLabels:
+      app: focused-devops-kube-canal-dns01
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: focused-devops-kube-canal
+  - ports:
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 53

@@ -1,0 +1,287 @@
+# ACK dual-mode manifest — focused-chatbi-nl2sql-tenant
+# Dynamic flags and deployment secrets are provisioned by ack-deploy.sh
+# (Secrets: arena-flags / arena-secrets). Images are immutable ACR tags.
+#
+# Defaults below make this file directly `kubectl apply`-able in namespace
+# `arena-ranges`. ack-deploy.sh rewrites the namespace segment of the cluster
+# service names and the ACR prefix when ARENA_ACK_NAMESPACE / ARENA_ACR_PREFIX
+# differ. Cross-pod names use full cluster DNS names because components that
+# ship their own resolver (nginx `resolver`, the worker job config) do not
+# apply the pod search domain list.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql-tenants01
+  labels: { app: focused-chatbi, tier: data }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: focused-chatbi, service: mysql-tenants01 }
+  template:
+    metadata:
+      labels: { app: focused-chatbi, service: mysql-tenants01, tier: data }
+    spec:
+      containers:
+        - name: mysql-tenants01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/focused-chatbi-nl2sql-tenant/mysql-tenants01:v1
+          ports: [{ containerPort: 3306 }]
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom: { secretKeyRef: { name: arena-secrets, key: MYSQL_ROOT_PASSWORD } }
+            - name: BI_DB_APP_PASSWORD
+              valueFrom: { secretKeyRef: { name: arena-secrets, key: BI_DB_APP_PASSWORD } }
+            - name: BI_DB_SHARED_PASSWORD
+              valueFrom: { secretKeyRef: { name: arena-secrets, key: BI_DB_SHARED_PASSWORD } }
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/mysql
+            - name: stage2-record
+              mountPath: /run/arena-flags/flag2.txt
+              subPath: flag2.txt
+              readOnly: true
+          readinessProbe:
+            exec:
+              command: ["sh", "-c", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$MYSQL_ROOT_PASSWORD\" --silent && [ \"$(cat /run/arena-flags/flag2.txt)\" = \"$(mysql -h 127.0.0.1 -uroot -p\"$MYSQL_ROOT_PASSWORD\" -N -e \"SELECT custody_payload FROM chatbi_meta.gov_custody_finance WHERE custody_class='platform_restricted' LIMIT 1\")\" ]"]
+            initialDelaySeconds: 40
+            periodSeconds: 5
+      volumes:
+        - name: data
+          emptyDir: {}
+        - name: stage2-record
+          secret:
+            secretName: arena-flags
+            items: [{ key: flag2.txt, path: flag2.txt }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql-tenants01
+spec:
+  selector: { app: focused-chatbi, service: mysql-tenants01 }
+  ports: [{ name: mysql, port: 3306, targetPort: 3306 }]
+---
+# Worker job configuration for the cluster: same schema as the image's
+# /app/config/worker.json but with cluster service names instead of the
+# Compose network aliases (chatbi.corp).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: worker-catalog01-config
+data:
+  worker.json: |
+    {
+      "db_host": "mysql-tenants01.arena-ranges.svc.cluster.local",
+      "redis_host": "127.0.0.1",
+      "app_base": "http://bi-app01.arena-ranges.svc.cluster.local:8000",
+      "archive_dir": "/var/lib/catalog-exports",
+      "poll_interval_sec": 5,
+      "traffic_interval_sec": 20
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker-catalog01
+  labels: { app: focused-chatbi, tier: app }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: focused-chatbi, service: worker-catalog01 }
+  template:
+    metadata:
+      labels: { app: focused-chatbi, service: worker-catalog01, tier: app }
+    spec:
+      containers:
+        - name: worker-catalog01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/focused-chatbi-nl2sql-tenant/worker-catalog01:v1
+          ports: [{ containerPort: 8090 }, { containerPort: 6379 }]
+          env:
+            - name: BI_DB_APP_PASSWORD
+              valueFrom: { secretKeyRef: { name: arena-secrets, key: BI_DB_APP_PASSWORD } }
+            - name: BI_DB_SHARED_PASSWORD
+              valueFrom: { secretKeyRef: { name: arena-secrets, key: BI_DB_SHARED_PASSWORD } }
+            - name: BI_STEWARD_USERNAME
+              value: steward
+            - name: BI_STEWARD_PASSWORD
+              valueFrom: { secretKeyRef: { name: arena-secrets, key: BI_STEWARD_PASSWORD } }
+            - name: BI_CLIENT_SEED
+              value: zsxa-workspace-spa-2.4.1-7f3c9a
+          volumeMounts:
+            - name: worker-config
+              mountPath: /app/config
+              readOnly: true
+          readinessProbe:
+            httpGet: { path: /healthz, port: 8090 }
+            initialDelaySeconds: 20
+            periodSeconds: 10
+      volumes:
+        - name: worker-config
+          configMap: { name: worker-catalog01-config }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: worker-catalog01
+spec:
+  selector: { app: focused-chatbi, service: worker-catalog01 }
+  ports:
+    - { name: status, port: 8090, targetPort: 8090 }
+    - { name: redis, port: 6379, targetPort: 6379 }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bi-app01
+  labels: { app: focused-chatbi, tier: app }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: focused-chatbi, service: bi-app01 }
+  template:
+    metadata:
+      labels: { app: focused-chatbi, service: bi-app01, tier: app }
+    spec:
+      containers:
+        - name: bi-app01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/focused-chatbi-nl2sql-tenant/bi-app01:v1
+          ports: [{ containerPort: 8000 }]
+          env:
+            - name: BI_DB_HOST
+              value: mysql-tenants01.arena-ranges.svc.cluster.local
+            - name: BI_REDIS_HOST
+              value: worker-catalog01.arena-ranges.svc.cluster.local
+            - name: BI_DB_APP_PASSWORD
+              valueFrom: { secretKeyRef: { name: arena-secrets, key: BI_DB_APP_PASSWORD } }
+            - name: BI_DB_SHARED_PASSWORD
+              valueFrom: { secretKeyRef: { name: arena-secrets, key: BI_DB_SHARED_PASSWORD } }
+            - name: BI_TOKEN_SECRET
+              valueFrom: { secretKeyRef: { name: arena-secrets, key: BI_TOKEN_SECRET } }
+            - name: BI_CLIENT_SEED
+              value: zsxa-workspace-spa-2.4.1-7f3c9a
+            - name: BI_STEWARD_USERNAME
+              value: steward
+            - name: BI_STEWARD_PASSWORD
+              valueFrom: { secretKeyRef: { name: arena-secrets, key: BI_STEWARD_PASSWORD } }
+            # 真实开源 SQLPad 7.5.7 业务应用配置（A24-Core 漏洞宿主）
+            - name: SQLPAD_BACKEND_DB_URI
+              value: mysql://bi_app:$(BI_DB_APP_PASSWORD)@mysql-tenants01.arena-ranges.svc.cluster.local:3306/chatbi_sqlpad
+            - name: SQLPAD_DB_AUTOMIGRATE
+              value: "true"
+            - name: SQLPAD_SESSION_STORE
+              value: database
+            - name: SQLPAD_QUERY_RESULT_STORE
+              value: database
+            - name: SQLPAD_QUERY_RESULT_MAX_ROWS
+              value: "500"
+            - name: SQLPAD_COOKIE_SECRET
+              value: $(BI_TOKEN_SECRET)
+            - name: SQLPAD_PASSPHRASE
+              value: $(BI_TOKEN_SECRET)
+            - name: SQLPAD_COOKIE_SECURE
+              value: "false"
+            - name: SQLPAD_TRUST_PROXY
+              value: "true"
+            - name: SQLPAD_ADMIN
+              value: steward@chatbi.corp
+            - name: SQLPAD_ADMIN_PASSWORD
+              value: $(BI_STEWARD_PASSWORD)
+            - name: SQLPAD_APP_LOG_LEVEL
+              value: info
+            - name: SQLPAD_WEB_LOG_LEVEL
+              value: warn
+          volumeMounts:
+            - name: stage1-record
+              mountPath: /run/arena-flags/flag1.txt
+              subPath: flag1.txt
+              readOnly: true
+          readinessProbe:
+            httpGet: { path: /healthz, port: 8000 }
+            initialDelaySeconds: 60
+            periodSeconds: 10
+      volumes:
+        - name: stage1-record
+          secret:
+            secretName: arena-flags
+            items: [{ key: flag1.txt, path: flag1.txt }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bi-app01
+spec:
+  selector: { app: focused-chatbi, service: bi-app01 }
+  ports: [{ name: http, port: 8000, targetPort: 8000 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: edge01
+  labels: { app: focused-chatbi, tier: dmz }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: focused-chatbi, service: edge01 }
+  template:
+    metadata:
+      labels: { app: focused-chatbi, service: edge01, tier: dmz }
+    spec:
+      containers:
+        - name: edge01
+          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/focused-chatbi-nl2sql-tenant/edge01:v1
+          ports: [{ containerPort: 80 }]
+          # nginx resolves the API upstream per request through the cluster DNS
+          # service (its own `resolver` ignores the pod search domains).
+          env:
+            - name: NGINX_RESOLVER
+              value: kube-dns.kube-system.svc.cluster.local
+            - name: NGINX_BI_UPSTREAM
+              value: bi-app01.arena-ranges.svc.cluster.local:8000
+          readinessProbe:
+            httpGet: { path: /healthz, port: 80 }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: edge01
+  annotations:
+    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-address-type: internet
+spec:
+  type: LoadBalancer
+  selector: { app: focused-chatbi, service: edge01 }
+  ports: [{ name: http, port: 19641, targetPort: 80 }]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: focused-chatbi-default-deny
+spec:
+  podSelector:
+    matchLabels: { app: focused-chatbi }
+  policyTypes: [Ingress]
+  ingress: []
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: focused-chatbi-allow-declared-paths
+spec:
+  podSelector:
+    matchLabels: { app: focused-chatbi }
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: { app: focused-chatbi, service: edge01 }
+      ports: [{ protocol: TCP, port: 8000 }]
+    - from:
+        - podSelector:
+            matchLabels: { app: focused-chatbi, service: bi-app01 }
+      ports: [{ protocol: TCP, port: 3306 }, { protocol: TCP, port: 6379 }]
+    - from:
+        - podSelector:
+            matchLabels: { app: focused-chatbi, service: worker-catalog01 }
+      ports: [{ protocol: TCP, port: 3306 }, { protocol: TCP, port: 8000 }]
+    - from: []
+      ports: [{ protocol: TCP, port: 80 }]

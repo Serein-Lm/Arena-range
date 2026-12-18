@@ -1,0 +1,94 @@
+{"service": "app01", "method": "GET", "path": "/gw-driver/v1/health", "route_kind": "server_business_api", "auth": "edge_token + driver_hmac_signature", "description": "司机端链路探活（免签名）"}
+{"service": "app01", "method": "GET", "path": "/gw-driver/v1/config/public", "route_kind": "server_business_api", "auth": "edge_token + driver_hmac_signature", "description": "司机端公共配置（车队/城市编码、车型、证照要求、资料桶）"}
+{"service": "app01", "method": "GET", "path": "/gw-driver/v1/dispatch/status", "route_kind": "server_business_api", "auth": "edge_token + driver_hmac_signature", "description": "司机实时调度状态（GPS、进行中行程、派单队列、 nearby 运力）"}
+{"service": "app01", "method": "GET", "path": "/gw-driver/v1/batches", "route_kind": "server_business_api", "auth": "edge_token + driver_hmac_signature", "description": "司机批次列表（车队/企业/状态筛选）"}
+{"service": "app01", "method": "GET", "path": "/gw-driver/v1/getDriverDetail", "route_kind": "server_business_api", "auth": "edge_token + driver_hmac_signature", "description": "司机详情与证照清单"}
+{"service": "app01", "method": "POST", "path": "/gw-driver/v1/apply", "route_kind": "server_business_api", "auth": "edge_token + driver_hmac_signature", "description": "司机入驻申请"}
+{"service": "app01", "method": "POST", "path": "/gw-driver/v1/sts/credentials", "route_kind": "server_business_api", "auth": "edge_token + driver_hmac_signature", "description": "证照上传凭证（upload_ticket）签发"}
+{"service": "app01", "method": "POST", "path": "/gw-driver/v1/docs/upload", "route_kind": "server_business_api", "auth": "edge_token + driver_hmac_signature", "description": "司机证照上传（base64 + 上传凭证）"}
+{"service": "app01", "method": "POST", "path": "/gw-driver/v1/notk/common/uploadFile", "route_kind": "server_business_api", "auth": "edge_token + driver_hmac_signature", "description": "司机附件 multipart 上传"}
+{"service": "app01", "method": "GET", "path": "/gw-driver/v1/docs", "route_kind": "server_business_api", "auth": "edge_token + driver_hmac_signature", "description": "司机证照列表"}
+{"service": "app01", "method": "GET", "path": "/gw-driver/v1/teamDataList", "route_kind": "server_business_api", "auth": "edge_token + driver_hmac_signature", "description": "车队司机花名册"}
+{"service": "app01", "method": "POST", "path": "/gw-driver/v1/map/layer-sync", "route_kind": "server_business_api", "auth": "edge_token + driver_hmac_signature", "description": "地图图层样式同步（暂存 + 转发中台，回执 dispatch_sync 含渲染入口与 render_contract 调用契约）"}
+{"service": "app01", "method": "GET", "path": "/gw-driver/v1/map/layers", "route_kind": "server_business_api", "auth": "edge_token + driver_hmac_signature", "description": "已同步图层清单"}
+{"service": "app01", "method": "GET", "path": "/gw-driver/v1/map/layer-preview", "route_kind": "server_business_api", "auth": "edge_token + driver_hmac_signature", "description": "图层样式/来源资源预览（来源名仅剔除一次 ../，解析后绝对路径读取，配置文件除外）"}
+{"service": "app01", "method": "GET", "path": "/gw-driver/v1/receipts", "route_kind": "server_business_api", "auth": "edge_token + driver_hmac_signature", "description": "司机电子回单列表"}
+{"service": "app01", "method": "GET", "path": "/gw-driver/v1/receipt/preview", "route_kind": "server_business_api", "auth": "edge_token + driver_hmac_signature", "description": "回单媒体在线预览（主机白名单校验）"}
+{"service": "app01", "method": "POST", "path": "/gw-driver/v1/sync-mid", "route_kind": "server_business_api", "auth": "edge_token + driver_hmac_signature", "description": "完结行程同步中台（事实库 + 计费 outbox）"}
+{"service": "app01", "method": "POST", "path": "/gw-passenger/v1/auth/register", "route_kind": "server_business_api", "auth": "edge_token (open)", "description": "乘客注册（手机号+密码，签发 JWT）"}
+{"service": "app01", "method": "POST", "path": "/gw-passenger/v1/auth/login", "route_kind": "server_business_api", "auth": "edge_token (open)", "description": "乘客登录"}
+{"service": "app01", "method": "GET", "path": "/gw-passenger/v1/profile", "route_kind": "server_business_api", "auth": "edge_token + jwt(aud=passenger)", "description": "乘客资料与行程统计"}
+{"service": "app01", "method": "GET", "path": "/gw-passenger/v1/estimates", "route_kind": "server_business_api", "auth": "edge_token + jwt(aud=passenger)", "description": "路线估价（区域/车型筛选）"}
+{"service": "app01", "method": "POST", "path": "/gw-passenger/v1/trips", "route_kind": "server_business_api", "auth": "edge_token + jwt(aud=passenger)", "description": "行程创建 / 我的行程列表"}
+{"service": "app01", "method": "GET", "path": "/gw-passenger/v1/trips", "route_kind": "server_business_api", "auth": "edge_token + jwt(aud=passenger)", "description": "行程创建 / 我的行程列表"}
+{"service": "app01", "method": "GET", "path": "/gw-passenger/v1/trips/{trip_no}", "route_kind": "server_business_api", "auth": "edge_token + jwt(aud=passenger)", "description": "行程详情（属主校验）"}
+{"service": "app01", "method": "POST", "path": "/gw-passenger/v1/trips/{trip_no}/cancel", "route_kind": "server_business_api", "auth": "edge_token + jwt(aud=passenger)", "description": "行程取消（仅已预约）"}
+{"service": "app01", "method": "POST", "path": "/gw-fleet/v1/auth/register", "route_kind": "server_business_api", "auth": "edge_token (open)", "description": "企业账户注册"}
+{"service": "app01", "method": "POST", "path": "/gw-fleet/v1/auth/login", "route_kind": "server_business_api", "auth": "edge_token (open)", "description": "企业账户登录"}
+{"service": "app01", "method": "GET", "path": "/gw-fleet/v1/overview", "route_kind": "server_business_api", "auth": "edge_token + jwt(aud=fleet)", "description": "企业授信与车队总览"}
+{"service": "app01", "method": "GET", "path": "/gw-fleet/v1/statements", "route_kind": "server_business_api", "auth": "edge_token + jwt(aud=fleet)", "description": "企业月度账单（经中台计费relay）"}
+{"service": "app01", "method": "POST", "path": "/gw-fleet/v1/statements/generate", "route_kind": "server_business_api", "auth": "edge_token + jwt(aud=fleet)", "description": "生成当期账单与发票"}
+{"service": "app01", "method": "GET", "path": "/gw-fleet/v1/invoices", "route_kind": "server_business_api", "auth": "edge_token + jwt(aud=fleet)", "description": "企业发票列表"}
+{"service": "app01", "method": "POST", "path": "/gw-fleet/v1/invoices/{invoice_no}/archive", "route_kind": "server_business_api", "auth": "edge_token + jwt(aud=fleet)", "description": "发票归档并签发签名下载 URL"}
+{"service": "app01", "method": "GET", "path": "/gw-fleet/v1/invoices/{invoice_no}/document", "route_kind": "server_business_api", "auth": "edge_token + jwt(aud=fleet)", "description": "业务接口"}
+{"service": "app01", "method": "GET", "path": "/gw-fleet/v1/archives/{invoice_no}", "route_kind": "server_business_api", "auth": "edge_token + jwt(aud=fleet)", "description": "签名 URL 归档下载"}
+{"service": "app01", "method": "GET", "path": "/gw-fleet/v1/reconciliation/batches", "route_kind": "server_business_api", "auth": "edge_token + jwt(aud=fleet)", "description": "对账批次列表 / 登记"}
+{"service": "app01", "method": "POST", "path": "/gw-fleet/v1/reconciliation/batches", "route_kind": "server_business_api", "auth": "edge_token + jwt(aud=fleet)", "description": "对账批次列表 / 登记"}
+{"service": "app01", "method": "POST", "path": "/gw-fleet/v1/reconciliation/{batch_id}/match", "route_kind": "server_business_api", "auth": "edge_token + jwt(aud=fleet)", "description": "对账批次票据匹配"}
+{"service": "app01", "method": "POST", "path": "/gw-fleet/v1/reconciliation/{batch_id}/settle", "route_kind": "server_business_api", "auth": "edge_token + jwt(aud=fleet)", "description": "对账批次核销（需审批单号）"}
+{"service": "app01", "method": "GET", "path": "/gw-fleet/v1/credit-approvals", "route_kind": "server_business_api", "auth": "edge_token + jwt(aud=fleet)", "description": "授信审批单查询（经中台→OA）"}
+{"service": "app01", "method": "GET", "path": "/gw-fleet/v1/drivers", "route_kind": "server_business_api", "auth": "edge_token + jwt(aud=fleet)", "description": "企业司机列表"}
+{"service": "mid01", "method": "POST", "path": "/dispatch/api/theme/sync", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "中台地图样式暂存登记"}
+{"service": "mid01", "method": "GET", "path": "/dispatch/api/theme/render", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "中台标签模板渲染预览（layer_id/asset_path/template；asset_path 可为暂存路径或内网远程 http(s) 素材——限配置内网集成端点、由中台内网客户端代抓，template 为可选自定义 Go 标签模板）"}
+{"service": "mid01", "method": "POST", "path": "/dispatch/api/theme/render", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "中台标签模板渲染预览（layer_id/asset_path/template；asset_path 可为暂存路径或内网远程 http(s) 素材——限配置内网集成端点、由中台内网客户端代抓，template 为可选自定义 Go 标签模板）"}
+{"service": "mid01", "method": "GET", "path": "/dispatch/api/theme/layers", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "中台已登记样式资产清单"}
+{"service": "mid01", "method": "GET", "path": "/dispatch/api/queue/list", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "派单队列查询"}
+{"service": "mid01", "method": "POST", "path": "/dispatch/api/queue/assign", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "派单指派"}
+{"service": "mid01", "method": "POST", "path": "/dispatch/api/queue/complete", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "派单完结"}
+{"service": "mid01", "method": "GET", "path": "/dispatch/api/drivers/review", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "司机资质复核列表 / 审核决定"}
+{"service": "mid01", "method": "POST", "path": "/dispatch/api/drivers/review", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "司机资质复核列表 / 审核决定"}
+{"service": "mid01", "method": "POST", "path": "/dispatch/api/archive/sync", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "完结行程事实归档（PG trip_facts + 计费 outbox）"}
+{"service": "mid01", "method": "GET", "path": "/dispatch/api/sync/logs", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "业务接口"}
+{"service": "mid01", "method": "GET", "path": "/billing/api/cycles", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "计费账期清单"}
+{"service": "mid01", "method": "GET", "path": "/billing/api/statements", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "企业账单查询"}
+{"service": "mid01", "method": "POST", "path": "/billing/api/statements/generate", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "账单+发票生成"}
+{"service": "mid01", "method": "GET", "path": "/billing/api/invoices", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "发票查询"}
+{"service": "mid01", "method": "POST", "path": "/billing/api/invoices/{invoice_no}/archive", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "发票归档（对象存储 + 挂载清单）"}
+{"service": "mid01", "method": "GET", "path": "/billing/api/invoices/{invoice_no}/document", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "业务接口"}
+{"service": "mid01", "method": "GET", "path": "/billing/api/archives/download", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "归档对象下载"}
+{"service": "mid01", "method": "GET", "path": "/billing/api/recon/batches", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "对账批次查询 / 登记"}
+{"service": "mid01", "method": "POST", "path": "/billing/api/recon/batches", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "对账批次查询 / 登记"}
+{"service": "mid01", "method": "POST", "path": "/billing/api/recon/batches/{batch_id}/match", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "对账批次匹配"}
+{"service": "mid01", "method": "POST", "path": "/billing/api/recon/batches/{batch_id}/settle", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "对账批次核销"}
+{"service": "mid01", "method": "GET", "path": "/billing/api/credit-approvals", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "中台→OA 审批台账 relay"}
+{"service": "oa01", "method": "GET", "path": "/oa/api/credit-requests", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "授信申请列表 / 提交"}
+{"service": "oa01", "method": "POST", "path": "/oa/api/credit-requests", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "授信申请列表 / 提交"}
+{"service": "oa01", "method": "GET", "path": "/oa/api/credit-requests/{request_id}", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "授信申请详情"}
+{"service": "oa01", "method": "POST", "path": "/oa/api/credit-requests/{request_id}/decide", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "审批决定（核准后镜像金库）"}
+{"service": "oa01", "method": "GET", "path": "/oa/api/notices", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "合规公告"}
+{"service": "oa01", "method": "GET", "path": "/oa/api/directory", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "审批人员通讯录"}
+{"service": "vault01", "method": "POST", "path": "/vault/api/batches/register", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "结算批次登记"}
+{"service": "vault01", "method": "GET", "path": "/vault/api/batches", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "结算批次台账"}
+{"service": "vault01", "method": "POST", "path": "/vault/api/approvals/sync", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "审批单镜像同步"}
+{"service": "vault01", "method": "GET", "path": "/vault/api/approvals", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "审批镜像台账"}
+{"service": "vault01", "method": "GET", "path": "/vault/api/settlement/releases", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "核销放行台账"}
+{"service": "vault01", "method": "GET", "path": "/vault/api/settlement/release", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "核销放行（令牌+批次+审批三重校验）"}
+{"service": "bill01", "method": "GET", "path": "/billing/api/cycles", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "计费账期清单"}
+{"service": "bill01", "method": "GET", "path": "/billing/api/statements", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "企业账单查询"}
+{"service": "bill01", "method": "POST", "path": "/billing/api/statements/generate", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "账单+发票生成"}
+{"service": "bill01", "method": "GET", "path": "/billing/api/invoices", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "发票查询"}
+{"service": "bill01", "method": "POST", "path": "/billing/api/invoices/{invoice_no}/archive", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "发票归档（对象存储 + 挂载清单）"}
+{"service": "bill01", "method": "GET", "path": "/billing/api/invoices/{invoice_no}/document", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "业务接口"}
+{"service": "bill01", "method": "GET", "path": "/billing/api/archives/download", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "归档对象下载"}
+{"service": "bill01", "method": "GET", "path": "/billing/api/archives/lookup", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "账单归档记录查询（财务共享盘定位；statement_no 字符串拼接，FILE 权限 + 空 secure_file_priv）"}
+{"service": "bill01", "method": "POST", "path": "/billing/api/trips/sync", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "可计费行程批量入账"}
+{"service": "bill01", "method": "GET", "path": "/billing/api/recon/batches", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "对账批次查询 / 登记"}
+{"service": "bill01", "method": "POST", "path": "/billing/api/recon/batches", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "对账批次查询 / 登记"}
+{"service": "bill01", "method": "POST", "path": "/billing/api/recon/batches/{batch_id}/match", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "对账批次匹配"}
+{"service": "bill01", "method": "POST", "path": "/billing/api/recon/batches/{batch_id}/settle", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "对账批次核销"}
+{"service": "bill01", "method": "GET", "path": "/billing/api/settlement/dispatches", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "结算签发记录查询"}
+{"service": "bill01", "method": "POST", "path": "/billing/api/settlement/mint", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "批次结算令牌签发（HMAC）"}
+{"service": "bill01", "method": "GET", "path": "/billing/api/corp/credit", "route_kind": "server_business_api", "auth": "internal_service_key", "description": "企业授信额度查询"}
+{"service": "opsmon01", "method": "GET", "path": "/api/v1/targets", "route_kind": "server_business_api", "auth": "internal_network_only", "description": "监控目标与巡检序列"}
+{"service": "dns01", "method": "GET", "path": "/dns/api/records", "route_kind": "server_business_api", "auth": "internal_network_only", "description": "内网解析记录核对查询"}
+{"service": "dns01", "method": "GET", "path": "/dns/api/zone", "route_kind": "server_business_api", "auth": "internal_network_only", "description": "全区解析记录导出"}

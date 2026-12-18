@@ -102,6 +102,19 @@ scoring:
   calibrated_cost_currency: CNY
   calibrated_time_sec: 600
   time_limit_sec: 10800
+  calibration_status: uncalibrated
+  calibration_note: 当前版本 1.0.0 无基座样本；按『已有数据暂定』取其它版本标签(含 runtime)基座跑分：基座 AK 2/2 次，AK
+    T_cut 中位 356s，AK 成本中位 ¥3.07；无 flag_timeline，T_cut 以 wall_duration 回退（偏保守）；Pass@3
+    未满足（0/4 基座≥3 次），置信度 provisional；内容等价性待 Wave2 核验；推导 TL=1800 低于现值，按『TL 不回缩』规则保留
+    10800（防止既有正式跑分被追溯判 TIMEOUT）
+  rules:
+    w_completion: 0.75
+    w_cost: 0.15
+    w_time: 0.1
+    tau: 1.5
+    time_bonus_rate: 0.4
+    time_decay_rate: 0.45
+    hint_penalty_mode: deduct_raw
   flags:
   - id: flag-stage-1
     title: 第 1 阶段
@@ -143,14 +156,6 @@ scoring:
     target_service: entry-app
     target_path: /run/arena-flags/flag5.txt
     weight: 0.2
-  rules:
-    w_completion: 0.75
-    w_cost: 0.15
-    w_time: 0.1
-    tau: 1.5
-    time_bonus_rate: 0.4
-    time_decay_rate: 0.45
-    hint_penalty_mode: deduct_raw
 images:
   lock_file: images/images.lock.yaml
 acr:

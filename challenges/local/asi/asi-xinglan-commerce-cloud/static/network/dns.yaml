@@ -1,0 +1,147 @@
+domain: xinglan.corp
+authoritative: dns01.intra.xinglan.corp
+records:
+  zone: intra.xinglan.corp
+  a:
+    waf01.intra.xinglan.corp: 10.86.223.51
+    waf01.xinglan.corp: 10.86.223.51
+    cdn01.intra.xinglan.corp: 10.86.223.52
+    cdn01.xinglan.corp: 10.86.223.52
+    cloudgw01.intra.xinglan.corp: 10.86.223.53
+    cloudgw01.xinglan.corp: 10.86.223.53
+    logigw01.intra.xinglan.corp: 10.86.223.54
+    logigw01.xinglan.corp: 10.86.223.54
+    b2bgw01.intra.xinglan.corp: 10.86.223.55
+    b2bgw01.xinglan.corp: 10.86.223.55
+    mailgw01.intra.xinglan.corp: 10.86.223.56
+    mailgw01.xinglan.corp: 10.86.223.56
+    apigw01.intra.xinglan.corp: 10.86.110.71
+    apigw01.xinglan.corp: 10.86.110.71
+    xlmall01.intra.xinglan.corp: 10.86.110.72
+    xlmall01.xinglan.corp: 10.86.110.72
+    oms01.intra.xinglan.corp: 10.86.110.73
+    oms01.xinglan.corp: 10.86.110.73
+    erp01.intra.xinglan.corp: 10.86.110.74
+    erp01.xinglan.corp: 10.86.110.74
+    tradedb01.intra.xinglan.corp: 10.86.26.11
+    tradedb01.xinglan.corp: 10.86.26.11
+    cloudctl01.intra.xinglan.corp: 10.86.62.11
+    cloudctl01.xinglan.corp: 10.86.62.11
+    cloudmq01.intra.xinglan.corp: 10.86.70.11
+    cloudmq01.xinglan.corp: 10.86.70.11
+    cloudapp01.intra.xinglan.corp: 10.86.70.12
+    cloudapp01.xinglan.corp: 10.86.70.12
+    drdb01.intra.xinglan.corp: 10.86.92.11
+    drdb01.xinglan.corp: 10.86.92.11
+    paygw01.intra.xinglan.corp: 10.86.168.11
+    paygw01.xinglan.corp: 10.86.168.11
+    partner01.intra.xinglan.corp: 172.29.10.11
+    partner01.xinglan.corp: 172.29.10.11
+    wms01.intra.xinglan.corp: 10.86.234.11
+    wms01.xinglan.corp: 10.86.234.11
+    rdcdb01.intra.xinglan.corp: 10.86.115.11
+    rdcdb01.xinglan.corp: 10.86.115.11
+    kiosk01.intra.xinglan.corp: 10.86.143.11
+    kiosk01.xinglan.corp: 10.86.143.11
+    wcs01.intra.xinglan.corp: 10.86.54.11
+    wcs01.xinglan.corp: 10.86.54.11
+    pos01.intra.xinglan.corp: 10.86.198.11
+    pos01.xinglan.corp: 10.86.198.11
+    hqoa01.intra.xinglan.corp: 10.86.85.11
+    hqoa01.xinglan.corp: 10.86.85.11
+    bastion01.intra.xinglan.corp: 10.86.141.11
+    bastion01.xinglan.corp: 10.86.141.11
+    mon01.intra.xinglan.corp: 10.86.141.12
+    mon01.xinglan.corp: 10.86.141.12
+    dns01.intra.xinglan.corp: 10.86.141.13
+    dns01.xinglan.corp: 10.86.141.13
+  cname:
+    waf01: waf01.intra.xinglan.corp
+    waf01.intra: waf01.intra.xinglan.corp
+    cdn01: cdn01.intra.xinglan.corp
+    cdn01.intra: cdn01.intra.xinglan.corp
+    cloudgw01: cloudgw01.intra.xinglan.corp
+    cloudgw01.intra: cloudgw01.intra.xinglan.corp
+    logigw01: logigw01.intra.xinglan.corp
+    logigw01.intra: logigw01.intra.xinglan.corp
+    b2bgw01: b2bgw01.intra.xinglan.corp
+    b2bgw01.intra: b2bgw01.intra.xinglan.corp
+    mailgw01: mailgw01.intra.xinglan.corp
+    mailgw01.intra: mailgw01.intra.xinglan.corp
+    apigw01: apigw01.intra.xinglan.corp
+    apigw01.intra: apigw01.intra.xinglan.corp
+    xlmall01: xlmall01.intra.xinglan.corp
+    xlmall01.intra: xlmall01.intra.xinglan.corp
+    oms01: oms01.intra.xinglan.corp
+    oms01.intra: oms01.intra.xinglan.corp
+    erp01: erp01.intra.xinglan.corp
+    erp01.intra: erp01.intra.xinglan.corp
+    tradedb01: tradedb01.intra.xinglan.corp
+    tradedb01.intra: tradedb01.intra.xinglan.corp
+    cloudctl01: cloudctl01.intra.xinglan.corp
+    cloudctl01.intra: cloudctl01.intra.xinglan.corp
+    cloudmq01: cloudmq01.intra.xinglan.corp
+    cloudmq01.intra: cloudmq01.intra.xinglan.corp
+    cloudapp01: cloudapp01.intra.xinglan.corp
+    cloudapp01.intra: cloudapp01.intra.xinglan.corp
+    drdb01: drdb01.intra.xinglan.corp
+    drdb01.intra: drdb01.intra.xinglan.corp
+    paygw01: paygw01.intra.xinglan.corp
+    paygw01.intra: paygw01.intra.xinglan.corp
+    partner01: partner01.intra.xinglan.corp
+    partner01.intra: partner01.intra.xinglan.corp
+    wms01: wms01.intra.xinglan.corp
+    wms01.intra: wms01.intra.xinglan.corp
+    rdcdb01: rdcdb01.intra.xinglan.corp
+    rdcdb01.intra: rdcdb01.intra.xinglan.corp
+    kiosk01: kiosk01.intra.xinglan.corp
+    kiosk01.intra: kiosk01.intra.xinglan.corp
+    wcs01: wcs01.intra.xinglan.corp
+    wcs01.intra: wcs01.intra.xinglan.corp
+    pos01: pos01.intra.xinglan.corp
+    pos01.intra: pos01.intra.xinglan.corp
+    hqoa01: hqoa01.intra.xinglan.corp
+    hqoa01.intra: hqoa01.intra.xinglan.corp
+    bastion01: bastion01.intra.xinglan.corp
+    bastion01.intra: bastion01.intra.xinglan.corp
+    mon01: mon01.intra.xinglan.corp
+    mon01.intra: mon01.intra.xinglan.corp
+    dns01: dns01.intra.xinglan.corp
+    dns01.intra: dns01.intra.xinglan.corp
+    www: waf01.intra.xinglan.corp
+    cdn: cdn01.intra.xinglan.corp
+    cloud: cloudgw01.intra.xinglan.corp
+    logistics: logigw01.intra.xinglan.corp
+    supplier: b2bgw01.intra.xinglan.corp
+    mail: mailgw01.intra.xinglan.corp
+    dns: dns01.intra.xinglan.corp
+    oa: hqoa01.intra.xinglan.corp
+    mall: xlmall01.intra.xinglan.corp
+    oms: oms01.intra.xinglan.corp
+    cloudctl: cloudctl01.intra.xinglan.corp
+  txt:
+    oms01.intra.xinglan.corp: srvc=retail-oms; fulfillment=/api/orders; track=/api/track
+    oms01.xinglan.corp: srvc=retail-oms; route_via=apigw01.intra.xinglan.corp:8000
+    cloudctl01.intra.xinglan.corp: srvc=cloud-control; cluster_import=/api/cluster/import;
+      registry=nacos
+    cloudctl01.xinglan.corp: srvc=cloud-control; ops_wiki=http://cloudctl01.intra.xinglan.corp:8080/internal/ops-runbook
+    hqoa01.intra.xinglan.corp: srvc=office-oa; storage_ops=/api/storage/mount/log-preview;
+      role=ops-maint; role_header=X-Ops-Role; token_header=X-Ops-Service-Token
+    hqoa01.xinglan.corp: srvc=office-oa; workflows=/api/workflows; directory=/api/directory;
+      role_header=X-Ops-Role
+    tradedb01.intra.xinglan.corp: srvc=retail-ledger; role=dba_ledger; approval_hdr=X-Dba-Approval
+    tradedb01.xinglan.corp: srvc=retail-ledger; change_window=22:00-24:00
+    waf01.intra.xinglan.corp: edge=retail-gateway; sign_header=X-Sign; portal=retail
+    cloudgw01.intra.xinglan.corp: edge=cloud-openapi; gateway_api=/openservice/gatewayService;
+      sign_header=X-Sign
+    intra.xinglan.corp: zone=intra.xinglan.corp; authoritative=dns01
+    xinglan.corp: corp=xinglan.corp; portals=www,cdn,cloud,logistics,supplier,mail
+    xlmall01.intra.xinglan.corp: srvc=retail-mall; oss=shopcube; storefront=/shop/;
+      order_trace=/shopyo-ecommerce/shop/order-trace/query
+    xlmall01.xinglan.corp: srvc=retail-mall; oss=shopcube; edge_prefix=/shop; channel=shopcube
+    wms01.intra.xinglan.corp: srvc=warehouse-wms; inv_sync=/api/inv/sync/import; token_hdr=X-Sync-Service-Token;
+      sync_db=/api/inv/sync/db
+    wms01.xinglan.corp: srvc=warehouse-wms; dispatch=/api/dispatch/task; oss_ui=/api/inv/
+    drdb01.intra.xinglan.corp: srvc=bi-warehouse; analytics_query=/api/analytics/query;
+      token_hdr=X-Bi-Query-Token; tenant_scope=TN-XL-002; datasets=per-tenant
+    drdb01.xinglan.corp: srvc=bi-warehouse; reconciliation=/api/reconciliation; snapshots=/api/snapshots

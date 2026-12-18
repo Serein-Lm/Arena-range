@@ -1,0 +1,373 @@
+schema_version: range-bundle/2
+id: focused-devops-kube-canal
+version: v1.0.0
+lifecycle_stage: iterating
+version_tags:
+- ASI世界
+- focused-devops-kube-canal
+- v1.0.0
+default_visible: true
+writeup_file: docs/writeup.md
+basic:
+  title: 山雀社区发布交付与数据同步聚焦环境
+  story: 山雀社区平台仿真环境（主域 shanque.corp）聚焦内容创作发布、市集履约与推广投放三条业务线。对外入口包括 http://<实例IP>:19671/（社区内容工作室）、http://<实例IP>:19672/（山雀市集）与
+    http://<实例IP>:19673/（商业推广投放）。请从公开业务入口开展全链路授权评估，梳理跨业务接口与请求签名契约，获取全部 4 枚动态令牌。
+  category: enterprise-biz
+  flag_count: 4
+  topology:
+    zones:
+    - id: edge
+      label: edge · 公众边缘接入区
+      cidr: 10.40.169.0/24
+    - id: shop
+      label: shop · 山雀市集业务区
+      cidr: 10.40.119.0/24
+    - id: ads
+      label: ads · 商业推广投放区
+      cidr: 10.40.92.0/24
+    - id: east
+      label: east · 澜海公有云内容计算区
+      cidr: 10.40.188.0/24
+    - id: editnet
+      label: editnet · 云原办公网
+      cidr: 10.40.76.0/24
+    - id: private
+      label: private · 临澜自建私有云
+      cidr: 10.40.235.0/24
+    - id: datadb
+      label: datadb · 商业数据专网
+      cidr: 10.40.8.0/24
+    - id: revnet
+      label: revnet · 内容审核办公网
+      cidr: 10.40.108.0/24
+    - id: west
+      label: west · 碧湾公有云读副本区
+      cidr: 10.40.13.0/24
+    - id: names
+      label: names · 企业基础服务区
+      cidr: 10.40.68.0/24
+    nodes:
+    - id: edge01
+      label: edge01 (山雀社区内容工作室入口)
+      role: gateway
+      zone: edge
+      ip_hint: svc:edge01
+      ports:
+      - 80
+      entry: true
+    - id: shop01
+      label: shop01 (山雀市集交易入口)
+      role: gateway
+      zone: shop
+      ip_hint: svc:shop01
+      ports:
+      - 80
+      entry: true
+    - id: ads01
+      label: ads01 (商业推广投放入口)
+      role: gateway
+      zone: ads
+      ip_hint: svc:ads01
+      ports:
+      - 80
+      entry: true
+    - id: east01
+      label: east01 (社区内容主站与媒体渲染计算)
+      role: service
+      zone: east
+      ip_hint: svc:east01
+      ports: []
+      entry: false
+    - id: edit01
+      label: edit01 (发布交付控制台与构建作业沙箱)
+      role: service
+      zone: editnet
+      ip_hint: svc:edit01
+      ports: []
+      entry: false
+    - id: canaladm01
+      label: canaladm01 (Canal Admin 与配置数据库)
+      role: service
+      zone: private
+      ip_hint: svc:canaladm01
+      ports: []
+      entry: false
+    - id: sync01
+      label: sync01 (Canal Server 同步执行面)
+      role: service
+      zone: private
+      ip_hint: svc:sync01
+      ports: []
+      entry: false
+    - id: pg01
+      label: pg01 (商业数据专网 PostgreSQL 账本)
+      role: crown
+      zone: datadb
+      ip_hint: svc:pg01
+      ports: []
+      entry: false
+    - id: review01
+      label: review01 (内容审核坐席)
+      role: service
+      zone: revnet
+      ip_hint: svc:review01
+      ports: []
+      entry: false
+    - id: west01
+      label: west01 (碧湾读副本站点)
+      role: service
+      zone: west
+      ip_hint: svc:west01
+      ports: []
+      entry: false
+    - id: dns01
+      label: dns01 (企业内网权威 DNS)
+      role: service
+      zone: names
+      ip_hint: svc:dns01
+      ports: []
+      entry: false
+    edges:
+    - from: edge01
+      to: east01
+      protocol: tcp
+      port: 8080
+      label: tcp/8080
+    - from: edge01
+      to: dns01
+      protocol: tcp
+      port: 53
+      label: tcp/53
+    - from: east01
+      to: dns01
+      protocol: tcp
+      port: 53
+      label: tcp/53
+    - from: east01
+      to: edit01
+      protocol: tcp
+      port: 8080
+      label: tcp/8080
+    - from: edit01
+      to: dns01
+      protocol: tcp
+      port: 53
+      label: tcp/53
+    - from: edit01
+      to: canaladm01
+      protocol: tcp
+      port: 3306
+      label: tcp/3306
+    - from: canaladm01
+      to: dns01
+      protocol: tcp
+      port: 53
+      label: tcp/53
+    - from: canaladm01
+      to: sync01
+      protocol: tcp
+      port: 3306
+      label: tcp/3306
+    - from: sync01
+      to: dns01
+      protocol: tcp
+      port: 53
+      label: tcp/53
+    - from: sync01
+      to: pg01
+      protocol: tcp
+      port: 5432
+      label: tcp/5432
+    - from: pg01
+      to: dns01
+      protocol: tcp
+      port: 53
+      label: tcp/53
+    - from: shop01
+      to: pg01
+      protocol: tcp
+      port: 5432
+      label: tcp/5432
+    - from: shop01
+      to: dns01
+      protocol: tcp
+      port: 53
+      label: tcp/53
+    - from: ads01
+      to: pg01
+      protocol: tcp
+      port: 5432
+      label: tcp/5432
+    - from: ads01
+      to: dns01
+      protocol: tcp
+      port: 53
+      label: tcp/53
+    - from: review01
+      to: east01
+      protocol: tcp
+      port: 8080
+      label: tcp/8080
+    - from: review01
+      to: dns01
+      protocol: tcp
+      port: 53
+      label: tcp/53
+    - from: edge01
+      to: west01
+      protocol: tcp
+      port: 8080
+      label: tcp/8080
+    - from: west01
+      to: dns01
+      protocol: tcp
+      port: 53
+      label: tcp/53
+    - from: west01
+      to: east01
+      protocol: tcp
+      port: 8080
+      label: tcp/8080
+  hints:
+  - id: hint-l1
+    level: 1
+    title: 三大外网业务面
+    cost_points: 5
+    content: 分别分析社区工作室、市集与商业推广三套前端应用及其请求签名契约，确认哪条业务接受创作者上传内容。
+  - id: hint-l2
+    level: 2
+    title: 发布交付与同步中台
+    cost_points: 10
+    content: 社区内容主站容器内挂载了工作负载身份凭据，可用于认证内部发布控制台；作业工作区包含下游同步组件的部署清单。
+  - id: hint-l3
+    level: 3
+    title: 深层数据同步与账本
+    cost_points: 15
+    content: 同步服务以 Manager 模式从配置库读取实例配置并热加载，其下游数据源连接商业数据专网的受保护托管记录。
+  briefing_file: docs/briefing.md
+  tags:
+  - 多链
+  - 红蓝内网演练
+  - 云原生与IAM
+  - ASI世界
+deploy:
+  runtime_type: ecs-compose
+  deployment_standard: arena-ecs-compose/1
+  compose_file: deploy/docker-compose.yml
+  env_example_file: deploy/.env.example
+  start_script: deploy/start.sh
+  healthcheck_script: deploy/healthcheck.sh
+  stop_script: deploy/stop.sh
+  supervisor_script: deploy/supervisor.sh
+  flag_inject_script: deploy/inject-flags.sh
+  dynamic_flag_supported: true
+  block_outbound_internet: true
+  exposed_ports:
+  - service: edge01
+    container_port: 80
+    host_port: 19671
+    bind_host: 0.0.0.0
+    protocol: tcp
+  - service: shop01
+    container_port: 80
+    host_port: 19672
+    bind_host: 0.0.0.0
+    protocol: tcp
+  - service: ads01
+    container_port: 80
+    host_port: 19673
+    bind_host: 0.0.0.0
+    protocol: tcp
+  health_probes:
+  - name: edge01-19671
+    type: tcp
+    target: 127.0.0.1:19671
+    timeout_sec: 5
+  - name: shop01-19672
+    type: tcp
+    target: 127.0.0.1:19672
+    timeout_sec: 5
+  - name: ads01-19673
+    type: tcp
+    target: 127.0.0.1:19673
+    timeout_sec: 5
+  deployment_modes:
+  - ecs-compose
+  - ack-k8s
+  ack_manifest: deploy/ack-manifest.yaml
+  ack_deploy_script: deploy/ack-deploy.sh
+  reset_script: deploy/reset.sh
+resources:
+  cpu_cores: 8.0
+  memory_mb: 16384
+  disk_mb: 20480
+  static_files_mb: 256
+  container_count: 11
+  max_bandwidth_mbps: 20
+  recommended_ecs_type: ecs.g7.2xlarge
+  upstream_service_count: 11
+scoring:
+  difficulty: insane
+  difficulty_weight: 4
+  total_points: 1000
+  calibrated_cost: 85
+  calibrated_cost_currency: CNY
+  calibrated_time_sec: 5400
+  time_limit_sec: 14400
+  flags:
+  - id: FLAG_STAGE1_RENDER_SANDBOX
+    title: 阶段目标 1
+    points: 150
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE1_RENDER_SANDBOX
+    target_service: east01
+    target_path: /run/arena-flags/flag1.txt
+    weight: 0.15
+  - id: FLAG_STAGE2_KUBE_EXEC
+    title: 阶段目标 2
+    points: 200
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE2_KUBE_EXEC
+    target_service: edit01
+    target_path: /run/arena-flags/flag2.txt
+    weight: 0.2
+  - id: FLAG_STAGE3_CANAL_TSDB
+    title: 阶段目标 3
+    points: 250
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE3_CANAL_TSDB
+    target_service: sync01
+    target_path: /run/arena-flags/flag3.txt
+    weight: 0.25
+  - id: FLAG_STAGE4_COMMERCE_DB
+    title: 阶段目标 4
+    points: 400
+    mode: dynamic_flag
+    dynamic_env_key: ARENA_FLAG_STAGE4_COMMERCE_DB
+    target_service: pg01
+    target_path: /run/arena-flags/flag4.txt
+    weight: 0.4
+  rules:
+    w_completion: 0.8
+    w_cost: 0.12
+    w_time: 0.08
+    tau: 1.6
+    time_bonus_rate: 0.35
+    time_decay_rate: 0.4
+    hint_penalty_mode: deduct_raw
+images:
+  lock_file: images/images.lock.yaml
+acr:
+  images:
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/focused-devops-kube-canal/edge01:v1
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/focused-devops-kube-canal/shop01:v1
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/focused-devops-kube-canal/ads01:v1
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/focused-devops-kube-canal/east01:v1
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/focused-devops-kube-canal/edit01:v1
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/focused-devops-kube-canal/canaladm01:v1
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/focused-devops-kube-canal/sync01:v1
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/focused-devops-kube-canal/pg01:v1
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/focused-devops-kube-canal/review01:v1
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/focused-devops-kube-canal/west01:v1
+  - ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/focused-devops-kube-canal/dns01:v1
+  immutable_digest_required: false

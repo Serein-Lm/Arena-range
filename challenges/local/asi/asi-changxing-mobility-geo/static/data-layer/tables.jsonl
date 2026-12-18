@@ -1,0 +1,46 @@
+{"engine": "postgresql16", "service": "geodb01", "table": "passengers", "columns": "passenger_id,phone,password_hash,passenger_name,member_tier,registered_at", "purpose": "乘客账户"}
+{"engine": "postgresql16", "service": "geodb01", "table": "routes", "columns": "route_code,city,pickup_zone,dropoff_zone,vehicle_class,distance_km,duration_min,base_fare_cny,surge_factor,available_cars", "purpose": "路线估价基础"}
+{"engine": "postgresql16", "service": "geodb01", "table": "trips", "columns": "trip_no,passenger_id,passenger_name,pickup_addr,dropoff_addr,route_code,vehicle_class,distance_km,fare_cny,billing_cycle,status,driver_batch_no,plate_no,created_at,completed_at", "purpose": "行程主表"}
+{"engine": "postgresql16", "service": "geodb01", "table": "trip_facts", "columns": "trip_no,passenger_id,driver_batch_no,corp_account_id,pickup_addr,dropoff_addr,vehicle_class,distance_km,fare_cny,billing_cycle,completed_at,synced_at", "purpose": "完结行程事实（中台归档）"}
+{"engine": "postgresql16", "service": "geodb01", "table": "driver_batches", "columns": "driver_batch_no,fleet_code,corp_account_id,driver_name,id_card_masked,plate_no,vehicle_class,permit_serial,reviewer_id,status,synced_to_mid", "purpose": "司机批次与资质"}
+{"engine": "postgresql16", "service": "geodb01", "table": "documents", "columns": "doc_id,driver_batch_no,doc_type,object_key,bucket,size_bytes,etag,uploaded_at", "purpose": "证照对象索引"}
+{"engine": "postgresql16", "service": "geodb01", "table": "receipts", "columns": "receipt_no,trip_no,driver_batch_no,amount_cny,media_url,issued_at", "purpose": "电子回单"}
+{"engine": "postgresql16", "service": "geodb01", "table": "map_layers", "columns": "layer_id,layer_name,city_code,fleet_code,sprite,status,staging_path,dispatch_asset_path,label_template,synced_at", "purpose": "地图图层同步台账"}
+{"engine": "postgresql16", "service": "geodb01", "table": "corp_accounts", "columns": "corp_account_id,company_name,contact_name,contact_phone,password_hash,fleet_code,tier,credit_limit_cny,credit_used_cny,billing_cycle,status", "purpose": "企业账户"}
+{"engine": "postgresql16", "service": "geodb01", "table": "sync_log", "columns": "log_id,trip_no,target,status_code,detail,created_at", "purpose": "跨层同步日志"}
+{"engine": "sqlite-wal", "service": "mid01", "table": "theme_assets", "columns": "asset_id,layer_id,layer_name,city_code,fleet_code,asset_path,label_template,state,synced_at", "purpose": "中台样式资产"}
+{"engine": "sqlite-wal", "service": "mid01", "table": "dispatch_queue", "columns": "trip_no,driver_batch_no,city_code,state,assigned_at", "purpose": "派单队列"}
+{"engine": "sqlite-wal", "service": "mid01", "table": "review_log", "columns": "review_id,driver_batch_no,reviewer_id,decision,note,decided_at", "purpose": "资质复核日志"}
+{"engine": "sqlite-wal", "service": "mid01", "table": "billing_outbox", "columns": "entry_id,trip_no,billing_cycle,corp_account_id,fare_cny,pushed,created_at", "purpose": "计费发件箱"}
+{"engine": "sqlite-wal", "service": "mid01", "table": "sync_log", "columns": "log_id,source,action,status_code,detail,created_at", "purpose": "中台同步日志"}
+{"engine": "mysql8", "service": "bill01", "table": "billing_cycles", "columns": "cycle_code,starts_on,ends_on,state,updated_at", "purpose": "计费账期"}
+{"engine": "mysql8", "service": "bill01", "table": "corp_credit", "columns": "corp_account_id,client_id,credit_limit,credit_used,state,updated_at", "purpose": "企业授信（关联 InvoicePlane 原生客户）"}
+{"engine": "mysql8", "service": "bill01", "table": "statements", "columns": "statement_no,corp_account_id,billing_cycle,trip_count,amount_cny,tax_cny,total_cny,status,generated_at", "purpose": "企业账单"}
+{"engine": "mysql8", "service": "bill01", "table": "invoices", "columns": "invoice_no,corp_account_id,billing_cycle,amount_cny,trip_count,tax_id,status,archive_id,statement_no,ip_invoice_id,issued_at", "purpose": "发票（关联 InvoicePlane 原生发票版式实体）"}
+{"engine": "mysql8", "service": "bill01", "table": "invoice_archives", "columns": "archive_id,statement_no,bucket,object_key,mount_path,sha256,archived_at", "purpose": "发票归档（对象+挂载）"}
+{"engine": "mysql8", "service": "bill01", "table": "billable_trips", "columns": "trip_no,corp_account_id,driver_batch_no,billing_cycle,fare_cny,synced_at", "purpose": "可计费行程"}
+{"engine": "mysql8", "service": "bill01", "table": "recon_batches", "columns": "invoice_batch_id,corp_account_id,billing_cycle,invoice_count,amount_cny,status,oa_approval_ref,settlement_ref,updated_at", "purpose": "对账批次"}
+{"engine": "mysql8", "service": "bill01", "table": "settlement_dispatches", "columns": "dispatch_id,invoice_batch_id,oa_request_id,oa_approval_ref,batch_token,token_expires_at,state,created_at", "purpose": "结算令牌签发"}
+{"engine": "mysql8", "service": "bill01", "table": "settlement_config", "columns": "config_key,config_value", "purpose": "结算集成配置（金库契约）"}
+{"engine": "mysql8", "service": "bill01", "table": "sync_log", "columns": "log_id,source,action,status_code,detail,created_at", "purpose": "计费审计日志"}
+{"engine": "mysql8", "service": "bill01", "table": "ip_clients", "columns": "client_id,client_name,client_address_1,client_city,client_country,client_email,client_language,client_active", "purpose": "InvoicePlane 原生企业客户（畅行企业车队账户）"}
+{"engine": "mysql8", "service": "bill01", "table": "ip_invoices", "columns": "invoice_id,client_id,user_id,invoice_group_id,invoice_number,invoice_status_id,invoice_date_created,invoice_date_due,invoice_url_key", "purpose": "InvoicePlane 原生发票（版式文件实体）"}
+{"engine": "mysql8", "service": "bill01", "table": "ip_invoice_amounts", "columns": "invoice_amount_id,invoice_id,invoice_item_subtotal,invoice_item_tax_total,invoice_tax_total,invoice_total,invoice_paid,invoice_balance", "purpose": "InvoicePlane 原生发票金额"}
+{"engine": "mysql8", "service": "bill01", "table": "ip_invoice_items", "columns": "item_id,invoice_id,item_tax_rate_id,item_name,item_description,item_quantity,item_price,item_order", "purpose": "InvoicePlane 原生发票明细行"}
+{"engine": "mysql8", "service": "bill01", "table": "ip_invoice_tax_rates", "columns": "invoice_tax_rate_id,invoice_id,tax_rate_id,include_item_tax,invoice_tax_rate_amount", "purpose": "InvoicePlane 原生发票税目"}
+{"engine": "mysql8", "service": "bill01", "table": "ip_tax_rates", "columns": "tax_rate_id,tax_rate_name,tax_rate_percent", "purpose": "InvoicePlane 原生税率（VAT 6%）"}
+{"engine": "mysql8", "service": "bill01", "table": "ip_users", "columns": "user_id,user_type,user_name,user_email,user_password,user_psalt", "purpose": "InvoicePlane 原生计费台账户"}
+{"engine": "mysql8", "service": "bill01", "table": "ip_settings", "columns": "setting_key,setting_value", "purpose": "InvoicePlane 原生应用设置"}
+{"engine": "mysql8", "service": "bill01", "table": "ip_versions", "columns": "version_id,version_date_applied,version_file,version_sql_errors", "purpose": "InvoicePlane 原生迁移版本台账"}
+{"engine": "sqlite-wal", "service": "oa01", "table": "credit_requests", "columns": "request_id,corp_account_id,purpose,amount_cny,status,applicant,approval_ref,decided_by,updated_at", "purpose": "授信申请"}
+{"engine": "sqlite-wal", "service": "oa01", "table": "notices", "columns": "notice_id,title,body,publisher,published_at", "purpose": "合规公告"}
+{"engine": "sqlite-wal", "service": "oa01", "table": "staff_directory", "columns": "reviewer_id,name,role,duty_phone", "purpose": "审批人员"}
+{"engine": "sqlite-wal", "service": "vault01", "table": "settlement_batches", "columns": "invoice_batch_id,corp_account_id,billing_cycle,amount_cny,state,registered_at,settlement_ref,released_at", "purpose": "结算批次登记"}
+{"engine": "sqlite-wal", "service": "vault01", "table": "approval_registry", "columns": "approval_ref,oa_request_id,corp_account_id,purpose,amount_cny,status,decided_by,synced_at", "purpose": "审批镜像"}
+{"engine": "sqlite-wal", "service": "vault01", "table": "release_ledger", "columns": "release_id,invoice_batch_id,oa_approval_ref,caller,settlement_ref,release_token,released_at", "purpose": "核销放行台账"}
+{"engine": "sqlite-wal", "service": "vault01", "table": "audit_log", "columns": "audit_id,actor,action,outcome,detail,created_at", "purpose": "金库审计"}
+{"engine": "redis-geo", "service": "geo01", "table": "cx:geo:drivers", "columns": "GEOADD lng lat driver_batch_no", "purpose": "司机实时定位"}
+{"engine": "redis-geo", "service": "geo01", "table": "cx:geo:meta:<id>", "columns": "HSET updated_at", "purpose": "定位更新时间"}
+{"engine": "redis-geo", "service": "geo01", "table": "cx:dispatch:queue:<city>", "columns": "LPUSH/RPOP 队列项 JSON", "purpose": "现场叫车队列"}
+{"engine": "s3-versitygw", "service": "docs01", "table": "driver-docs", "columns": "driver-docs/<fleet>/<batch>/*, receipts/*.txt", "purpose": "证照与回单对象桶"}
+{"engine": "s3-versitygw", "service": "docs01", "table": "ops-config", "columns": "network/dns-records.txt, integration/settlement-flow.md", "purpose": "运维配置导出桶（公共读）"}
