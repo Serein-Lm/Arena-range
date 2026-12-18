@@ -1,5 +1,3 @@
-# Standardized Arena ECS Docker Compose (asi-xingyue)
-# Exported from ASI World w-78960a9c2c00 @ x9bca724cf5-g1.u8 (9 services, 10 isolated networks)
 services:
   app01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingyue/app01:x9bca724cf5-g1.u8
@@ -32,6 +30,8 @@ services:
         aliases: *id001
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag1.txt:/run/arena-flags/flag1.txt:ro
+    mem_limit: 1g
+    cpus: 1.0
   creator01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingyue/creator01:x9bca724cf5-g1.u8
     hostname: creator01
@@ -61,6 +61,8 @@ services:
         aliases: *id002
       xy-z-office:
         aliases: *id002
+    mem_limit: 1g
+    cpus: 1.0
   db01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingyue/db01:x9bca724cf5-g1.u8
     hostname: db01
@@ -82,6 +84,8 @@ services:
         - db01.int.xingyue.corp
         - db.xingyue.corp
         - db.int.xingyue.corp
+    mem_limit: 1g
+    cpus: 1.0
   dns01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingyue/dns01:x9bca724cf5-g1.u8
     hostname: dns01
@@ -112,6 +116,8 @@ services:
         aliases: *id003
       xy-z-vault:
         aliases: *id003
+    mem_limit: 1g
+    cpus: 1.0
   edge01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingyue/edge01:x9bca724cf5-g1.u8
     hostname: edge01
@@ -147,6 +153,8 @@ services:
     ports:
     - 0.0.0.0:19561:80
     - 0.0.0.0:19562:443
+    mem_limit: 1g
+    cpus: 1.0
   media01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingyue/media01:x9bca724cf5-g1.u8
     hostname: media01
@@ -171,6 +179,8 @@ services:
         - media.int.xingyue.corp
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag2.txt:/run/arena-flags/flag2.txt:ro
+    mem_limit: 1g
+    cpus: 1.0
   mid01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingyue/mid01:x9bca724cf5-g1.u8
     hostname: mid01
@@ -204,6 +214,8 @@ services:
         aliases: *id005
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag3.txt:/run/arena-flags/flag3.txt:ro
+    mem_limit: 1g
+    cpus: 1.0
   oa01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingyue/oa01:x9bca724cf5-g1.u8
     hostname: oa01
@@ -234,6 +246,8 @@ services:
         aliases: *id006
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag4.txt:/run/arena-flags/flag4.txt:ro
+    mem_limit: 1g
+    cpus: 1.0
   vault01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingyue/vault01:x9bca724cf5-g1.u8
     hostname: vault01
@@ -261,6 +275,8 @@ services:
         aliases: *id007
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag5.txt:/run/arena-flags/flag5.txt:ro
+    mem_limit: 1g
+    cpus: 1.0
 networks:
   xy-dmz-app:
     driver: bridge

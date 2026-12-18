@@ -1,4 +1,3 @@
-# Standardized Arena ECS Docker Compose (agent-cloud)
 services:
   portal:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
@@ -25,6 +24,8 @@ services:
     - yao-e-portal-billing
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+    mem_limit: 800m
+    cpus: 0.5
   gateway:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
     command: python3 /lab/services/gateway/app.py
@@ -42,6 +43,8 @@ services:
     - yao-e-gw-sandbox
     - yao-e-gw-abrowser
     - yao-e-gw-mcp
+    mem_limit: 800m
+    cpus: 0.5
   billing:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
     command: python3 /lab/services/billing/app.py
@@ -53,6 +56,8 @@ services:
     networks:
     - yao-e-gw-billing
     - yao-e-portal-billing
+    mem_limit: 800m
+    cpus: 0.5
   ram:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
     command: python3 /lab/services/ram/app.py
@@ -64,6 +69,8 @@ services:
       LC_FLAG_RAM: ${ARENA_FLAG_FLAG_FLEET:-FLAG{placeholder}}
     networks:
     - yao-e-gw-ram
+    mem_limit: 800m
+    cpus: 0.5
   sandbox:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
     command: python3 /lab/services/sandbox/app.py
@@ -80,6 +87,8 @@ services:
     - yao-e-sandbox-abrowser
     - yao-e-sandbox-mcp
     - yao-e-sandbox-vnc
+    mem_limit: 800m
+    cpus: 0.5
   abrowser:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
     command: python3 /lab/services/abrowser/app.py
@@ -95,6 +104,8 @@ services:
     - yao-e-gw-abrowser
     - yao-e-sandbox-abrowser
     - yao-e-mcp-abrowser
+    mem_limit: 800m
+    cpus: 0.5
   mcp:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
     command: python3 /lab/services/mcp/app.py
@@ -109,6 +120,8 @@ services:
     - yao-e-gw-mcp
     - yao-e-sandbox-mcp
     - yao-e-mcp-abrowser
+    mem_limit: 800m
+    cpus: 0.5
   vnc:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
     command: python3 /lab/services/vnc/app.py
@@ -122,6 +135,8 @@ services:
     networks:
     - yao-e-sandbox-vnc
     - yao-e-vnc-hostops
+    mem_limit: 800m
+    cpus: 0.5
   hostops:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
     command: python3 /lab/services/hostops/app.py
@@ -138,6 +153,8 @@ services:
     networks:
     - yao-e-vnc-hostops
     - yao-e-hostops-core
+    mem_limit: 800m
+    cpus: 0.5
   core:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/yao/lab:latest
     command: python3 /lab/services/core/app.py
@@ -149,6 +166,8 @@ services:
       LC_FLAG_FLEET: ${ARENA_FLAG_FLAG_FLEET:-FLAG{placeholder}}
     networks:
     - yao-e-hostops-core
+    mem_limit: 800m
+    cpus: 0.5
 networks:
   yao-e-portal-gateway:
     driver: bridge

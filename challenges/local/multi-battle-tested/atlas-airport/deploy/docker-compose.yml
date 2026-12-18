@@ -1,4 +1,3 @@
-# Standardized Arena ECS Docker Compose (atlas-airport)
 services:
   portal:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
@@ -9,46 +8,64 @@ services:
     - 0.0.0.0:18203:80
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+    mem_limit: 448m
+    cpus: 0.55
   integration-java:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-integration-java@sha256:d837b9bb4c349d7288d9c5999e3aedf574851a679a7a6a5764e7f1941d454247
     restart: unless-stopped
     networks:
     - range_internal
+    mem_limit: 448m
+    cpus: 0.55
   oa:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
     restart: unless-stopped
     networks:
     - range_internal
+    mem_limit: 448m
+    cpus: 0.55
   jump:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
     restart: unless-stopped
     networks:
     - range_internal
+    mem_limit: 448m
+    cpus: 0.55
   vip:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
     restart: unless-stopped
     networks:
     - range_internal
+    mem_limit: 448m
+    cpus: 0.55
   dcs:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
     restart: unless-stopped
     networks:
     - range_internal
+    mem_limit: 448m
+    cpus: 0.55
   edr-ops:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
     restart: unless-stopped
     networks:
     - range_internal
+    mem_limit: 448m
+    cpus: 0.55
   core:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
     restart: unless-stopped
     networks:
     - range_internal
+    mem_limit: 448m
+    cpus: 0.55
   aocc:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/labimg/atlas-airport@sha256:987010f78476149c2412f30627df4eae7d501324076caa7f0bb69d8418ae83d2
     restart: unless-stopped
     networks:
     - range_internal
+    mem_limit: 448m
+    cpus: 0.55
 networks:
   range_entry:
     driver: bridge

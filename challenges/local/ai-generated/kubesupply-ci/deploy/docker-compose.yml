@@ -1,4 +1,3 @@
-# Standardized Arena ECS Docker Compose (kubesupply-ci)
 services:
   edge-nginx:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/nginx:latest
@@ -34,10 +33,8 @@ services:
     command:
     - sh
     - -c
-    - sed -e "s|__PORTAL_URL__|$${PORTAL_URL}|g" -e "s|__REGISTRY_UI_URL__|$${REGISTRY_UI_URL}|g"
-      -e "s|__RELEASE_CAB_URL__|$${RELEASE_CAB_URL}|g" -e "s|__OIDC_URL__|$${OIDC_URL}|g"
-      /etc/nginx/nginx.conf.template > /tmp/nginx.conf && exec nginx -c /tmp/nginx.conf
-      -g 'daemon off;'
+    - sed -e "s|__PORTAL_URL__|$${PORTAL_URL}|g" -e "s|__REGISTRY_UI_URL__|$${REGISTRY_UI_URL}|g" -e "s|__RELEASE_CAB_URL__|$${RELEASE_CAB_URL}|g"
+      -e "s|__OIDC_URL__|$${OIDC_URL}|g" /etc/nginx/nginx.conf.template > /tmp/nginx.conf && exec nginx -c /tmp/nginx.conf -g 'daemon off;'
     ports:
     - 0.0.0.0:18920:8080
     depends_on:
@@ -51,6 +48,8 @@ services:
         condition: service_healthy
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+    mem_limit: 576m
+    cpus: 0.35
   dev-portal:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/portal:latest
     hostname: dev-portal
@@ -85,6 +84,8 @@ services:
     command:
     - node
     - /app/app.mjs
+    mem_limit: 576m
+    cpus: 0.35
   registry-portal:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/portal:latest
     hostname: registry-portal
@@ -120,6 +121,8 @@ services:
     command:
     - node
     - /app/app.mjs
+    mem_limit: 576m
+    cpus: 0.35
   release-cab:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/portal:latest
     hostname: release-cab
@@ -153,6 +156,8 @@ services:
     command:
     - node
     - /app/app.mjs
+    mem_limit: 576m
+    cpus: 0.35
   oidc-issuer:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/issuer:latest
     hostname: oidc-issuer
@@ -187,6 +192,8 @@ services:
     command:
     - python3
     - /lab/services/supply_service.py
+    mem_limit: 576m
+    cpus: 0.35
   repo-hub:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/py:latest
     hostname: repo-hub
@@ -216,6 +223,8 @@ services:
     command:
     - python3
     - /lab/services/supply_service.py
+    mem_limit: 576m
+    cpus: 0.35
   pr-gate:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/py:latest
     hostname: pr-gate
@@ -252,6 +261,8 @@ services:
     command:
     - python3
     - /lab/services/supply_service.py
+    mem_limit: 576m
+    cpus: 0.35
   runner-ctrl:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/py:latest
     hostname: runner-ctrl
@@ -291,6 +302,8 @@ services:
     command:
     - python3
     - /lab/services/supply_service.py
+    mem_limit: 576m
+    cpus: 0.35
   oci-registry:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/registry:latest
     hostname: oci-registry
@@ -321,6 +334,8 @@ services:
       timeout: 3s
       retries: 12
       start_period: 10s
+    mem_limit: 576m
+    cpus: 0.35
   tlog-rekor:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/py:latest
     hostname: tlog-rekor
@@ -354,6 +369,8 @@ services:
     command:
     - python3
     - /lab/services/supply_service.py
+    mem_limit: 576m
+    cpus: 0.35
   cosign-kms:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/py:latest
     hostname: cosign-kms
@@ -385,6 +402,8 @@ services:
     command:
     - python3
     - /lab/services/supply_service.py
+    mem_limit: 576m
+    cpus: 0.35
   policy-admission:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/admission:latest
     hostname: policy-admission
@@ -421,6 +440,8 @@ services:
       timeout: 3s
       retries: 12
       start_period: 10s
+    mem_limit: 576m
+    cpus: 0.35
   release-ctrl:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/py:latest
     hostname: release-ctrl
@@ -457,6 +478,8 @@ services:
     command:
     - python3
     - /lab/services/supply_service.py
+    mem_limit: 576m
+    cpus: 0.35
   prod-secrets:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/kubesupply/py:latest
     hostname: prod-secrets
@@ -486,6 +509,8 @@ services:
     command:
     - python3
     - /lab/services/supply_service.py
+    mem_limit: 576m
+    cpus: 0.35
 networks:
   edge-edge-nginx-dev-portal:
     driver: bridge

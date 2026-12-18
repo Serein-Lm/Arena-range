@@ -1,4 +1,3 @@
-# Standardized Arena ECS Docker Compose (campus-lab-jweval)
 services:
   fw-edge:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
@@ -29,6 +28,7 @@ services:
       retries: 20
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+    cpus: 0.5
   gw-entry:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
     cap_add:
@@ -37,9 +37,8 @@ services:
     command:
     - sh
     - -c
-    - ip route replace default via 172.28.0.2 && ip rule add from 172.28.99.10 table
-      100 && ip route add default via 172.28.99.1 table 100 && exec nginx -g 'daemon
-      off;'
+    - ip route replace default via 172.28.0.2 && ip rule add from 172.28.99.10 table 100 && ip route add default via 172.28.99.1 table 100 &&
+      exec nginx -g 'daemon off;'
     ports:
     - 0.0.0.0:19170:80
     - 0.0.0.0:19171:81
@@ -64,6 +63,7 @@ services:
     depends_on:
       fw-edge:
         condition: service_healthy
+    cpus: 0.5
   eval-db:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:10.11
     cap_add:
@@ -102,14 +102,14 @@ services:
     healthcheck:
       test:
       - CMD-SHELL
-      - mariadb-admin ping -h 127.0.0.1 -uroot -p${FLAG_JWEVAL_ROOT:-ZjuRoot#2026}
-        --silent
+      - mariadb-admin ping -h 127.0.0.1 -uroot -p${FLAG_JWEVAL_ROOT:-ZjuRoot#2026} --silent
       interval: 5s
       timeout: 3s
       retries: 30
     depends_on:
       fw-edge:
         condition: service_healthy
+    cpus: 0.5
   jw-db:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:10.11
     cap_add:
@@ -143,14 +143,14 @@ services:
     healthcheck:
       test:
       - CMD-SHELL
-      - mariadb-admin ping -h 127.0.0.1 -uroot -p${FLAG_JWEVAL_ROOT:-ZjuRoot#2026}
-        --silent
+      - mariadb-admin ping -h 127.0.0.1 -uroot -p${FLAG_JWEVAL_ROOT:-ZjuRoot#2026} --silent
       interval: 5s
       timeout: 3s
       retries: 30
     depends_on:
       fw-edge:
         condition: service_healthy
+    cpus: 0.5
   course-eval:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab-jweval:latest
     cap_add:
@@ -184,6 +184,7 @@ services:
         condition: service_healthy
       eval-db:
         condition: service_healthy
+    cpus: 0.5
   zjuam:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -211,6 +212,7 @@ services:
     depends_on:
       fw-edge:
         condition: service_healthy
+    cpus: 0.5
   jwxt:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -246,6 +248,7 @@ services:
         condition: service_healthy
       zjuam:
         condition: service_healthy
+    cpus: 0.5
   jw-dba:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/bastion-jweval:latest
     cap_add:
@@ -273,6 +276,7 @@ services:
     depends_on:
       fw-edge:
         condition: service_healthy
+    cpus: 0.5
   sms-db:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:10.11
     cap_add:
@@ -286,24 +290,22 @@ services:
     command:
     - sh
     - -c
-    - ip route replace default via 172.28.7.2 && exec docker-entrypoint.sh mariadbd
-      --innodb-buffer-pool-size=16M --performance-schema=OFF --max-connections=30
-      --skip-name-resolve --innodb-log-file-size=8M --key-buffer-size=4M --tmp-table-size=4M
-      --max-heap-table-size=4M --table-open-cache=64 --secure-file-priv=
+    - ip route replace default via 172.28.7.2 && exec docker-entrypoint.sh mariadbd --innodb-buffer-pool-size=16M --performance-schema=OFF --max-connections=30
+      --skip-name-resolve --innodb-log-file-size=8M --key-buffer-size=4M --tmp-table-size=4M --max-heap-table-size=4M --table-open-cache=64 --secure-file-priv=
     networks:
     - data
     restart: unless-stopped
     healthcheck:
       test:
       - CMD-SHELL
-      - mariadb-admin ping -h 127.0.0.1 -uroot -p${FLAG_JWEVAL_ROOT:-ZjuRoot#2026}
-        --silent
+      - mariadb-admin ping -h 127.0.0.1 -uroot -p${FLAG_JWEVAL_ROOT:-ZjuRoot#2026} --silent
       interval: 5s
       timeout: 3s
       retries: 30
     depends_on:
       fw-edge:
         condition: service_healthy
+    cpus: 0.5
   sms-web:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/jweval-java:latest
     mem_limit: 512m
@@ -333,6 +335,7 @@ services:
     - ALL
     security_opt:
     - no-new-privileges:true
+    cpus: 0.5
 networks:
   pub:
     driver: bridge

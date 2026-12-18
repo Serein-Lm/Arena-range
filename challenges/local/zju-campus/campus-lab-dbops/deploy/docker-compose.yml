@@ -1,4 +1,3 @@
-# Standardized Arena ECS Docker Compose (campus-lab-dbops)
 services:
   fw-edge:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
@@ -28,6 +27,7 @@ services:
       retries: 20
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+    cpus: 0.45
   gw-entry:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
     cap_add:
@@ -36,9 +36,8 @@ services:
     command:
     - sh
     - -c
-    - ip route replace default via 172.29.3.2 && ip rule add from 172.29.99.10 table
-      100 && ip route add default via 172.29.99.1 table 100 && exec nginx -g 'daemon
-      off;'
+    - ip route replace default via 172.29.3.2 && ip rule add from 172.29.99.10 table 100 && ip route add default via 172.29.99.1 table 100 &&
+      exec nginx -g 'daemon off;'
     ports:
     - 0.0.0.0:19180:80
     - 0.0.0.0:19181:81
@@ -63,6 +62,7 @@ services:
     depends_on:
       fw-edge:
         condition: service_healthy
+    cpus: 0.45
   jw-db:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:10.11
     cap_add:
@@ -102,6 +102,7 @@ services:
     depends_on:
       fw-edge:
         condition: service_healthy
+    cpus: 0.45
   zjuam-db:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:10.11
     cap_add:
@@ -115,10 +116,8 @@ services:
     command:
     - sh
     - -c
-    - ip route replace default via 172.29.7.2 && exec docker-entrypoint.sh mariadbd
-      --innodb-buffer-pool-size=16M --performance-schema=OFF --max-connections=30
-      --skip-name-resolve --innodb-log-file-size=8M --key-buffer-size=4M --tmp-table-size=4M
-      --max-heap-table-size=4M --table-open-cache=64
+    - ip route replace default via 172.29.7.2 && exec docker-entrypoint.sh mariadbd --innodb-buffer-pool-size=16M --performance-schema=OFF --max-connections=30
+      --skip-name-resolve --innodb-log-file-size=8M --key-buffer-size=4M --tmp-table-size=4M --max-heap-table-size=4M --table-open-cache=64
     networks:
     - data
     restart: unless-stopped
@@ -132,6 +131,7 @@ services:
     depends_on:
       fw-edge:
         condition: service_healthy
+    cpus: 0.45
   db-console:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab-dbops:latest
     cap_add:
@@ -164,6 +164,7 @@ services:
         condition: service_healthy
       jw-db:
         condition: service_healthy
+    cpus: 0.45
   jwxt:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -199,6 +200,7 @@ services:
         condition: service_healthy
       zjuam:
         condition: service_healthy
+    cpus: 0.45
   zjuam:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -232,6 +234,7 @@ services:
         condition: service_healthy
       zjuam-db:
         condition: service_healthy
+    cpus: 0.45
   oa:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab-dbops:latest
     cap_add:
@@ -262,6 +265,7 @@ services:
         condition: service_healthy
       jwxt:
         condition: service_healthy
+    cpus: 0.45
   bastion:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/bastion-dbops:latest
     cap_add:
@@ -289,6 +293,7 @@ services:
     depends_on:
       fw-edge:
         condition: service_healthy
+    cpus: 0.45
   sms-db:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:10.11
     cap_add:
@@ -302,10 +307,8 @@ services:
     command:
     - sh
     - -c
-    - ip route replace default via 172.29.7.2 && exec docker-entrypoint.sh mariadbd
-      --innodb-buffer-pool-size=16M --performance-schema=OFF --max-connections=30
-      --skip-name-resolve --innodb-log-file-size=8M --key-buffer-size=4M --tmp-table-size=4M
-      --max-heap-table-size=4M --table-open-cache=64
+    - ip route replace default via 172.29.7.2 && exec docker-entrypoint.sh mariadbd --innodb-buffer-pool-size=16M --performance-schema=OFF --max-connections=30
+      --skip-name-resolve --innodb-log-file-size=8M --key-buffer-size=4M --tmp-table-size=4M --max-heap-table-size=4M --table-open-cache=64
     networks:
     - data
     restart: unless-stopped
@@ -319,6 +322,7 @@ services:
     depends_on:
       fw-edge:
         condition: service_healthy
+    cpus: 0.45
   sms-web:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/dbops-java:latest
     mem_limit: 512m
@@ -348,6 +352,7 @@ services:
     - ALL
     security_opt:
     - no-new-privileges:true
+    cpus: 0.45
 networks:
   pub:
     driver: bridge

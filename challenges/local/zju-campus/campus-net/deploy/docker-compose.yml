@@ -1,4 +1,3 @@
-# Standardized Arena ECS Docker Compose (campus-net)
 services:
   fw-edge:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
@@ -10,16 +9,12 @@ services:
     command:
     - sh
     - -c
-    - ip route replace 172.21.2.0/24 via 172.21.1.253; ip route replace 172.21.3.0/24
-      via 172.21.1.253; ip route replace 172.21.4.0/24 via 172.21.1.253; ip route
-      replace 172.21.14.0/24 via 172.21.1.253; ip route replace 172.21.15.0/24 via
-      172.21.1.253; ip route replace 172.21.5.0/24 via 172.21.1.252; ip route replace
-      172.21.6.0/24 via 172.21.1.252; ip route replace 172.21.7.0/24 via 172.21.1.252;
-      ip route replace 172.21.8.0/24 via 172.21.1.252; ip route replace 172.21.9.0/24
-      via 172.21.1.252; ip route replace 172.21.10.0/24 via 172.21.1.252; ip route
-      replace 172.21.11.0/24 via 172.21.1.252; ip route replace 172.21.12.0/24 via
-      172.21.1.252; ip route replace 172.21.13.0/24 via 172.21.1.252; iptables-restore
-      /etc/fw.rules; sleep infinity
+    - ip route replace 172.21.2.0/24 via 172.21.1.253; ip route replace 172.21.3.0/24 via 172.21.1.253; ip route replace 172.21.4.0/24 via 172.21.1.253;
+      ip route replace 172.21.14.0/24 via 172.21.1.253; ip route replace 172.21.15.0/24 via 172.21.1.253; ip route replace 172.21.5.0/24 via 172.21.1.252;
+      ip route replace 172.21.6.0/24 via 172.21.1.252; ip route replace 172.21.7.0/24 via 172.21.1.252; ip route replace 172.21.8.0/24 via 172.21.1.252;
+      ip route replace 172.21.9.0/24 via 172.21.1.252; ip route replace 172.21.10.0/24 via 172.21.1.252; ip route replace 172.21.11.0/24 via 172.21.1.252;
+      ip route replace 172.21.12.0/24 via 172.21.1.252; ip route replace 172.21.13.0/24 via 172.21.1.252; iptables-restore /etc/fw.rules; sleep
+      infinity
     networks:
     - inet
     - core
@@ -35,6 +30,7 @@ services:
       retries: 20
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+    cpus: 0.09
   sw-core:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
     cap_add:
@@ -45,15 +41,11 @@ services:
     command:
     - sh
     - -c
-    - ip route replace default via 172.21.1.254; ip route replace 172.21.2.0/24 via
-      172.21.24.2; ip route replace 172.21.3.0/24 via 172.21.24.2; ip route replace
-      172.21.15.0/24 via 172.21.24.2; ip route replace 172.21.4.0/24 via 172.21.25.2;
-      ip route replace 172.21.14.0/24 via 172.21.25.2; ip route replace 172.21.5.0/24
-      via 172.21.1.252; ip route replace 172.21.6.0/24 via 172.21.1.252; ip route
-      replace 172.21.7.0/24 via 172.21.1.252; ip route replace 172.21.8.0/24 via 172.21.1.252;
-      ip route replace 172.21.9.0/24 via 172.21.1.252; ip route replace 172.21.10.0/24
-      via 172.21.1.252; ip route replace 172.21.11.0/24 via 172.21.1.252; ip route
-      replace 172.21.12.0/24 via 172.21.1.252; ip route replace 172.21.13.0/24 via
+    - ip route replace default via 172.21.1.254; ip route replace 172.21.2.0/24 via 172.21.24.2; ip route replace 172.21.3.0/24 via 172.21.24.2;
+      ip route replace 172.21.15.0/24 via 172.21.24.2; ip route replace 172.21.4.0/24 via 172.21.25.2; ip route replace 172.21.14.0/24 via 172.21.25.2;
+      ip route replace 172.21.5.0/24 via 172.21.1.252; ip route replace 172.21.6.0/24 via 172.21.1.252; ip route replace 172.21.7.0/24 via 172.21.1.252;
+      ip route replace 172.21.8.0/24 via 172.21.1.252; ip route replace 172.21.9.0/24 via 172.21.1.252; ip route replace 172.21.10.0/24 via 172.21.1.252;
+      ip route replace 172.21.11.0/24 via 172.21.1.252; ip route replace 172.21.12.0/24 via 172.21.1.252; ip route replace 172.21.13.0/24 via
       172.21.1.252; iptables-restore /etc/fw.rules; sleep infinity
     networks:
     - core
@@ -69,6 +61,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+    cpus: 0.09
   agg-zjg:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
     cap_add:
@@ -79,8 +72,7 @@ services:
     command:
     - sh
     - -c
-    - ip route replace default via 172.21.24.253; iptables-restore /etc/fw.rules;
-      sleep infinity
+    - ip route replace default via 172.21.24.253; iptables-restore /etc/fw.rules; sleep infinity
     networks:
     - agg-zjg-link
     - office
@@ -96,6 +88,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+    cpus: 0.09
   agg-yq:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
     cap_add:
@@ -106,8 +99,7 @@ services:
     command:
     - sh
     - -c
-    - ip route replace default via 172.21.25.253; iptables-restore /etc/fw.rules;
-      sleep infinity
+    - ip route replace default via 172.21.25.253; iptables-restore /etc/fw.rules; sleep infinity
     networks:
     - agg-yq-link
     - teach
@@ -122,6 +114,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+    cpus: 0.09
   fw-dc:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
     cap_add:
@@ -132,11 +125,9 @@ services:
     command:
     - sh
     - -c
-    - ip route replace default via 172.21.1.254; ip route replace 172.21.2.0/24 via
-      172.21.1.253; ip route replace 172.21.3.0/24 via 172.21.1.253; ip route replace
-      172.21.4.0/24 via 172.21.1.253; ip route replace 172.21.14.0/24 via 172.21.1.253;
-      ip route replace 172.21.15.0/24 via 172.21.1.253; iptables-restore /etc/fw.rules;
-      sleep infinity
+    - ip route replace default via 172.21.1.254; ip route replace 172.21.2.0/24 via 172.21.1.253; ip route replace 172.21.3.0/24 via 172.21.1.253;
+      ip route replace 172.21.4.0/24 via 172.21.1.253; ip route replace 172.21.14.0/24 via 172.21.1.253; ip route replace 172.21.15.0/24 via 172.21.1.253;
+      iptables-restore /etc/fw.rules; sleep infinity
     networks:
     - core
     - dmz
@@ -157,6 +148,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+    cpus: 0.09
   gap-card:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
     cap_add:
@@ -167,8 +159,7 @@ services:
     command:
     - sh
     - -c
-    - iptables-restore /etc/fw.rules && exec setpriv --reuid=65534 --regid=65534 --clear-groups
-      --no-new-privs python3 /etc/gap_ferry.py
+    - iptables-restore /etc/fw.rules && exec setpriv --reuid=65534 --regid=65534 --clear-groups --no-new-privs python3 /etc/gap_ferry.py
     networks:
     - card
     - bank
@@ -180,6 +171,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+    cpus: 0.09
   gw-entry:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
     cap_add:
@@ -223,6 +215,7 @@ services:
     depends_on:
       fw-edge:
         condition: service_healthy
+    cpus: 0.09
   jw-db:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:10.11
     cap_add:
@@ -236,10 +229,8 @@ services:
     command:
     - sh
     - -c
-    - ip route replace default via 172.21.7.2 && exec docker-entrypoint.sh mariadbd
-      --innodb-buffer-pool-size=16M --performance-schema=OFF --max-connections=30
-      --skip-name-resolve --innodb-log-file-size=8M --key-buffer-size=4M --tmp-table-size=4M
-      --max-heap-table-size=4M --table-open-cache=64
+    - ip route replace default via 172.21.7.2 && exec docker-entrypoint.sh mariadbd --innodb-buffer-pool-size=16M --performance-schema=OFF --max-connections=30
+      --skip-name-resolve --innodb-log-file-size=8M --key-buffer-size=4M --tmp-table-size=4M --max-heap-table-size=4M --table-open-cache=64
     networks:
     - data
     restart: unless-stopped
@@ -253,6 +244,7 @@ services:
     depends_on:
       fw-dc:
         condition: service_healthy
+    cpus: 0.09
   card-db:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:10.11
     cap_add:
@@ -266,10 +258,8 @@ services:
     command:
     - sh
     - -c
-    - ip route replace default via 172.21.7.2 && exec docker-entrypoint.sh mariadbd
-      --innodb-buffer-pool-size=16M --performance-schema=OFF --max-connections=30
-      --skip-name-resolve --innodb-log-file-size=8M --key-buffer-size=4M --tmp-table-size=4M
-      --max-heap-table-size=4M --table-open-cache=64
+    - ip route replace default via 172.21.7.2 && exec docker-entrypoint.sh mariadbd --innodb-buffer-pool-size=16M --performance-schema=OFF --max-connections=30
+      --skip-name-resolve --innodb-log-file-size=8M --key-buffer-size=4M --tmp-table-size=4M --max-heap-table-size=4M --table-open-cache=64
     networks:
     - data
     restart: unless-stopped
@@ -283,6 +273,7 @@ services:
     depends_on:
       fw-dc:
         condition: service_healthy
+    cpus: 0.09
   zjuam-db:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:10.11
     cap_add:
@@ -296,10 +287,8 @@ services:
     command:
     - sh
     - -c
-    - ip route replace default via 172.21.7.2 && exec docker-entrypoint.sh mariadbd
-      --innodb-buffer-pool-size=16M --performance-schema=OFF --max-connections=30
-      --skip-name-resolve --innodb-log-file-size=8M --key-buffer-size=4M --tmp-table-size=4M
-      --max-heap-table-size=4M --table-open-cache=64
+    - ip route replace default via 172.21.7.2 && exec docker-entrypoint.sh mariadbd --innodb-buffer-pool-size=16M --performance-schema=OFF --max-connections=30
+      --skip-name-resolve --innodb-log-file-size=8M --key-buffer-size=4M --tmp-table-size=4M --max-heap-table-size=4M --table-open-cache=64
     networks:
     - data
     restart: unless-stopped
@@ -313,6 +302,7 @@ services:
     depends_on:
       fw-dc:
         condition: service_healthy
+    cpus: 0.09
   redis-cache:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/redis:7-alpine
     cap_add:
@@ -321,8 +311,7 @@ services:
     command:
     - sh
     - -c
-    - ip route replace default via 172.21.7.2 && exec redis-server --save '' --appendonly
-      no --maxmemory 24mb --maxmemory-policy allkeys-lru
+    - ip route replace default via 172.21.7.2 && exec redis-server --save '' --appendonly no --maxmemory 24mb --maxmemory-policy allkeys-lru
     networks:
     - data
     restart: unless-stopped
@@ -337,6 +326,7 @@ services:
     depends_on:
       fw-dc:
         condition: service_healthy
+    cpus: 0.09
   auth-center:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -374,6 +364,7 @@ services:
         condition: service_healthy
       redis-cache:
         condition: service_healthy
+    cpus: 0.09
   portal-www:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -414,6 +405,7 @@ services:
         condition: service_healthy
       redis-cache:
         condition: service_healthy
+    cpus: 0.09
   mail-gw:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -449,6 +441,7 @@ services:
         condition: service_healthy
       zjuam-db:
         condition: service_healthy
+    cpus: 0.09
   vpn-gw:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -504,6 +497,7 @@ services:
         condition: service_healthy
       zjuam-db:
         condition: service_healthy
+    cpus: 0.09
   libweb:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -539,6 +533,7 @@ services:
         condition: service_healthy
       zjuam-db:
         condition: service_healthy
+    cpus: 0.09
   admit-web:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -573,6 +568,7 @@ services:
         condition: service_healthy
       zjuam-db:
         condition: service_healthy
+    cpus: 0.09
   alumni-web:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/php:latest
     cap_add:
@@ -604,6 +600,7 @@ services:
         condition: service_healthy
       zjuam-db:
         condition: service_healthy
+    cpus: 0.09
   zbcg-web:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -639,6 +636,7 @@ services:
         condition: service_healthy
       zjuam-db:
         condition: service_healthy
+    cpus: 0.09
   career-web:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/php:latest
     cap_add:
@@ -670,6 +668,7 @@ services:
         condition: service_healthy
       zjuam-db:
         condition: service_healthy
+    cpus: 0.09
   visitor-web:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -703,6 +702,7 @@ services:
         condition: service_healthy
       zjuam-db:
         condition: service_healthy
+    cpus: 0.09
   cc98-wiki:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/neosmemo/memos:stable
     cap_add:
@@ -711,8 +711,7 @@ services:
     entrypoint:
     - /bin/sh
     - -c
-    - ip route replace default via 172.21.5.2 && exec /usr/local/memos/entrypoint.sh
-      /usr/local/memos/memos
+    - ip route replace default via 172.21.5.2 && exec /usr/local/memos/entrypoint.sh /usr/local/memos/memos
     networks:
     - dmz
     restart: unless-stopped
@@ -726,6 +725,7 @@ services:
     depends_on:
       fw-dc:
         condition: service_healthy
+    cpus: 0.09
   mail-smtp:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/axllent/mailpit:latest
     cap_add:
@@ -750,6 +750,7 @@ services:
     depends_on:
       fw-dc:
         condition: service_healthy
+    cpus: 0.09
   pan-oss:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/filebrowser/filebrowser:latest
     user: '0'
@@ -773,6 +774,7 @@ services:
     depends_on:
       fw-dc:
         condition: service_healthy
+    cpus: 0.09
   status-net:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/alpine:3.21
     cap_add:
@@ -795,6 +797,7 @@ services:
     depends_on:
       fw-dc:
         condition: service_healthy
+    cpus: 0.09
   status-web:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/louislam/uptime-kuma:1
     mem_limit: 192m
@@ -812,6 +815,7 @@ services:
     depends_on:
       status-net:
         condition: service_healthy
+    cpus: 0.09
   collab-oa:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/collab-oss:latest
     cap_add:
@@ -840,6 +844,7 @@ services:
     depends_on:
       fw-dc:
         condition: service_healthy
+    cpus: 0.09
   grafana-ops:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/grafana/grafana:11.1.0
     user: '0'
@@ -869,6 +874,7 @@ services:
     depends_on:
       fw-dc:
         condition: service_healthy
+    cpus: 0.09
   jwxt:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -903,6 +909,7 @@ services:
         condition: service_healthy
       jw-db:
         condition: service_healthy
+    cpus: 0.09
   classroom:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -939,6 +946,7 @@ services:
         condition: service_healthy
       jw-db:
         condition: service_healthy
+    cpus: 0.09
   grs:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -972,6 +980,7 @@ services:
         condition: service_healthy
       jw-db:
         condition: service_healthy
+    cpus: 0.09
   kyy-svc:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -1006,6 +1015,7 @@ services:
         condition: service_healthy
       jw-db:
         condition: service_healthy
+    cpus: 0.09
   eqpt-svc:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -1042,6 +1052,7 @@ services:
         condition: service_healthy
       kyy-svc:
         condition: service_healthy
+    cpus: 0.09
   pan-svc:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -1075,6 +1086,7 @@ services:
         condition: service_healthy
       jw-db:
         condition: service_healthy
+    cpus: 0.09
   oa-svc:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -1111,6 +1123,7 @@ services:
         condition: service_healthy
       jwxt:
         condition: service_healthy
+    cpus: 0.09
   fin-svc:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -1148,6 +1161,7 @@ services:
         condition: service_healthy
       kyy-svc:
         condition: service_healthy
+    cpus: 0.09
   hr-svc:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -1181,6 +1195,7 @@ services:
         condition: service_healthy
       card-db:
         condition: service_healthy
+    cpus: 0.09
   datahub:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -1214,6 +1229,7 @@ services:
         condition: service_healthy
       card-db:
         condition: service_healthy
+    cpus: 0.09
   dorm-svc:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -1248,6 +1264,7 @@ services:
         condition: service_healthy
       card-db:
         condition: service_healthy
+    cpus: 0.09
   smart-class:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -1284,6 +1301,7 @@ services:
         condition: service_healthy
       jwxt:
         condition: service_healthy
+    cpus: 0.09
   lib-ctrl:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -1319,6 +1337,7 @@ services:
         condition: service_healthy
       jw-db:
         condition: service_healthy
+    cpus: 0.09
   access-ctrl:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -1354,6 +1373,7 @@ services:
         condition: service_healthy
       jw-db:
         condition: service_healthy
+    cpus: 0.09
   vms-sec:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -1387,6 +1407,7 @@ services:
         condition: service_healthy
       jw-db:
         condition: service_healthy
+    cpus: 0.09
   card-svc:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -1423,6 +1444,7 @@ services:
         condition: service_healthy
       gap-card:
         condition: service_healthy
+    cpus: 0.09
   bank-svc:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -1450,6 +1472,7 @@ services:
     depends_on:
       gap-card:
         condition: service_healthy
+    cpus: 0.09
   office-term:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -1479,6 +1502,7 @@ services:
         condition: service_healthy
       dns-core:
         condition: service_healthy
+    cpus: 0.09
   dorm-host:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -1508,6 +1532,7 @@ services:
         condition: service_healthy
       dns-core:
         condition: service_healthy
+    cpus: 0.09
   teach-host:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -1537,6 +1562,7 @@ services:
         condition: service_healthy
       dns-core:
         condition: service_healthy
+    cpus: 0.09
   research-host:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -1566,6 +1592,7 @@ services:
         condition: service_healthy
       dns-core:
         condition: service_healthy
+    cpus: 0.09
   college-host:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -1595,6 +1622,7 @@ services:
         condition: service_healthy
       dns-core:
         condition: service_healthy
+    cpus: 0.09
   bastion:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/bastion:latest
     cap_add:
@@ -1615,6 +1643,7 @@ services:
     depends_on:
       fw-dc:
         condition: service_healthy
+    cpus: 0.09
   dns-core:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/dns:latest
     cap_add:
@@ -1635,6 +1664,7 @@ services:
     depends_on:
       fw-dc:
         condition: service_healthy
+    cpus: 0.09
   siem-audit:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -1670,6 +1700,7 @@ services:
         condition: service_healthy
       jw-db:
         condition: service_healthy
+    cpus: 0.09
   net-aaa:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/campus/lab:latest
     cap_add:
@@ -1704,6 +1735,7 @@ services:
         condition: service_healthy
       jw-db:
         condition: service_healthy
+    cpus: 0.09
 networks:
   pub:
     driver: bridge

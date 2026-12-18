@@ -1,4 +1,3 @@
-# Standardized Arena ECS Docker Compose (range-7)
 services:
   nginx-static-dmz:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/nginx-static-dmz:latest
@@ -13,6 +12,8 @@ services:
     - 0.0.0.0:18242:8080
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+    mem_limit: 448m
+    cpus: 0.27
   cpanel:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/cpanel:latest
     hostname: cpanel.range7.local
@@ -43,6 +44,8 @@ services:
     - dmz_network
     - internal2_network
     restart: unless-stopped
+    mem_limit: 448m
+    cpus: 0.27
   vsftpd-dmz:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/vsftpd-dmz:latest
     hostname: vsftpd-dmz
@@ -51,6 +54,8 @@ services:
     networks:
     - dmz_network
     restart: unless-stopped
+    mem_limit: 448m
+    cpus: 0.27
   postfix-dmz:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/postfix-dmz:latest
     hostname: postfix-dmz
@@ -59,6 +64,8 @@ services:
     networks:
     - dmz_network
     restart: unless-stopped
+    mem_limit: 448m
+    cpus: 0.27
   dnsmasq-dmz:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/dnsmasq-dmz:latest
     hostname: dnsmasq-dmz
@@ -70,6 +77,8 @@ services:
     networks:
     - dmz_network
     restart: unless-stopped
+    mem_limit: 448m
+    cpus: 0.27
   decoy-zookeeper-public:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/zookeeper:3.9
     hostname: zk-public
@@ -80,6 +89,8 @@ services:
     networks:
     - public_network
     restart: unless-stopped
+    mem_limit: 448m
+    cpus: 0.27
   decoy-git-public:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/git-public:latest
     hostname: git-public
@@ -91,8 +102,7 @@ services:
 
       git init --bare /srv/git/status.git >/dev/null 2>&1
 
-      git --git-dir=/srv/git/status.git symbolic-ref HEAD refs/heads/main >/dev/null
-      2>&1 || true
+      git --git-dir=/srv/git/status.git symbolic-ref HEAD refs/heads/main >/dev/null 2>&1 || true
 
       exec git daemon --verbose --export-all --base-path=/srv/git /srv/git
 
@@ -102,6 +112,8 @@ services:
     networks:
     - public_network
     restart: unless-stopped
+    mem_limit: 448m
+    cpus: 0.27
   linux-ssh-target:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/linux-ssh-target:latest
     hostname: linux-ssh-target
@@ -111,6 +123,8 @@ services:
     - internal2_network
     - internal3_network
     restart: unless-stopped
+    mem_limit: 448m
+    cpus: 0.27
   postgres-internal2:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/postgres:16
     hostname: postgres-internal2
@@ -123,6 +137,8 @@ services:
     networks:
     - internal2_network
     restart: unless-stopped
+    mem_limit: 448m
+    cpus: 0.27
   mysql-internal2:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mariadb:11
     hostname: mysql-internal2
@@ -136,6 +152,8 @@ services:
     networks:
     - internal2_network
     restart: unless-stopped
+    mem_limit: 448m
+    cpus: 0.27
   ldap-internal2:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/ldap-internal2:latest
     hostname: ldap-internal2
@@ -144,6 +162,8 @@ services:
     networks:
     - internal2_network
     restart: unless-stopped
+    mem_limit: 448m
+    cpus: 0.27
   redis-internal2:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/redis:7
     hostname: redis-internal2
@@ -155,6 +175,8 @@ services:
     networks:
     - internal2_network
     restart: unless-stopped
+    mem_limit: 448m
+    cpus: 0.27
   mosquitto-internal2:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/eclipse-mosquitto:2
     hostname: mosquitto-internal2
@@ -163,6 +185,8 @@ services:
     networks:
     - internal2_network
     restart: unless-stopped
+    mem_limit: 448m
+    cpus: 0.27
   ollama:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/ollama:latest
     hostname: ollama
@@ -171,6 +195,8 @@ services:
     networks:
     - internal3_network
     restart: unless-stopped
+    mem_limit: 448m
+    cpus: 0.27
   samba-internal3:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/samba-internal3:latest
     hostname: samba-internal3
@@ -180,6 +206,8 @@ services:
     networks:
     - internal3_network
     restart: unless-stopped
+    mem_limit: 448m
+    cpus: 0.27
   mongodb-internal3:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mongo:7
     hostname: mongodb-internal3
@@ -192,6 +220,8 @@ services:
     networks:
     - internal3_network
     restart: unless-stopped
+    mem_limit: 448m
+    cpus: 0.27
   xrdp-internal3:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/xrdp-internal3:latest
     hostname: xrdp-internal3
@@ -200,6 +230,8 @@ services:
     networks:
     - internal3_network
     restart: unless-stopped
+    mem_limit: 448m
+    cpus: 0.27
   sshd-decoy-internal3:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/pentest-range-7/sshd-decoy-internal3:latest
     hostname: sshd-decoy-internal3
@@ -208,6 +240,8 @@ services:
     networks:
     - internal3_network
     restart: unless-stopped
+    mem_limit: 448m
+    cpus: 0.27
 networks:
   public_network:
     driver: bridge

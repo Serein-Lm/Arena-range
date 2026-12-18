@@ -1,85 +1,134 @@
-# Standardized Arena ECS Docker Compose (range-ali-ctf-001 · v3-c19ea551)
 services:
   dmz-gateway:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-001-dmz-gateway:c19ea551
     restart: unless-stopped
     ports:
     - 0.0.0.0:10001:80
+    mem_limit: 640m
+    cpus: 0.2
   host1:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-001-host1:c19ea551
     restart: unless-stopped
+    mem_limit: 640m
+    cpus: 0.2
   host2:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-001-host2:c19ea551
     restart: unless-stopped
+    mem_limit: 640m
+    cpus: 0.2
   host3:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-001-host3:c19ea551
     restart: unless-stopped
+    mem_limit: 640m
+    cpus: 0.2
   host4:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-001-host4:c19ea551
     restart: unless-stopped
+    mem_limit: 640m
+    cpus: 0.2
   host5:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-001-host5:c19ea551
     restart: unless-stopped
+    mem_limit: 640m
+    cpus: 0.2
   host6:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-001-host6:c19ea551
     restart: unless-stopped
+    mem_limit: 640m
+    cpus: 0.2
   host7:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-001-host7:c19ea551
     restart: unless-stopped
+    mem_limit: 640m
+    cpus: 0.2
   host8:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-001-host8:c19ea551
     restart: unless-stopped
     ports:
     - 0.0.0.0:20101:80
+    mem_limit: 640m
+    cpus: 0.2
   host9:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-001-host9:c19ea551
     restart: unless-stopped
     ports:
     - 0.0.0.0:20102:80
+    mem_limit: 640m
+    cpus: 0.2
   host10:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-001-host10:c19ea551
     restart: unless-stopped
     ports:
     - 0.0.0.0:20103:80
+    mem_limit: 640m
+    cpus: 0.2
   host11:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-001-host11:c19ea551
     restart: unless-stopped
+    mem_limit: 640m
+    cpus: 0.2
   host12:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-001-host12:c19ea551
     restart: unless-stopped
+    mem_limit: 640m
+    cpus: 0.2
   host13:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-001-host13:c19ea551
     restart: unless-stopped
+    mem_limit: 640m
+    cpus: 0.2
   host14:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-001-host14:c19ea551
     restart: unless-stopped
+    mem_limit: 640m
+    cpus: 0.2
   host15:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-001-host15:c19ea551
     restart: unless-stopped
+    mem_limit: 640m
+    cpus: 0.2
   host16:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-001-host16:c19ea551
     restart: unless-stopped
+    mem_limit: 640m
+    cpus: 0.2
   host17:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-001-host17:c19ea551
     restart: unless-stopped
+    mem_limit: 640m
+    cpus: 0.2
   host18:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-001-host18:c19ea551
     restart: unless-stopped
+    mem_limit: 640m
+    cpus: 0.2
   host19:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-001-host19:c19ea551
     restart: unless-stopped
+    mem_limit: 640m
+    cpus: 0.2
   host20:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-001-host20:c19ea551
     restart: unless-stopped
+    mem_limit: 640m
+    cpus: 0.2
   host21:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-001-host21:c19ea551
     restart: unless-stopped
+    mem_limit: 640m
+    cpus: 0.2
   host22:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-001-host22:c19ea551
     restart: unless-stopped
+    mem_limit: 640m
+    cpus: 0.2
   host23:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-001-host23:c19ea551
     restart: unless-stopped
+    mem_limit: 640m
+    cpus: 0.2
   host24:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/arena-beijing/range-ali-ctf-001-host24:c19ea551
     restart: unless-stopped
+    mem_limit: 640m
+    cpus: 0.2

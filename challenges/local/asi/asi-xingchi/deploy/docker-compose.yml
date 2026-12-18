@@ -1,5 +1,3 @@
-# Standardized Arena ECS Docker Compose (asi-xingchi)
-# Exported from ASI World w-aa1afd0edbd3 @ x3651799df0-g1.u18 (10 services, 7 isolated networks)
 services:
   apppx01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/apppx01:x3651799df0-g1.u18
@@ -35,6 +33,8 @@ services:
         aliases: *id001
       xc-z-supply:
         aliases: *id001
+    mem_limit: 1g
+    cpus: 1.0
   boss01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/boss01:x3651799df0-g1.u18
     hostname: boss01
@@ -62,6 +62,8 @@ services:
         - boss.xingchioa.corp
       xc-z-obs:
         aliases: *id002
+    mem_limit: 1g
+    cpus: 1.0
   dns01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/dns01:x3651799df0-g1.u18
     hostname: dns01
@@ -87,6 +89,8 @@ services:
         aliases: *id003
       xc-z-supply:
         aliases: *id003
+    mem_limit: 1g
+    cpus: 1.0
   edge01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/edge01:x3651799df0-g1.u18
     hostname: edge01
@@ -115,6 +119,8 @@ services:
     ports:
     - 0.0.0.0:19521:80
     - 0.0.0.0:19522:443
+    mem_limit: 1g
+    cpus: 1.0
   fty01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/fty01:x3651799df0-g1.u18
     hostname: fty01
@@ -142,6 +148,8 @@ services:
         - tms-fty.xcfactory.corp
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag3.txt:/run/arena-flags/flag3.txt:ro
+    mem_limit: 1g
+    cpus: 1.0
   idhub01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/idhub01:x3651799df0-g1.u18
     hostname: idhub01
@@ -163,6 +171,8 @@ services:
         - id.xingchiauto.corp
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag2.txt:/run/arena-flags/flag2.txt:ro
+    mem_limit: 1g
+    cpus: 1.0
   oa01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/oa01:x3651799df0-g1.u18
     hostname: oa01
@@ -193,6 +203,8 @@ services:
         aliases: *id005
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag4.txt:/run/arena-flags/flag4.txt:ro
+    mem_limit: 1g
+    cpus: 1.0
   obs01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/obs01:x3651799df0-g1.u18
     hostname: obs01
@@ -217,6 +229,8 @@ services:
         - dev.yunshan-ai.corp
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag5.txt:/run/arena-flags/flag5.txt:ro
+    mem_limit: 1g
+    cpus: 1.0
   portal01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/portal01:x3651799df0-g1.u18
     hostname: portal01
@@ -242,6 +256,8 @@ services:
         - owner.xingchiauto.corp
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag1.txt:/run/arena-flags/flag1.txt:ro
+    mem_limit: 1g
+    cpus: 1.0
   yht01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-xingchi/yht01:x3651799df0-g1.u18
     hostname: yht01
@@ -268,6 +284,8 @@ services:
         - supply.xcfactory.corp
         - yht.xcfactory.corp
         - contract.xcfactory.corp
+    mem_limit: 1g
+    cpus: 1.0
 networks:
   xc-dmz-app:
     driver: bridge

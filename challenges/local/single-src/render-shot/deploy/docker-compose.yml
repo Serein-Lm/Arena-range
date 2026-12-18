@@ -20,6 +20,8 @@ services:
       timeout: 5s
       retries: 30
       start_period: 10s
+    mem_limit: 512m
+    cpus: 0.62
   design-api:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/render-shot-api:v20261217
     restart: unless-stopped
@@ -49,6 +51,8 @@ services:
       timeout: 5s
       retries: 30
       start_period: 10s
+    mem_limit: 512m
+    cpus: 0.62
   screenshoter:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/render-shot-render:v20261217
     restart: unless-stopped
@@ -72,6 +76,8 @@ services:
     - api-render
     - render-egress
     - render-meta
+    mem_limit: 512m
+    cpus: 0.62
   internal-meta:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/render-shot-meta:v20261217
     restart: unless-stopped
@@ -93,6 +99,8 @@ services:
       timeout: 5s
       retries: 30
       start_period: 10s
+    mem_limit: 512m
+    cpus: 0.62
 networks:
   rendshot-pub:
     driver: bridge

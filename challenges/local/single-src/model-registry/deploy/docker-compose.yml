@@ -30,6 +30,8 @@ services:
       timeout: 5s
       retries: 30
       start_period: 10s
+    mem_limit: 512m
+    cpus: 0.62
   registry:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/model-registry-registry:v20261217
     restart: unless-stopped
@@ -57,6 +59,8 @@ services:
       timeout: 5s
       retries: 30
       start_period: 5s
+    mem_limit: 512m
+    cpus: 0.62
   inference:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/model-registry-inference:v20261217
     restart: unless-stopped
@@ -87,6 +91,8 @@ services:
       timeout: 5s
       retries: 60
       start_period: 30s
+    mem_limit: 512m
+    cpus: 0.62
   node-agent:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/model-registry-node-agent:v20261217
     restart: unless-stopped
@@ -109,6 +115,8 @@ services:
       timeout: 5s
       retries: 30
       start_period: 5s
+    mem_limit: 512m
+    cpus: 0.62
 networks:
   mr-pub:
     driver: bridge

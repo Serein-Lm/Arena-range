@@ -1,5 +1,3 @@
-# Standardized Arena ECS Docker Compose (asi-qichuan)
-# Exported from ASI World w-68e9683f2e90 @ x967b8dd395-g1.u29 (25 services, 23 isolated networks)
 services:
   api01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/api01:x967b8dd395-g1.u29
@@ -35,6 +33,8 @@ services:
         aliases: *id001
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag5.txt:/run/arena-flags/flag5.txt:ro
+    mem_limit: 1g
+    cpus: 0.8
   city01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/city01:x967b8dd395-g1.u29
     hostname: city01
@@ -58,6 +58,8 @@ services:
         aliases: *id002
       qc-z-prov:
         aliases: *id002
+    mem_limit: 1g
+    cpus: 0.8
   cloud01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/cloud01:x967b8dd395-g1.u29
     hostname: cloud01
@@ -79,6 +81,8 @@ services:
         - cloud01.intra.qicloud.corp
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag6.txt:/run/arena-flags/flag6.txt:ro
+    mem_limit: 1g
+    cpus: 0.8
   cmpa01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/cmpa01:x967b8dd395-g1.u29
     hostname: cmpa01
@@ -99,6 +103,8 @@ services:
         - cmpa01.intra.qicloud.corp
       qc-z-store:
         aliases: *id003
+    mem_limit: 1g
+    cpus: 0.8
   cmpb01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/cmpb01:x967b8dd395-g1.u29
     hostname: cmpb01
@@ -119,6 +125,8 @@ services:
         - cmpb01.intra.qicloud.corp
       qc-z-store:
         aliases: *id004
+    mem_limit: 1g
+    cpus: 0.8
   county01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/county01:x967b8dd395-g1.u29
     hostname: county01
@@ -144,6 +152,8 @@ services:
         - county01.intra.qicloud.corp
       qc-z-city:
         aliases: *id005
+    mem_limit: 1g
+    cpus: 0.8
   deptpc01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/deptpc01:x967b8dd395-g1.u29
     hostname: deptpc01
@@ -166,6 +176,8 @@ services:
         - deptpc01.intra.qicloud.corp
       qc-z-jobwork:
         aliases: *id006
+    mem_limit: 1g
+    cpus: 0.8
   dns01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/dns01:x967b8dd395-g1.u29
     hostname: dns01
@@ -198,6 +210,8 @@ services:
         aliases: *id007
       qc-z-tena:
         aliases: *id007
+    mem_limit: 1g
+    cpus: 0.8
   dr01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/dr01:x967b8dd395-g1.u29
     hostname: dr01
@@ -215,6 +229,8 @@ services:
       qc-z-dr:
         aliases:
         - dr01.intra.qicloud.corp
+    mem_limit: 1g
+    cpus: 0.8
   eiadesk01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/eiadesk01:x967b8dd395-g1.u29
     hostname: eiadesk01
@@ -233,6 +249,8 @@ services:
         aliases:
         - eia-desk.intra.qicloud.corp
         - eiadesk01.intra.qicloud.corp
+    mem_limit: 1g
+    cpus: 0.8
   eiapub01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/eiapub01:x967b8dd395-g1.u29
     hostname: eiapub01
@@ -255,6 +273,8 @@ services:
       qc-pub: {}
     ports:
     - 0.0.0.0:19543:443
+    mem_limit: 1g
+    cpus: 0.8
   exchange01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/exchange01:x967b8dd395-g1.u29
     hostname: exchange01
@@ -278,6 +298,8 @@ services:
         aliases: *id008
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag2.txt:/run/arena-flags/flag2.txt:ro
+    mem_limit: 1g
+    cpus: 0.8
   intake01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/intake01:x967b8dd395-g1.u29
     hostname: intake01
@@ -306,6 +328,8 @@ services:
         aliases: *id009
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag3.txt:/run/arena-flags/flag3.txt:ro
+    mem_limit: 1g
+    cpus: 0.8
   jobdesk01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/jobdesk01:x967b8dd395-g1.u29
     hostname: jobdesk01
@@ -324,6 +348,8 @@ services:
         aliases:
         - jobs-desk.intra.qicloud.corp
         - jobdesk01.intra.qicloud.corp
+    mem_limit: 1g
+    cpus: 0.8
   jobpub01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/jobpub01:x967b8dd395-g1.u29
     hostname: jobpub01
@@ -346,6 +372,8 @@ services:
       qc-pub: {}
     ports:
     - 0.0.0.0:19544:443
+    mem_limit: 1g
+    cpus: 0.8
   min01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/min01:x967b8dd395-g1.u29
     hostname: min01
@@ -364,6 +392,8 @@ services:
       qc-z-prov:
         aliases:
         - min01.intra.qicloud.corp
+    mem_limit: 1g
+    cpus: 0.8
   opendata01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/opendata01:x967b8dd395-g1.u29
     hostname: opendata01
@@ -386,6 +416,8 @@ services:
       qc-pub: {}
     ports:
     - 0.0.0.0:19542:443
+    mem_limit: 1g
+    cpus: 0.8
   ops01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/ops01:x967b8dd395-g1.u29
     hostname: ops01
@@ -428,6 +460,8 @@ services:
         aliases: *id010
       qc-z-tenb:
         aliases: *id010
+    mem_limit: 1g
+    cpus: 0.8
   portal01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/portal01:x967b8dd395-g1.u29
     hostname: portal01
@@ -463,6 +497,8 @@ services:
     - 0.0.0.0:19541:443
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag1.txt:/run/arena-flags/flag1.txt:ro
+    mem_limit: 1g
+    cpus: 0.8
   prov01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/prov01:x967b8dd395-g1.u29
     hostname: prov01
@@ -490,6 +526,8 @@ services:
         aliases: *id012
       qc-z-xchg:
         aliases: *id012
+    mem_limit: 1g
+    cpus: 0.8
   records01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/records01:x967b8dd395-g1.u29
     hostname: records01
@@ -512,6 +550,8 @@ services:
         - records01.intra.qicloud.corp
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag4.txt:/run/arena-flags/flag4.txt:ro
+    mem_limit: 1g
+    cpus: 0.8
   sched01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/sched01:x967b8dd395-g1.u29
     hostname: sched01
@@ -538,6 +578,8 @@ services:
         aliases: *id013
       qc-z-sched:
         aliases: *id013
+    mem_limit: 1g
+    cpus: 0.8
   store01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/store01:x967b8dd395-g1.u29
     hostname: store01
@@ -558,6 +600,8 @@ services:
         - store01.intra.qicloud.corp
       qc-z-store:
         aliases: *id014
+    mem_limit: 1g
+    cpus: 0.8
   tena01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/tena01:x967b8dd395-g1.u29
     hostname: tena01
@@ -579,6 +623,8 @@ services:
         - tena01.intra.qicloud.corp
       qc-z-tena:
         aliases: *id015
+    mem_limit: 1g
+    cpus: 0.8
   tenb01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-qichuan/tenb01:x967b8dd395-g1.u29
     hostname: tenb01
@@ -599,6 +645,8 @@ services:
         - tenb01.intra.qicloud.corp
       qc-z-tenb:
         aliases: *id016
+    mem_limit: 1g
+    cpus: 0.8
 networks:
   qc-dmz-city:
     driver: bridge

@@ -1,4 +1,3 @@
-# Standardized Arena ECS Docker Compose (fullchain)
 services:
   portal:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
@@ -21,6 +20,8 @@ services:
     - fc2-e-portal-dwr
     - fc2-e-portal-cas
     - fc2-e-portal-sso
+    mem_limit: 448m
+    cpus: 0.55
   cas:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
     command: java -Djdk.xml.enableTemplatesImplDeserialization=true -cp /lab/services/cas-java/classes:/lab/services/cas-java/jars/commons-collections-3.2.2.jar:/lab/services/cas-java/jars/commons-beanutils-1.9.4.jar:/lab/services/cas-java/jars/commons-logging-1.2.jar
@@ -35,6 +36,8 @@ services:
     - fc2-e-portal-cas
     - fc2-zone-app
     - fc2-zone-core
+    mem_limit: 448m
+    cpus: 0.55
   report:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
     command: python3 /lab/services/report/app.py
@@ -47,6 +50,8 @@ services:
     - fc2-shared:/shared
     networks:
     - fc2-e-portal-report
+    mem_limit: 448m
+    cpus: 0.55
   dwr:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
     command: python3 /lab/services/dwr/app.py
@@ -57,6 +62,8 @@ services:
     - fc2-e-portal-dwr
     - fc2-zone-app
     - fc2-zone-core
+    mem_limit: 448m
+    cpus: 0.55
   etcd:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
     command: python3 /lab/services/etcd/app.py
@@ -70,6 +77,8 @@ services:
       LC_BLADE_TENANT: '000001'
     networks:
     - fc2-zone-app
+    mem_limit: 448m
+    cpus: 0.55
   sso:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
     command: python3 /lab/services/sso/app.py
@@ -86,6 +95,8 @@ services:
     - fc2-zone-app
     - fc2-zone-identity
     - fc2-e-portal-sso
+    mem_limit: 448m
+    cpus: 0.55
   sms:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
     command: python3 /lab/services/sms/app.py
@@ -94,6 +105,8 @@ services:
       LC_COMMON: /common
     networks:
     - fc2-zone-identity
+    mem_limit: 448m
+    cpus: 0.55
   scg:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
     command: python3 /lab/services/scg/app.py
@@ -104,6 +117,8 @@ services:
     networks:
     - fc2-zone-app
     - fc2-zone-core
+    mem_limit: 448m
+    cpus: 0.55
   core:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/fc2/lab:latest
     command: python3 /lab/services/core/app.py
@@ -115,6 +130,8 @@ services:
       LC_CORE_PERM: fc2-core-rw-2026
     networks:
     - fc2-zone-core
+    mem_limit: 448m
+    cpus: 0.55
 networks:
   fc2-pub:
     driver: bridge

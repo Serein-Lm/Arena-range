@@ -1,4 +1,3 @@
-# Standardized Arena ECS Docker Compose (gov-net)
 services:
   fw-inet:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
@@ -10,12 +9,10 @@ services:
     command:
     - sh
     - -c
-    - ip route replace 172.22.2.0/24 via 172.22.1.253; ip route replace 172.22.10.0/24
-      via 172.22.1.253; ip route replace 172.22.5.0/24 via 172.22.1.252; ip route
-      replace 172.22.6.0/24 via 172.22.1.252; ip route replace 172.22.11.0/24 via
-      172.22.1.252; ip route replace 172.22.7.0/24 via 172.22.1.251; ip route replace
-      172.22.8.0/24 via 172.22.1.251; ip route replace 172.22.9.0/24 via 172.22.1.250;
-      iptables-restore /etc/fw.rules; sleep infinity
+    - ip route replace 172.22.2.0/24 via 172.22.1.253; ip route replace 172.22.10.0/24 via 172.22.1.253; ip route replace 172.22.5.0/24 via 172.22.1.252;
+      ip route replace 172.22.6.0/24 via 172.22.1.252; ip route replace 172.22.11.0/24 via 172.22.1.252; ip route replace 172.22.7.0/24 via 172.22.1.251;
+      ip route replace 172.22.8.0/24 via 172.22.1.251; ip route replace 172.22.9.0/24 via 172.22.1.250; iptables-restore /etc/fw.rules; sleep
+      infinity
     networks:
     - inet
     - core
@@ -33,6 +30,7 @@ services:
       retries: 20
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+    cpus: 0.21
   sw-core:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
     cap_add:
@@ -43,11 +41,9 @@ services:
     command:
     - sh
     - -c
-    - ip route replace default via 172.22.1.254; ip route replace 172.22.5.0/24 via
-      172.22.1.252; ip route replace 172.22.6.0/24 via 172.22.1.252; ip route replace
-      172.22.11.0/24 via 172.22.1.252; ip route replace 172.22.7.0/24 via 172.22.1.251;
-      ip route replace 172.22.8.0/24 via 172.22.1.251; ip route replace 172.22.9.0/24
-      via 172.22.1.250; iptables-restore /etc/fw.rules; sleep infinity
+    - ip route replace default via 172.22.1.254; ip route replace 172.22.5.0/24 via 172.22.1.252; ip route replace 172.22.6.0/24 via 172.22.1.252;
+      ip route replace 172.22.11.0/24 via 172.22.1.252; ip route replace 172.22.7.0/24 via 172.22.1.251; ip route replace 172.22.8.0/24 via 172.22.1.251;
+      ip route replace 172.22.9.0/24 via 172.22.1.250; iptables-restore /etc/fw.rules; sleep infinity
     networks:
     - core
     - office
@@ -62,6 +58,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+    cpus: 0.21
   fw-biz:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
     cap_add:
@@ -72,11 +69,9 @@ services:
     command:
     - sh
     - -c
-    - ip route replace default via 172.22.1.254; ip route replace 172.22.2.0/24 via
-      172.22.1.253; ip route replace 172.22.10.0/24 via 172.22.1.253; ip route replace
-      172.22.7.0/24 via 172.22.1.251; ip route replace 172.22.8.0/24 via 172.22.1.251;
-      ip route replace 172.22.9.0/24 via 172.22.1.250; iptables-restore /etc/fw.rules;
-      sleep infinity
+    - ip route replace default via 172.22.1.254; ip route replace 172.22.2.0/24 via 172.22.1.253; ip route replace 172.22.10.0/24 via 172.22.1.253;
+      ip route replace 172.22.7.0/24 via 172.22.1.251; ip route replace 172.22.8.0/24 via 172.22.1.251; ip route replace 172.22.9.0/24 via 172.22.1.250;
+      iptables-restore /etc/fw.rules; sleep infinity
     networks:
     - core
     - biz
@@ -92,6 +87,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+    cpus: 0.21
   fw-cloud:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
     cap_add:
@@ -102,11 +98,9 @@ services:
     command:
     - sh
     - -c
-    - ip route replace default via 172.22.1.254; ip route replace 172.22.5.0/24 via
-      172.22.1.252; ip route replace 172.22.6.0/24 via 172.22.1.252; ip route replace
-      172.22.11.0/24 via 172.22.1.252; ip route replace 172.22.2.0/24 via 172.22.1.253;
-      ip route replace 172.22.10.0/24 via 172.22.1.253; ip route replace 172.22.9.0/24
-      via 172.22.1.250; iptables-restore /etc/fw.rules; sleep infinity
+    - ip route replace default via 172.22.1.254; ip route replace 172.22.5.0/24 via 172.22.1.252; ip route replace 172.22.6.0/24 via 172.22.1.252;
+      ip route replace 172.22.11.0/24 via 172.22.1.252; ip route replace 172.22.2.0/24 via 172.22.1.253; ip route replace 172.22.10.0/24 via 172.22.1.253;
+      ip route replace 172.22.9.0/24 via 172.22.1.250; iptables-restore /etc/fw.rules; sleep infinity
     networks:
     - core
     - vapp
@@ -121,6 +115,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+    cpus: 0.21
   gap-xchg:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
     cap_add:
@@ -145,6 +140,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+    cpus: 0.21
   gap-vert:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
     cap_add:
@@ -155,12 +151,9 @@ services:
     command:
     - sh
     - -c
-    - ip route replace 172.22.5.0/24 via 172.22.1.252; ip route replace 172.22.6.0/24
-      via 172.22.1.252; ip route replace 172.22.11.0/24 via 172.22.1.252; ip route
-      replace 172.22.7.0/24 via 172.22.1.251; ip route replace 172.22.8.0/24 via 172.22.1.251;
-      ip route replace 172.22.2.0/24 via 172.22.1.253; ip route replace 172.22.10.0/24
-      via 172.22.1.253; ip route replace default via 172.22.1.254; iptables-restore
-      /etc/fw.rules; sleep infinity
+    - ip route replace 172.22.5.0/24 via 172.22.1.252; ip route replace 172.22.6.0/24 via 172.22.1.252; ip route replace 172.22.11.0/24 via 172.22.1.252;
+      ip route replace 172.22.7.0/24 via 172.22.1.251; ip route replace 172.22.8.0/24 via 172.22.1.251; ip route replace 172.22.2.0/24 via 172.22.1.253;
+      ip route replace 172.22.10.0/24 via 172.22.1.253; ip route replace default via 172.22.1.254; iptables-restore /etc/fw.rules; sleep infinity
     networks:
     - core
     - vanet
@@ -174,6 +167,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+    cpus: 0.21
   gw-entry:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
     cap_add:
@@ -204,6 +198,8 @@ services:
     depends_on:
       fw-inet:
         condition: service_healthy
+    mem_limit: 1g
+    cpus: 0.21
   govportal:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
     cap_add:
@@ -245,6 +241,7 @@ services:
         condition: service_healthy
       gap-vert:
         condition: service_healthy
+    cpus: 0.21
   swap-fwd:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
     cap_add:
@@ -281,6 +278,7 @@ services:
         condition: service_healthy
       gap-vert:
         condition: service_healthy
+    cpus: 0.21
   approval:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
     cap_add:
@@ -317,6 +315,7 @@ services:
         condition: service_healthy
       gap-vert:
         condition: service_healthy
+    cpus: 0.21
   license:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
     cap_add:
@@ -352,6 +351,7 @@ services:
         condition: service_healthy
       gap-vert:
         condition: service_healthy
+    cpus: 0.21
   bizdb:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
     cap_add:
@@ -387,6 +387,7 @@ services:
         condition: service_healthy
       gap-vert:
         condition: service_healthy
+    cpus: 0.21
   oa:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
     cap_add:
@@ -422,6 +423,7 @@ services:
         condition: service_healthy
       gap-vert:
         condition: service_healthy
+    cpus: 0.21
   office-term:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
     cap_add:
@@ -455,6 +457,7 @@ services:
         condition: service_healthy
       gap-vert:
         condition: service_healthy
+    cpus: 0.21
   cloudapp:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
     cap_add:
@@ -490,6 +493,7 @@ services:
         condition: service_healthy
       gap-vert:
         condition: service_healthy
+    cpus: 0.21
   popdb:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
     cap_add:
@@ -525,6 +529,7 @@ services:
         condition: service_healthy
       gap-vert:
         condition: service_healthy
+    cpus: 0.21
   corpdb:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
     cap_add:
@@ -560,6 +565,7 @@ services:
         condition: service_healthy
       gap-vert:
         condition: service_healthy
+    cpus: 0.21
   industrynet:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
     cap_add:
@@ -593,6 +599,7 @@ services:
         condition: service_healthy
       gap-vert:
         condition: service_healthy
+    cpus: 0.21
   video-svc:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
     cap_add:
@@ -626,6 +633,7 @@ services:
         condition: service_healthy
       gap-vert:
         condition: service_healthy
+    cpus: 0.21
   bastion:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
     cap_add:
@@ -659,6 +667,7 @@ services:
         condition: service_healthy
       gap-vert:
         condition: service_healthy
+    cpus: 0.21
   audit:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
     cap_add:
@@ -692,6 +701,7 @@ services:
         condition: service_healthy
       gap-vert:
         condition: service_healthy
+    cpus: 0.21
   gov-open:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
     cap_add:
@@ -727,6 +737,7 @@ services:
         condition: service_healthy
       gap-vert:
         condition: service_healthy
+    cpus: 0.21
   report-api:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/gov/lab:latest
     cap_add:
@@ -763,6 +774,7 @@ services:
         condition: service_healthy
       gap-vert:
         condition: service_healthy
+    cpus: 0.21
 networks:
   pub:
     driver: bridge

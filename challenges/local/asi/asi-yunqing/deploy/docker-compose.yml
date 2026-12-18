@@ -1,5 +1,3 @@
-# Standardized Arena ECS Docker Compose (asi-yunqing)
-# Exported from ASI World w-8b8e4d986fd8 @ x2602cecf42-g1.u18 (25 services, 25 isolated networks)
 services:
   billing01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/billing01:x2602cecf42-g1.u18
@@ -34,6 +32,8 @@ services:
         aliases: *id001
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag5.txt:/run/arena-flags/flag5.txt:ro
+    mem_limit: 1g
+    cpus: 0.8
   chat01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/chat01:x2602cecf42-g1.u18
     hostname: chat01
@@ -69,6 +69,8 @@ services:
         aliases: *id002
       yq-z-runtime:
         aliases: *id002
+    mem_limit: 1g
+    cpus: 0.8
   comm01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/comm01:x2602cecf42-g1.u18
     hostname: comm01
@@ -94,6 +96,8 @@ services:
         - comm01.yunqing.corp
       yq-z-biz:
         aliases: *id003
+    mem_limit: 1g
+    cpus: 0.8
   datasets01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/datasets01:x2602cecf42-g1.u18
     hostname: datasets01
@@ -123,6 +127,8 @@ services:
         aliases: *id004
       yq-z-hub:
         aliases: *id004
+    mem_limit: 1g
+    cpus: 0.8
   docs01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/docs01:x2602cecf42-g1.u18
     hostname: docs01
@@ -145,6 +151,8 @@ services:
         - docs01.yunqing.corp
       yq-z-biz:
         aliases: *id005
+    mem_limit: 1g
+    cpus: 0.8
   flow01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/flow01:x2602cecf42-g1.u18
     hostname: flow01
@@ -178,6 +186,8 @@ services:
         aliases: *id006
       yq-z-runtime:
         aliases: *id006
+    mem_limit: 1g
+    cpus: 0.8
   idp01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/idp01:x2602cecf42-g1.u18
     hostname: idp01
@@ -199,6 +209,8 @@ services:
         - idp01.yunqing.corp
       yq-z-auth:
         aliases: *id007
+    mem_limit: 1g
+    cpus: 0.8
   infer01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/infer01:x2602cecf42-g1.u18
     hostname: infer01
@@ -236,6 +248,8 @@ services:
       yq-pub: {}
     ports:
     - 0.0.0.0:19514:80
+    mem_limit: 1g
+    cpus: 0.8
   jobs01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/jobs01:x2602cecf42-g1.u18
     hostname: jobs01
@@ -265,6 +279,8 @@ services:
         aliases: *id009
       yq-z-hub:
         aliases: *id009
+    mem_limit: 1g
+    cpus: 0.8
   models01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/models01:x2602cecf42-g1.u18
     hostname: models01
@@ -302,6 +318,8 @@ services:
       yq-pub: {}
     ports:
     - 0.0.0.0:19513:80
+    mem_limit: 1g
+    cpus: 0.8
   notebook01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/notebook01:x2602cecf42-g1.u18
     hostname: notebook01
@@ -334,6 +352,8 @@ services:
         aliases: *id011
       yq-z-runtime:
         aliases: *id011
+    mem_limit: 1g
+    cpus: 0.8
   notify01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/notify01:x2602cecf42-g1.u18
     hostname: notify01
@@ -359,6 +379,8 @@ services:
         aliases: *id012
       yq-z-biz:
         aliases: *id012
+    mem_limit: 1g
+    cpus: 0.8
   ns01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/ns01:x2602cecf42-g1.u18
     hostname: ns01
@@ -380,6 +402,8 @@ services:
     - yq-z-office
     - yq-z-ops
     - yq-z-runtime
+    mem_limit: 1g
+    cpus: 0.8
   oa01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/oa01:x2602cecf42-g1.u18
     hostname: oa01
@@ -406,6 +430,8 @@ services:
         aliases: *id013
       yq-z-office:
         aliases: *id013
+    mem_limit: 1g
+    cpus: 0.8
   ops01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/ops01:x2602cecf42-g1.u18
     hostname: ops01
@@ -451,6 +477,8 @@ services:
         aliases: *id014
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag6.txt:/run/arena-flags/flag6.txt:ro
+    mem_limit: 1g
+    cpus: 0.8
   portal01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/portal01:x2602cecf42-g1.u18
     hostname: portal01
@@ -490,6 +518,8 @@ services:
     - 0.0.0.0:19511:80
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag1.txt:/run/arena-flags/flag1.txt:ro
+    mem_limit: 1g
+    cpus: 0.8
   rank01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/rank01:x2602cecf42-g1.u18
     hostname: rank01
@@ -522,6 +552,8 @@ services:
         aliases: *id016
       yq-z-hub:
         aliases: *id016
+    mem_limit: 1g
+    cpus: 0.8
   search01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/search01:x2602cecf42-g1.u18
     hostname: search01
@@ -557,6 +589,8 @@ services:
         aliases: *id017
       yq-z-runtime:
         aliases: *id017
+    mem_limit: 1g
+    cpus: 0.8
   share01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/share01:x2602cecf42-g1.u18
     hostname: share01
@@ -579,6 +613,8 @@ services:
         - share01.yunqing.corp
       yq-z-runtime:
         aliases: *id018
+    mem_limit: 1g
+    cpus: 0.8
   skills01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/skills01:x2602cecf42-g1.u18
     hostname: skills01
@@ -601,6 +637,8 @@ services:
         - skills01.yunqing.corp
       yq-z-hub:
         aliases: *id019
+    mem_limit: 1g
+    cpus: 0.8
   spaces01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/spaces01:x2602cecf42-g1.u18
     hostname: spaces01
@@ -640,6 +678,8 @@ services:
         aliases: *id020
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag3.txt:/run/arena-flags/flag3.txt:ro
+    mem_limit: 1g
+    cpus: 0.8
   sso01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/sso01:x2602cecf42-g1.u18
     hostname: sso01
@@ -689,6 +729,8 @@ services:
     - 0.0.0.0:19512:80
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag2.txt:/run/arena-flags/flag2.txt:ro
+    mem_limit: 1g
+    cpus: 0.8
   storage01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/storage01:x2602cecf42-g1.u18
     hostname: storage01
@@ -717,6 +759,8 @@ services:
         aliases: *id022
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}/flag4.txt:/run/arena-flags/flag4.txt:ro
+    mem_limit: 1g
+    cpus: 0.8
   webhook01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/webhook01:x2602cecf42-g1.u18
     hostname: webhook01
@@ -742,6 +786,8 @@ services:
         aliases: *id023
       yq-z-biz:
         aliases: *id023
+    mem_limit: 1g
+    cpus: 0.8
   wiki01:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/asi-yunqing/wiki01:x2602cecf42-g1.u18
     hostname: wiki01
@@ -764,6 +810,8 @@ services:
         - wiki01.yunqing.corp
       yq-z-office:
         aliases: *id024
+    mem_limit: 1g
+    cpus: 0.8
 networks:
   yq-dmz-ai-1:
     driver: bridge

@@ -1,4 +1,3 @@
-# Standardized Arena ECS Docker Compose (meridian-v12)
 services:
   benefits-web:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/benefits-web
@@ -8,56 +7,76 @@ services:
     restart: unless-stopped
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+    mem_limit: 192m
+    cpus: 0.12
   cirrus-meta:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/cirrus-meta
     networks:
     - cirrus_net
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   cirrus-oss:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/cirrus-oss
     networks:
     - mall_net
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   cirrus-runner:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/cirrus-runner
     networks:
     - cirrus_net
     - mall_net
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   clearing-house:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/clearing-house
     networks:
     - backbone
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   cloud-iam:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/cloud-iam
     networks:
     - backbone
     - cloud_net
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   cloud-kms:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/cloud-kms
     networks:
     - backbone
     - cloud_net
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   cloud-meta:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/cloud-meta
     networks:
     - cloud_net
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   cloud-oss:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/cloud-oss
     networks:
     - backbone
     - cloud_net
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   desk-web:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/desk-web
     networks:
     - backbone
     - front
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   flow-api:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/flow-api
     networks:
@@ -66,11 +85,15 @@ services:
     - flow_net
     - front
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   flow-diag:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/flow-diag
     networks:
     - flow_net
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   gateway:
     depends_on:
     - market-web
@@ -93,58 +116,80 @@ services:
     ports:
     - 0.0.0.0:18600:80
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   group-registry:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/group-registry
     networks:
     - backbone
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   log-ledger:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/log-ledger
     networks:
     - log_net
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   log-portal:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/log-portal
     networks:
     - front
     - log_net
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   log-vault:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/log-vault
     networks:
     - backbone
     - log_net
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   mall-analytics:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-analytics
     networks:
     - mall_net
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   mall-cache:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-cache
     networks:
     - mall_net
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   mall-catalog:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-catalog
     networks:
     - mall_net
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   mall-cicd:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-cicd
     networks:
     - mall_net
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   mall-config:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-config
     networks:
     - mall_net
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   mall-es:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-es
     networks:
     - mall_net
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   mall-gateway:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-gateway
     networks:
@@ -152,47 +197,65 @@ services:
     - front
     - mall_net
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   mall-k8s:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-k8s
     networks:
     - mall_net
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   mall-merchant:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-merchant
     networks:
     - front
     - mall_net
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   mall-mq:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-mq
     networks:
     - mall_net
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   mall-ops:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-ops
     networks:
     - front
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   mall-orders:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-orders
     networks:
     - mall_net
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   mall-registry:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-registry
     networks:
     - mall_net
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   mall-risk:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/mall-risk
     networks:
     - mall_net
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   market-supplier:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/market-supplier
     networks:
     - market_net
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   market-web:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/market-web
     networks:
@@ -200,24 +263,32 @@ services:
     - front
     - market_net
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   notice-web:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/notice-web
     networks:
     - backbone
     - front
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   ops-console:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/ops-console
     networks:
     - backbone
     - cloud_net
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   pay-settle:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/pay-settle
     networks:
     - backbone
     - pay_net
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   pay-web:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/pay-web
     networks:
@@ -225,29 +296,39 @@ services:
     - front
     - pay_net
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   people-web:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/people-web
     networks:
     - backbone
     - front
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   procure-web:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/procure-web
     networks:
     - backbone
     - front
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   sso:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/sso
     networks:
     - front
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
   travel-web:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/mrdlab/travel-web
     networks:
     - backbone
     - front
     restart: unless-stopped
+    mem_limit: 192m
+    cpus: 0.12
 networks:
   backbone:
     driver: bridge

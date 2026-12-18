@@ -26,6 +26,8 @@ services:
       timeout: 5s
       retries: 30
       start_period: 10s
+    mem_limit: 672m
+    cpus: 0.83
   aigc-render:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/aigc-render-render:v20261217
     restart: unless-stopped
@@ -44,6 +46,8 @@ services:
     - ag-api
     - ag-render-egress
     - ag-cluster
+    mem_limit: 672m
+    cpus: 0.83
   k8s-api:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/aigc-render-k8s:v20261217
     restart: unless-stopped
@@ -63,6 +67,8 @@ services:
       timeout: 5s
       retries: 30
       start_period: 10s
+    mem_limit: 672m
+    cpus: 0.83
 networks:
   ag-pub:
     driver: bridge

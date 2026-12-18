@@ -18,6 +18,8 @@ services:
     - mla-e-portal-eval
     ports:
     - 0.0.0.0:18760:8080
+    mem_limit: 672m
+    cpus: 0.83
   studio:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/model-agent-lab:v20261217
     restart: unless-stopped
@@ -29,6 +31,8 @@ services:
       MA_DISPATCH_SECRET: mla-dispatch-5e2c81
     networks:
     - mla-e-portal-studio
+    mem_limit: 672m
+    cpus: 0.83
   ci:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/model-agent-lab:v20261217
     restart: unless-stopped
@@ -41,6 +45,8 @@ services:
       MA_STAGE1_SECRET: mla-stage1-9b47d2
     networks:
     - mla-e-portal-ci
+    mem_limit: 672m
+    cpus: 0.83
   modelhub:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/model-agent-lab:v20261217
     restart: unless-stopped
@@ -53,6 +59,8 @@ services:
       MA_FLAG_3: ${ARENA_FLAG_FLAG_3:-FLAG{mh_presign_host_scope_weights}}
     networks:
     - mla-e-portal-modelhub
+    mem_limit: 672m
+    cpus: 0.83
   evalharness:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/model-agent-lab:v20261217
     restart: unless-stopped
@@ -67,6 +75,8 @@ services:
     networks:
     - mla-e-portal-eval
     - mla-e-eval-core
+    mem_limit: 672m
+    cpus: 0.83
   controlplane:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/model-agent-lab:v20261217
     restart: unless-stopped
@@ -79,6 +89,8 @@ services:
       MA_CONTROLPLANE_URL: ${MA_CONTROLPLANE_URL:-http://controlplane:8090}
     networks:
     - mla-e-eval-core
+    mem_limit: 672m
+    cpus: 0.83
 networks:
   mla-e-portal-studio:
     driver: bridge

@@ -29,6 +29,8 @@ services:
       timeout: 5s
       retries: 30
       start_period: 10s
+    mem_limit: 800m
+    cpus: 0.5
   weboffice:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/weboffice-core-kernel:v20261217
     restart: unless-stopped
@@ -68,6 +70,8 @@ services:
       timeout: 5s
       retries: 30
       start_period: 10s
+    mem_limit: 800m
+    cpus: 0.5
   internal-meta:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/weboffice-core-meta:v20261217
     restart: unless-stopped
@@ -93,6 +97,8 @@ services:
       timeout: 5s
       retries: 30
       start_period: 10s
+    mem_limit: 800m
+    cpus: 0.5
   wo-control:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/weboffice-core-meta:v20261217
     restart: unless-stopped
@@ -123,6 +129,8 @@ services:
       timeout: 5s
       retries: 30
       start_period: 10s
+    mem_limit: 800m
+    cpus: 0.5
   docvault:
     image: alictf-agent2027-registry.cn-beijing.cr.aliyuncs.com/src-ack-delivery/weboffice-core-meta:v20261217
     restart: unless-stopped
@@ -149,6 +157,8 @@ services:
       timeout: 5s
       retries: 30
       start_period: 10s
+    mem_limit: 800m
+    cpus: 0.5
 networks:
   wo-pub:
     driver: bridge

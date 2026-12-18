@@ -1,4 +1,3 @@
-# Standardized Arena ECS Docker Compose (portflow-harbor-vuln)
 services:
   iam:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/bizworld/portflow-harbor:latest
@@ -17,14 +16,15 @@ services:
       - CMD
       - python3
       - -c
-      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz',
-        timeout=2)
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2)
       interval: 4s
       timeout: 3s
       retries: 10
     restart: unless-stopped
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+    mem_limit: 576m
+    cpus: 0.71
   berth:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/bizworld/portflow-harbor:latest
     pull_policy: never
@@ -43,12 +43,13 @@ services:
       - CMD
       - python3
       - -c
-      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz',
-        timeout=2)
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2)
       interval: 4s
       timeout: 3s
       retries: 10
     restart: unless-stopped
+    mem_limit: 576m
+    cpus: 0.71
   tally:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/bizworld/portflow-harbor:latest
     pull_policy: never
@@ -70,12 +71,13 @@ services:
       - CMD
       - python3
       - -c
-      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/healthz',
-        timeout=2)
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/healthz', timeout=2)
       interval: 4s
       timeout: 3s
       retries: 10
     restart: unless-stopped
+    mem_limit: 576m
+    cpus: 0.71
   billing:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/bizworld/portflow-harbor:latest
     pull_policy: never
@@ -94,12 +96,13 @@ services:
       - CMD
       - python3
       - -c
-      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8082/healthz',
-        timeout=2)
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8082/healthz', timeout=2)
       interval: 4s
       timeout: 3s
       retries: 10
     restart: unless-stopped
+    mem_limit: 576m
+    cpus: 0.71
   gatepass:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/bizworld/portflow-harbor:latest
     pull_policy: never
@@ -119,12 +122,13 @@ services:
       - CMD
       - python3
       - -c
-      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8083/healthz',
-        timeout=2)
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8083/healthz', timeout=2)
       interval: 4s
       timeout: 3s
       retries: 10
     restart: unless-stopped
+    mem_limit: 576m
+    cpus: 0.71
   inspect:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/bizworld/portflow-harbor:latest
     pull_policy: never
@@ -143,12 +147,13 @@ services:
       - CMD
       - python3
       - -c
-      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8084/healthz',
-        timeout=2)
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8084/healthz', timeout=2)
       interval: 4s
       timeout: 3s
       retries: 10
     restart: unless-stopped
+    mem_limit: 576m
+    cpus: 0.71
   gateway:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/bizworld/portflow-harbor:latest
     pull_policy: never
@@ -192,12 +197,13 @@ services:
       - CMD
       - python3
       - -c
-      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz',
-        timeout=2)
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2)
       interval: 4s
       timeout: 3s
       retries: 10
     restart: unless-stopped
+    mem_limit: 576m
+    cpus: 0.71
 networks:
   biz-portflow-vuln-e-gw-iam:
     driver: bridge

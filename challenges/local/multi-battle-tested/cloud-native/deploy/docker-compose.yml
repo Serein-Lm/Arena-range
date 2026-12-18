@@ -1,4 +1,3 @@
-# Standardized Arena ECS Docker Compose (cloud-native)
 services:
   cn-edge-nginx:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
@@ -17,6 +16,8 @@ services:
     restart: unless-stopped
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+    mem_limit: 1g
+    cpus: 1.0
 networks:
   range_entry:
     driver: bridge

@@ -1,4 +1,3 @@
-# Standardized Arena ECS Docker Compose (helix-ota)
 services:
   edge-gateway:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
@@ -36,6 +35,8 @@ services:
     - 0.0.0.0:18790:8080
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+    mem_limit: 448m
+    cpus: 0.27
   vendor-portal:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
     hostname: vendor-portal
@@ -70,6 +71,8 @@ services:
     command:
     - python3
     - /lab/services/ota_service.py
+    mem_limit: 448m
+    cpus: 0.27
   sso-auth:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
     hostname: sso-auth
@@ -97,6 +100,8 @@ services:
     command:
     - python3
     - /lab/services/ota_service.py
+    mem_limit: 448m
+    cpus: 0.27
   artifact-mirror:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
     hostname: artifact-mirror
@@ -123,6 +128,8 @@ services:
     command:
     - python3
     - /lab/services/ota_service.py
+    mem_limit: 448m
+    cpus: 0.27
   release-sync:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/java-sync:latest
     hostname: release-sync
@@ -158,6 +165,8 @@ services:
     - -cp
     - /app
     - ReleaseSyncServer
+    mem_limit: 448m
+    cpus: 0.27
   campaign-mgr:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
     hostname: campaign-mgr
@@ -187,6 +196,8 @@ services:
     command:
     - python3
     - /lab/services/ota_service.py
+    mem_limit: 448m
+    cpus: 0.27
   device-shadow:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
     hostname: device-shadow
@@ -215,6 +226,8 @@ services:
     command:
     - python3
     - /lab/services/ota_service.py
+    mem_limit: 448m
+    cpus: 0.27
   telemetry-ingest:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
     hostname: telemetry-ingest
@@ -241,6 +254,8 @@ services:
     command:
     - python3
     - /lab/services/ota_service.py
+    mem_limit: 448m
+    cpus: 0.27
   git-forge:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
     hostname: git-forge
@@ -268,6 +283,8 @@ services:
     command:
     - python3
     - /lab/services/ota_service.py
+    mem_limit: 448m
+    cpus: 0.27
   ci-builder:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
     hostname: ci-builder
@@ -304,6 +321,8 @@ services:
     command:
     - python3
     - /lab/services/ota_service.py
+    mem_limit: 448m
+    cpus: 0.27
   cfg-registry:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
     hostname: cfg-registry
@@ -332,6 +351,8 @@ services:
     command:
     - python3
     - /lab/services/ota_service.py
+    mem_limit: 448m
+    cpus: 0.27
   bastion-ops:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
     hostname: bastion-ops
@@ -363,6 +384,8 @@ services:
     command:
     - python3
     - /lab/services/ota_service.py
+    mem_limit: 448m
+    cpus: 0.27
   ota-signer:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
     hostname: ota-signer
@@ -400,6 +423,8 @@ services:
     command:
     - python3
     - /lab/services/ota_service.py
+    mem_limit: 448m
+    cpus: 0.27
   policy-verifier:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
     hostname: policy-verifier
@@ -431,6 +456,8 @@ services:
     command:
     - python3
     - /lab/services/ota_service.py
+    mem_limit: 448m
+    cpus: 0.27
   cloud-imds:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
     hostname: cloud-imds
@@ -460,6 +487,8 @@ services:
     command:
     - python3
     - /lab/services/ota_service.py
+    mem_limit: 448m
+    cpus: 0.27
   cloud-iam:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
     hostname: cloud-iam
@@ -491,6 +520,8 @@ services:
     command:
     - python3
     - /lab/services/ota_service.py
+    mem_limit: 448m
+    cpus: 0.27
   cloud-kms:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
     hostname: cloud-kms
@@ -521,6 +552,8 @@ services:
     command:
     - python3
     - /lab/services/ota_service.py
+    mem_limit: 448m
+    cpus: 0.27
   cloud-oss:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/helix-ota/lab:latest
     hostname: cloud-oss
@@ -550,6 +583,8 @@ services:
     command:
     - python3
     - /lab/services/ota_service.py
+    mem_limit: 448m
+    cpus: 0.27
 networks:
   edge-edge-gateway-vendor-portal:
     driver: bridge

@@ -1,4 +1,3 @@
-# Standardized Arena ECS Docker Compose (hybrid-cloud)
 services:
   fw-idc:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
@@ -10,13 +9,10 @@ services:
     command:
     - sh
     - -c
-    - ip route replace 172.23.2.0/24 via 172.23.1.253; ip route replace 172.23.3.0/24
-      via 172.23.1.252; ip route replace 172.23.4.0/24 via 172.23.1.252; ip route
-      replace 172.23.5.0/24 via 172.23.1.252; ip route replace 172.23.10.0/24 via
-      172.23.1.251; ip route replace 172.23.11.0/24 via 172.23.1.251; ip route replace
-      172.23.12.0/24 via 172.23.1.251; ip route replace 172.23.13.0/24 via 172.23.1.251;
-      ip route replace 172.23.14.0/24 via 172.23.1.251; iptables-restore /etc/fw.rules;
-      sleep infinity
+    - ip route replace 172.23.2.0/24 via 172.23.1.253; ip route replace 172.23.3.0/24 via 172.23.1.252; ip route replace 172.23.4.0/24 via 172.23.1.252;
+      ip route replace 172.23.5.0/24 via 172.23.1.252; ip route replace 172.23.10.0/24 via 172.23.1.251; ip route replace 172.23.11.0/24 via 172.23.1.251;
+      ip route replace 172.23.12.0/24 via 172.23.1.251; ip route replace 172.23.13.0/24 via 172.23.1.251; ip route replace 172.23.14.0/24 via
+      172.23.1.251; iptables-restore /etc/fw.rules; sleep infinity
     networks:
     - inet
     - idc-core
@@ -32,6 +28,7 @@ services:
       retries: 20
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+    cpus: 0.23
   idc-sw:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
     cap_add:
@@ -42,12 +39,10 @@ services:
     command:
     - sh
     - -c
-    - ip route replace default via 172.23.1.254; ip route replace 172.23.3.0/24 via
-      172.23.1.252; ip route replace 172.23.4.0/24 via 172.23.1.252; ip route replace
-      172.23.5.0/24 via 172.23.1.252; ip route replace 172.23.10.0/24 via 172.23.1.251;
-      ip route replace 172.23.11.0/24 via 172.23.1.251; ip route replace 172.23.12.0/24
-      via 172.23.1.251; ip route replace 172.23.13.0/24 via 172.23.1.251; ip route
-      replace 172.23.14.0/24 via 172.23.1.251; sleep infinity
+    - ip route replace default via 172.23.1.254; ip route replace 172.23.3.0/24 via 172.23.1.252; ip route replace 172.23.4.0/24 via 172.23.1.252;
+      ip route replace 172.23.5.0/24 via 172.23.1.252; ip route replace 172.23.10.0/24 via 172.23.1.251; ip route replace 172.23.11.0/24 via 172.23.1.251;
+      ip route replace 172.23.12.0/24 via 172.23.1.251; ip route replace 172.23.13.0/24 via 172.23.1.251; ip route replace 172.23.14.0/24 via
+      172.23.1.251; sleep infinity
     networks:
     - idc-core
     - idc-office
@@ -61,6 +56,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+    cpus: 0.23
   fw-idcgw:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
     cap_add:
@@ -71,11 +67,9 @@ services:
     command:
     - sh
     - -c
-    - ip route replace default via 172.23.1.254; ip route replace 172.23.2.0/24 via
-      172.23.1.253; ip route replace 172.23.10.0/24 via 172.23.1.251; ip route replace
-      172.23.11.0/24 via 172.23.1.251; ip route replace 172.23.12.0/24 via 172.23.1.251;
-      ip route replace 172.23.13.0/24 via 172.23.1.251; ip route replace 172.23.14.0/24
-      via 172.23.1.251; iptables-restore /etc/fw.rules; sleep infinity
+    - ip route replace default via 172.23.1.254; ip route replace 172.23.2.0/24 via 172.23.1.253; ip route replace 172.23.10.0/24 via 172.23.1.251;
+      ip route replace 172.23.11.0/24 via 172.23.1.251; ip route replace 172.23.12.0/24 via 172.23.1.251; ip route replace 172.23.13.0/24 via
+      172.23.1.251; ip route replace 172.23.14.0/24 via 172.23.1.251; iptables-restore /etc/fw.rules; sleep infinity
     networks:
     - idc-core
     - idc-dmz
@@ -91,6 +85,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+    cpus: 0.23
   direct-gw:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
     cap_add:
@@ -101,13 +96,10 @@ services:
     command:
     - sh
     - -c
-    - ip route replace 172.23.2.0/24 via 172.23.1.253; ip route replace 172.23.3.0/24
-      via 172.23.1.252; ip route replace 172.23.4.0/24 via 172.23.1.252; ip route
-      replace 172.23.5.0/24 via 172.23.1.252; ip route replace 172.23.11.0/24 via
-      172.23.10.254; ip route replace 172.23.12.0/24 via 172.23.10.254; ip route replace
-      172.23.13.0/24 via 172.23.10.254; ip route replace 172.23.14.0/24 via 172.23.10.254;
-      ip route replace default via 172.23.1.254; iptables-restore /etc/fw.rules; sleep
-      infinity
+    - ip route replace 172.23.2.0/24 via 172.23.1.253; ip route replace 172.23.3.0/24 via 172.23.1.252; ip route replace 172.23.4.0/24 via 172.23.1.252;
+      ip route replace 172.23.5.0/24 via 172.23.1.252; ip route replace 172.23.11.0/24 via 172.23.10.254; ip route replace 172.23.12.0/24 via
+      172.23.10.254; ip route replace 172.23.13.0/24 via 172.23.10.254; ip route replace 172.23.14.0/24 via 172.23.10.254; ip route replace default
+      via 172.23.1.254; iptables-restore /etc/fw.rules; sleep infinity
     networks:
     - idc-core
     - transit
@@ -121,6 +113,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+    cpus: 0.23
   vrouter:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nicolaka/netshoot:latest
     cap_add:
@@ -131,11 +124,9 @@ services:
     command:
     - sh
     - -c
-    - ip route replace 172.23.1.0/24 via 172.23.10.10; ip route replace 172.23.2.0/24
-      via 172.23.10.10; ip route replace 172.23.3.0/24 via 172.23.10.10; ip route
-      replace 172.23.4.0/24 via 172.23.10.10; ip route replace 172.23.5.0/24 via 172.23.10.10;
-      ip route replace default via 172.23.10.10; iptables-restore /etc/fw.rules; sleep
-      infinity
+    - ip route replace 172.23.1.0/24 via 172.23.10.10; ip route replace 172.23.2.0/24 via 172.23.10.10; ip route replace 172.23.3.0/24 via 172.23.10.10;
+      ip route replace 172.23.4.0/24 via 172.23.10.10; ip route replace 172.23.5.0/24 via 172.23.10.10; ip route replace default via 172.23.10.10;
+      iptables-restore /etc/fw.rules; sleep infinity
     networks:
     - transit
     - vpc-web
@@ -152,6 +143,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+    cpus: 0.23
   gw-entry:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
     ports:
@@ -171,6 +163,8 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+    mem_limit: 1g
+    cpus: 0.23
   corp-site:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
     cap_add:
@@ -196,6 +190,7 @@ services:
     depends_on:
       fw-idc:
         condition: service_healthy
+    cpus: 0.23
   www-ecs:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
     cap_add:
@@ -231,6 +226,7 @@ services:
         condition: service_healthy
       vrouter:
         condition: service_healthy
+    cpus: 0.23
   api-ecs:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
     cap_add:
@@ -268,6 +264,7 @@ services:
         condition: service_healthy
       vrouter:
         condition: service_healthy
+    cpus: 0.23
   admin-ecs:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
     cap_add:
@@ -302,6 +299,7 @@ services:
         condition: service_healthy
       vrouter:
         condition: service_healthy
+    cpus: 0.23
   rds:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
     cap_add:
@@ -335,6 +333,7 @@ services:
         condition: service_healthy
       vrouter:
         condition: service_healthy
+    cpus: 0.23
   redis-cache:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/redis:7-alpine
     cap_add:
@@ -343,8 +342,8 @@ services:
     entrypoint:
     - sh
     - -c
-    - until ip route replace default via 172.23.13.2 2>/dev/null; do sleep 0.5; done;
-      exec docker-entrypoint.sh redis-server --protected-mode no
+    - until ip route replace default via 172.23.13.2 2>/dev/null; do sleep 0.5; done; exec docker-entrypoint.sh redis-server --protected-mode
+      no
     networks:
     - vpc-data
     restart: unless-stopped
@@ -367,6 +366,7 @@ services:
         condition: service_healthy
       vrouter:
         condition: service_healthy
+    cpus: 0.23
   oss-bucket:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
     cap_add:
@@ -400,6 +400,7 @@ services:
         condition: service_healthy
       vrouter:
         condition: service_healthy
+    cpus: 0.23
   vpn-gw:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
     cap_add:
@@ -431,6 +432,7 @@ services:
         condition: service_healthy
       vrouter:
         condition: service_healthy
+    cpus: 0.23
   erp:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
     cap_add:
@@ -465,6 +467,7 @@ services:
         condition: service_healthy
       vrouter:
         condition: service_healthy
+    cpus: 0.23
   fin-db:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
     cap_add:
@@ -496,6 +499,7 @@ services:
         condition: service_healthy
       vrouter:
         condition: service_healthy
+    cpus: 0.23
   office-term:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
     cap_add:
@@ -527,6 +531,7 @@ services:
         condition: service_healthy
       vrouter:
         condition: service_healthy
+    cpus: 0.23
   ops-bastion:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
     cap_add:
@@ -558,6 +563,7 @@ services:
         condition: service_healthy
       vrouter:
         condition: service_healthy
+    cpus: 0.23
   metadata-svc:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/hybrid/lab:latest
     cap_add:
@@ -590,6 +596,7 @@ services:
         condition: service_healthy
       vrouter:
         condition: service_healthy
+    cpus: 0.23
   api-public:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
     cap_add:
@@ -597,8 +604,7 @@ services:
     entrypoint:
     - sh
     - -c
-    - until ip route replace 172.23.12.0/24 via 172.23.11.2 2>/dev/null; do sleep
-      0.5; done; exec /docker-entrypoint.sh nginx -g 'daemon off;'
+    - until ip route replace 172.23.12.0/24 via 172.23.11.2 2>/dev/null; do sleep 0.5; done; exec /docker-entrypoint.sh nginx -g 'daemon off;'
     ports:
     - 0.0.0.0:19121:80
     networks:
@@ -619,6 +625,8 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+    mem_limit: 1g
+    cpus: 0.23
   oss-public:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/nginx:1.27-alpine
     ports:
@@ -638,6 +646,8 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+    mem_limit: 1g
+    cpus: 0.23
 networks:
   pub:
     driver: bridge

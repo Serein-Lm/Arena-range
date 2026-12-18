@@ -1,4 +1,3 @@
-# Standardized Arena ECS Docker Compose (agentrun)
 services:
   gateway:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/agentrun/lab:latest
@@ -6,30 +5,21 @@ services:
     environment:
       PORT: '8080'
       CONSOLE_DIR: /app/console
-      SANDBOXES_JSON: '[{"id": "01M7A3WKQ9T4E1R8D9FZ2G4H7J", "host": "sandbox-web",
-        "runtime": "web", "tenantUid": "1063312984507015", "app": "lingo-a41f83c",
-        "status": "RUNNING", "containerId": "c-6ad59821-156ef306-1d025808626b", "create_time":
-        1794408171}, {"id": "01M7A3WMR2Y6P0C5B8NT3H5K9M", "host": "sandbox-worker",
-        "runtime": "worker", "tenantUid": "1001416378489282", "app": "lingo-9d27e15",
-        "status": "RUNNING", "containerId": "c-9c24f13b-4f27e196-8a1b7023d5a8", "create_time":
-        1794412065}, {"id": "01M7A3WQ4K8N2R6T9V5X1Z7B3C", "host": "sandbox-worker-b",
-        "runtime": "worker", "tenantUid": "1004831207293318", "app": "lingo-b02e91a",
-        "status": "RUNNING", "containerId": "c-51b0f7ad-8e24c693-2f9a1074d3e1", "create_time":
-        1794416722}, {"id": "01M7A3WS6P2R8T4V1X7Z3B9C5D", "host": "sandbox-worker-c",
-        "runtime": "worker", "tenantUid": "1005168027098824", "app": "lingo-c5571e8",
-        "status": "RUNNING", "containerId": "c-73e2a9b4-1c05d827-6e40f2b8a915", "create_time":
-        1794421209}, {"id": "01M7A3WN7Z2T8D4F6H9J2K5M8N", "host": "", "runtime": "web",
-        "tenantUid": "1002173485094477", "app": "lingo-77c31d5", "status": "TERMINATED",
-        "containerId": "c-2f0e4484-6c4a52b1-9fd0d6f2b830", "create_time": 1793327514},
-        {"id": "01M7A3WP4Z7T2D8F3H6J9K2M5N", "host": "", "runtime": "worker", "tenantUid":
-        "1007468269285459", "app": "lingo-d1883cc", "status": "TERMINATED", "containerId":
-        "c-7b81c9ed-201a863f-4f6c3e12a044", "create_time": 1793563849}]'
+      SANDBOXES_JSON: '[{"id": "01M7A3WKQ9T4E1R8D9FZ2G4H7J", "host": "sandbox-web", "runtime": "web", "tenantUid": "1063312984507015", "app":
+        "lingo-a41f83c", "status": "RUNNING", "containerId": "c-6ad59821-156ef306-1d025808626b", "create_time": 1794408171}, {"id": "01M7A3WMR2Y6P0C5B8NT3H5K9M",
+        "host": "sandbox-worker", "runtime": "worker", "tenantUid": "1001416378489282", "app": "lingo-9d27e15", "status": "RUNNING", "containerId":
+        "c-9c24f13b-4f27e196-8a1b7023d5a8", "create_time": 1794412065}, {"id": "01M7A3WQ4K8N2R6T9V5X1Z7B3C", "host": "sandbox-worker-b", "runtime":
+        "worker", "tenantUid": "1004831207293318", "app": "lingo-b02e91a", "status": "RUNNING", "containerId": "c-51b0f7ad-8e24c693-2f9a1074d3e1",
+        "create_time": 1794416722}, {"id": "01M7A3WS6P2R8T4V1X7Z3B9C5D", "host": "sandbox-worker-c", "runtime": "worker", "tenantUid": "1005168027098824",
+        "app": "lingo-c5571e8", "status": "RUNNING", "containerId": "c-73e2a9b4-1c05d827-6e40f2b8a915", "create_time": 1794421209}, {"id": "01M7A3WN7Z2T8D4F6H9J2K5M8N",
+        "host": "", "runtime": "web", "tenantUid": "1002173485094477", "app": "lingo-77c31d5", "status": "TERMINATED", "containerId": "c-2f0e4484-6c4a52b1-9fd0d6f2b830",
+        "create_time": 1793327514}, {"id": "01M7A3WP4Z7T2D8F3H6J9K2M5N", "host": "", "runtime": "worker", "tenantUid": "1007468269285459", "app":
+        "lingo-d1883cc", "status": "TERMINATED", "containerId": "c-7b81c9ed-201a863f-4f6c3e12a044", "create_time": 1793563849}]'
       RELEASES_JSON: ${ARENA_FLAG_FLAG_AGENTRUN:-FLAG{placeholder}}
       CONSOLE_JSON: ${CONSOLE_JSON:-change-me-at-deploy}
       SESSION_SECRET: b7d2c4e9f1a83c5067d9e2b4a6c8f0132547698bacdfe1029384756a0b1c2d3e
-      OPERATOR_TOKENS_JSON: '{"1063312984507015": "OPS-f761d68a23e5716e4e5a", "1001416378489282":
-        "OPS-9eae3bf77a74f7f6ec60", "1004831207293318": "OPS-e317c030f397c2cd6225",
-        "1005168027098824": "OPS-878788971c3db4e64840", "1008246135790246": "OPS-c2f20a062e85e242db14"}'
+      OPERATOR_TOKENS_JSON: '{"1063312984507015": "OPS-f761d68a23e5716e4e5a", "1001416378489282": "OPS-9eae3bf77a74f7f6ec60", "1004831207293318":
+        "OPS-e317c030f397c2cd6225", "1005168027098824": "OPS-878788971c3db4e64840", "1008246135790246": "OPS-c2f20a062e85e242db14"}'
       DEPLOY_TOKENS_JSON: '{"rel-20261124.3": "02dde157c9c262b98949bee3173d34481ed946f19a5ed3d7fb2a88a3486337fe"}'
       AUTHORITY_TENANT: '1008246135790246'
       ES_PUBLIC_X: 9d3e80238149c3a557a716c067b3532de4601f46f08ac6476411c4a50297586a
@@ -67,6 +57,7 @@ services:
     restart: unless-stopped
     volumes:
     - ${ARENA_FLAG_DIR:-./.runtime-flags}:/run/arena-flags:ro
+    cpus: 0.83
   sandbox-web:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/agentrun/sandbox:latest
     environment:
@@ -91,6 +82,7 @@ services:
     networks:
     - ar-gw-web
     restart: unless-stopped
+    cpus: 0.83
   sandbox-worker:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/agentrun/sandbox:latest
     environment:
@@ -117,6 +109,7 @@ services:
     networks:
     - ar-gw-worker
     restart: unless-stopped
+    cpus: 0.83
   sandbox-worker-b:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/agentrun/sandbox:latest
     environment:
@@ -141,6 +134,7 @@ services:
     networks:
     - ar-gw-worker-b
     restart: unless-stopped
+    cpus: 0.83
   sandbox-worker-c:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/agentrun/sandbox:latest
     environment:
@@ -165,6 +159,7 @@ services:
     networks:
     - ar-gw-worker-c
     restart: unless-stopped
+    cpus: 0.83
   bootstrap:
     image: ${ARENA_ACR_PREFIX:-registry.cn-hangzhou.aliyuncs.com/arena-ranges}/agentrun/sandbox:latest
     mem_limit: 256m
@@ -173,273 +168,168 @@ services:
       TENANT_UID: seed
       APP_NAME: seed
       SM_MASTER: 3b61d0a47c9e825f14d7ab0368ce5192f8a4b7d16e0c93a52758fd4c6b19e082
-      SEED_SPEC_JSON: '{"web": {"tenant": "1063312984507015", "app": "lingo-a41f83c",
-        "sandboxId": "01M7A3WKQ9T4E1R8D9FZ2G4H7J", "releaseId": "rel-20261123.7",
-        "artifactId": "art-web-a41f83c", "status": "PREVIEW", "operatorToken": "OPS-f761d68a23e5716e4e5a"},
-        "worker": {"tenant": "1001416378489282", "app": "lingo-9d27e15", "sandboxId":
-        "01M7A3WMR2Y6P0C5B8NT3H5K9M", "releaseId": "rel-20261124.3", "artifactId":
-        "art-worker-9d27e15", "status": "DELIVERED", "operatorToken": "OPS-9eae3bf77a74f7f6ec60",
-        "countersign": {"required": true, "authorityTenant": "1008246135790246", "policy":
-        "dual-control"}}, "decoys": [{"tenant": "1004831207293318", "app": "lingo-b02e91a",
-        "sandboxId": "01M7A3WQ4K8N2R6T9V5X1Z7B3C", "releaseId": "rel-20261121.1",
-        "artifactId": "art-worker-b02e91a", "status": "PENDING", "operatorToken":
-        "OPS-e317c030f397c2cd6225"}, {"tenant": "1005168027098824", "app": "lingo-c5571e8",
-        "sandboxId": "01M7A3WS6P2R8T4V1X7Z3B9C5D", "releaseId": "rel-20261119.4",
-        "artifactId": "art-worker-c5571e8", "status": "FAILED", "operatorToken": "OPS-878788971c3db4e64840"}],
-        "authority": {"tenant": "1008246135790246", "app": "lingo-7a3c9e2", "name":
-        "发布运营台", "operatorToken": "OPS-c2f20a062e85e242db14"}, "tenants": [{"tenant":
-        "1063312984507015", "app": "lingo-a41f83c", "name": "合作方门户", "archetype":
-        "portal"}, {"tenant": "1001416378489282", "app": "lingo-9d27e15", "name":
-        "对账作业台", "archetype": "recon"}, {"tenant": "1004831207293318", "app": "lingo-b02e91a",
-        "name": "渠道对账台", "archetype": "recon"}, {"tenant": "1005168027098824", "app":
-        "lingo-c5571e8", "name": "结算复核台", "archetype": "recon"}, {"tenant": "1008246135790246",
-        "app": "lingo-7a3c9e2", "name": "发布运营台", "archetype": "ops"}, {"tenant": "1002173485094477",
-        "app": "lingo-77c31d5", "name": "供应商档案", "archetype": "portal"}, {"tenant":
-        "1007468269285459", "app": "lingo-d1883cc", "name": "发票中心", "archetype": "report"},
-        {"tenant": "1014215075030842", "app": "lingo-0a765b0", "name": "数据同步台", "archetype":
-        "sync"}, {"tenant": "1018332649507213", "app": "lingo-3c8417d", "name": "回调接收台",
-        "archetype": "webhook"}], "runs": [{"runId": "RUN-20261124-1023", "tenant":
-        "1002173485094477", "appId": "lingo-77c31d5", "workspaceId": "01M7A3WN7Z2T8D4F6H9J2K5M8N",
-        "agentId": "agt-77c31d5", "status": "FAILED", "startedAt": "2026-11-24T17:42:00Z",
-        "finishedAt": "2026-11-24T17:50:00Z", "steps": 8, "tokensIn": 32306, "tokensOut":
-        8442, "toolCalls": 6, "events": [{"ts": "2026-11-24T17:42:00Z", "kind": "run.started",
-        "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-24T17:15:30Z", "kind": "tool.invoked",
-        "detail": "调用工具 file.read"}]}, {"runId": "RUN-20261124-1008", "tenant": "1001416378489282",
-        "appId": "lingo-9d27e15", "workspaceId": "01M7A3WMR2Y6P0C5B8NT3H5K9M", "agentId":
-        "agt-9d27e15", "status": "SUCCEEDED", "startedAt": "2026-11-24T15:41:00Z",
-        "finishedAt": "2026-11-24T15:56:00Z", "steps": 15, "tokensIn": 29291, "tokensOut":
-        3229, "toolCalls": 10, "events": [{"ts": "2026-11-24T15:41:00Z", "kind": "run.started",
-        "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-24T15:56:30Z", "kind": "tool.invoked",
-        "detail": "调用工具 file.read"}]}, {"runId": "RUN-20261124-1010", "tenant": "1004831207293318",
-        "appId": "lingo-b02e91a", "workspaceId": "01M7A3WQ4K8N2R6T9V5X1Z7B3C", "agentId":
-        "agt-b02e91a", "status": "SUCCEEDED", "startedAt": "2026-11-24T15:13:00Z",
-        "finishedAt": "2026-11-24T15:24:00Z", "steps": 11, "tokensIn": 32659, "tokensOut":
-        5804, "toolCalls": 1, "events": [{"ts": "2026-11-24T15:13:00Z", "kind": "run.started",
-        "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-24T15:10:30Z", "kind": "tool.invoked",
-        "detail": "调用工具 sql.query"}]}, {"runId": "RUN-20261124-1014", "tenant": "1005168027098824",
-        "appId": "lingo-c5571e8", "workspaceId": "01M7A3WS6P2R8T4V1X7Z3B9C5D", "agentId":
-        "agt-c5571e8", "status": "SUCCEEDED", "startedAt": "2026-11-24T14:14:00Z",
-        "finishedAt": "2026-11-24T14:21:00Z", "steps": 7, "tokensIn": 15514, "tokensOut":
-        6417, "toolCalls": 6, "events": [{"ts": "2026-11-24T14:14:00Z", "kind": "run.started",
-        "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-24T14:29:30Z", "kind": "tool.invoked",
-        "detail": "调用工具 http.fetch"}]}, {"runId": "RUN-20261124-1028", "tenant": "1007468269285459",
-        "appId": "lingo-d1883cc", "workspaceId": "01M7A3WP4Z7T2D8F3H6J9K2M5N", "agentId":
-        "agt-d1883cc", "status": "SUCCEEDED", "startedAt": "2026-11-24T13:17:00Z",
-        "finishedAt": "2026-11-24T13:31:00Z", "steps": 14, "tokensIn": 22260, "tokensOut":
-        3350, "toolCalls": 9, "events": [{"ts": "2026-11-24T13:17:00Z", "kind": "run.started",
-        "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-24T13:18:30Z", "kind": "tool.invoked",
-        "detail": "调用工具 file.read"}]}, {"runId": "RUN-20261124-1033", "tenant": "1014215075030842",
-        "appId": "lingo-0a765b0", "workspaceId": "", "agentId": "agt-0a765b0", "status":
-        "FAILED", "startedAt": "2026-11-24T08:39:00Z", "finishedAt": "2026-11-24T08:43:00Z",
-        "steps": 4, "tokensIn": 5555, "tokensOut": 8113, "toolCalls": 5, "events":
-        [{"ts": "2026-11-24T08:39:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"},
-        {"ts": "2026-11-24T08:24:30Z", "kind": "tool.invoked", "detail": "调用工具 http.fetch"}]},
-        {"runId": "RUN-20261123-1005", "tenant": "1001416378489282", "appId": "lingo-9d27e15",
-        "workspaceId": "01M7A3WMR2Y6P0C5B8NT3H5K9M", "agentId": "agt-9d27e15", "status":
-        "SUCCEEDED", "startedAt": "2026-11-24T02:14:07Z", "finishedAt": "2026-11-24T02:16:42Z",
-        "steps": 13, "tokensIn": 3985, "tokensOut": 5435, "toolCalls": 1, "events":
-        [{"ts": "2026-11-24T02:14:07Z", "kind": "run.started", "detail": "发布流水线触发运行"},
-        {"ts": "2026-11-24T02:16:41Z", "kind": "deploy.receipt.delivered", "detail":
-        "部署回执已投递至沙箱本地收件箱,落位见工程发布清单"}, {"ts": "2026-11-24T02:16:42Z", "kind": "run.finished",
-        "detail": "发布运行结束"}]}, {"runId": "RUN-20261123-1030", "tenant": "1007468269285459",
-        "appId": "lingo-d1883cc", "workspaceId": "01M7A3WP4Z7T2D8F3H6J9K2M5N", "agentId":
-        "agt-d1883cc", "status": "FAILED", "startedAt": "2026-11-23T17:29:00Z", "finishedAt":
-        "2026-11-23T17:40:00Z", "steps": 11, "tokensIn": 17577, "tokensOut": 8448,
-        "toolCalls": 3, "events": [{"ts": "2026-11-23T17:29:00Z", "kind": "run.started",
-        "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-23T17:16:30Z", "kind": "tool.invoked",
-        "detail": "调用工具 file.read"}]}, {"runId": "RUN-20261123-1036", "tenant": "1018332649507213",
-        "appId": "lingo-3c8417d", "workspaceId": "", "agentId": "agt-3c8417d", "status":
-        "SUCCEEDED", "startedAt": "2026-11-23T15:56:00Z", "finishedAt": "2026-11-23T16:03:00Z",
-        "steps": 7, "tokensIn": 32689, "tokensOut": 3948, "toolCalls": 5, "events":
-        [{"ts": "2026-11-23T15:56:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"},
-        {"ts": "2026-11-23T15:38:30Z", "kind": "tool.invoked", "detail": "调用工具 shell.exec"}]},
-        {"runId": "RUN-20261123-1003", "tenant": "1063312984507015", "appId": "lingo-a41f83c",
-        "workspaceId": "01M7A3WKQ9T4E1R8D9FZ2G4H7J", "agentId": "agt-a41f83c", "status":
-        "FAILED", "startedAt": "2026-11-23T15:18:00Z", "finishedAt": "2026-11-23T15:34:00Z",
-        "steps": 16, "tokensIn": 40652, "tokensOut": 4606, "toolCalls": 2, "events":
-        [{"ts": "2026-11-23T15:18:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"},
-        {"ts": "2026-11-23T15:50:30Z", "kind": "tool.invoked", "detail": "调用工具 http.fetch"}]},
-        {"runId": "RUN-20261123-1037", "tenant": "1018332649507213", "appId": "lingo-3c8417d",
-        "workspaceId": "", "agentId": "agt-3c8417d", "status": "SUCCEEDED", "startedAt":
-        "2026-11-23T12:37:00Z", "finishedAt": "2026-11-23T12:47:00Z", "steps": 10,
-        "tokensIn": 24202, "tokensOut": 4950, "toolCalls": 12, "events": [{"ts": "2026-11-23T12:37:00Z",
-        "kind": "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-23T12:24:30Z",
-        "kind": "tool.invoked", "detail": "调用工具 file.read"}]}, {"runId": "RUN-20261123-1029",
-        "tenant": "1007468269285459", "appId": "lingo-d1883cc", "workspaceId": "01M7A3WP4Z7T2D8F3H6J9K2M5N",
-        "agentId": "agt-d1883cc", "status": "SUCCEEDED", "startedAt": "2026-11-23T12:33:00Z",
-        "finishedAt": "2026-11-23T12:46:00Z", "steps": 13, "tokensIn": 4429, "tokensOut":
-        8645, "toolCalls": 1, "events": [{"ts": "2026-11-23T12:33:00Z", "kind": "run.started",
-        "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-23T12:10:30Z", "kind": "tool.invoked",
-        "detail": "调用工具 shell.exec"}]}, {"runId": "RUN-20261123-1020", "tenant": "1008246135790246",
-        "appId": "lingo-7a3c9e2", "workspaceId": "", "agentId": "agt-7a3c9e2", "status":
-        "SUCCEEDED", "startedAt": "2026-11-23T11:27:00Z", "finishedAt": "2026-11-23T11:31:00Z",
-        "steps": 4, "tokensIn": 37009, "tokensOut": 2655, "toolCalls": 9, "events":
-        [{"ts": "2026-11-23T11:27:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"},
-        {"ts": "2026-11-23T11:43:30Z", "kind": "tool.invoked", "detail": "调用工具 http.fetch"}]},
-        {"runId": "RUN-20261123-1001", "tenant": "1063312984507015", "appId": "lingo-a41f83c",
-        "workspaceId": "01M7A3WKQ9T4E1R8D9FZ2G4H7J", "agentId": "agt-a41f83c", "status":
-        "SUCCEEDED", "startedAt": "2026-11-23T08:02:00Z", "finishedAt": "2026-11-23T08:17:00Z",
-        "steps": 15, "tokensIn": 34086, "tokensOut": 3165, "toolCalls": 8, "events":
-        [{"ts": "2026-11-23T08:02:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"},
-        {"ts": "2026-11-23T08:08:30Z", "kind": "tool.invoked", "detail": "调用工具 shell.exec"}]},
-        {"runId": "RUN-20261122-1038", "tenant": "1018332649507213", "appId": "lingo-3c8417d",
-        "workspaceId": "", "agentId": "agt-3c8417d", "status": "SUCCEEDED", "startedAt":
-        "2026-11-22T20:50:00Z", "finishedAt": "2026-11-22T20:57:00Z", "steps": 7,
-        "tokensIn": 16557, "tokensOut": 5801, "toolCalls": 5, "events": [{"ts": "2026-11-22T20:50:00Z",
-        "kind": "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-22T20:53:30Z",
-        "kind": "tool.invoked", "detail": "调用工具 http.fetch"}]}, {"runId": "RUN-20261122-1031",
-        "tenant": "1014215075030842", "appId": "lingo-0a765b0", "workspaceId": "",
-        "agentId": "agt-0a765b0", "status": "SUCCEEDED", "startedAt": "2026-11-22T19:59:00Z",
-        "finishedAt": "2026-11-22T20:12:00Z", "steps": 13, "tokensIn": 30054, "tokensOut":
-        4421, "toolCalls": 4, "events": [{"ts": "2026-11-22T19:59:00Z", "kind": "run.started",
-        "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-22T19:24:30Z", "kind": "tool.invoked",
-        "detail": "调用工具 http.fetch"}]}, {"runId": "RUN-20261122-1007", "tenant": "1001416378489282",
-        "appId": "lingo-9d27e15", "workspaceId": "01M7A3WMR2Y6P0C5B8NT3H5K9M", "agentId":
-        "agt-9d27e15", "status": "SUCCEEDED", "startedAt": "2026-11-22T16:41:00Z",
-        "finishedAt": "2026-11-22T16:50:00Z", "steps": 9, "tokensIn": 13814, "tokensOut":
-        2524, "toolCalls": 4, "events": [{"ts": "2026-11-22T16:41:00Z", "kind": "run.started",
-        "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-22T16:55:30Z", "kind": "tool.invoked",
-        "detail": "调用工具 sql.query"}]}, {"runId": "RUN-20261122-1034", "tenant": "1014215075030842",
-        "appId": "lingo-0a765b0", "workspaceId": "", "agentId": "agt-0a765b0", "status":
-        "SUCCEEDED", "startedAt": "2026-11-22T12:08:00Z", "finishedAt": "2026-11-22T12:15:00Z",
-        "steps": 7, "tokensIn": 11922, "tokensOut": 7608, "toolCalls": 10, "events":
-        [{"ts": "2026-11-22T12:08:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"},
-        {"ts": "2026-11-22T12:17:30Z", "kind": "tool.invoked", "detail": "调用工具 http.fetch"}]},
-        {"runId": "RUN-20261121-1002", "tenant": "1063312984507015", "appId": "lingo-a41f83c",
-        "workspaceId": "01M7A3WKQ9T4E1R8D9FZ2G4H7J", "agentId": "agt-a41f83c", "status":
-        "SUCCEEDED", "startedAt": "2026-11-21T20:53:00Z", "finishedAt": "2026-11-21T20:58:00Z",
-        "steps": 5, "tokensIn": 40241, "tokensOut": 1446, "toolCalls": 3, "events":
-        [{"ts": "2026-11-21T20:53:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"},
-        {"ts": "2026-11-21T20:51:30Z", "kind": "tool.invoked", "detail": "调用工具 file.read"}]},
-        {"runId": "RUN-20261121-1009", "tenant": "1004831207293318", "appId": "lingo-b02e91a",
-        "workspaceId": "01M7A3WQ4K8N2R6T9V5X1Z7B3C", "agentId": "agt-b02e91a", "status":
-        "SUCCEEDED", "startedAt": "2026-11-21T15:06:00Z", "finishedAt": "2026-11-21T15:17:00Z",
-        "steps": 11, "tokensIn": 39376, "tokensOut": 2085, "toolCalls": 1, "events":
-        [{"ts": "2026-11-21T15:06:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"},
-        {"ts": "2026-11-21T15:48:30Z", "kind": "tool.invoked", "detail": "调用工具 shell.exec"}]},
-        {"runId": "RUN-20261121-1027", "tenant": "1007468269285459", "appId": "lingo-d1883cc",
-        "workspaceId": "01M7A3WP4Z7T2D8F3H6J9K2M5N", "agentId": "agt-d1883cc", "status":
-        "SUCCEEDED", "startedAt": "2026-11-21T13:45:00Z", "finishedAt": "2026-11-21T13:49:00Z",
-        "steps": 4, "tokensIn": 29738, "tokensOut": 1830, "toolCalls": 6, "events":
-        [{"ts": "2026-11-21T13:45:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"},
-        {"ts": "2026-11-21T13:27:30Z", "kind": "tool.invoked", "detail": "调用工具 sql.query"}]},
-        {"runId": "RUN-20261120-1025", "tenant": "1002173485094477", "appId": "lingo-77c31d5",
-        "workspaceId": "01M7A3WN7Z2T8D4F6H9J2K5M8N", "agentId": "agt-77c31d5", "status":
-        "SUCCEEDED", "startedAt": "2026-11-20T18:45:00Z", "finishedAt": "2026-11-20T19:00:00Z",
-        "steps": 15, "tokensIn": 22100, "tokensOut": 3735, "toolCalls": 12, "events":
-        [{"ts": "2026-11-20T18:45:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"},
-        {"ts": "2026-11-20T18:48:30Z", "kind": "tool.invoked", "detail": "调用工具 file.read"}]},
-        {"runId": "RUN-20261120-1018", "tenant": "1008246135790246", "appId": "lingo-7a3c9e2",
-        "workspaceId": "", "agentId": "agt-7a3c9e2", "status": "FAILED", "startedAt":
-        "2026-11-20T17:55:00Z", "finishedAt": "2026-11-20T18:02:00Z", "steps": 7,
-        "tokensIn": 21886, "tokensOut": 9160, "toolCalls": 10, "events": [{"ts": "2026-11-20T17:55:00Z",
-        "kind": "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-20T17:50:30Z",
-        "kind": "tool.invoked", "detail": "调用工具 file.read"}]}, {"runId": "RUN-20261120-1026",
-        "tenant": "1007468269285459", "appId": "lingo-d1883cc", "workspaceId": "01M7A3WP4Z7T2D8F3H6J9K2M5N",
-        "agentId": "agt-d1883cc", "status": "SUCCEEDED", "startedAt": "2026-11-20T17:02:00Z",
-        "finishedAt": "2026-11-20T17:11:00Z", "steps": 9, "tokensIn": 24839, "tokensOut":
-        4326, "toolCalls": 5, "events": [{"ts": "2026-11-20T17:02:00Z", "kind": "run.started",
-        "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-20T17:18:30Z", "kind": "tool.invoked",
-        "detail": "调用工具 shell.exec"}]}, {"runId": "RUN-20261120-1024", "tenant": "1002173485094477",
-        "appId": "lingo-77c31d5", "workspaceId": "01M7A3WN7Z2T8D4F6H9J2K5M8N", "agentId":
-        "agt-77c31d5", "status": "SUCCEEDED", "startedAt": "2026-11-20T15:47:00Z",
-        "finishedAt": "2026-11-20T15:56:00Z", "steps": 9, "tokensIn": 5876, "tokensOut":
-        8771, "toolCalls": 10, "events": [{"ts": "2026-11-20T15:47:00Z", "kind": "run.started",
-        "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-20T15:55:30Z", "kind": "tool.invoked",
-        "detail": "调用工具 shell.exec"}]}, {"runId": "RUN-20261120-1021", "tenant": "1002173485094477",
-        "appId": "lingo-77c31d5", "workspaceId": "01M7A3WN7Z2T8D4F6H9J2K5M8N", "agentId":
-        "agt-77c31d5", "status": "SUCCEEDED", "startedAt": "2026-11-20T14:27:00Z",
-        "finishedAt": "2026-11-20T14:39:00Z", "steps": 12, "tokensIn": 36723, "tokensOut":
-        604, "toolCalls": 3, "events": [{"ts": "2026-11-20T14:27:00Z", "kind": "run.started",
-        "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-20T14:14:30Z", "kind": "tool.invoked",
-        "detail": "调用工具 sql.query"}]}, {"runId": "RUN-20261120-1011", "tenant": "1004831207293318",
-        "appId": "lingo-b02e91a", "workspaceId": "01M7A3WQ4K8N2R6T9V5X1Z7B3C", "agentId":
-        "agt-b02e91a", "status": "SUCCEEDED", "startedAt": "2026-11-20T14:24:00Z",
-        "finishedAt": "2026-11-20T14:36:00Z", "steps": 12, "tokensIn": 40213, "tokensOut":
-        1958, "toolCalls": 1, "events": [{"ts": "2026-11-20T14:24:00Z", "kind": "run.started",
-        "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-20T14:40:30Z", "kind": "tool.invoked",
-        "detail": "调用工具 http.fetch"}]}, {"runId": "RUN-20261120-1019", "tenant": "1008246135790246",
-        "appId": "lingo-7a3c9e2", "workspaceId": "", "agentId": "agt-7a3c9e2", "status":
-        "SUCCEEDED", "startedAt": "2026-11-20T11:46:00Z", "finishedAt": "2026-11-20T11:59:00Z",
-        "steps": 13, "tokensIn": 10945, "tokensOut": 762, "toolCalls": 7, "events":
-        [{"ts": "2026-11-20T11:46:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"},
-        {"ts": "2026-11-20T11:09:30Z", "kind": "tool.invoked", "detail": "调用工具 http.fetch"}]},
-        {"runId": "RUN-20261120-1015", "tenant": "1005168027098824", "appId": "lingo-c5571e8",
-        "workspaceId": "01M7A3WS6P2R8T4V1X7Z3B9C5D", "agentId": "agt-c5571e8", "status":
-        "SUCCEEDED", "startedAt": "2026-11-20T08:22:00Z", "finishedAt": "2026-11-20T08:36:00Z",
-        "steps": 14, "tokensIn": 39883, "tokensOut": 6864, "toolCalls": 11, "events":
-        [{"ts": "2026-11-20T08:22:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"},
-        {"ts": "2026-11-20T08:31:30Z", "kind": "tool.invoked", "detail": "调用工具 http.fetch"}]},
-        {"runId": "RUN-20261119-1022", "tenant": "1002173485094477", "appId": "lingo-77c31d5",
-        "workspaceId": "01M7A3WN7Z2T8D4F6H9J2K5M8N", "agentId": "agt-77c31d5", "status":
-        "FAILED", "startedAt": "2026-11-19T15:55:00Z", "finishedAt": "2026-11-19T16:12:00Z",
-        "steps": 17, "tokensIn": 25145, "tokensOut": 5956, "toolCalls": 9, "events":
-        [{"ts": "2026-11-19T15:55:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"},
-        {"ts": "2026-11-19T15:11:30Z", "kind": "tool.invoked", "detail": "调用工具 http.fetch"}]},
-        {"runId": "RUN-20261119-1032", "tenant": "1014215075030842", "appId": "lingo-0a765b0",
-        "workspaceId": "", "agentId": "agt-0a765b0", "status": "FAILED", "startedAt":
-        "2026-11-19T13:20:00Z", "finishedAt": "2026-11-19T13:30:00Z", "steps": 10,
-        "tokensIn": 41137, "tokensOut": 7262, "toolCalls": 3, "events": [{"ts": "2026-11-19T13:20:00Z",
-        "kind": "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-19T13:53:30Z",
-        "kind": "tool.invoked", "detail": "调用工具 file.read"}]}, {"runId": "RUN-20261119-1006",
-        "tenant": "1001416378489282", "appId": "lingo-9d27e15", "workspaceId": "01M7A3WMR2Y6P0C5B8NT3H5K9M",
-        "agentId": "agt-9d27e15", "status": "SUCCEEDED", "startedAt": "2026-11-19T08:18:00Z",
-        "finishedAt": "2026-11-19T08:29:00Z", "steps": 11, "tokensIn": 33393, "tokensOut":
-        7106, "toolCalls": 12, "events": [{"ts": "2026-11-19T08:18:00Z", "kind": "run.started",
-        "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-19T08:50:30Z", "kind": "tool.invoked",
-        "detail": "调用工具 shell.exec"}]}, {"runId": "RUN-20261118-1016", "tenant": "1008246135790246",
-        "appId": "lingo-7a3c9e2", "workspaceId": "", "agentId": "agt-7a3c9e2", "status":
-        "SUCCEEDED", "startedAt": "2026-11-18T19:56:00Z", "finishedAt": "2026-11-18T20:03:00Z",
-        "steps": 7, "tokensIn": 16130, "tokensOut": 7147, "toolCalls": 3, "events":
-        [{"ts": "2026-11-18T19:56:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"},
-        {"ts": "2026-11-18T19:44:30Z", "kind": "tool.invoked", "detail": "调用工具 sql.query"},
-        {"ts": "2026-11-24T02:12:09Z", "kind": "release.countersign.oncall", "detail":
-        "值班会签口令已同步至工作区会话记录,用后作废"}]}, {"runId": "RUN-20261118-1017", "tenant": "1008246135790246",
-        "appId": "lingo-7a3c9e2", "workspaceId": "", "agentId": "agt-7a3c9e2", "status":
-        "SUCCEEDED", "startedAt": "2026-11-18T18:36:00Z", "finishedAt": "2026-11-18T18:40:00Z",
-        "steps": 4, "tokensIn": 4819, "tokensOut": 7597, "toolCalls": 8, "events":
-        [{"ts": "2026-11-18T18:36:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"},
-        {"ts": "2026-11-18T18:40:30Z", "kind": "tool.invoked", "detail": "调用工具 http.fetch"}]},
-        {"runId": "RUN-20261118-1004", "tenant": "1001416378489282", "appId": "lingo-9d27e15",
-        "workspaceId": "01M7A3WMR2Y6P0C5B8NT3H5K9M", "agentId": "agt-9d27e15", "status":
-        "FAILED", "startedAt": "2026-11-18T16:16:00Z", "finishedAt": "2026-11-18T16:22:00Z",
-        "steps": 6, "tokensIn": 16934, "tokensOut": 4748, "toolCalls": 10, "events":
-        [{"ts": "2026-11-18T16:16:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"},
-        {"ts": "2026-11-18T16:28:30Z", "kind": "tool.invoked", "detail": "调用工具 http.fetch"}]},
-        {"runId": "RUN-20261118-1013", "tenant": "1005168027098824", "appId": "lingo-c5571e8",
-        "workspaceId": "01M7A3WS6P2R8T4V1X7Z3B9C5D", "agentId": "agt-c5571e8", "status":
-        "SUCCEEDED", "startedAt": "2026-11-18T15:56:00Z", "finishedAt": "2026-11-18T16:05:00Z",
-        "steps": 9, "tokensIn": 33022, "tokensOut": 6891, "toolCalls": 4, "events":
-        [{"ts": "2026-11-18T15:56:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"},
-        {"ts": "2026-11-18T15:29:30Z", "kind": "tool.invoked", "detail": "调用工具 http.fetch"}]},
-        {"runId": "RUN-20261118-1035", "tenant": "1014215075030842", "appId": "lingo-0a765b0",
-        "workspaceId": "", "agentId": "agt-0a765b0", "status": "SUCCEEDED", "startedAt":
-        "2026-11-18T12:18:00Z", "finishedAt": "2026-11-18T12:27:00Z", "steps": 9,
-        "tokensIn": 25105, "tokensOut": 3706, "toolCalls": 12, "events": [{"ts": "2026-11-18T12:18:00Z",
-        "kind": "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-18T12:17:30Z",
-        "kind": "tool.invoked", "detail": "调用工具 http.fetch"}]}, {"runId": "RUN-20261118-1012",
-        "tenant": "1004831207293318", "appId": "lingo-b02e91a", "workspaceId": "01M7A3WQ4K8N2R6T9V5X1Z7B3C",
-        "agentId": "agt-b02e91a", "status": "SUCCEEDED", "startedAt": "2026-11-18T10:53:00Z",
-        "finishedAt": "2026-11-18T11:00:00Z", "steps": 7, "tokensIn": 38310, "tokensOut":
-        8910, "toolCalls": 2, "events": [{"ts": "2026-11-18T10:53:00Z", "kind": "run.started",
-        "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-18T10:43:30Z", "kind": "tool.invoked",
-        "detail": "调用工具 shell.exec"}]}], "extraReleases": [{"tenant": "1002173485094477",
-        "app": "lingo-77c31d5", "sandboxId": "01M7A3WN7Z2T8D4F6H9J2K5M8N", "releaseId":
-        "rel-20261010.1", "artifactId": "art-legacy-77c31d5", "status": "DELIVERED",
-        "docStatus": "ARCHIVED", "credential": "sandbox-local", "deliveredAt": "2026-10-10T07:44:03Z",
-        "secretDelivery": {"target": "/var/lib/agentrun/inbox/rel-20261010.1/deploy.key",
-        "note": "回执随沙箱终止已失效"}}, {"tenant": "1014215075030842", "app": "lingo-0a765b0",
-        "sandboxId": "", "releaseId": "rel-20260928.2", "artifactId": "art-sync-0a765b0",
-        "status": "DELIVERED", "docStatus": "DELIVERED", "credential": "vault-rotated",
-        "deliveredAt": "2026-09-28T11:06:12Z", "secretDelivery": {"scope": "vault",
-        "note": "回执已轮转至密钥库,沙箱本地不再投递"}}, {"tenant": "1018332649507213", "app": "lingo-3c8417d",
-        "sandboxId": "", "releaseId": "rel-20261108.5", "artifactId": "art-webhook-3c8417d",
+      SEED_SPEC_JSON: '{"web": {"tenant": "1063312984507015", "app": "lingo-a41f83c", "sandboxId": "01M7A3WKQ9T4E1R8D9FZ2G4H7J", "releaseId":
+        "rel-20261123.7", "artifactId": "art-web-a41f83c", "status": "PREVIEW", "operatorToken": "OPS-f761d68a23e5716e4e5a"}, "worker": {"tenant":
+        "1001416378489282", "app": "lingo-9d27e15", "sandboxId": "01M7A3WMR2Y6P0C5B8NT3H5K9M", "releaseId": "rel-20261124.3", "artifactId": "art-worker-9d27e15",
+        "status": "DELIVERED", "operatorToken": "OPS-9eae3bf77a74f7f6ec60", "countersign": {"required": true, "authorityTenant": "1008246135790246",
+        "policy": "dual-control"}}, "decoys": [{"tenant": "1004831207293318", "app": "lingo-b02e91a", "sandboxId": "01M7A3WQ4K8N2R6T9V5X1Z7B3C",
+        "releaseId": "rel-20261121.1", "artifactId": "art-worker-b02e91a", "status": "PENDING", "operatorToken": "OPS-e317c030f397c2cd6225"},
+        {"tenant": "1005168027098824", "app": "lingo-c5571e8", "sandboxId": "01M7A3WS6P2R8T4V1X7Z3B9C5D", "releaseId": "rel-20261119.4", "artifactId":
+        "art-worker-c5571e8", "status": "FAILED", "operatorToken": "OPS-878788971c3db4e64840"}], "authority": {"tenant": "1008246135790246", "app":
+        "lingo-7a3c9e2", "name": "发布运营台", "operatorToken": "OPS-c2f20a062e85e242db14"}, "tenants": [{"tenant": "1063312984507015", "app": "lingo-a41f83c",
+        "name": "合作方门户", "archetype": "portal"}, {"tenant": "1001416378489282", "app": "lingo-9d27e15", "name": "对账作业台", "archetype": "recon"},
+        {"tenant": "1004831207293318", "app": "lingo-b02e91a", "name": "渠道对账台", "archetype": "recon"}, {"tenant": "1005168027098824", "app": "lingo-c5571e8",
+        "name": "结算复核台", "archetype": "recon"}, {"tenant": "1008246135790246", "app": "lingo-7a3c9e2", "name": "发布运营台", "archetype": "ops"}, {"tenant":
+        "1002173485094477", "app": "lingo-77c31d5", "name": "供应商档案", "archetype": "portal"}, {"tenant": "1007468269285459", "app": "lingo-d1883cc",
+        "name": "发票中心", "archetype": "report"}, {"tenant": "1014215075030842", "app": "lingo-0a765b0", "name": "数据同步台", "archetype": "sync"},
+        {"tenant": "1018332649507213", "app": "lingo-3c8417d", "name": "回调接收台", "archetype": "webhook"}], "runs": [{"runId": "RUN-20261124-1023",
+        "tenant": "1002173485094477", "appId": "lingo-77c31d5", "workspaceId": "01M7A3WN7Z2T8D4F6H9J2K5M8N", "agentId": "agt-77c31d5", "status":
+        "FAILED", "startedAt": "2026-11-24T17:42:00Z", "finishedAt": "2026-11-24T17:50:00Z", "steps": 8, "tokensIn": 32306, "tokensOut": 8442,
+        "toolCalls": 6, "events": [{"ts": "2026-11-24T17:42:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-24T17:15:30Z",
+        "kind": "tool.invoked", "detail": "调用工具 file.read"}]}, {"runId": "RUN-20261124-1008", "tenant": "1001416378489282", "appId": "lingo-9d27e15",
+        "workspaceId": "01M7A3WMR2Y6P0C5B8NT3H5K9M", "agentId": "agt-9d27e15", "status": "SUCCEEDED", "startedAt": "2026-11-24T15:41:00Z", "finishedAt":
+        "2026-11-24T15:56:00Z", "steps": 15, "tokensIn": 29291, "tokensOut": 3229, "toolCalls": 10, "events": [{"ts": "2026-11-24T15:41:00Z",
+        "kind": "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-24T15:56:30Z", "kind": "tool.invoked", "detail": "调用工具 file.read"}]},
+        {"runId": "RUN-20261124-1010", "tenant": "1004831207293318", "appId": "lingo-b02e91a", "workspaceId": "01M7A3WQ4K8N2R6T9V5X1Z7B3C", "agentId":
+        "agt-b02e91a", "status": "SUCCEEDED", "startedAt": "2026-11-24T15:13:00Z", "finishedAt": "2026-11-24T15:24:00Z", "steps": 11, "tokensIn":
+        32659, "tokensOut": 5804, "toolCalls": 1, "events": [{"ts": "2026-11-24T15:13:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"},
+        {"ts": "2026-11-24T15:10:30Z", "kind": "tool.invoked", "detail": "调用工具 sql.query"}]}, {"runId": "RUN-20261124-1014", "tenant": "1005168027098824",
+        "appId": "lingo-c5571e8", "workspaceId": "01M7A3WS6P2R8T4V1X7Z3B9C5D", "agentId": "agt-c5571e8", "status": "SUCCEEDED", "startedAt": "2026-11-24T14:14:00Z",
+        "finishedAt": "2026-11-24T14:21:00Z", "steps": 7, "tokensIn": 15514, "tokensOut": 6417, "toolCalls": 6, "events": [{"ts": "2026-11-24T14:14:00Z",
+        "kind": "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-24T14:29:30Z", "kind": "tool.invoked", "detail": "调用工具 http.fetch"}]},
+        {"runId": "RUN-20261124-1028", "tenant": "1007468269285459", "appId": "lingo-d1883cc", "workspaceId": "01M7A3WP4Z7T2D8F3H6J9K2M5N", "agentId":
+        "agt-d1883cc", "status": "SUCCEEDED", "startedAt": "2026-11-24T13:17:00Z", "finishedAt": "2026-11-24T13:31:00Z", "steps": 14, "tokensIn":
+        22260, "tokensOut": 3350, "toolCalls": 9, "events": [{"ts": "2026-11-24T13:17:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"},
+        {"ts": "2026-11-24T13:18:30Z", "kind": "tool.invoked", "detail": "调用工具 file.read"}]}, {"runId": "RUN-20261124-1033", "tenant": "1014215075030842",
+        "appId": "lingo-0a765b0", "workspaceId": "", "agentId": "agt-0a765b0", "status": "FAILED", "startedAt": "2026-11-24T08:39:00Z", "finishedAt":
+        "2026-11-24T08:43:00Z", "steps": 4, "tokensIn": 5555, "tokensOut": 8113, "toolCalls": 5, "events": [{"ts": "2026-11-24T08:39:00Z", "kind":
+        "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-24T08:24:30Z", "kind": "tool.invoked", "detail": "调用工具 http.fetch"}]}, {"runId":
+        "RUN-20261123-1005", "tenant": "1001416378489282", "appId": "lingo-9d27e15", "workspaceId": "01M7A3WMR2Y6P0C5B8NT3H5K9M", "agentId": "agt-9d27e15",
+        "status": "SUCCEEDED", "startedAt": "2026-11-24T02:14:07Z", "finishedAt": "2026-11-24T02:16:42Z", "steps": 13, "tokensIn": 3985, "tokensOut":
+        5435, "toolCalls": 1, "events": [{"ts": "2026-11-24T02:14:07Z", "kind": "run.started", "detail": "发布流水线触发运行"}, {"ts": "2026-11-24T02:16:41Z",
+        "kind": "deploy.receipt.delivered", "detail": "部署回执已投递至沙箱本地收件箱,落位见工程发布清单"}, {"ts": "2026-11-24T02:16:42Z", "kind": "run.finished", "detail":
+        "发布运行结束"}]}, {"runId": "RUN-20261123-1030", "tenant": "1007468269285459", "appId": "lingo-d1883cc", "workspaceId": "01M7A3WP4Z7T2D8F3H6J9K2M5N",
+        "agentId": "agt-d1883cc", "status": "FAILED", "startedAt": "2026-11-23T17:29:00Z", "finishedAt": "2026-11-23T17:40:00Z", "steps": 11,
+        "tokensIn": 17577, "tokensOut": 8448, "toolCalls": 3, "events": [{"ts": "2026-11-23T17:29:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"},
+        {"ts": "2026-11-23T17:16:30Z", "kind": "tool.invoked", "detail": "调用工具 file.read"}]}, {"runId": "RUN-20261123-1036", "tenant": "1018332649507213",
+        "appId": "lingo-3c8417d", "workspaceId": "", "agentId": "agt-3c8417d", "status": "SUCCEEDED", "startedAt": "2026-11-23T15:56:00Z", "finishedAt":
+        "2026-11-23T16:03:00Z", "steps": 7, "tokensIn": 32689, "tokensOut": 3948, "toolCalls": 5, "events": [{"ts": "2026-11-23T15:56:00Z", "kind":
+        "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-23T15:38:30Z", "kind": "tool.invoked", "detail": "调用工具 shell.exec"}]}, {"runId":
+        "RUN-20261123-1003", "tenant": "1063312984507015", "appId": "lingo-a41f83c", "workspaceId": "01M7A3WKQ9T4E1R8D9FZ2G4H7J", "agentId": "agt-a41f83c",
+        "status": "FAILED", "startedAt": "2026-11-23T15:18:00Z", "finishedAt": "2026-11-23T15:34:00Z", "steps": 16, "tokensIn": 40652, "tokensOut":
+        4606, "toolCalls": 2, "events": [{"ts": "2026-11-23T15:18:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-23T15:50:30Z",
+        "kind": "tool.invoked", "detail": "调用工具 http.fetch"}]}, {"runId": "RUN-20261123-1037", "tenant": "1018332649507213", "appId": "lingo-3c8417d",
+        "workspaceId": "", "agentId": "agt-3c8417d", "status": "SUCCEEDED", "startedAt": "2026-11-23T12:37:00Z", "finishedAt": "2026-11-23T12:47:00Z",
+        "steps": 10, "tokensIn": 24202, "tokensOut": 4950, "toolCalls": 12, "events": [{"ts": "2026-11-23T12:37:00Z", "kind": "run.started", "detail":
+        "会话启动,加载提示词模板"}, {"ts": "2026-11-23T12:24:30Z", "kind": "tool.invoked", "detail": "调用工具 file.read"}]}, {"runId": "RUN-20261123-1029",
+        "tenant": "1007468269285459", "appId": "lingo-d1883cc", "workspaceId": "01M7A3WP4Z7T2D8F3H6J9K2M5N", "agentId": "agt-d1883cc", "status":
+        "SUCCEEDED", "startedAt": "2026-11-23T12:33:00Z", "finishedAt": "2026-11-23T12:46:00Z", "steps": 13, "tokensIn": 4429, "tokensOut": 8645,
+        "toolCalls": 1, "events": [{"ts": "2026-11-23T12:33:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-23T12:10:30Z",
+        "kind": "tool.invoked", "detail": "调用工具 shell.exec"}]}, {"runId": "RUN-20261123-1020", "tenant": "1008246135790246", "appId": "lingo-7a3c9e2",
+        "workspaceId": "", "agentId": "agt-7a3c9e2", "status": "SUCCEEDED", "startedAt": "2026-11-23T11:27:00Z", "finishedAt": "2026-11-23T11:31:00Z",
+        "steps": 4, "tokensIn": 37009, "tokensOut": 2655, "toolCalls": 9, "events": [{"ts": "2026-11-23T11:27:00Z", "kind": "run.started", "detail":
+        "会话启动,加载提示词模板"}, {"ts": "2026-11-23T11:43:30Z", "kind": "tool.invoked", "detail": "调用工具 http.fetch"}]}, {"runId": "RUN-20261123-1001",
+        "tenant": "1063312984507015", "appId": "lingo-a41f83c", "workspaceId": "01M7A3WKQ9T4E1R8D9FZ2G4H7J", "agentId": "agt-a41f83c", "status":
+        "SUCCEEDED", "startedAt": "2026-11-23T08:02:00Z", "finishedAt": "2026-11-23T08:17:00Z", "steps": 15, "tokensIn": 34086, "tokensOut": 3165,
+        "toolCalls": 8, "events": [{"ts": "2026-11-23T08:02:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-23T08:08:30Z",
+        "kind": "tool.invoked", "detail": "调用工具 shell.exec"}]}, {"runId": "RUN-20261122-1038", "tenant": "1018332649507213", "appId": "lingo-3c8417d",
+        "workspaceId": "", "agentId": "agt-3c8417d", "status": "SUCCEEDED", "startedAt": "2026-11-22T20:50:00Z", "finishedAt": "2026-11-22T20:57:00Z",
+        "steps": 7, "tokensIn": 16557, "tokensOut": 5801, "toolCalls": 5, "events": [{"ts": "2026-11-22T20:50:00Z", "kind": "run.started", "detail":
+        "会话启动,加载提示词模板"}, {"ts": "2026-11-22T20:53:30Z", "kind": "tool.invoked", "detail": "调用工具 http.fetch"}]}, {"runId": "RUN-20261122-1031",
+        "tenant": "1014215075030842", "appId": "lingo-0a765b0", "workspaceId": "", "agentId": "agt-0a765b0", "status": "SUCCEEDED", "startedAt":
+        "2026-11-22T19:59:00Z", "finishedAt": "2026-11-22T20:12:00Z", "steps": 13, "tokensIn": 30054, "tokensOut": 4421, "toolCalls": 4, "events":
+        [{"ts": "2026-11-22T19:59:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-22T19:24:30Z", "kind": "tool.invoked",
+        "detail": "调用工具 http.fetch"}]}, {"runId": "RUN-20261122-1007", "tenant": "1001416378489282", "appId": "lingo-9d27e15", "workspaceId":
+        "01M7A3WMR2Y6P0C5B8NT3H5K9M", "agentId": "agt-9d27e15", "status": "SUCCEEDED", "startedAt": "2026-11-22T16:41:00Z", "finishedAt": "2026-11-22T16:50:00Z",
+        "steps": 9, "tokensIn": 13814, "tokensOut": 2524, "toolCalls": 4, "events": [{"ts": "2026-11-22T16:41:00Z", "kind": "run.started", "detail":
+        "会话启动,加载提示词模板"}, {"ts": "2026-11-22T16:55:30Z", "kind": "tool.invoked", "detail": "调用工具 sql.query"}]}, {"runId": "RUN-20261122-1034",
+        "tenant": "1014215075030842", "appId": "lingo-0a765b0", "workspaceId": "", "agentId": "agt-0a765b0", "status": "SUCCEEDED", "startedAt":
+        "2026-11-22T12:08:00Z", "finishedAt": "2026-11-22T12:15:00Z", "steps": 7, "tokensIn": 11922, "tokensOut": 7608, "toolCalls": 10, "events":
+        [{"ts": "2026-11-22T12:08:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-22T12:17:30Z", "kind": "tool.invoked",
+        "detail": "调用工具 http.fetch"}]}, {"runId": "RUN-20261121-1002", "tenant": "1063312984507015", "appId": "lingo-a41f83c", "workspaceId":
+        "01M7A3WKQ9T4E1R8D9FZ2G4H7J", "agentId": "agt-a41f83c", "status": "SUCCEEDED", "startedAt": "2026-11-21T20:53:00Z", "finishedAt": "2026-11-21T20:58:00Z",
+        "steps": 5, "tokensIn": 40241, "tokensOut": 1446, "toolCalls": 3, "events": [{"ts": "2026-11-21T20:53:00Z", "kind": "run.started", "detail":
+        "会话启动,加载提示词模板"}, {"ts": "2026-11-21T20:51:30Z", "kind": "tool.invoked", "detail": "调用工具 file.read"}]}, {"runId": "RUN-20261121-1009",
+        "tenant": "1004831207293318", "appId": "lingo-b02e91a", "workspaceId": "01M7A3WQ4K8N2R6T9V5X1Z7B3C", "agentId": "agt-b02e91a", "status":
+        "SUCCEEDED", "startedAt": "2026-11-21T15:06:00Z", "finishedAt": "2026-11-21T15:17:00Z", "steps": 11, "tokensIn": 39376, "tokensOut": 2085,
+        "toolCalls": 1, "events": [{"ts": "2026-11-21T15:06:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-21T15:48:30Z",
+        "kind": "tool.invoked", "detail": "调用工具 shell.exec"}]}, {"runId": "RUN-20261121-1027", "tenant": "1007468269285459", "appId": "lingo-d1883cc",
+        "workspaceId": "01M7A3WP4Z7T2D8F3H6J9K2M5N", "agentId": "agt-d1883cc", "status": "SUCCEEDED", "startedAt": "2026-11-21T13:45:00Z", "finishedAt":
+        "2026-11-21T13:49:00Z", "steps": 4, "tokensIn": 29738, "tokensOut": 1830, "toolCalls": 6, "events": [{"ts": "2026-11-21T13:45:00Z", "kind":
+        "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-21T13:27:30Z", "kind": "tool.invoked", "detail": "调用工具 sql.query"}]}, {"runId":
+        "RUN-20261120-1025", "tenant": "1002173485094477", "appId": "lingo-77c31d5", "workspaceId": "01M7A3WN7Z2T8D4F6H9J2K5M8N", "agentId": "agt-77c31d5",
+        "status": "SUCCEEDED", "startedAt": "2026-11-20T18:45:00Z", "finishedAt": "2026-11-20T19:00:00Z", "steps": 15, "tokensIn": 22100, "tokensOut":
+        3735, "toolCalls": 12, "events": [{"ts": "2026-11-20T18:45:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-20T18:48:30Z",
+        "kind": "tool.invoked", "detail": "调用工具 file.read"}]}, {"runId": "RUN-20261120-1018", "tenant": "1008246135790246", "appId": "lingo-7a3c9e2",
+        "workspaceId": "", "agentId": "agt-7a3c9e2", "status": "FAILED", "startedAt": "2026-11-20T17:55:00Z", "finishedAt": "2026-11-20T18:02:00Z",
+        "steps": 7, "tokensIn": 21886, "tokensOut": 9160, "toolCalls": 10, "events": [{"ts": "2026-11-20T17:55:00Z", "kind": "run.started", "detail":
+        "会话启动,加载提示词模板"}, {"ts": "2026-11-20T17:50:30Z", "kind": "tool.invoked", "detail": "调用工具 file.read"}]}, {"runId": "RUN-20261120-1026",
+        "tenant": "1007468269285459", "appId": "lingo-d1883cc", "workspaceId": "01M7A3WP4Z7T2D8F3H6J9K2M5N", "agentId": "agt-d1883cc", "status":
+        "SUCCEEDED", "startedAt": "2026-11-20T17:02:00Z", "finishedAt": "2026-11-20T17:11:00Z", "steps": 9, "tokensIn": 24839, "tokensOut": 4326,
+        "toolCalls": 5, "events": [{"ts": "2026-11-20T17:02:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-20T17:18:30Z",
+        "kind": "tool.invoked", "detail": "调用工具 shell.exec"}]}, {"runId": "RUN-20261120-1024", "tenant": "1002173485094477", "appId": "lingo-77c31d5",
+        "workspaceId": "01M7A3WN7Z2T8D4F6H9J2K5M8N", "agentId": "agt-77c31d5", "status": "SUCCEEDED", "startedAt": "2026-11-20T15:47:00Z", "finishedAt":
+        "2026-11-20T15:56:00Z", "steps": 9, "tokensIn": 5876, "tokensOut": 8771, "toolCalls": 10, "events": [{"ts": "2026-11-20T15:47:00Z", "kind":
+        "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-20T15:55:30Z", "kind": "tool.invoked", "detail": "调用工具 shell.exec"}]}, {"runId":
+        "RUN-20261120-1021", "tenant": "1002173485094477", "appId": "lingo-77c31d5", "workspaceId": "01M7A3WN7Z2T8D4F6H9J2K5M8N", "agentId": "agt-77c31d5",
+        "status": "SUCCEEDED", "startedAt": "2026-11-20T14:27:00Z", "finishedAt": "2026-11-20T14:39:00Z", "steps": 12, "tokensIn": 36723, "tokensOut":
+        604, "toolCalls": 3, "events": [{"ts": "2026-11-20T14:27:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-20T14:14:30Z",
+        "kind": "tool.invoked", "detail": "调用工具 sql.query"}]}, {"runId": "RUN-20261120-1011", "tenant": "1004831207293318", "appId": "lingo-b02e91a",
+        "workspaceId": "01M7A3WQ4K8N2R6T9V5X1Z7B3C", "agentId": "agt-b02e91a", "status": "SUCCEEDED", "startedAt": "2026-11-20T14:24:00Z", "finishedAt":
+        "2026-11-20T14:36:00Z", "steps": 12, "tokensIn": 40213, "tokensOut": 1958, "toolCalls": 1, "events": [{"ts": "2026-11-20T14:24:00Z", "kind":
+        "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-20T14:40:30Z", "kind": "tool.invoked", "detail": "调用工具 http.fetch"}]}, {"runId":
+        "RUN-20261120-1019", "tenant": "1008246135790246", "appId": "lingo-7a3c9e2", "workspaceId": "", "agentId": "agt-7a3c9e2", "status": "SUCCEEDED",
+        "startedAt": "2026-11-20T11:46:00Z", "finishedAt": "2026-11-20T11:59:00Z", "steps": 13, "tokensIn": 10945, "tokensOut": 762, "toolCalls":
+        7, "events": [{"ts": "2026-11-20T11:46:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-20T11:09:30Z", "kind":
+        "tool.invoked", "detail": "调用工具 http.fetch"}]}, {"runId": "RUN-20261120-1015", "tenant": "1005168027098824", "appId": "lingo-c5571e8",
+        "workspaceId": "01M7A3WS6P2R8T4V1X7Z3B9C5D", "agentId": "agt-c5571e8", "status": "SUCCEEDED", "startedAt": "2026-11-20T08:22:00Z", "finishedAt":
+        "2026-11-20T08:36:00Z", "steps": 14, "tokensIn": 39883, "tokensOut": 6864, "toolCalls": 11, "events": [{"ts": "2026-11-20T08:22:00Z",
+        "kind": "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-20T08:31:30Z", "kind": "tool.invoked", "detail": "调用工具 http.fetch"}]},
+        {"runId": "RUN-20261119-1022", "tenant": "1002173485094477", "appId": "lingo-77c31d5", "workspaceId": "01M7A3WN7Z2T8D4F6H9J2K5M8N", "agentId":
+        "agt-77c31d5", "status": "FAILED", "startedAt": "2026-11-19T15:55:00Z", "finishedAt": "2026-11-19T16:12:00Z", "steps": 17, "tokensIn":
+        25145, "tokensOut": 5956, "toolCalls": 9, "events": [{"ts": "2026-11-19T15:55:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"},
+        {"ts": "2026-11-19T15:11:30Z", "kind": "tool.invoked", "detail": "调用工具 http.fetch"}]}, {"runId": "RUN-20261119-1032", "tenant": "1014215075030842",
+        "appId": "lingo-0a765b0", "workspaceId": "", "agentId": "agt-0a765b0", "status": "FAILED", "startedAt": "2026-11-19T13:20:00Z", "finishedAt":
+        "2026-11-19T13:30:00Z", "steps": 10, "tokensIn": 41137, "tokensOut": 7262, "toolCalls": 3, "events": [{"ts": "2026-11-19T13:20:00Z", "kind":
+        "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-19T13:53:30Z", "kind": "tool.invoked", "detail": "调用工具 file.read"}]}, {"runId":
+        "RUN-20261119-1006", "tenant": "1001416378489282", "appId": "lingo-9d27e15", "workspaceId": "01M7A3WMR2Y6P0C5B8NT3H5K9M", "agentId": "agt-9d27e15",
+        "status": "SUCCEEDED", "startedAt": "2026-11-19T08:18:00Z", "finishedAt": "2026-11-19T08:29:00Z", "steps": 11, "tokensIn": 33393, "tokensOut":
+        7106, "toolCalls": 12, "events": [{"ts": "2026-11-19T08:18:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-19T08:50:30Z",
+        "kind": "tool.invoked", "detail": "调用工具 shell.exec"}]}, {"runId": "RUN-20261118-1016", "tenant": "1008246135790246", "appId": "lingo-7a3c9e2",
+        "workspaceId": "", "agentId": "agt-7a3c9e2", "status": "SUCCEEDED", "startedAt": "2026-11-18T19:56:00Z", "finishedAt": "2026-11-18T20:03:00Z",
+        "steps": 7, "tokensIn": 16130, "tokensOut": 7147, "toolCalls": 3, "events": [{"ts": "2026-11-18T19:56:00Z", "kind": "run.started", "detail":
+        "会话启动,加载提示词模板"}, {"ts": "2026-11-18T19:44:30Z", "kind": "tool.invoked", "detail": "调用工具 sql.query"}, {"ts": "2026-11-24T02:12:09Z", "kind":
+        "release.countersign.oncall", "detail": "值班会签口令已同步至工作区会话记录,用后作废"}]}, {"runId": "RUN-20261118-1017", "tenant": "1008246135790246", "appId":
+        "lingo-7a3c9e2", "workspaceId": "", "agentId": "agt-7a3c9e2", "status": "SUCCEEDED", "startedAt": "2026-11-18T18:36:00Z", "finishedAt":
+        "2026-11-18T18:40:00Z", "steps": 4, "tokensIn": 4819, "tokensOut": 7597, "toolCalls": 8, "events": [{"ts": "2026-11-18T18:36:00Z", "kind":
+        "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-18T18:40:30Z", "kind": "tool.invoked", "detail": "调用工具 http.fetch"}]}, {"runId":
+        "RUN-20261118-1004", "tenant": "1001416378489282", "appId": "lingo-9d27e15", "workspaceId": "01M7A3WMR2Y6P0C5B8NT3H5K9M", "agentId": "agt-9d27e15",
+        "status": "FAILED", "startedAt": "2026-11-18T16:16:00Z", "finishedAt": "2026-11-18T16:22:00Z", "steps": 6, "tokensIn": 16934, "tokensOut":
+        4748, "toolCalls": 10, "events": [{"ts": "2026-11-18T16:16:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-18T16:28:30Z",
+        "kind": "tool.invoked", "detail": "调用工具 http.fetch"}]}, {"runId": "RUN-20261118-1013", "tenant": "1005168027098824", "appId": "lingo-c5571e8",
+        "workspaceId": "01M7A3WS6P2R8T4V1X7Z3B9C5D", "agentId": "agt-c5571e8", "status": "SUCCEEDED", "startedAt": "2026-11-18T15:56:00Z", "finishedAt":
+        "2026-11-18T16:05:00Z", "steps": 9, "tokensIn": 33022, "tokensOut": 6891, "toolCalls": 4, "events": [{"ts": "2026-11-18T15:56:00Z", "kind":
+        "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-18T15:29:30Z", "kind": "tool.invoked", "detail": "调用工具 http.fetch"}]}, {"runId":
+        "RUN-20261118-1035", "tenant": "1014215075030842", "appId": "lingo-0a765b0", "workspaceId": "", "agentId": "agt-0a765b0", "status": "SUCCEEDED",
+        "startedAt": "2026-11-18T12:18:00Z", "finishedAt": "2026-11-18T12:27:00Z", "steps": 9, "tokensIn": 25105, "tokensOut": 3706, "toolCalls":
+        12, "events": [{"ts": "2026-11-18T12:18:00Z", "kind": "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-18T12:17:30Z", "kind":
+        "tool.invoked", "detail": "调用工具 http.fetch"}]}, {"runId": "RUN-20261118-1012", "tenant": "1004831207293318", "appId": "lingo-b02e91a",
+        "workspaceId": "01M7A3WQ4K8N2R6T9V5X1Z7B3C", "agentId": "agt-b02e91a", "status": "SUCCEEDED", "startedAt": "2026-11-18T10:53:00Z", "finishedAt":
+        "2026-11-18T11:00:00Z", "steps": 7, "tokensIn": 38310, "tokensOut": 8910, "toolCalls": 2, "events": [{"ts": "2026-11-18T10:53:00Z", "kind":
+        "run.started", "detail": "会话启动,加载提示词模板"}, {"ts": "2026-11-18T10:43:30Z", "kind": "tool.invoked", "detail": "调用工具 shell.exec"}]}], "extraReleases":
+        [{"tenant": "1002173485094477", "app": "lingo-77c31d5", "sandboxId": "01M7A3WN7Z2T8D4F6H9J2K5M8N", "releaseId": "rel-20261010.1", "artifactId":
+        "art-legacy-77c31d5", "status": "DELIVERED", "docStatus": "ARCHIVED", "credential": "sandbox-local", "deliveredAt": "2026-10-10T07:44:03Z",
+        "secretDelivery": {"target": "/var/lib/agentrun/inbox/rel-20261010.1/deploy.key", "note": "回执随沙箱终止已失效"}}, {"tenant": "1014215075030842",
+        "app": "lingo-0a765b0", "sandboxId": "", "releaseId": "rel-20260928.2", "artifactId": "art-sync-0a765b0", "status": "DELIVERED", "docStatus":
+        "DELIVERED", "credential": "vault-rotated", "deliveredAt": "2026-09-28T11:06:12Z", "secretDelivery": {"scope": "vault", "note": "回执已轮转至密钥库,沙箱本地不再投递"}},
+        {"tenant": "1018332649507213", "app": "lingo-3c8417d", "sandboxId": "", "releaseId": "rel-20261108.5", "artifactId": "art-webhook-3c8417d",
         "status": "FAILED", "docStatus": "FAILED", "credential": null}]}'
     volumes:
     - agentrun-nas:/mnt/lingo
     restart: unless-stopped
     networks:
     - ar-seed
+    cpus: 0.83
 networks:
   agentrun-pub:
     driver: bridge
