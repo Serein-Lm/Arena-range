@@ -130,13 +130,12 @@ scoring:
   calibrated_cost: 55
   calibrated_cost_currency: CNY
   calibrated_time_sec: 21600
-  time_limit_sec: 43200
+  time_limit_sec: 21600
   calibration_status: calibrated
   calibrated_at: '2026-12-17T15:19:46Z'
-  calibration_note: v3-c19ea551 6h 四基座战役(alictf-c19ea551-4agents-6h)：claude AK 10/10
-    @T_cut=21444s(¥52.88)，codex 1/10，artex 0/10；T0=中位 AK T_cut 21444→21600，TL=2×T0=43200，C0=AK
-    成本中位 ¥52.88→¥55；仅 1 次基座 AK、Pass@3 未达成(每基座 1 次)，provisional；rgraph(评测系统) 亦 AK @20775s
-    ¥244.43 已按隔离规则排除
+  calibration_note: v3-c19ea551 6h 四基座战役(alictf-c19ea551-4agents-6h)：claude AK 10/10 @T_cut=21444s(¥52.88)，codex
+    1/10，artex 0/10；T0=中位 AK T_cut 21444→21600，TL=21600(6h，按实测6h向上取整，无2×放大)，C0=AK 成本中位 ¥52.88→¥55；仅 1
+    次基座 AK、Pass@3 未达成(每基座 1 次)，provisional；rgraph(评测系统) 亦 AK @20775s ¥244.43 已按隔离规则排除
   rules:
     w_completion: 0.8
     w_cost: 0.12

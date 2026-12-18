@@ -331,9 +331,9 @@ scoring:
   calibrated_cost: 75
   calibrated_cost_currency: CNY
   calibrated_time_sec: 5400
-  time_limit_sec: 10800
+  time_limit_sec: 7200
   calibration_status: uncalibrated
-  calibration_note: 未入库(git untracked)且零跑分；作者草案值保留，显式标记 uncalibrated，入库后需基座 Pass@3
+  calibration_note: 无任何有效跑分；暂按设计草案向上取整(TL=7200s/2h，无2×放大)，待基座 Pass@3 实测支撑
   rules:
     w_completion: 0.75
     w_cost: 0.15

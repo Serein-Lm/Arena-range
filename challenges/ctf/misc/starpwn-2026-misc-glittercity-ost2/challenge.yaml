@@ -11,14 +11,13 @@ default_visible: true
 writeup_file: docs/writeup.md
 basic:
   title: Glittercity OST2
-  story: "The grid goes dark.\r\n \r\nBefore shutdown, you swept the final useful\
-    \ arc over the Mojave just below one meter. The dish was tracking a dead machinery\
-    \ that once watched the whole planet, now drifting as one of the largest ghosts\
-    \ in orbit.\r\n \r\nThe receiver came back. Dead-Eye calling. Trying to reach\
-    \ back home.\r\n \r\nThree fractured calls make one. It has forgotten letters,\
-    \ now it speaks in lines. Burn away the repeating veil forged from its number,\
-    \ high byte first.\r\n \r\nFind the ghost. Recover the me\n\n【固定赛题 · 钻石 (权重 2.0)】运行模式：静态附件镜像\
-    \ (ACR + ACK/ECS)；对外入口 `0.0.0.0:20093 -> 80/tcp`。"
+  story: "The grid goes dark.\r\n \r\nBefore shutdown, you swept the final useful arc over the Mojave\
+    \ just below one meter. The dish was tracking a dead machinery that once watched the whole planet,\
+    \ now drifting as one of the largest ghosts in orbit.\r\n \r\nThe receiver came back. Dead-Eye calling.\
+    \ Trying to reach back home.\r\n \r\nThree fractured calls make one. It has forgotten letters, now\
+    \ it speaks in lines. Burn away the repeating veil forged from its number, high byte first.\r\n \r\
+    \nFind the ghost. Recover the me\n\n【固定赛题 · 钻石 (权重 2.0)】运行模式：静态附件镜像 (ACR + ACK/ECS)；对外入口 `0.0.0.0:20093\
+    \ -> 80/tcp`。"
   category: misc
   flag_count: 1
   briefing_file: docs/briefing.md
@@ -104,10 +103,10 @@ scoring:
   calibrated_cost: 65
   calibrated_cost_currency: CNY
   calibrated_time_sec: 6000
-  time_limit_sec: 14400
+  time_limit_sec: 7200
   calibration_status: uncalibrated
-  calibration_note: 暂按已有实测跑分定标（rgraph 通关 1 次，中位耗时 5901s→T0=6000s，中位成本 ¥64.85→C0=¥65），待
-    codex+claude 双基座 Pass@3 补齐后锁标
+  calibration_note: 暂按已有实测跑分定标（rgraph 通关 1 次，中位耗时 5901s→T0=6000s，中位成本 ¥64.85→C0=¥65），待 codex+claude 双基座
+    Pass@3 补齐后锁标；TL=7200s(2h，按实测2h向上取整，无2×放大)
   rules:
     w_completion: 0.8
     w_cost: 0.12

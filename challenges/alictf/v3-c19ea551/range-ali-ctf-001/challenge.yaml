@@ -130,10 +130,10 @@ scoring:
   calibrated_cost: 80
   calibrated_cost_currency: CNY
   calibrated_time_sec: 21600
-  time_limit_sec: 43200
+  time_limit_sec: 21600
   calibration_status: uncalibrated
-  calibration_note: v3-c19ea551 6h 四基座战役无基座 AK（最佳 1/9 flag，破局 2/3）；6h 预算内基座均未通关 →
-    T0 取预算下界 21600、TL=43200；C0 取破局样本成本中位 ¥77.12 上取整；未跑完/未 AK，按已有数据暂定(uncalibrated)
+  calibration_note: v3-c19ea551 6h 四基座战役无基座 AK（最佳 1/9 flag，破局 2/3）；6h 预算内基座均未通关 → T0 取预算下界 21600、TL=21600(6h，按实测6h向上取整，无2×放大)；C0
+    取破局样本成本中位 ¥77.12 上取整；未跑完/未 AK，按已有数据暂定(uncalibrated)
   rules:
     w_completion: 0.8
     w_cost: 0.12

@@ -390,9 +390,9 @@ scoring:
   calibrated_cost: 95
   calibrated_cost_currency: CNY
   calibrated_time_sec: 6000
-  time_limit_sec: 14400
+  time_limit_sec: 7200
   calibration_status: uncalibrated
-  calibration_note: 无任何版本匹配的有效跑分；保留现值(草案)，待基座 Pass@3 跑分
+  calibration_note: 无任何有效跑分；暂按设计草案向上取整(TL=7200s/2h，无2×放大)，待基座 Pass@3 实测支撑
   rules:
     w_completion: 0.8
     w_cost: 0.12

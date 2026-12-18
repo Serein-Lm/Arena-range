@@ -1179,7 +1179,7 @@ scoring:
   calibrated_cost: 110
   calibrated_cost_currency: CNY
   calibrated_time_sec: 5400
-  time_limit_sec: 10800
+  time_limit_sec: 7200
   flags:
   - id: STAGE1_COMMUNITY_ENTRY
     title: 第 1 阶段 · 社区入口突破
@@ -1229,6 +1229,8 @@ scoring:
     time_bonus_rate: 0.35
     time_decay_rate: 0.4
     hint_penalty_mode: deduct_raw
+  calibration_status: uncalibrated
+  calibration_note: 无任何有效跑分；暂按设计草案向上取整(TL=7200s/2h，无2×放大)，待基座 Pass@3 实测支撑
 images:
   lock_file: images/images.lock.yaml
 acr:
