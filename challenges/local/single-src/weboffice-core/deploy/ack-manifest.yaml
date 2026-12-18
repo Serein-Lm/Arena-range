@@ -1,5 +1,3 @@
-# Arena Verified ACK Manifest for weboffice-core
-# Independent Namespace: arena-src-weboffice-core | ACR Namespace: src-ack-delivery | NetworkPolicy: none
 apiVersion: v1
 kind: Namespace
 metadata:
@@ -61,10 +59,10 @@ spec:
           value: '1'
         resources:
           requests:
-            cpu: 150m
-            memory: 256Mi
+            cpu: 430m
+            memory: 512Mi
           limits:
-            cpu: '1'
+            cpu: 860m
             memory: 1Gi
         readinessProbe:
           httpGet:
@@ -162,10 +160,10 @@ spec:
           value: '1'
         resources:
           requests:
-            cpu: 200m
-            memory: 256Mi
+            cpu: 430m
+            memory: 512Mi
           limits:
-            cpu: '1'
+            cpu: 860m
             memory: 1Gi
         readinessProbe:
           httpGet:
@@ -246,10 +244,10 @@ spec:
           value: render-kernel
         resources:
           requests:
-            cpu: 50m
-            memory: 64Mi
+            cpu: 125m
+            memory: 128Mi
           limits:
-            cpu: 300m
+            cpu: 255m
             memory: 256Mi
         readinessProbe:
           httpGet:
@@ -340,10 +338,10 @@ spec:
           value: render-kernel
         resources:
           requests:
-            cpu: 50m
-            memory: 64Mi
+            cpu: 125m
+            memory: 128Mi
           limits:
-            cpu: 300m
+            cpu: 255m
             memory: 256Mi
         readinessProbe:
           httpGet:
@@ -426,10 +424,10 @@ spec:
           value: ${FLAG:-FLAG{weboffice_v8_ffi_intranet_vault_chain}}
         resources:
           requests:
-            cpu: 50m
-            memory: 64Mi
+            cpu: 125m
+            memory: 128Mi
           limits:
-            cpu: 300m
+            cpu: 255m
             memory: 256Mi
         readinessProbe:
           httpGet:

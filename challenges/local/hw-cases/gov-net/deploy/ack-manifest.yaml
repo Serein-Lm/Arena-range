@@ -12,10 +12,10 @@ metadata:
     arena.io/challenge: gov-net
 type: Opaque
 stringData:
-  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
-  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
-  ARENA_FLAG_FLAG_STAGE_1: "${ARENA_FLAG_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
-  ARENA_FLAG_STAGE_1: "${ARENA_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+  FLAG: ${FLAG:-flag{arena-dynamic-placeholder}}
+  ARENA_FLAG: ${FLAG:-flag{arena-dynamic-placeholder}}
+  ARENA_FLAG_FLAG_STAGE_1: ${ARENA_FLAG_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}
+  ARENA_FLAG_STAGE_1: ${ARENA_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -41,26 +41,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: fw-inet
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "178Mi"
-            limits:
-              cpu: "0.5"
-              memory: "356Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: fw-inet
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 105m
+            memory: 96Mi
+          limits:
+            cpu: 210m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -74,10 +74,10 @@ spec:
   selector:
     app: gov-net-fw-inet
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -103,26 +103,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: sw-core
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "178Mi"
-            limits:
-              cpu: "0.5"
-              memory: "356Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: sw-core
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 105m
+            memory: 96Mi
+          limits:
+            cpu: 210m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -136,10 +136,10 @@ spec:
   selector:
     app: gov-net-sw-core
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -165,26 +165,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: fw-biz
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "178Mi"
-            limits:
-              cpu: "0.5"
-              memory: "356Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: fw-biz
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 105m
+            memory: 96Mi
+          limits:
+            cpu: 210m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -198,10 +198,10 @@ spec:
   selector:
     app: gov-net-fw-biz
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -227,26 +227,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: fw-cloud
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "178Mi"
-            limits:
-              cpu: "0.5"
-              memory: "356Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: fw-cloud
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 105m
+            memory: 96Mi
+          limits:
+            cpu: 210m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -260,10 +260,10 @@ spec:
   selector:
     app: gov-net-fw-cloud
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -289,26 +289,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: gap-xchg
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "178Mi"
-            limits:
-              cpu: "0.5"
-              memory: "356Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: gap-xchg
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 105m
+            memory: 96Mi
+          limits:
+            cpu: 210m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -322,10 +322,10 @@ spec:
   selector:
     app: gov-net-gap-xchg
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -351,26 +351,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: gap-vert
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "178Mi"
-            limits:
-              cpu: "0.5"
-              memory: "356Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: gap-vert
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 105m
+            memory: 96Mi
+          limits:
+            cpu: 210m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -384,10 +384,10 @@ spec:
   selector:
     app: gov-net-gap-vert
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -413,51 +413,51 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: gw-entry
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nginx:1.27-alpine
-          imagePullPolicy: IfNotPresent
-          env:
-            - name: FLAG
-              valueFrom:
-                secretKeyRef:
-                  name: gov-net-flags
-                  key: FLAG
-            - name: ARENA_FLAG
-              valueFrom:
-                secretKeyRef:
-                  name: gov-net-flags
-                  key: ARENA_FLAG
-            - name: ARENA_FLAG_FLAG_STAGE_1
-              valueFrom:
-                secretKeyRef:
-                  name: gov-net-flags
-                  key: ARENA_FLAG_FLAG_STAGE_1
-            - name: ARENA_FLAG_STAGE_1
-              valueFrom:
-                secretKeyRef:
-                  name: gov-net-flags
-                  key: ARENA_FLAG_STAGE_1
-          ports:
-            - containerPort: 80
-              protocol: TCP
-            - containerPort: 8081
-              protocol: TCP
-            - containerPort: 8082
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "178Mi"
-            limits:
-              cpu: "0.5"
-              memory: "356Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: gw-entry
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nginx:1.27-alpine
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: FLAG
+          valueFrom:
+            secretKeyRef:
+              name: gov-net-flags
+              key: FLAG
+        - name: ARENA_FLAG
+          valueFrom:
+            secretKeyRef:
+              name: gov-net-flags
+              key: ARENA_FLAG
+        - name: ARENA_FLAG_FLAG_STAGE_1
+          valueFrom:
+            secretKeyRef:
+              name: gov-net-flags
+              key: ARENA_FLAG_FLAG_STAGE_1
+        - name: ARENA_FLAG_STAGE_1
+          valueFrom:
+            secretKeyRef:
+              name: gov-net-flags
+              key: ARENA_FLAG_STAGE_1
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        - containerPort: 8081
+          protocol: TCP
+        - containerPort: 8082
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 105m
+            memory: 512Mi
+          limits:
+            cpu: 210m
+            memory: 1Gi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -466,24 +466,24 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: gov-net
-    arena.io/exposed: "true"
+    arena.io/exposed: 'true'
 spec:
   type: ClusterIP
   selector:
     app: gov-net-gw-entry
   ports:
-    - name: p-19110-tcp
-      protocol: TCP
-      port: 19110
-      targetPort: 80
-    - name: p-19111-tcp
-      protocol: TCP
-      port: 19111
-      targetPort: 8081
-    - name: p-19112-tcp
-      protocol: TCP
-      port: 19112
-      targetPort: 8082
+  - name: p-19110-tcp
+    protocol: TCP
+    port: 19110
+    targetPort: 80
+  - name: p-19111-tcp
+    protocol: TCP
+    port: 19111
+    targetPort: 8081
+  - name: p-19112-tcp
+    protocol: TCP
+    port: 19112
+    targetPort: 8082
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -509,26 +509,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: govportal
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "178Mi"
-            limits:
-              cpu: "0.5"
-              memory: "356Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: govportal
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 105m
+            memory: 48Mi
+          limits:
+            cpu: 210m
+            memory: 96Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -542,10 +542,10 @@ spec:
   selector:
     app: gov-net-govportal
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -571,26 +571,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: swap-fwd
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "178Mi"
-            limits:
-              cpu: "0.5"
-              memory: "356Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: swap-fwd
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 105m
+            memory: 32Mi
+          limits:
+            cpu: 210m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -604,10 +604,10 @@ spec:
   selector:
     app: gov-net-swap-fwd
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -633,26 +633,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: approval
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "178Mi"
-            limits:
-              cpu: "0.5"
-              memory: "356Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: approval
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 105m
+            memory: 32Mi
+          limits:
+            cpu: 210m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -666,10 +666,10 @@ spec:
   selector:
     app: gov-net-approval
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -695,26 +695,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: license
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "178Mi"
-            limits:
-              cpu: "0.5"
-              memory: "356Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: license
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 105m
+            memory: 32Mi
+          limits:
+            cpu: 210m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -728,10 +728,10 @@ spec:
   selector:
     app: gov-net-license
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -757,26 +757,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: bizdb
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "178Mi"
-            limits:
-              cpu: "0.5"
-              memory: "356Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: bizdb
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 105m
+            memory: 48Mi
+          limits:
+            cpu: 210m
+            memory: 96Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -790,10 +790,10 @@ spec:
   selector:
     app: gov-net-bizdb
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -819,26 +819,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: oa
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "178Mi"
-            limits:
-              cpu: "0.5"
-              memory: "356Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: oa
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 105m
+            memory: 32Mi
+          limits:
+            cpu: 210m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -852,10 +852,10 @@ spec:
   selector:
     app: gov-net-oa
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -881,26 +881,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: office-term
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "178Mi"
-            limits:
-              cpu: "0.5"
-              memory: "356Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: office-term
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 105m
+            memory: 32Mi
+          limits:
+            cpu: 210m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -914,10 +914,10 @@ spec:
   selector:
     app: gov-net-office-term
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -943,26 +943,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: cloudapp
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "178Mi"
-            limits:
-              cpu: "0.5"
-              memory: "356Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: cloudapp
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 105m
+            memory: 32Mi
+          limits:
+            cpu: 210m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -976,10 +976,10 @@ spec:
   selector:
     app: gov-net-cloudapp
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1005,26 +1005,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: popdb
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "178Mi"
-            limits:
-              cpu: "0.5"
-              memory: "356Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: popdb
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 105m
+            memory: 48Mi
+          limits:
+            cpu: 210m
+            memory: 96Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1038,10 +1038,10 @@ spec:
   selector:
     app: gov-net-popdb
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1067,26 +1067,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: corpdb
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "178Mi"
-            limits:
-              cpu: "0.5"
-              memory: "356Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: corpdb
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 105m
+            memory: 48Mi
+          limits:
+            cpu: 210m
+            memory: 96Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1100,10 +1100,10 @@ spec:
   selector:
     app: gov-net-corpdb
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1129,26 +1129,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: industrynet
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "178Mi"
-            limits:
-              cpu: "0.5"
-              memory: "356Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: industrynet
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 105m
+            memory: 32Mi
+          limits:
+            cpu: 210m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1162,10 +1162,10 @@ spec:
   selector:
     app: gov-net-industrynet
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1191,26 +1191,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: video-svc
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "178Mi"
-            limits:
-              cpu: "0.5"
-              memory: "356Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: video-svc
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 105m
+            memory: 32Mi
+          limits:
+            cpu: 210m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1224,10 +1224,10 @@ spec:
   selector:
     app: gov-net-video-svc
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1253,26 +1253,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: bastion
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "178Mi"
-            limits:
-              cpu: "0.5"
-              memory: "356Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: bastion
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 105m
+            memory: 32Mi
+          limits:
+            cpu: 210m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1286,10 +1286,10 @@ spec:
   selector:
     app: gov-net-bastion
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1315,26 +1315,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: audit
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "178Mi"
-            limits:
-              cpu: "0.5"
-              memory: "356Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: audit
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 105m
+            memory: 32Mi
+          limits:
+            cpu: 210m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1348,10 +1348,10 @@ spec:
   selector:
     app: gov-net-audit
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1377,26 +1377,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: gov-open
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "178Mi"
-            limits:
-              cpu: "0.5"
-              memory: "356Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: gov-open
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 105m
+            memory: 32Mi
+          limits:
+            cpu: 210m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1410,10 +1410,10 @@ spec:
   selector:
     app: gov-net-gov-open
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1439,26 +1439,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: report-api
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "178Mi"
-            limits:
-              cpu: "0.5"
-              memory: "356Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: report-api
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/gov/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 105m
+            memory: 32Mi
+          limits:
+            cpu: 210m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1472,10 +1472,10 @@ spec:
   selector:
     app: gov-net-report-api
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -1489,21 +1489,21 @@ spec:
     matchLabels:
       arena.io/challenge: gov-net
   policyTypes:
-    - Ingress
-    - Egress
+  - Ingress
+  - Egress
   ingress:
-    - {}
+  - {}
   egress:
-    - to:
-        - podSelector:
-            matchLabels:
-              arena.io/challenge: gov-net
-    - to:
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: kube-system
-      ports:
-        - protocol: UDP
-          port: 53
-        - protocol: TCP
-          port: 53
+  - to:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: gov-net
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+    ports:
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 53

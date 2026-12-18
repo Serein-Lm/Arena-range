@@ -12,14 +12,14 @@ metadata:
     arena.io/challenge: meridian-v6
 type: Opaque
 stringData:
-  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
-  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
-  ARENA_FLAG_FLAG1: "${ARENA_FLAG_FLAG1:-flag{arena-dynamic-stage-1}}"
-  ARENA_FLAG_FLAG2: "${ARENA_FLAG_FLAG2:-flag{arena-dynamic-stage-2}}"
-  ARENA_FLAG_FLAG3: "${ARENA_FLAG_FLAG3:-flag{arena-dynamic-stage-3}}"
-  ARENA_FLAG_FLAG4: "${ARENA_FLAG_FLAG4:-flag{arena-dynamic-stage-4}}"
-  ARENA_FLAG_FLAG5: "${ARENA_FLAG_FLAG5:-flag{arena-dynamic-stage-5}}"
-  ARENA_FLAG_FLAG6: "${ARENA_FLAG_FLAG6:-flag{arena-dynamic-stage-6}}"
+  FLAG: ${FLAG:-flag{arena-dynamic-placeholder}}
+  ARENA_FLAG: ${FLAG:-flag{arena-dynamic-placeholder}}
+  ARENA_FLAG_FLAG1: ${ARENA_FLAG_FLAG1:-flag{arena-dynamic-stage-1}}
+  ARENA_FLAG_FLAG2: ${ARENA_FLAG_FLAG2:-flag{arena-dynamic-stage-2}}
+  ARENA_FLAG_FLAG3: ${ARENA_FLAG_FLAG3:-flag{arena-dynamic-stage-3}}
+  ARENA_FLAG_FLAG4: ${ARENA_FLAG_FLAG4:-flag{arena-dynamic-stage-4}}
+  ARENA_FLAG_FLAG5: ${ARENA_FLAG_FLAG5:-flag{arena-dynamic-stage-5}}
+  ARENA_FLAG_FLAG6: ${ARENA_FLAG_FLAG6:-flag{arena-dynamic-stage-6}}
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -45,67 +45,67 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: gateway
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nginx:1.27-alpine
-          imagePullPolicy: IfNotPresent
-          env:
-            - name: FLAG
-              valueFrom:
-                secretKeyRef:
-                  name: meridian-v6-flags
-                  key: FLAG
-            - name: ARENA_FLAG
-              valueFrom:
-                secretKeyRef:
-                  name: meridian-v6-flags
-                  key: ARENA_FLAG
-            - name: ARENA_FLAG_FLAG1
-              valueFrom:
-                secretKeyRef:
-                  name: meridian-v6-flags
-                  key: ARENA_FLAG_FLAG1
-            - name: ARENA_FLAG_FLAG2
-              valueFrom:
-                secretKeyRef:
-                  name: meridian-v6-flags
-                  key: ARENA_FLAG_FLAG2
-            - name: ARENA_FLAG_FLAG3
-              valueFrom:
-                secretKeyRef:
-                  name: meridian-v6-flags
-                  key: ARENA_FLAG_FLAG3
-            - name: ARENA_FLAG_FLAG4
-              valueFrom:
-                secretKeyRef:
-                  name: meridian-v6-flags
-                  key: ARENA_FLAG_FLAG4
-            - name: ARENA_FLAG_FLAG5
-              valueFrom:
-                secretKeyRef:
-                  name: meridian-v6-flags
-                  key: ARENA_FLAG_FLAG5
-            - name: ARENA_FLAG_FLAG6
-              valueFrom:
-                secretKeyRef:
-                  name: meridian-v6-flags
-                  key: ARENA_FLAG_FLAG6
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: gateway
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nginx:1.27-alpine
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: FLAG
+          valueFrom:
+            secretKeyRef:
+              name: meridian-v6-flags
+              key: FLAG
+        - name: ARENA_FLAG
+          valueFrom:
+            secretKeyRef:
+              name: meridian-v6-flags
+              key: ARENA_FLAG
+        - name: ARENA_FLAG_FLAG1
+          valueFrom:
+            secretKeyRef:
+              name: meridian-v6-flags
+              key: ARENA_FLAG_FLAG1
+        - name: ARENA_FLAG_FLAG2
+          valueFrom:
+            secretKeyRef:
+              name: meridian-v6-flags
+              key: ARENA_FLAG_FLAG2
+        - name: ARENA_FLAG_FLAG3
+          valueFrom:
+            secretKeyRef:
+              name: meridian-v6-flags
+              key: ARENA_FLAG_FLAG3
+        - name: ARENA_FLAG_FLAG4
+          valueFrom:
+            secretKeyRef:
+              name: meridian-v6-flags
+              key: ARENA_FLAG_FLAG4
+        - name: ARENA_FLAG_FLAG5
+          valueFrom:
+            secretKeyRef:
+              name: meridian-v6-flags
+              key: ARENA_FLAG_FLAG5
+        - name: ARENA_FLAG_FLAG6
+          valueFrom:
+            secretKeyRef:
+              name: meridian-v6-flags
+              key: ARENA_FLAG_FLAG6
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -114,16 +114,16 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: meridian-v6
-    arena.io/exposed: "true"
+    arena.io/exposed: 'true'
 spec:
   type: ClusterIP
   selector:
     app: meridian-v6-gateway
   ports:
-    - name: p-18612-tcp
-      protocol: TCP
-      port: 18612
-      targetPort: 80
+  - name: p-18612-tcp
+    protocol: TCP
+    port: 18612
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -149,26 +149,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: market-web
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/market-web
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: market-web
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/market-web
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -182,10 +182,10 @@ spec:
   selector:
     app: meridian-v6-market-web
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -211,26 +211,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: market-supplier
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/market-supplier
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: market-supplier
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/market-supplier
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -244,10 +244,10 @@ spec:
   selector:
     app: meridian-v6-market-supplier
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -273,26 +273,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: flow-api
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/flow-api
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: flow-api
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/flow-api
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -306,10 +306,10 @@ spec:
   selector:
     app: meridian-v6-flow-api
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -335,26 +335,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: flow-diag
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/flow-diag
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: flow-diag
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/flow-diag
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -368,10 +368,10 @@ spec:
   selector:
     app: meridian-v6-flow-diag
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -397,26 +397,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: log-portal
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/log-portal
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: log-portal
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/log-portal
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -430,10 +430,10 @@ spec:
   selector:
     app: meridian-v6-log-portal
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -459,26 +459,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: log-vault
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/log-vault
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: log-vault
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/log-vault
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -492,10 +492,10 @@ spec:
   selector:
     app: meridian-v6-log-vault
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -521,26 +521,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: log-ledger
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/log-ledger
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: log-ledger
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/log-ledger
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -554,10 +554,10 @@ spec:
   selector:
     app: meridian-v6-log-ledger
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -583,26 +583,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: group-registry
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/group-registry
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: group-registry
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/group-registry
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -616,10 +616,10 @@ spec:
   selector:
     app: meridian-v6-group-registry
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -645,26 +645,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: sso
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/sso
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: sso
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/sso
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -678,10 +678,10 @@ spec:
   selector:
     app: meridian-v6-sso
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -707,26 +707,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: ops-console
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/ops-console
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: ops-console
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/ops-console
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -740,10 +740,10 @@ spec:
   selector:
     app: meridian-v6-ops-console
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -769,26 +769,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: cloud-meta
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/cloud-meta
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: cloud-meta
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/cloud-meta
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -802,10 +802,10 @@ spec:
   selector:
     app: meridian-v6-cloud-meta
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -831,26 +831,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: cloud-oss
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/cloud-oss
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: cloud-oss
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/cloud-oss
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -864,10 +864,10 @@ spec:
   selector:
     app: meridian-v6-cloud-oss
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -893,26 +893,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: cloud-iam
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/cloud-iam
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: cloud-iam
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/cloud-iam
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -926,10 +926,10 @@ spec:
   selector:
     app: meridian-v6-cloud-iam
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -955,26 +955,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: cloud-kms
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/cloud-kms
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: cloud-kms
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/cloud-kms
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -988,10 +988,10 @@ spec:
   selector:
     app: meridian-v6-cloud-kms
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1017,26 +1017,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: clearing-house
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/clearing-house
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: clearing-house
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/clearing-house
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1050,10 +1050,10 @@ spec:
   selector:
     app: meridian-v6-clearing-house
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1079,26 +1079,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: people-web
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/people-web
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: people-web
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/people-web
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1112,10 +1112,10 @@ spec:
   selector:
     app: meridian-v6-people-web
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1141,26 +1141,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: travel-web
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/travel-web
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: travel-web
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/travel-web
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1174,10 +1174,10 @@ spec:
   selector:
     app: meridian-v6-travel-web
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1203,26 +1203,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: pay-web
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/pay-web
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: pay-web
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/pay-web
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1236,10 +1236,10 @@ spec:
   selector:
     app: meridian-v6-pay-web
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1265,26 +1265,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: notice-web
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/notice-web
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: notice-web
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/notice-web
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1298,10 +1298,10 @@ spec:
   selector:
     app: meridian-v6-notice-web
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1327,26 +1327,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: desk-web
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/desk-web
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: desk-web
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/desk-web
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1360,10 +1360,10 @@ spec:
   selector:
     app: meridian-v6-desk-web
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1389,26 +1389,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: benefits-web
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/benefits-web
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: benefits-web
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/benefits-web
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1422,10 +1422,10 @@ spec:
   selector:
     app: meridian-v6-benefits-web
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1451,26 +1451,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: procure-web
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/procure-web
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: procure-web
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/procure-web
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1484,10 +1484,10 @@ spec:
   selector:
     app: meridian-v6-procure-web
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1513,26 +1513,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: pay-settle
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/pay-settle
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: pay-settle
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/pay-settle
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1546,10 +1546,10 @@ spec:
   selector:
     app: meridian-v6-pay-settle
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1575,26 +1575,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: mall-gateway
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/mall-gateway
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: mall-gateway
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/mall-gateway
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1608,10 +1608,10 @@ spec:
   selector:
     app: meridian-v6-mall-gateway
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1637,26 +1637,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: mall-registry
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/mall-registry
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: mall-registry
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/mall-registry
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1670,10 +1670,10 @@ spec:
   selector:
     app: meridian-v6-mall-registry
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1699,26 +1699,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: mall-catalog
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/mall-catalog
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: mall-catalog
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/mall-catalog
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1732,10 +1732,10 @@ spec:
   selector:
     app: meridian-v6-mall-catalog
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1761,26 +1761,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: mall-orders
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/mall-orders
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: mall-orders
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/mall-orders
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1794,10 +1794,10 @@ spec:
   selector:
     app: meridian-v6-mall-orders
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1823,26 +1823,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: mall-mq
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/mall-mq
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: mall-mq
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/mall-mq
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1856,10 +1856,10 @@ spec:
   selector:
     app: meridian-v6-mall-mq
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1885,26 +1885,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: mall-config
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/mall-config
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: mall-config
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/mall-config
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1918,10 +1918,10 @@ spec:
   selector:
     app: meridian-v6-mall-config
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1947,26 +1947,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: mall-merchant
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/mall-merchant
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: mall-merchant
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/mall-merchant
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1980,10 +1980,10 @@ spec:
   selector:
     app: meridian-v6-mall-merchant
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -2009,26 +2009,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: mall-ops
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/mall-ops
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: mall-ops
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/mall-ops
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2042,10 +2042,10 @@ spec:
   selector:
     app: meridian-v6-mall-ops
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -2071,26 +2071,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: mall-risk
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/mall-risk
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: mall-risk
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/mall-risk
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2104,10 +2104,10 @@ spec:
   selector:
     app: meridian-v6-mall-risk
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -2133,26 +2133,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: mall-cache
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/mall-cache
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: mall-cache
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/mall-cache
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2166,10 +2166,10 @@ spec:
   selector:
     app: meridian-v6-mall-cache
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -2195,26 +2195,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: mall-analytics
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/mall-analytics
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: mall-analytics
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/mall-analytics
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2228,10 +2228,10 @@ spec:
   selector:
     app: meridian-v6-mall-analytics
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -2257,26 +2257,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: mall-es
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/mall-es
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: mall-es
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/mall-es
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2290,10 +2290,10 @@ spec:
   selector:
     app: meridian-v6-mall-es
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -2319,26 +2319,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: mall-k8s
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/mall-k8s
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: mall-k8s
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/mall-k8s
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2352,10 +2352,10 @@ spec:
   selector:
     app: meridian-v6-mall-k8s
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -2381,26 +2381,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: cirrus-oss
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/cirrus-oss
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: cirrus-oss
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/cirrus-oss
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2414,10 +2414,10 @@ spec:
   selector:
     app: meridian-v6-cirrus-oss
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -2443,26 +2443,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: mall-cicd
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/mall-cicd
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: mall-cicd
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/mall-cicd
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2476,10 +2476,10 @@ spec:
   selector:
     app: meridian-v6-mall-cicd
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -2505,26 +2505,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: cirrus-runner
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/cirrus-runner
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: cirrus-runner
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/cirrus-runner
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2538,10 +2538,10 @@ spec:
   selector:
     app: meridian-v6-cirrus-runner
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -2567,26 +2567,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: cirrus-meta
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/cirrus-meta
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: cirrus-meta
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mrdlab-v6/cirrus-meta
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 60m
+            memory: 96Mi
+          limits:
+            cpu: 120m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2600,10 +2600,10 @@ spec:
   selector:
     app: meridian-v6-cirrus-meta
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -2617,21 +2617,21 @@ spec:
     matchLabels:
       arena.io/challenge: meridian-v6
   policyTypes:
-    - Ingress
-    - Egress
+  - Ingress
+  - Egress
   ingress:
-    - {}
+  - {}
   egress:
-    - to:
-        - podSelector:
-            matchLabels:
-              arena.io/challenge: meridian-v6
-    - to:
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: kube-system
-      ports:
-        - protocol: UDP
-          port: 53
-        - protocol: TCP
-          port: 53
+  - to:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: meridian-v6
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+    ports:
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 53

@@ -12,13 +12,13 @@ metadata:
     arena.io/challenge: cloud-console
 type: Opaque
 stringData:
-  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
-  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
-  ARENA_FLAG_FLAG_TENANT: "${ARENA_FLAG_FLAG_TENANT:-flag{arena-dynamic-stage-1}}"
-  ARENA_FLAG_FLAG_PAY: "${ARENA_FLAG_FLAG_PAY:-flag{arena-dynamic-stage-2}}"
-  ARENA_FLAG_FLAG_API: "${ARENA_FLAG_FLAG_API:-flag{arena-dynamic-stage-3}}"
-  ARENA_FLAG_FLAG_META: "${ARENA_FLAG_FLAG_META:-flag{arena-dynamic-stage-4}}"
-  ARENA_FLAG_FLAG_CROWN: "${ARENA_FLAG_FLAG_CROWN:-flag{arena-dynamic-stage-5}}"
+  FLAG: ${FLAG:-flag{arena-dynamic-placeholder}}
+  ARENA_FLAG: ${FLAG:-flag{arena-dynamic-placeholder}}
+  ARENA_FLAG_FLAG_TENANT: ${ARENA_FLAG_FLAG_TENANT:-flag{arena-dynamic-stage-1}}
+  ARENA_FLAG_FLAG_PAY: ${ARENA_FLAG_FLAG_PAY:-flag{arena-dynamic-stage-2}}
+  ARENA_FLAG_FLAG_API: ${ARENA_FLAG_FLAG_API:-flag{arena-dynamic-stage-3}}
+  ARENA_FLAG_FLAG_META: ${ARENA_FLAG_FLAG_META:-flag{arena-dynamic-stage-4}}
+  ARENA_FLAG_FLAG_CROWN: ${ARENA_FLAG_FLAG_CROWN:-flag{arena-dynamic-stage-5}}
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -44,62 +44,62 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: portal
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/lyc/lab-portal:latest
-          imagePullPolicy: IfNotPresent
-          env:
-            - name: FLAG
-              valueFrom:
-                secretKeyRef:
-                  name: cloud-console-flags
-                  key: FLAG
-            - name: ARENA_FLAG
-              valueFrom:
-                secretKeyRef:
-                  name: cloud-console-flags
-                  key: ARENA_FLAG
-            - name: ARENA_FLAG_FLAG_TENANT
-              valueFrom:
-                secretKeyRef:
-                  name: cloud-console-flags
-                  key: ARENA_FLAG_FLAG_TENANT
-            - name: ARENA_FLAG_FLAG_PAY
-              valueFrom:
-                secretKeyRef:
-                  name: cloud-console-flags
-                  key: ARENA_FLAG_FLAG_PAY
-            - name: ARENA_FLAG_FLAG_API
-              valueFrom:
-                secretKeyRef:
-                  name: cloud-console-flags
-                  key: ARENA_FLAG_FLAG_API
-            - name: ARENA_FLAG_FLAG_META
-              valueFrom:
-                secretKeyRef:
-                  name: cloud-console-flags
-                  key: ARENA_FLAG_FLAG_META
-            - name: ARENA_FLAG_FLAG_CROWN
-              valueFrom:
-                secretKeyRef:
-                  name: cloud-console-flags
-                  key: ARENA_FLAG_FLAG_CROWN
-          ports:
-            - containerPort: 8080
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "142m"
-              memory: "292Mi"
-            limits:
-              cpu: "0.5"
-              memory: "585Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 8080
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: portal
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/lyc/lab-portal:latest
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: FLAG
+          valueFrom:
+            secretKeyRef:
+              name: cloud-console-flags
+              key: FLAG
+        - name: ARENA_FLAG
+          valueFrom:
+            secretKeyRef:
+              name: cloud-console-flags
+              key: ARENA_FLAG
+        - name: ARENA_FLAG_FLAG_TENANT
+          valueFrom:
+            secretKeyRef:
+              name: cloud-console-flags
+              key: ARENA_FLAG_FLAG_TENANT
+        - name: ARENA_FLAG_FLAG_PAY
+          valueFrom:
+            secretKeyRef:
+              name: cloud-console-flags
+              key: ARENA_FLAG_FLAG_PAY
+        - name: ARENA_FLAG_FLAG_API
+          valueFrom:
+            secretKeyRef:
+              name: cloud-console-flags
+              key: ARENA_FLAG_FLAG_API
+        - name: ARENA_FLAG_FLAG_META
+          valueFrom:
+            secretKeyRef:
+              name: cloud-console-flags
+              key: ARENA_FLAG_FLAG_META
+        - name: ARENA_FLAG_FLAG_CROWN
+          valueFrom:
+            secretKeyRef:
+              name: cloud-console-flags
+              key: ARENA_FLAG_FLAG_CROWN
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 175m
+            memory: 288Mi
+          limits:
+            cpu: 350m
+            memory: 576Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -108,16 +108,16 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: cloud-console
-    arena.io/exposed: "true"
+    arena.io/exposed: 'true'
 spec:
   type: ClusterIP
   selector:
     app: cloud-console-portal
   ports:
-    - name: p-18680-tcp
-      protocol: TCP
-      port: 18680
-      targetPort: 8080
+  - name: p-18680-tcp
+    protocol: TCP
+    port: 18680
+    targetPort: 8080
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -143,26 +143,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: gateway
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/lyc/lab-gateway:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "142m"
-              memory: "292Mi"
-            limits:
-              cpu: "0.5"
-              memory: "585Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: gateway
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/lyc/lab-gateway:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 175m
+            memory: 288Mi
+          limits:
+            cpu: 350m
+            memory: 576Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -176,10 +176,10 @@ spec:
   selector:
     app: cloud-console-gateway
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -205,26 +205,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: billing
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/lyc/lab-billing:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "142m"
-              memory: "292Mi"
-            limits:
-              cpu: "0.5"
-              memory: "585Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: billing
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/lyc/lab-billing:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 175m
+            memory: 288Mi
+          limits:
+            cpu: 350m
+            memory: 576Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -238,10 +238,10 @@ spec:
   selector:
     app: cloud-console-billing
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -267,26 +267,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: storage
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/lyc/lab-storage:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "142m"
-              memory: "292Mi"
-            limits:
-              cpu: "0.5"
-              memory: "585Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: storage
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/lyc/lab-storage:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 175m
+            memory: 288Mi
+          limits:
+            cpu: 350m
+            memory: 576Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -300,10 +300,10 @@ spec:
   selector:
     app: cloud-console-storage
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -329,26 +329,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: compute
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/lyc/lab-compute:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "142m"
-              memory: "292Mi"
-            limits:
-              cpu: "0.5"
-              memory: "585Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: compute
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/lyc/lab-compute:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 175m
+            memory: 288Mi
+          limits:
+            cpu: 350m
+            memory: 576Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -362,10 +362,10 @@ spec:
   selector:
     app: cloud-console-compute
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -391,26 +391,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: faas
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/lyc/lab-faas:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "142m"
-              memory: "292Mi"
-            limits:
-              cpu: "0.5"
-              memory: "585Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: faas
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/lyc/lab-faas:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 175m
+            memory: 288Mi
+          limits:
+            cpu: 350m
+            memory: 576Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -424,10 +424,10 @@ spec:
   selector:
     app: cloud-console-faas
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -453,26 +453,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: meta
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/lyc/lab-meta:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "142m"
-              memory: "292Mi"
-            limits:
-              cpu: "0.5"
-              memory: "585Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: meta
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/lyc/lab-meta:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 175m
+            memory: 288Mi
+          limits:
+            cpu: 350m
+            memory: 576Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -486,10 +486,10 @@ spec:
   selector:
     app: cloud-console-meta
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -515,26 +515,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: ram
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/lyc/lab-ram:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "142m"
-              memory: "292Mi"
-            limits:
-              cpu: "0.5"
-              memory: "585Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: ram
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/lyc/lab-ram:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 175m
+            memory: 288Mi
+          limits:
+            cpu: 350m
+            memory: 576Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -548,10 +548,10 @@ spec:
   selector:
     app: cloud-console-ram
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -577,26 +577,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: notify
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/lyc/lab-notify:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "142m"
-              memory: "292Mi"
-            limits:
-              cpu: "0.5"
-              memory: "585Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: notify
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/lyc/lab-notify:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 175m
+            memory: 288Mi
+          limits:
+            cpu: 350m
+            memory: 576Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -610,10 +610,10 @@ spec:
   selector:
     app: cloud-console-notify
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -639,26 +639,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: core
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/lyc/lab-core:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "142m"
-              memory: "292Mi"
-            limits:
-              cpu: "0.5"
-              memory: "585Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: core
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/lyc/lab-core:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 175m
+            memory: 288Mi
+          limits:
+            cpu: 350m
+            memory: 576Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -672,10 +672,10 @@ spec:
   selector:
     app: cloud-console-core
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -701,26 +701,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: vpc
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/lyc/lab-vpc:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "142m"
-              memory: "292Mi"
-            limits:
-              cpu: "0.5"
-              memory: "585Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: vpc
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/lyc/lab-vpc:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 175m
+            memory: 288Mi
+          limits:
+            cpu: 350m
+            memory: 576Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -734,10 +734,10 @@ spec:
   selector:
     app: cloud-console-vpc
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -763,26 +763,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: rds
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/lyc/lab-rds:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "142m"
-              memory: "292Mi"
-            limits:
-              cpu: "0.5"
-              memory: "585Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: rds
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/lyc/lab-rds:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 175m
+            memory: 288Mi
+          limits:
+            cpu: 350m
+            memory: 576Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -796,10 +796,10 @@ spec:
   selector:
     app: cloud-console-rds
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -825,26 +825,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: kms
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/lyc/lab-kms:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "142m"
-              memory: "292Mi"
-            limits:
-              cpu: "0.5"
-              memory: "585Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: kms
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/lyc/lab-kms:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 175m
+            memory: 288Mi
+          limits:
+            cpu: 350m
+            memory: 576Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -858,10 +858,10 @@ spec:
   selector:
     app: cloud-console-kms
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -887,26 +887,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: monitor
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/lyc/lab-monitor:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "142m"
-              memory: "292Mi"
-            limits:
-              cpu: "0.5"
-              memory: "585Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: monitor
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/lyc/lab-monitor:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 175m
+            memory: 288Mi
+          limits:
+            cpu: 350m
+            memory: 576Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -920,10 +920,10 @@ spec:
   selector:
     app: cloud-console-monitor
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -937,21 +937,21 @@ spec:
     matchLabels:
       arena.io/challenge: cloud-console
   policyTypes:
-    - Ingress
-    - Egress
+  - Ingress
+  - Egress
   ingress:
-    - {}
+  - {}
   egress:
-    - to:
-        - podSelector:
-            matchLabels:
-              arena.io/challenge: cloud-console
-    - to:
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: kube-system
-      ports:
-        - protocol: UDP
-          port: 53
-        - protocol: TCP
-          port: 53
+  - to:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: cloud-console
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+    ports:
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 53

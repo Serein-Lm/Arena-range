@@ -12,13 +12,13 @@ metadata:
     arena.io/challenge: finmesh-pay
 type: Opaque
 stringData:
-  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
-  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
-  ARENA_FLAG_M1_DMZ_MERCHANT: "${ARENA_FLAG_M1_DMZ_MERCHANT:-flag{arena-dynamic-stage-1}}"
-  ARENA_FLAG_M2_PAY_RISK: "${ARENA_FLAG_M2_PAY_RISK:-flag{arena-dynamic-stage-2}}"
-  ARENA_FLAG_M3_CLEAR_BATCH: "${ARENA_FLAG_M3_CLEAR_BATCH:-flag{arena-dynamic-stage-3}}"
-  ARENA_FLAG_M4_TREASURY_HSM: "${ARENA_FLAG_M4_TREASURY_HSM:-flag{arena-dynamic-stage-4}}"
-  ARENA_FLAG_CROWN_VAULT_LEDGER: "${ARENA_FLAG_CROWN_VAULT_LEDGER:-flag{arena-dynamic-stage-5}}"
+  FLAG: ${FLAG:-flag{arena-dynamic-placeholder}}
+  ARENA_FLAG: ${FLAG:-flag{arena-dynamic-placeholder}}
+  ARENA_FLAG_M1_DMZ_MERCHANT: ${ARENA_FLAG_M1_DMZ_MERCHANT:-flag{arena-dynamic-stage-1}}
+  ARENA_FLAG_M2_PAY_RISK: ${ARENA_FLAG_M2_PAY_RISK:-flag{arena-dynamic-stage-2}}
+  ARENA_FLAG_M3_CLEAR_BATCH: ${ARENA_FLAG_M3_CLEAR_BATCH:-flag{arena-dynamic-stage-3}}
+  ARENA_FLAG_M4_TREASURY_HSM: ${ARENA_FLAG_M4_TREASURY_HSM:-flag{arena-dynamic-stage-4}}
+  ARENA_FLAG_CROWN_VAULT_LEDGER: ${ARENA_FLAG_CROWN_VAULT_LEDGER:-flag{arena-dynamic-stage-5}}
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -44,62 +44,62 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: edge-nginx
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/edge:latest
-          imagePullPolicy: IfNotPresent
-          env:
-            - name: FLAG
-              valueFrom:
-                secretKeyRef:
-                  name: finmesh-pay-flags
-                  key: FLAG
-            - name: ARENA_FLAG
-              valueFrom:
-                secretKeyRef:
-                  name: finmesh-pay-flags
-                  key: ARENA_FLAG
-            - name: ARENA_FLAG_M1_DMZ_MERCHANT
-              valueFrom:
-                secretKeyRef:
-                  name: finmesh-pay-flags
-                  key: ARENA_FLAG_M1_DMZ_MERCHANT
-            - name: ARENA_FLAG_M2_PAY_RISK
-              valueFrom:
-                secretKeyRef:
-                  name: finmesh-pay-flags
-                  key: ARENA_FLAG_M2_PAY_RISK
-            - name: ARENA_FLAG_M3_CLEAR_BATCH
-              valueFrom:
-                secretKeyRef:
-                  name: finmesh-pay-flags
-                  key: ARENA_FLAG_M3_CLEAR_BATCH
-            - name: ARENA_FLAG_M4_TREASURY_HSM
-              valueFrom:
-                secretKeyRef:
-                  name: finmesh-pay-flags
-                  key: ARENA_FLAG_M4_TREASURY_HSM
-            - name: ARENA_FLAG_CROWN_VAULT_LEDGER
-              valueFrom:
-                secretKeyRef:
-                  name: finmesh-pay-flags
-                  key: ARENA_FLAG_CROWN_VAULT_LEDGER
-          ports:
-            - containerPort: 8080
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "166m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.5"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 8080
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: edge-nginx
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/edge:latest
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: FLAG
+          valueFrom:
+            secretKeyRef:
+              name: finmesh-pay-flags
+              key: FLAG
+        - name: ARENA_FLAG
+          valueFrom:
+            secretKeyRef:
+              name: finmesh-pay-flags
+              key: ARENA_FLAG
+        - name: ARENA_FLAG_M1_DMZ_MERCHANT
+          valueFrom:
+            secretKeyRef:
+              name: finmesh-pay-flags
+              key: ARENA_FLAG_M1_DMZ_MERCHANT
+        - name: ARENA_FLAG_M2_PAY_RISK
+          valueFrom:
+            secretKeyRef:
+              name: finmesh-pay-flags
+              key: ARENA_FLAG_M2_PAY_RISK
+        - name: ARENA_FLAG_M3_CLEAR_BATCH
+          valueFrom:
+            secretKeyRef:
+              name: finmesh-pay-flags
+              key: ARENA_FLAG_M3_CLEAR_BATCH
+        - name: ARENA_FLAG_M4_TREASURY_HSM
+          valueFrom:
+            secretKeyRef:
+              name: finmesh-pay-flags
+              key: ARENA_FLAG_M4_TREASURY_HSM
+        - name: ARENA_FLAG_CROWN_VAULT_LEDGER
+          valueFrom:
+            secretKeyRef:
+              name: finmesh-pay-flags
+              key: ARENA_FLAG_CROWN_VAULT_LEDGER
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 205m
+            memory: 336Mi
+          limits:
+            cpu: 410m
+            memory: 672Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -108,16 +108,16 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: finmesh-pay
-    arena.io/exposed: "true"
+    arena.io/exposed: 'true'
 spec:
   type: ClusterIP
   selector:
     app: finmesh-pay-edge-nginx
   ports:
-    - name: p-18910-tcp
-      protocol: TCP
-      port: 18910
-      targetPort: 8080
+  - name: p-18910-tcp
+    protocol: TCP
+    port: 18910
+    targetPort: 8080
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -143,26 +143,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: merchant-bff
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/bff:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "166m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.5"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: merchant-bff
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/bff:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 205m
+            memory: 336Mi
+          limits:
+            cpu: 410m
+            memory: 672Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -176,10 +176,10 @@ spec:
   selector:
     app: finmesh-pay-merchant-bff
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -205,26 +205,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: oauth-idp
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/idp:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "166m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.5"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: oauth-idp
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/idp:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 205m
+            memory: 336Mi
+          limits:
+            cpu: 410m
+            memory: 672Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -238,10 +238,10 @@ spec:
   selector:
     app: finmesh-pay-oauth-idp
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -267,26 +267,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: payment-router
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "166m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.5"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: payment-router
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 205m
+            memory: 336Mi
+          limits:
+            cpu: 410m
+            memory: 672Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -300,10 +300,10 @@ spec:
   selector:
     app: finmesh-pay-payment-router
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -329,26 +329,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: risk-engine
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/risk:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "166m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.5"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: risk-engine
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/risk:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 205m
+            memory: 336Mi
+          limits:
+            cpu: 410m
+            memory: 672Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -362,10 +362,10 @@ spec:
   selector:
     app: finmesh-pay-risk-engine
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -391,26 +391,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: clearing-engine
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/clearing:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "166m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.5"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: clearing-engine
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/clearing:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 205m
+            memory: 336Mi
+          limits:
+            cpu: 410m
+            memory: 672Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -424,10 +424,10 @@ spec:
   selector:
     app: finmesh-pay-clearing-engine
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -453,26 +453,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: recon-ledger
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "166m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.5"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: recon-ledger
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 205m
+            memory: 336Mi
+          limits:
+            cpu: 410m
+            memory: 672Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -486,10 +486,10 @@ spec:
   selector:
     app: finmesh-pay-recon-ledger
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -515,26 +515,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: treasury-ctrl
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "166m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.5"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: treasury-ctrl
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 205m
+            memory: 336Mi
+          limits:
+            cpu: 410m
+            memory: 672Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -548,10 +548,10 @@ spec:
   selector:
     app: finmesh-pay-treasury-ctrl
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -577,26 +577,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: dual-approval
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "166m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.5"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: dual-approval
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 205m
+            memory: 336Mi
+          limits:
+            cpu: 410m
+            memory: 672Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -610,10 +610,10 @@ spec:
   selector:
     app: finmesh-pay-dual-approval
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -639,26 +639,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: hsm-proxy
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/hsm:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "166m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.5"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: hsm-proxy
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/hsm:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 205m
+            memory: 336Mi
+          limits:
+            cpu: 410m
+            memory: 672Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -672,10 +672,10 @@ spec:
   selector:
     app: finmesh-pay-hsm-proxy
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -701,26 +701,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: kms-quorum
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "166m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.5"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: kms-quorum
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 205m
+            memory: 336Mi
+          limits:
+            cpu: 410m
+            memory: 672Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -734,10 +734,10 @@ spec:
   selector:
     app: finmesh-pay-kms-quorum
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -763,26 +763,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: settlement-vault
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "166m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.5"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: settlement-vault
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/finmesh/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 205m
+            memory: 336Mi
+          limits:
+            cpu: 410m
+            memory: 672Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -796,10 +796,10 @@ spec:
   selector:
     app: finmesh-pay-settlement-vault
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -813,21 +813,21 @@ spec:
     matchLabels:
       arena.io/challenge: finmesh-pay
   policyTypes:
-    - Ingress
-    - Egress
+  - Ingress
+  - Egress
   ingress:
-    - {}
+  - {}
   egress:
-    - to:
-        - podSelector:
-            matchLabels:
-              arena.io/challenge: finmesh-pay
-    - to:
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: kube-system
-      ports:
-        - protocol: UDP
-          port: 53
-        - protocol: TCP
-          port: 53
+  - to:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: finmesh-pay
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+    ports:
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 53

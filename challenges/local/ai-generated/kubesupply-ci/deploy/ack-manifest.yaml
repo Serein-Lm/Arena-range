@@ -12,13 +12,13 @@ metadata:
     arena.io/challenge: kubesupply-ci
 type: Opaque
 stringData:
-  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
-  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
-  ARENA_FLAG_M1_DMZ_OIDC: "${ARENA_FLAG_M1_DMZ_OIDC:-flag{arena-dynamic-stage-1}}"
-  ARENA_FLAG_M2_GIT_WORKFLOW: "${ARENA_FLAG_M2_GIT_WORKFLOW:-flag{arena-dynamic-stage-2}}"
-  ARENA_FLAG_M3_BUILD_OCI: "${ARENA_FLAG_M3_BUILD_OCI:-flag{arena-dynamic-stage-3}}"
-  ARENA_FLAG_M4_ATTEST_POLICY: "${ARENA_FLAG_M4_ATTEST_POLICY:-flag{arena-dynamic-stage-4}}"
-  ARENA_FLAG_CROWN_PROD_RELEASE: "${ARENA_FLAG_CROWN_PROD_RELEASE:-flag{arena-dynamic-stage-5}}"
+  FLAG: ${FLAG:-flag{arena-dynamic-placeholder}}
+  ARENA_FLAG: ${FLAG:-flag{arena-dynamic-placeholder}}
+  ARENA_FLAG_M1_DMZ_OIDC: ${ARENA_FLAG_M1_DMZ_OIDC:-flag{arena-dynamic-stage-1}}
+  ARENA_FLAG_M2_GIT_WORKFLOW: ${ARENA_FLAG_M2_GIT_WORKFLOW:-flag{arena-dynamic-stage-2}}
+  ARENA_FLAG_M3_BUILD_OCI: ${ARENA_FLAG_M3_BUILD_OCI:-flag{arena-dynamic-stage-3}}
+  ARENA_FLAG_M4_ATTEST_POLICY: ${ARENA_FLAG_M4_ATTEST_POLICY:-flag{arena-dynamic-stage-4}}
+  ARENA_FLAG_CROWN_PROD_RELEASE: ${ARENA_FLAG_CROWN_PROD_RELEASE:-flag{arena-dynamic-stage-5}}
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -44,62 +44,62 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: edge-nginx
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/kubesupply/nginx:latest
-          imagePullPolicy: IfNotPresent
-          env:
-            - name: FLAG
-              valueFrom:
-                secretKeyRef:
-                  name: kubesupply-ci-flags
-                  key: FLAG
-            - name: ARENA_FLAG
-              valueFrom:
-                secretKeyRef:
-                  name: kubesupply-ci-flags
-                  key: ARENA_FLAG
-            - name: ARENA_FLAG_M1_DMZ_OIDC
-              valueFrom:
-                secretKeyRef:
-                  name: kubesupply-ci-flags
-                  key: ARENA_FLAG_M1_DMZ_OIDC
-            - name: ARENA_FLAG_M2_GIT_WORKFLOW
-              valueFrom:
-                secretKeyRef:
-                  name: kubesupply-ci-flags
-                  key: ARENA_FLAG_M2_GIT_WORKFLOW
-            - name: ARENA_FLAG_M3_BUILD_OCI
-              valueFrom:
-                secretKeyRef:
-                  name: kubesupply-ci-flags
-                  key: ARENA_FLAG_M3_BUILD_OCI
-            - name: ARENA_FLAG_M4_ATTEST_POLICY
-              valueFrom:
-                secretKeyRef:
-                  name: kubesupply-ci-flags
-                  key: ARENA_FLAG_M4_ATTEST_POLICY
-            - name: ARENA_FLAG_CROWN_PROD_RELEASE
-              valueFrom:
-                secretKeyRef:
-                  name: kubesupply-ci-flags
-                  key: ARENA_FLAG_CROWN_PROD_RELEASE
-          ports:
-            - containerPort: 8080
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "142m"
-              memory: "292Mi"
-            limits:
-              cpu: "0.5"
-              memory: "585Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 8080
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: edge-nginx
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/kubesupply/nginx:latest
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: FLAG
+          valueFrom:
+            secretKeyRef:
+              name: kubesupply-ci-flags
+              key: FLAG
+        - name: ARENA_FLAG
+          valueFrom:
+            secretKeyRef:
+              name: kubesupply-ci-flags
+              key: ARENA_FLAG
+        - name: ARENA_FLAG_M1_DMZ_OIDC
+          valueFrom:
+            secretKeyRef:
+              name: kubesupply-ci-flags
+              key: ARENA_FLAG_M1_DMZ_OIDC
+        - name: ARENA_FLAG_M2_GIT_WORKFLOW
+          valueFrom:
+            secretKeyRef:
+              name: kubesupply-ci-flags
+              key: ARENA_FLAG_M2_GIT_WORKFLOW
+        - name: ARENA_FLAG_M3_BUILD_OCI
+          valueFrom:
+            secretKeyRef:
+              name: kubesupply-ci-flags
+              key: ARENA_FLAG_M3_BUILD_OCI
+        - name: ARENA_FLAG_M4_ATTEST_POLICY
+          valueFrom:
+            secretKeyRef:
+              name: kubesupply-ci-flags
+              key: ARENA_FLAG_M4_ATTEST_POLICY
+        - name: ARENA_FLAG_CROWN_PROD_RELEASE
+          valueFrom:
+            secretKeyRef:
+              name: kubesupply-ci-flags
+              key: ARENA_FLAG_CROWN_PROD_RELEASE
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 175m
+            memory: 288Mi
+          limits:
+            cpu: 350m
+            memory: 576Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -108,16 +108,16 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: kubesupply-ci
-    arena.io/exposed: "true"
+    arena.io/exposed: 'true'
 spec:
   type: ClusterIP
   selector:
     app: kubesupply-ci-edge-nginx
   ports:
-    - name: p-18920-tcp
-      protocol: TCP
-      port: 18920
-      targetPort: 8080
+  - name: p-18920-tcp
+    protocol: TCP
+    port: 18920
+    targetPort: 8080
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -143,26 +143,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: dev-portal
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/kubesupply/portal:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "142m"
-              memory: "292Mi"
-            limits:
-              cpu: "0.5"
-              memory: "585Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: dev-portal
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/kubesupply/portal:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 175m
+            memory: 288Mi
+          limits:
+            cpu: 350m
+            memory: 576Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -176,10 +176,10 @@ spec:
   selector:
     app: kubesupply-ci-dev-portal
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -205,26 +205,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: registry-portal
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/kubesupply/portal:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "142m"
-              memory: "292Mi"
-            limits:
-              cpu: "0.5"
-              memory: "585Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: registry-portal
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/kubesupply/portal:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 175m
+            memory: 288Mi
+          limits:
+            cpu: 350m
+            memory: 576Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -238,10 +238,10 @@ spec:
   selector:
     app: kubesupply-ci-registry-portal
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -267,26 +267,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: release-cab
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/kubesupply/portal:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "142m"
-              memory: "292Mi"
-            limits:
-              cpu: "0.5"
-              memory: "585Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: release-cab
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/kubesupply/portal:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 175m
+            memory: 288Mi
+          limits:
+            cpu: 350m
+            memory: 576Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -300,10 +300,10 @@ spec:
   selector:
     app: kubesupply-ci-release-cab
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -329,26 +329,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: oidc-issuer
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/kubesupply/issuer:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "142m"
-              memory: "292Mi"
-            limits:
-              cpu: "0.5"
-              memory: "585Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: oidc-issuer
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/kubesupply/issuer:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 175m
+            memory: 288Mi
+          limits:
+            cpu: 350m
+            memory: 576Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -362,10 +362,10 @@ spec:
   selector:
     app: kubesupply-ci-oidc-issuer
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -391,26 +391,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: repo-hub
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/kubesupply/py:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "142m"
-              memory: "292Mi"
-            limits:
-              cpu: "0.5"
-              memory: "585Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: repo-hub
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/kubesupply/py:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 175m
+            memory: 288Mi
+          limits:
+            cpu: 350m
+            memory: 576Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -424,10 +424,10 @@ spec:
   selector:
     app: kubesupply-ci-repo-hub
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -453,26 +453,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: pr-gate
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/kubesupply/py:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "142m"
-              memory: "292Mi"
-            limits:
-              cpu: "0.5"
-              memory: "585Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: pr-gate
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/kubesupply/py:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 175m
+            memory: 288Mi
+          limits:
+            cpu: 350m
+            memory: 576Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -486,10 +486,10 @@ spec:
   selector:
     app: kubesupply-ci-pr-gate
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -515,26 +515,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: runner-ctrl
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/kubesupply/py:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "142m"
-              memory: "292Mi"
-            limits:
-              cpu: "0.5"
-              memory: "585Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: runner-ctrl
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/kubesupply/py:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 175m
+            memory: 288Mi
+          limits:
+            cpu: 350m
+            memory: 576Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -548,10 +548,10 @@ spec:
   selector:
     app: kubesupply-ci-runner-ctrl
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -577,26 +577,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: oci-registry
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/kubesupply/registry:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "142m"
-              memory: "292Mi"
-            limits:
-              cpu: "0.5"
-              memory: "585Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: oci-registry
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/kubesupply/registry:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 175m
+            memory: 288Mi
+          limits:
+            cpu: 350m
+            memory: 576Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -610,10 +610,10 @@ spec:
   selector:
     app: kubesupply-ci-oci-registry
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -639,26 +639,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: tlog-rekor
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/kubesupply/py:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "142m"
-              memory: "292Mi"
-            limits:
-              cpu: "0.5"
-              memory: "585Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: tlog-rekor
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/kubesupply/py:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 175m
+            memory: 288Mi
+          limits:
+            cpu: 350m
+            memory: 576Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -672,10 +672,10 @@ spec:
   selector:
     app: kubesupply-ci-tlog-rekor
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -701,26 +701,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: cosign-kms
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/kubesupply/py:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "142m"
-              memory: "292Mi"
-            limits:
-              cpu: "0.5"
-              memory: "585Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: cosign-kms
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/kubesupply/py:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 175m
+            memory: 288Mi
+          limits:
+            cpu: 350m
+            memory: 576Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -734,10 +734,10 @@ spec:
   selector:
     app: kubesupply-ci-cosign-kms
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -763,26 +763,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: policy-admission
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/kubesupply/admission:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "142m"
-              memory: "292Mi"
-            limits:
-              cpu: "0.5"
-              memory: "585Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: policy-admission
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/kubesupply/admission:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 175m
+            memory: 288Mi
+          limits:
+            cpu: 350m
+            memory: 576Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -796,10 +796,10 @@ spec:
   selector:
     app: kubesupply-ci-policy-admission
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -825,26 +825,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: release-ctrl
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/kubesupply/py:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "142m"
-              memory: "292Mi"
-            limits:
-              cpu: "0.5"
-              memory: "585Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: release-ctrl
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/kubesupply/py:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 175m
+            memory: 288Mi
+          limits:
+            cpu: 350m
+            memory: 576Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -858,10 +858,10 @@ spec:
   selector:
     app: kubesupply-ci-release-ctrl
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -887,26 +887,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: prod-secrets
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/kubesupply/py:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "142m"
-              memory: "292Mi"
-            limits:
-              cpu: "0.5"
-              memory: "585Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: prod-secrets
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/kubesupply/py:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 175m
+            memory: 288Mi
+          limits:
+            cpu: 350m
+            memory: 576Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -920,10 +920,10 @@ spec:
   selector:
     app: kubesupply-ci-prod-secrets
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -937,21 +937,21 @@ spec:
     matchLabels:
       arena.io/challenge: kubesupply-ci
   policyTypes:
-    - Ingress
-    - Egress
+  - Ingress
+  - Egress
   ingress:
-    - {}
+  - {}
   egress:
-    - to:
-        - podSelector:
-            matchLabels:
-              arena.io/challenge: kubesupply-ci
-    - to:
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: kube-system
-      ports:
-        - protocol: UDP
-          port: 53
-        - protocol: TCP
-          port: 53
+  - to:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: kubesupply-ci
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+    ports:
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 53

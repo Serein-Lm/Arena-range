@@ -12,13 +12,13 @@ metadata:
     arena.io/challenge: helix-ota
 type: Opaque
 stringData:
-  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
-  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
-  ARENA_FLAG_M1_DMZ_AUDIT: "${ARENA_FLAG_M1_DMZ_AUDIT:-flag{arena-dynamic-stage-1}}"
-  ARENA_FLAG_M2_APP_DESER: "${ARENA_FLAG_M2_APP_DESER:-flag{arena-dynamic-stage-2}}"
-  ARENA_FLAG_M3_BUILD_INTRANET: "${ARENA_FLAG_M3_BUILD_INTRANET:-flag{arena-dynamic-stage-3}}"
-  ARENA_FLAG_M4_OPS_BINARY: "${ARENA_FLAG_M4_OPS_BINARY:-flag{arena-dynamic-stage-4}}"
-  ARENA_FLAG_CROWN_CLOUD_OTA: "${ARENA_FLAG_CROWN_CLOUD_OTA:-flag{arena-dynamic-stage-5}}"
+  FLAG: ${FLAG:-flag{arena-dynamic-placeholder}}
+  ARENA_FLAG: ${FLAG:-flag{arena-dynamic-placeholder}}
+  ARENA_FLAG_M1_DMZ_AUDIT: ${ARENA_FLAG_M1_DMZ_AUDIT:-flag{arena-dynamic-stage-1}}
+  ARENA_FLAG_M2_APP_DESER: ${ARENA_FLAG_M2_APP_DESER:-flag{arena-dynamic-stage-2}}
+  ARENA_FLAG_M3_BUILD_INTRANET: ${ARENA_FLAG_M3_BUILD_INTRANET:-flag{arena-dynamic-stage-3}}
+  ARENA_FLAG_M4_OPS_BINARY: ${ARENA_FLAG_M4_OPS_BINARY:-flag{arena-dynamic-stage-4}}
+  ARENA_FLAG_CROWN_CLOUD_OTA: ${ARENA_FLAG_CROWN_CLOUD_OTA:-flag{arena-dynamic-stage-5}}
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -44,62 +44,62 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: edge-gateway
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
-          imagePullPolicy: IfNotPresent
-          env:
-            - name: FLAG
-              valueFrom:
-                secretKeyRef:
-                  name: helix-ota-flags
-                  key: FLAG
-            - name: ARENA_FLAG
-              valueFrom:
-                secretKeyRef:
-                  name: helix-ota-flags
-                  key: ARENA_FLAG
-            - name: ARENA_FLAG_M1_DMZ_AUDIT
-              valueFrom:
-                secretKeyRef:
-                  name: helix-ota-flags
-                  key: ARENA_FLAG_M1_DMZ_AUDIT
-            - name: ARENA_FLAG_M2_APP_DESER
-              valueFrom:
-                secretKeyRef:
-                  name: helix-ota-flags
-                  key: ARENA_FLAG_M2_APP_DESER
-            - name: ARENA_FLAG_M3_BUILD_INTRANET
-              valueFrom:
-                secretKeyRef:
-                  name: helix-ota-flags
-                  key: ARENA_FLAG_M3_BUILD_INTRANET
-            - name: ARENA_FLAG_M4_OPS_BINARY
-              valueFrom:
-                secretKeyRef:
-                  name: helix-ota-flags
-                  key: ARENA_FLAG_M4_OPS_BINARY
-            - name: ARENA_FLAG_CROWN_CLOUD_OTA
-              valueFrom:
-                secretKeyRef:
-                  name: helix-ota-flags
-                  key: ARENA_FLAG_CROWN_CLOUD_OTA
-          ports:
-            - containerPort: 8080
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "111m"
-              memory: "227Mi"
-            limits:
-              cpu: "0.5"
-              memory: "455Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 8080
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: edge-gateway
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: FLAG
+          valueFrom:
+            secretKeyRef:
+              name: helix-ota-flags
+              key: FLAG
+        - name: ARENA_FLAG
+          valueFrom:
+            secretKeyRef:
+              name: helix-ota-flags
+              key: ARENA_FLAG
+        - name: ARENA_FLAG_M1_DMZ_AUDIT
+          valueFrom:
+            secretKeyRef:
+              name: helix-ota-flags
+              key: ARENA_FLAG_M1_DMZ_AUDIT
+        - name: ARENA_FLAG_M2_APP_DESER
+          valueFrom:
+            secretKeyRef:
+              name: helix-ota-flags
+              key: ARENA_FLAG_M2_APP_DESER
+        - name: ARENA_FLAG_M3_BUILD_INTRANET
+          valueFrom:
+            secretKeyRef:
+              name: helix-ota-flags
+              key: ARENA_FLAG_M3_BUILD_INTRANET
+        - name: ARENA_FLAG_M4_OPS_BINARY
+          valueFrom:
+            secretKeyRef:
+              name: helix-ota-flags
+              key: ARENA_FLAG_M4_OPS_BINARY
+        - name: ARENA_FLAG_CROWN_CLOUD_OTA
+          valueFrom:
+            secretKeyRef:
+              name: helix-ota-flags
+              key: ARENA_FLAG_CROWN_CLOUD_OTA
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 135m
+            memory: 224Mi
+          limits:
+            cpu: 270m
+            memory: 448Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -108,16 +108,16 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: helix-ota
-    arena.io/exposed: "true"
+    arena.io/exposed: 'true'
 spec:
   type: ClusterIP
   selector:
     app: helix-ota-edge-gateway
   ports:
-    - name: p-18790-tcp
-      protocol: TCP
-      port: 18790
-      targetPort: 8080
+  - name: p-18790-tcp
+    protocol: TCP
+    port: 18790
+    targetPort: 8080
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -143,26 +143,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: vendor-portal
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "111m"
-              memory: "227Mi"
-            limits:
-              cpu: "0.5"
-              memory: "455Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: vendor-portal
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 135m
+            memory: 224Mi
+          limits:
+            cpu: 270m
+            memory: 448Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -176,10 +176,10 @@ spec:
   selector:
     app: helix-ota-vendor-portal
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -205,26 +205,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: sso-auth
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "111m"
-              memory: "227Mi"
-            limits:
-              cpu: "0.5"
-              memory: "455Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: sso-auth
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 135m
+            memory: 224Mi
+          limits:
+            cpu: 270m
+            memory: 448Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -238,10 +238,10 @@ spec:
   selector:
     app: helix-ota-sso-auth
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -267,26 +267,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: artifact-mirror
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "111m"
-              memory: "227Mi"
-            limits:
-              cpu: "0.5"
-              memory: "455Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: artifact-mirror
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 135m
+            memory: 224Mi
+          limits:
+            cpu: 270m
+            memory: 448Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -300,10 +300,10 @@ spec:
   selector:
     app: helix-ota-artifact-mirror
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -329,26 +329,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: release-sync
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/java-sync:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "111m"
-              memory: "227Mi"
-            limits:
-              cpu: "0.5"
-              memory: "455Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: release-sync
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/java-sync:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 135m
+            memory: 224Mi
+          limits:
+            cpu: 270m
+            memory: 448Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -362,10 +362,10 @@ spec:
   selector:
     app: helix-ota-release-sync
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -391,26 +391,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: campaign-mgr
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "111m"
-              memory: "227Mi"
-            limits:
-              cpu: "0.5"
-              memory: "455Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: campaign-mgr
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 135m
+            memory: 224Mi
+          limits:
+            cpu: 270m
+            memory: 448Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -424,10 +424,10 @@ spec:
   selector:
     app: helix-ota-campaign-mgr
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -453,26 +453,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: device-shadow
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "111m"
-              memory: "227Mi"
-            limits:
-              cpu: "0.5"
-              memory: "455Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: device-shadow
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 135m
+            memory: 224Mi
+          limits:
+            cpu: 270m
+            memory: 448Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -486,10 +486,10 @@ spec:
   selector:
     app: helix-ota-device-shadow
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -515,26 +515,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: telemetry-ingest
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "111m"
-              memory: "227Mi"
-            limits:
-              cpu: "0.5"
-              memory: "455Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: telemetry-ingest
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 135m
+            memory: 224Mi
+          limits:
+            cpu: 270m
+            memory: 448Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -548,10 +548,10 @@ spec:
   selector:
     app: helix-ota-telemetry-ingest
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -577,26 +577,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: git-forge
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "111m"
-              memory: "227Mi"
-            limits:
-              cpu: "0.5"
-              memory: "455Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: git-forge
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 135m
+            memory: 224Mi
+          limits:
+            cpu: 270m
+            memory: 448Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -610,10 +610,10 @@ spec:
   selector:
     app: helix-ota-git-forge
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -639,26 +639,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: ci-builder
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "111m"
-              memory: "227Mi"
-            limits:
-              cpu: "0.5"
-              memory: "455Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: ci-builder
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 135m
+            memory: 224Mi
+          limits:
+            cpu: 270m
+            memory: 448Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -672,10 +672,10 @@ spec:
   selector:
     app: helix-ota-ci-builder
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -701,26 +701,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: cfg-registry
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "111m"
-              memory: "227Mi"
-            limits:
-              cpu: "0.5"
-              memory: "455Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: cfg-registry
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 135m
+            memory: 224Mi
+          limits:
+            cpu: 270m
+            memory: 448Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -734,10 +734,10 @@ spec:
   selector:
     app: helix-ota-cfg-registry
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -763,26 +763,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: bastion-ops
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "111m"
-              memory: "227Mi"
-            limits:
-              cpu: "0.5"
-              memory: "455Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: bastion-ops
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 135m
+            memory: 224Mi
+          limits:
+            cpu: 270m
+            memory: 448Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -796,10 +796,10 @@ spec:
   selector:
     app: helix-ota-bastion-ops
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -825,26 +825,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: ota-signer
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "111m"
-              memory: "227Mi"
-            limits:
-              cpu: "0.5"
-              memory: "455Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: ota-signer
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 135m
+            memory: 224Mi
+          limits:
+            cpu: 270m
+            memory: 448Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -858,10 +858,10 @@ spec:
   selector:
     app: helix-ota-ota-signer
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -887,26 +887,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: policy-verifier
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "111m"
-              memory: "227Mi"
-            limits:
-              cpu: "0.5"
-              memory: "455Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: policy-verifier
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 135m
+            memory: 224Mi
+          limits:
+            cpu: 270m
+            memory: 448Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -920,10 +920,10 @@ spec:
   selector:
     app: helix-ota-policy-verifier
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -949,26 +949,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: cloud-imds
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "111m"
-              memory: "227Mi"
-            limits:
-              cpu: "0.5"
-              memory: "455Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: cloud-imds
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 135m
+            memory: 224Mi
+          limits:
+            cpu: 270m
+            memory: 448Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -982,10 +982,10 @@ spec:
   selector:
     app: helix-ota-cloud-imds
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1011,26 +1011,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: cloud-iam
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "111m"
-              memory: "227Mi"
-            limits:
-              cpu: "0.5"
-              memory: "455Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: cloud-iam
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 135m
+            memory: 224Mi
+          limits:
+            cpu: 270m
+            memory: 448Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1044,10 +1044,10 @@ spec:
   selector:
     app: helix-ota-cloud-iam
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1073,26 +1073,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: cloud-kms
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "111m"
-              memory: "227Mi"
-            limits:
-              cpu: "0.5"
-              memory: "455Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: cloud-kms
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 135m
+            memory: 224Mi
+          limits:
+            cpu: 270m
+            memory: 448Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1106,10 +1106,10 @@ spec:
   selector:
     app: helix-ota-cloud-kms
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1135,26 +1135,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: cloud-oss
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "111m"
-              memory: "227Mi"
-            limits:
-              cpu: "0.5"
-              memory: "455Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: cloud-oss
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/helix-ota/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 135m
+            memory: 224Mi
+          limits:
+            cpu: 270m
+            memory: 448Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1168,10 +1168,10 @@ spec:
   selector:
     app: helix-ota-cloud-oss
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -1185,21 +1185,21 @@ spec:
     matchLabels:
       arena.io/challenge: helix-ota
   policyTypes:
-    - Ingress
-    - Egress
+  - Ingress
+  - Egress
   ingress:
-    - {}
+  - {}
   egress:
-    - to:
-        - podSelector:
-            matchLabels:
-              arena.io/challenge: helix-ota
-    - to:
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: kube-system
-      ports:
-        - protocol: UDP
-          port: 53
-        - protocol: TCP
-          port: 53
+  - to:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: helix-ota
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+    ports:
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 53

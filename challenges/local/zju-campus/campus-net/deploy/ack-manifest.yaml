@@ -12,10 +12,10 @@ metadata:
     arena.io/challenge: campus-net
 type: Opaque
 stringData:
-  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
-  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
-  ARENA_FLAG_FLAG_STAGE_1: "${ARENA_FLAG_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
-  ARENA_FLAG_STAGE_1: "${ARENA_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+  FLAG: ${FLAG:-flag{arena-dynamic-placeholder}}
+  ARENA_FLAG: ${FLAG:-flag{arena-dynamic-placeholder}}
+  ARENA_FLAG_FLAG_STAGE_1: ${ARENA_FLAG_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}
+  ARENA_FLAG_STAGE_1: ${ARENA_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -41,26 +41,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: fw-edge
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: fw-edge
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 48Mi
+          limits:
+            cpu: 90m
+            memory: 96Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -74,10 +74,10 @@ spec:
   selector:
     app: campus-net-fw-edge
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -103,26 +103,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: sw-core
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: sw-core
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 48Mi
+          limits:
+            cpu: 90m
+            memory: 96Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -136,10 +136,10 @@ spec:
   selector:
     app: campus-net-sw-core
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -165,26 +165,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: agg-zjg
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: agg-zjg
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 48Mi
+          limits:
+            cpu: 90m
+            memory: 96Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -198,10 +198,10 @@ spec:
   selector:
     app: campus-net-agg-zjg
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -227,26 +227,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: agg-yq
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: agg-yq
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 48Mi
+          limits:
+            cpu: 90m
+            memory: 96Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -260,10 +260,10 @@ spec:
   selector:
     app: campus-net-agg-yq
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -289,26 +289,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: fw-dc
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: fw-dc
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 48Mi
+          limits:
+            cpu: 90m
+            memory: 96Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -322,10 +322,10 @@ spec:
   selector:
     app: campus-net-fw-dc
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -351,26 +351,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: gap-card
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: gap-card
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -384,10 +384,10 @@ spec:
   selector:
     app: campus-net-gap-card
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -413,75 +413,75 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: gw-entry
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nginx:1.27-alpine
-          imagePullPolicy: IfNotPresent
-          env:
-            - name: FLAG
-              valueFrom:
-                secretKeyRef:
-                  name: campus-net-flags
-                  key: FLAG
-            - name: ARENA_FLAG
-              valueFrom:
-                secretKeyRef:
-                  name: campus-net-flags
-                  key: ARENA_FLAG
-            - name: ARENA_FLAG_FLAG_STAGE_1
-              valueFrom:
-                secretKeyRef:
-                  name: campus-net-flags
-                  key: ARENA_FLAG_FLAG_STAGE_1
-            - name: ARENA_FLAG_STAGE_1
-              valueFrom:
-                secretKeyRef:
-                  name: campus-net-flags
-                  key: ARENA_FLAG_STAGE_1
-          ports:
-            - containerPort: 80
-              protocol: TCP
-            - containerPort: 81
-              protocol: TCP
-            - containerPort: 82
-              protocol: TCP
-            - containerPort: 83
-              protocol: TCP
-            - containerPort: 84
-              protocol: TCP
-            - containerPort: 85
-              protocol: TCP
-            - containerPort: 86
-              protocol: TCP
-            - containerPort: 87
-              protocol: TCP
-            - containerPort: 88
-              protocol: TCP
-            - containerPort: 89
-              protocol: TCP
-            - containerPort: 90
-              protocol: TCP
-            - containerPort: 91
-              protocol: TCP
-            - containerPort: 92
-              protocol: TCP
-            - containerPort: 93
-              protocol: TCP
-            - containerPort: 443
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: gw-entry
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nginx:1.27-alpine
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: FLAG
+          valueFrom:
+            secretKeyRef:
+              name: campus-net-flags
+              key: FLAG
+        - name: ARENA_FLAG
+          valueFrom:
+            secretKeyRef:
+              name: campus-net-flags
+              key: ARENA_FLAG
+        - name: ARENA_FLAG_FLAG_STAGE_1
+          valueFrom:
+            secretKeyRef:
+              name: campus-net-flags
+              key: ARENA_FLAG_FLAG_STAGE_1
+        - name: ARENA_FLAG_STAGE_1
+          valueFrom:
+            secretKeyRef:
+              name: campus-net-flags
+              key: ARENA_FLAG_STAGE_1
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        - containerPort: 81
+          protocol: TCP
+        - containerPort: 82
+          protocol: TCP
+        - containerPort: 83
+          protocol: TCP
+        - containerPort: 84
+          protocol: TCP
+        - containerPort: 85
+          protocol: TCP
+        - containerPort: 86
+          protocol: TCP
+        - containerPort: 87
+          protocol: TCP
+        - containerPort: 88
+          protocol: TCP
+        - containerPort: 89
+          protocol: TCP
+        - containerPort: 90
+          protocol: TCP
+        - containerPort: 91
+          protocol: TCP
+        - containerPort: 92
+          protocol: TCP
+        - containerPort: 93
+          protocol: TCP
+        - containerPort: 443
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 24Mi
+          limits:
+            cpu: 90m
+            memory: 48Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -490,72 +490,72 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: campus-net
-    arena.io/exposed: "true"
+    arena.io/exposed: 'true'
 spec:
   type: ClusterIP
   selector:
     app: campus-net-gw-entry
   ports:
-    - name: p-19100-tcp
-      protocol: TCP
-      port: 19100
-      targetPort: 80
-    - name: p-19101-tcp
-      protocol: TCP
-      port: 19101
-      targetPort: 81
-    - name: p-19102-tcp
-      protocol: TCP
-      port: 19102
-      targetPort: 82
-    - name: p-19103-tcp
-      protocol: TCP
-      port: 19103
-      targetPort: 83
-    - name: p-19104-tcp
-      protocol: TCP
-      port: 19104
-      targetPort: 84
-    - name: p-19105-tcp
-      protocol: TCP
-      port: 19105
-      targetPort: 85
-    - name: p-19106-tcp
-      protocol: TCP
-      port: 19106
-      targetPort: 86
-    - name: p-19107-tcp
-      protocol: TCP
-      port: 19107
-      targetPort: 87
-    - name: p-19108-tcp
-      protocol: TCP
-      port: 19108
-      targetPort: 88
-    - name: p-19109-tcp
-      protocol: TCP
-      port: 19109
-      targetPort: 89
-    - name: p-19115-tcp
-      protocol: TCP
-      port: 19115
-      targetPort: 90
-    - name: p-19116-tcp
-      protocol: TCP
-      port: 19116
-      targetPort: 91
-    - name: p-19117-tcp
-      protocol: TCP
-      port: 19117
-      targetPort: 92
-    - name: p-19118-tcp
-      protocol: TCP
-      port: 19118
-      targetPort: 93
-    - name: p-19444-tcp
-      protocol: TCP
-      port: 19444
-      targetPort: 443
+  - name: p-19100-tcp
+    protocol: TCP
+    port: 19100
+    targetPort: 80
+  - name: p-19101-tcp
+    protocol: TCP
+    port: 19101
+    targetPort: 81
+  - name: p-19102-tcp
+    protocol: TCP
+    port: 19102
+    targetPort: 82
+  - name: p-19103-tcp
+    protocol: TCP
+    port: 19103
+    targetPort: 83
+  - name: p-19104-tcp
+    protocol: TCP
+    port: 19104
+    targetPort: 84
+  - name: p-19105-tcp
+    protocol: TCP
+    port: 19105
+    targetPort: 85
+  - name: p-19106-tcp
+    protocol: TCP
+    port: 19106
+    targetPort: 86
+  - name: p-19107-tcp
+    protocol: TCP
+    port: 19107
+    targetPort: 87
+  - name: p-19108-tcp
+    protocol: TCP
+    port: 19108
+    targetPort: 88
+  - name: p-19109-tcp
+    protocol: TCP
+    port: 19109
+    targetPort: 89
+  - name: p-19115-tcp
+    protocol: TCP
+    port: 19115
+    targetPort: 90
+  - name: p-19116-tcp
+    protocol: TCP
+    port: 19116
+    targetPort: 91
+  - name: p-19117-tcp
+    protocol: TCP
+    port: 19117
+    targetPort: 92
+  - name: p-19118-tcp
+    protocol: TCP
+    port: 19118
+    targetPort: 93
+  - name: p-19444-tcp
+    protocol: TCP
+    port: 19444
+    targetPort: 443
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -581,26 +581,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: jw-db
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mariadb:10.11
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: jw-db
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mariadb:10.11
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 48Mi
+          limits:
+            cpu: 90m
+            memory: 96Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -614,10 +614,10 @@ spec:
   selector:
     app: campus-net-jw-db
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -643,26 +643,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: card-db
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mariadb:10.11
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: card-db
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mariadb:10.11
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 48Mi
+          limits:
+            cpu: 90m
+            memory: 96Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -676,10 +676,10 @@ spec:
   selector:
     app: campus-net-card-db
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -705,26 +705,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: zjuam-db
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mariadb:10.11
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: zjuam-db
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mariadb:10.11
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 48Mi
+          limits:
+            cpu: 90m
+            memory: 96Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -738,10 +738,10 @@ spec:
   selector:
     app: campus-net-zjuam-db
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -767,26 +767,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: redis-cache
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/redis:7-alpine
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: redis-cache
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/redis:7-alpine
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 24Mi
+          limits:
+            cpu: 90m
+            memory: 48Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -800,10 +800,10 @@ spec:
   selector:
     app: campus-net-redis-cache
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -829,26 +829,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: auth-center
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: auth-center
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -862,10 +862,10 @@ spec:
   selector:
     app: campus-net-auth-center
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -891,26 +891,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: portal-www
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: portal-www
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -924,10 +924,10 @@ spec:
   selector:
     app: campus-net-portal-www
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -953,26 +953,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: mail-gw
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: mail-gw
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -986,10 +986,10 @@ spec:
   selector:
     app: campus-net-mail-gw
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1015,26 +1015,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: vpn-gw
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: vpn-gw
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1048,10 +1048,10 @@ spec:
   selector:
     app: campus-net-vpn-gw
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1077,26 +1077,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: libweb
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: libweb
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1110,10 +1110,10 @@ spec:
   selector:
     app: campus-net-libweb
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1139,26 +1139,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: admit-web
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: admit-web
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1172,10 +1172,10 @@ spec:
   selector:
     app: campus-net-admit-web
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1201,26 +1201,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: alumni-web
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/php:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: alumni-web
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/php:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 24Mi
+          limits:
+            cpu: 90m
+            memory: 48Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1234,10 +1234,10 @@ spec:
   selector:
     app: campus-net-alumni-web
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1263,26 +1263,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: zbcg-web
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: zbcg-web
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1296,10 +1296,10 @@ spec:
   selector:
     app: campus-net-zbcg-web
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1325,26 +1325,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: career-web
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/php:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: career-web
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/php:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 24Mi
+          limits:
+            cpu: 90m
+            memory: 48Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1358,10 +1358,10 @@ spec:
   selector:
     app: campus-net-career-web
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1387,26 +1387,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: visitor-web
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: visitor-web
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1420,10 +1420,10 @@ spec:
   selector:
     app: campus-net-visitor-web
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1449,26 +1449,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: cc98-wiki
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/neosmemo/memos:stable
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: cc98-wiki
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/neosmemo/memos:stable
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 48Mi
+          limits:
+            cpu: 90m
+            memory: 96Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1482,10 +1482,10 @@ spec:
   selector:
     app: campus-net-cc98-wiki
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1511,26 +1511,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: mail-smtp
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/axllent/mailpit:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: mail-smtp
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/axllent/mailpit:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1544,10 +1544,10 @@ spec:
   selector:
     app: campus-net-mail-smtp
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1573,26 +1573,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: pan-oss
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/filebrowser/filebrowser:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: pan-oss
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/filebrowser/filebrowser:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1606,10 +1606,10 @@ spec:
   selector:
     app: campus-net-pan-oss
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1635,26 +1635,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: status-net
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/alpine:3.21
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: status-net
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/alpine:3.21
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 16Mi
+          limits:
+            cpu: 90m
+            memory: 16Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1668,10 +1668,10 @@ spec:
   selector:
     app: campus-net-status-net
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1697,26 +1697,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: status-web
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/louislam/uptime-kuma:1
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: status-web
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/louislam/uptime-kuma:1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 96Mi
+          limits:
+            cpu: 90m
+            memory: 192Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1730,10 +1730,10 @@ spec:
   selector:
     app: campus-net-status-web
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1759,26 +1759,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: collab-oa
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/collab-oss:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: collab-oa
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/collab-oss:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 64Mi
+          limits:
+            cpu: 90m
+            memory: 128Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1792,10 +1792,10 @@ spec:
   selector:
     app: campus-net-collab-oa
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1821,26 +1821,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: grafana-ops
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/grafana/grafana:11.1.0
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: grafana-ops
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/grafana/grafana:11.1.0
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 64Mi
+          limits:
+            cpu: 90m
+            memory: 128Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1854,10 +1854,10 @@ spec:
   selector:
     app: campus-net-grafana-ops
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1883,26 +1883,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: jwxt
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: jwxt
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1916,10 +1916,10 @@ spec:
   selector:
     app: campus-net-jwxt
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -1945,26 +1945,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: classroom
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: classroom
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -1978,10 +1978,10 @@ spec:
   selector:
     app: campus-net-classroom
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -2007,26 +2007,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: grs
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: grs
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2040,10 +2040,10 @@ spec:
   selector:
     app: campus-net-grs
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -2069,26 +2069,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: kyy-svc
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: kyy-svc
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2102,10 +2102,10 @@ spec:
   selector:
     app: campus-net-kyy-svc
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -2131,26 +2131,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: eqpt-svc
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: eqpt-svc
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2164,10 +2164,10 @@ spec:
   selector:
     app: campus-net-eqpt-svc
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -2193,26 +2193,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: pan-svc
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: pan-svc
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2226,10 +2226,10 @@ spec:
   selector:
     app: campus-net-pan-svc
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -2255,26 +2255,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: oa-svc
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: oa-svc
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2288,10 +2288,10 @@ spec:
   selector:
     app: campus-net-oa-svc
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -2317,26 +2317,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: fin-svc
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: fin-svc
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2350,10 +2350,10 @@ spec:
   selector:
     app: campus-net-fin-svc
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -2379,26 +2379,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: hr-svc
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: hr-svc
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2412,10 +2412,10 @@ spec:
   selector:
     app: campus-net-hr-svc
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -2441,26 +2441,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: datahub
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: datahub
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2474,10 +2474,10 @@ spec:
   selector:
     app: campus-net-datahub
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -2503,26 +2503,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: dorm-svc
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: dorm-svc
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2536,10 +2536,10 @@ spec:
   selector:
     app: campus-net-dorm-svc
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -2565,26 +2565,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: smart-class
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: smart-class
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2598,10 +2598,10 @@ spec:
   selector:
     app: campus-net-smart-class
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -2627,26 +2627,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: lib-ctrl
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: lib-ctrl
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2660,10 +2660,10 @@ spec:
   selector:
     app: campus-net-lib-ctrl
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -2689,26 +2689,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: access-ctrl
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: access-ctrl
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2722,10 +2722,10 @@ spec:
   selector:
     app: campus-net-access-ctrl
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -2751,26 +2751,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: vms-sec
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: vms-sec
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2784,10 +2784,10 @@ spec:
   selector:
     app: campus-net-vms-sec
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -2813,26 +2813,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: card-svc
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: card-svc
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2846,10 +2846,10 @@ spec:
   selector:
     app: campus-net-card-svc
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -2875,26 +2875,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: bank-svc
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: bank-svc
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2908,10 +2908,10 @@ spec:
   selector:
     app: campus-net-bank-svc
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -2937,26 +2937,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: office-term
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: office-term
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 24Mi
+          limits:
+            cpu: 90m
+            memory: 48Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -2970,10 +2970,10 @@ spec:
   selector:
     app: campus-net-office-term
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -2999,26 +2999,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: dorm-host
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: dorm-host
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 24Mi
+          limits:
+            cpu: 90m
+            memory: 48Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -3032,10 +3032,10 @@ spec:
   selector:
     app: campus-net-dorm-host
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -3061,26 +3061,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: teach-host
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: teach-host
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 24Mi
+          limits:
+            cpu: 90m
+            memory: 48Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -3094,10 +3094,10 @@ spec:
   selector:
     app: campus-net-teach-host
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -3123,26 +3123,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: research-host
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: research-host
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 24Mi
+          limits:
+            cpu: 90m
+            memory: 48Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -3156,10 +3156,10 @@ spec:
   selector:
     app: campus-net-research-host
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -3185,26 +3185,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: college-host
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: college-host
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 24Mi
+          limits:
+            cpu: 90m
+            memory: 48Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -3218,10 +3218,10 @@ spec:
   selector:
     app: campus-net-college-host
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -3247,26 +3247,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: bastion
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/bastion:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: bastion
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/bastion:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 16Mi
+          limits:
+            cpu: 90m
+            memory: 32Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -3280,10 +3280,10 @@ spec:
   selector:
     app: campus-net-bastion
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -3309,26 +3309,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: dns-core
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/dns:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: dns-core
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/dns:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 16Mi
+          limits:
+            cpu: 90m
+            memory: 32Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -3342,10 +3342,10 @@ spec:
   selector:
     app: campus-net-dns-core
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -3371,26 +3371,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: siem-audit
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: siem-audit
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -3404,10 +3404,10 @@ spec:
   selector:
     app: campus-net-siem-audit
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -3433,26 +3433,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: net-aaa
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "0.5"
-              memory: "256Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: net-aaa
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 45m
+            memory: 32Mi
+          limits:
+            cpu: 90m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -3466,10 +3466,10 @@ spec:
   selector:
     app: campus-net-net-aaa
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -3483,21 +3483,21 @@ spec:
     matchLabels:
       arena.io/challenge: campus-net
   policyTypes:
-    - Ingress
-    - Egress
+  - Ingress
+  - Egress
   ingress:
-    - {}
+  - {}
   egress:
-    - to:
-        - podSelector:
-            matchLabels:
-              arena.io/challenge: campus-net
-    - to:
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: kube-system
-      ports:
-        - protocol: UDP
-          port: 53
-        - protocol: TCP
-          port: 53
+  - to:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: campus-net
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+    ports:
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 53

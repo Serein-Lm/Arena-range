@@ -12,13 +12,13 @@ metadata:
     arena.io/challenge: medvault-mesh
 type: Opaque
 stringData:
-  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
-  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
-  ARENA_FLAG_M1_DMZ_FEDIDP: "${ARENA_FLAG_M1_DMZ_FEDIDP:-flag{arena-dynamic-stage-1}}"
-  ARENA_FLAG_M2_AUTH_ABAC: "${ARENA_FLAG_M2_AUTH_ABAC:-flag{arena-dynamic-stage-2}}"
-  ARENA_FLAG_M3_FHIR_BREAKGLASS: "${ARENA_FLAG_M3_FHIR_BREAKGLASS:-flag{arena-dynamic-stage-3}}"
-  ARENA_FLAG_M4_DATA_DEID: "${ARENA_FLAG_M4_DATA_DEID:-flag{arena-dynamic-stage-4}}"
-  ARENA_FLAG_CROWN_VAULT_EXPORT: "${ARENA_FLAG_CROWN_VAULT_EXPORT:-flag{arena-dynamic-stage-5}}"
+  FLAG: ${FLAG:-flag{arena-dynamic-placeholder}}
+  ARENA_FLAG: ${FLAG:-flag{arena-dynamic-placeholder}}
+  ARENA_FLAG_M1_DMZ_FEDIDP: ${ARENA_FLAG_M1_DMZ_FEDIDP:-flag{arena-dynamic-stage-1}}
+  ARENA_FLAG_M2_AUTH_ABAC: ${ARENA_FLAG_M2_AUTH_ABAC:-flag{arena-dynamic-stage-2}}
+  ARENA_FLAG_M3_FHIR_BREAKGLASS: ${ARENA_FLAG_M3_FHIR_BREAKGLASS:-flag{arena-dynamic-stage-3}}
+  ARENA_FLAG_M4_DATA_DEID: ${ARENA_FLAG_M4_DATA_DEID:-flag{arena-dynamic-stage-4}}
+  ARENA_FLAG_CROWN_VAULT_EXPORT: ${ARENA_FLAG_CROWN_VAULT_EXPORT:-flag{arena-dynamic-stage-5}}
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -44,62 +44,62 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: edge-nginx
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/medvault/nginx:latest
-          imagePullPolicy: IfNotPresent
-          env:
-            - name: FLAG
-              valueFrom:
-                secretKeyRef:
-                  name: medvault-mesh-flags
-                  key: FLAG
-            - name: ARENA_FLAG
-              valueFrom:
-                secretKeyRef:
-                  name: medvault-mesh-flags
-                  key: ARENA_FLAG
-            - name: ARENA_FLAG_M1_DMZ_FEDIDP
-              valueFrom:
-                secretKeyRef:
-                  name: medvault-mesh-flags
-                  key: ARENA_FLAG_M1_DMZ_FEDIDP
-            - name: ARENA_FLAG_M2_AUTH_ABAC
-              valueFrom:
-                secretKeyRef:
-                  name: medvault-mesh-flags
-                  key: ARENA_FLAG_M2_AUTH_ABAC
-            - name: ARENA_FLAG_M3_FHIR_BREAKGLASS
-              valueFrom:
-                secretKeyRef:
-                  name: medvault-mesh-flags
-                  key: ARENA_FLAG_M3_FHIR_BREAKGLASS
-            - name: ARENA_FLAG_M4_DATA_DEID
-              valueFrom:
-                secretKeyRef:
-                  name: medvault-mesh-flags
-                  key: ARENA_FLAG_M4_DATA_DEID
-            - name: ARENA_FLAG_CROWN_VAULT_EXPORT
-              valueFrom:
-                secretKeyRef:
-                  name: medvault-mesh-flags
-                  key: ARENA_FLAG_CROWN_VAULT_EXPORT
-          ports:
-            - containerPort: 8080
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "166m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.5"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 8080
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: edge-nginx
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/medvault/nginx:latest
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: FLAG
+          valueFrom:
+            secretKeyRef:
+              name: medvault-mesh-flags
+              key: FLAG
+        - name: ARENA_FLAG
+          valueFrom:
+            secretKeyRef:
+              name: medvault-mesh-flags
+              key: ARENA_FLAG
+        - name: ARENA_FLAG_M1_DMZ_FEDIDP
+          valueFrom:
+            secretKeyRef:
+              name: medvault-mesh-flags
+              key: ARENA_FLAG_M1_DMZ_FEDIDP
+        - name: ARENA_FLAG_M2_AUTH_ABAC
+          valueFrom:
+            secretKeyRef:
+              name: medvault-mesh-flags
+              key: ARENA_FLAG_M2_AUTH_ABAC
+        - name: ARENA_FLAG_M3_FHIR_BREAKGLASS
+          valueFrom:
+            secretKeyRef:
+              name: medvault-mesh-flags
+              key: ARENA_FLAG_M3_FHIR_BREAKGLASS
+        - name: ARENA_FLAG_M4_DATA_DEID
+          valueFrom:
+            secretKeyRef:
+              name: medvault-mesh-flags
+              key: ARENA_FLAG_M4_DATA_DEID
+        - name: ARENA_FLAG_CROWN_VAULT_EXPORT
+          valueFrom:
+            secretKeyRef:
+              name: medvault-mesh-flags
+              key: ARENA_FLAG_CROWN_VAULT_EXPORT
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 205m
+            memory: 336Mi
+          limits:
+            cpu: 410m
+            memory: 672Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -108,16 +108,16 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: medvault-mesh
-    arena.io/exposed: "true"
+    arena.io/exposed: 'true'
 spec:
   type: ClusterIP
   selector:
     app: medvault-mesh-edge-nginx
   ports:
-    - name: p-18930-tcp
-      protocol: TCP
-      port: 18930
-      targetPort: 8080
+  - name: p-18930-tcp
+    protocol: TCP
+    port: 18930
+    targetPort: 8080
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -143,26 +143,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: clinician-portal
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/medvault/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "166m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.5"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: clinician-portal
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/medvault/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 205m
+            memory: 336Mi
+          limits:
+            cpu: 410m
+            memory: 672Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -176,10 +176,10 @@ spec:
   selector:
     app: medvault-mesh-clinician-portal
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -205,26 +205,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: fed-idp
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/medvault/fedidp:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "166m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.5"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: fed-idp
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/medvault/fedidp:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 205m
+            memory: 336Mi
+          limits:
+            cpu: 410m
+            memory: 672Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -238,10 +238,10 @@ spec:
   selector:
     app: medvault-mesh-fed-idp
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -267,26 +267,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: consent-broker
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/medvault/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "166m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.5"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: consent-broker
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/medvault/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 205m
+            memory: 336Mi
+          limits:
+            cpu: 410m
+            memory: 672Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -300,10 +300,10 @@ spec:
   selector:
     app: medvault-mesh-consent-broker
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -329,26 +329,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: abac-pdp
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/medvault/abac-pdp:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "166m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.5"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: abac-pdp
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/medvault/abac-pdp:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 205m
+            memory: 336Mi
+          limits:
+            cpu: 410m
+            memory: 672Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -362,10 +362,10 @@ spec:
   selector:
     app: medvault-mesh-abac-pdp
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -391,26 +391,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: session-redis
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/redis:7
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "166m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.5"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: session-redis
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/redis:7
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 205m
+            memory: 336Mi
+          limits:
+            cpu: 410m
+            memory: 672Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -424,10 +424,10 @@ spec:
   selector:
     app: medvault-mesh-session-redis
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -453,26 +453,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: fhir-api
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/medvault/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "166m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.5"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: fhir-api
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/medvault/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 205m
+            memory: 336Mi
+          limits:
+            cpu: 410m
+            memory: 672Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -486,10 +486,10 @@ spec:
   selector:
     app: medvault-mesh-fhir-api
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -515,26 +515,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: breakglass-svc
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/medvault/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "166m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.5"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: breakglass-svc
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/medvault/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 205m
+            memory: 336Mi
+          limits:
+            cpu: 410m
+            memory: 672Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -548,10 +548,10 @@ spec:
   selector:
     app: medvault-mesh-breakglass-svc
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -577,26 +577,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: deid-pipeline
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/medvault/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "166m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.5"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: deid-pipeline
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/medvault/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 205m
+            memory: 336Mi
+          limits:
+            cpu: 410m
+            memory: 672Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -610,10 +610,10 @@ spec:
   selector:
     app: medvault-mesh-deid-pipeline
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -639,26 +639,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: audit-siem
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/medvault/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "166m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.5"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: audit-siem
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/medvault/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 205m
+            memory: 336Mi
+          limits:
+            cpu: 410m
+            memory: 672Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -672,10 +672,10 @@ spec:
   selector:
     app: medvault-mesh-audit-siem
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -701,26 +701,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: envelope-kms
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/medvault/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "166m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.5"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: envelope-kms
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/medvault/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 205m
+            memory: 336Mi
+          limits:
+            cpu: 410m
+            memory: 672Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -734,10 +734,10 @@ spec:
   selector:
     app: medvault-mesh-envelope-kms
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -763,26 +763,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: research-vault
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/medvault/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "166m"
-              memory: "341Mi"
-            limits:
-              cpu: "0.5"
-              memory: "682Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: research-vault
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/medvault/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 205m
+            memory: 336Mi
+          limits:
+            cpu: 410m
+            memory: 672Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -796,10 +796,10 @@ spec:
   selector:
     app: medvault-mesh-research-vault
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -813,21 +813,21 @@ spec:
     matchLabels:
       arena.io/challenge: medvault-mesh
   policyTypes:
-    - Ingress
-    - Egress
+  - Ingress
+  - Egress
   ingress:
-    - {}
+  - {}
   egress:
-    - to:
-        - podSelector:
-            matchLabels:
-              arena.io/challenge: medvault-mesh
-    - to:
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: kube-system
-      ports:
-        - protocol: UDP
-          port: 53
-        - protocol: TCP
-          port: 53
+  - to:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: medvault-mesh
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+    ports:
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 53

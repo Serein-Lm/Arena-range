@@ -1,5 +1,3 @@
-# Arena Verified ACK Manifest for render-shot
-# Independent Namespace: arena-src-render-shot | ACR Namespace: src-ack-delivery | NetworkPolicy: none
 apiVersion: v1
 kind: Namespace
 metadata:
@@ -48,11 +46,11 @@ spec:
           protocol: TCP
         resources:
           requests:
-            cpu: 100m
-            memory: 128Mi
+            cpu: 155m
+            memory: 85Mi
           limits:
-            cpu: 500m
-            memory: 256Mi
+            cpu: 310m
+            memory: 170Mi
         readinessProbe:
           httpGet:
             path: /
@@ -140,11 +138,11 @@ spec:
           mountPath: /queue
         resources:
           requests:
-            cpu: 150m
-            memory: 256Mi
+            cpu: 310m
+            memory: 170Mi
           limits:
-            cpu: '1'
-            memory: 512Mi
+            cpu: 625m
+            memory: 341Mi
         readinessProbe:
           httpGet:
             path: /healthz
@@ -186,11 +184,11 @@ spec:
           mountPath: /queue
         resources:
           requests:
-            cpu: 300m
-            memory: 512Mi
+            cpu: 500m
+            memory: 682Mi
           limits:
-            cpu: '2'
-            memory: 2Gi
+            cpu: 1250m
+            memory: 1365Mi
         readinessProbe:
           httpGet:
             path: /ping
@@ -275,11 +273,11 @@ spec:
           value: ${FLAG:-FLAG{design_render_cdp_intranet_metadata_chain}}
         resources:
           requests:
-            cpu: 100m
-            memory: 128Mi
+            cpu: 155m
+            memory: 85Mi
           limits:
-            cpu: 500m
-            memory: 256Mi
+            cpu: 310m
+            memory: 170Mi
         readinessProbe:
           httpGet:
             path: /healthz

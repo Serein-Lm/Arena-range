@@ -1,5 +1,3 @@
-# Arena Verified ACK Manifest for esign-gw
-# Independent Namespace: arena-src-esign-gw | ACR Namespace: src-ack-delivery | NetworkPolicy: none
 apiVersion: v1
 kind: Namespace
 metadata:
@@ -70,11 +68,11 @@ spec:
           value: gw-9d27c5e1a4f08b3d6c2a77e5b1f4d9
         resources:
           requests:
-            cpu: 100m
-            memory: 128Mi
+            cpu: 205m
+            memory: 227Mi
           limits:
-            cpu: 500m
-            memory: 512Mi
+            cpu: 415m
+            memory: 455Mi
         readinessProbe:
           httpGet:
             path: /healthz
@@ -170,11 +168,11 @@ spec:
           value: 8e24d7a15c9f306b4a2e
         resources:
           requests:
-            cpu: 100m
-            memory: 128Mi
+            cpu: 205m
+            memory: 113Mi
           limits:
-            cpu: 500m
-            memory: 256Mi
+            cpu: 415m
+            memory: 227Mi
         readinessProbe:
           httpGet:
             path: /healthz
@@ -261,11 +259,11 @@ spec:
           mountPath: /data
         resources:
           requests:
-            cpu: 300m
-            memory: 512Mi
+            cpu: 500m
+            memory: 682Mi
           limits:
-            cpu: '2'
-            memory: 1536Mi
+            cpu: 1665m
+            memory: 1365Mi
         readinessProbe:
           tcpSocket:
             port: 8666

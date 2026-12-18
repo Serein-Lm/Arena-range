@@ -1,5 +1,3 @@
-# Arena Verified ACK Manifest for model-registry
-# Independent Namespace: arena-src-model-registry | ACR Namespace: src-ack-delivery | NetworkPolicy: none
 apiVersion: v1
 kind: Namespace
 metadata:
@@ -66,11 +64,11 @@ spec:
           mountPath: /data
         resources:
           requests:
-            cpu: 150m
-            memory: 256Mi
+            cpu: 275m
+            memory: 157Mi
           limits:
-            cpu: '1'
-            memory: 512Mi
+            cpu: 555m
+            memory: 315Mi
         readinessProbe:
           httpGet:
             path: /healthz
@@ -103,11 +101,11 @@ spec:
           mountPath: /model_cache
         resources:
           requests:
-            cpu: 150m
-            memory: 256Mi
+            cpu: 275m
+            memory: 157Mi
           limits:
-            cpu: '1'
-            memory: 512Mi
+            cpu: 555m
+            memory: 315Mi
         readinessProbe:
           httpGet:
             path: /healthz
@@ -148,11 +146,11 @@ spec:
           readOnly: true
         resources:
           requests:
-            cpu: 300m
-            memory: 512Mi
+            cpu: 500m
+            memory: 630Mi
           limits:
-            cpu: '2'
-            memory: 2Gi
+            cpu: 1110m
+            memory: 1260Mi
         readinessProbe:
           httpGet:
             path: /healthz
@@ -260,11 +258,11 @@ spec:
           value: xingshu-infer07-boot-4e9a1c7f3b6d2850
         resources:
           requests:
-            cpu: 100m
-            memory: 128Mi
+            cpu: 135m
+            memory: 78Mi
           limits:
-            cpu: 500m
-            memory: 256Mi
+            cpu: 275m
+            memory: 157Mi
         readinessProbe:
           httpGet:
             path: /healthz

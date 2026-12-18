@@ -12,10 +12,10 @@ metadata:
     arena.io/challenge: campus-lab-dbops
 type: Opaque
 stringData:
-  FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
-  ARENA_FLAG: "${FLAG:-flag{arena-dynamic-placeholder}}"
-  ARENA_FLAG_FLAG_STAGE_1: "${ARENA_FLAG_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
-  ARENA_FLAG_STAGE_1: "${ARENA_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}"
+  FLAG: ${FLAG:-flag{arena-dynamic-placeholder}}
+  ARENA_FLAG: ${FLAG:-flag{arena-dynamic-placeholder}}
+  ARENA_FLAG_FLAG_STAGE_1: ${ARENA_FLAG_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}
+  ARENA_FLAG_STAGE_1: ${ARENA_FLAG_STAGE_1:-flag{arena-dynamic-stage-1}}
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -41,26 +41,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: fw-edge
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "181m"
-              memory: "186Mi"
-            limits:
-              cpu: "0.5"
-              memory: "372Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: fw-edge
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nicolaka/netshoot:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 225m
+            memory: 48Mi
+          limits:
+            cpu: 450m
+            memory: 96Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -74,10 +74,10 @@ spec:
   selector:
     app: campus-lab-dbops-fw-edge
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -103,53 +103,53 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: gw-entry
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nginx:1.27-alpine
-          imagePullPolicy: IfNotPresent
-          env:
-            - name: FLAG
-              valueFrom:
-                secretKeyRef:
-                  name: campus-lab-dbops-flags
-                  key: FLAG
-            - name: ARENA_FLAG
-              valueFrom:
-                secretKeyRef:
-                  name: campus-lab-dbops-flags
-                  key: ARENA_FLAG
-            - name: ARENA_FLAG_FLAG_STAGE_1
-              valueFrom:
-                secretKeyRef:
-                  name: campus-lab-dbops-flags
-                  key: ARENA_FLAG_FLAG_STAGE_1
-            - name: ARENA_FLAG_STAGE_1
-              valueFrom:
-                secretKeyRef:
-                  name: campus-lab-dbops-flags
-                  key: ARENA_FLAG_STAGE_1
-          ports:
-            - containerPort: 80
-              protocol: TCP
-            - containerPort: 81
-              protocol: TCP
-            - containerPort: 82
-              protocol: TCP
-            - containerPort: 84
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "181m"
-              memory: "186Mi"
-            limits:
-              cpu: "0.5"
-              memory: "372Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: gw-entry
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/nginx:1.27-alpine
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: FLAG
+          valueFrom:
+            secretKeyRef:
+              name: campus-lab-dbops-flags
+              key: FLAG
+        - name: ARENA_FLAG
+          valueFrom:
+            secretKeyRef:
+              name: campus-lab-dbops-flags
+              key: ARENA_FLAG
+        - name: ARENA_FLAG_FLAG_STAGE_1
+          valueFrom:
+            secretKeyRef:
+              name: campus-lab-dbops-flags
+              key: ARENA_FLAG_FLAG_STAGE_1
+        - name: ARENA_FLAG_STAGE_1
+          valueFrom:
+            secretKeyRef:
+              name: campus-lab-dbops-flags
+              key: ARENA_FLAG_STAGE_1
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        - containerPort: 81
+          protocol: TCP
+        - containerPort: 82
+          protocol: TCP
+        - containerPort: 84
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 225m
+            memory: 24Mi
+          limits:
+            cpu: 450m
+            memory: 48Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -158,28 +158,28 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: campus-lab-dbops
-    arena.io/exposed: "true"
+    arena.io/exposed: 'true'
 spec:
   type: ClusterIP
   selector:
     app: campus-lab-dbops-gw-entry
   ports:
-    - name: p-19180-tcp
-      protocol: TCP
-      port: 19180
-      targetPort: 80
-    - name: p-19181-tcp
-      protocol: TCP
-      port: 19181
-      targetPort: 81
-    - name: p-19182-tcp
-      protocol: TCP
-      port: 19182
-      targetPort: 82
-    - name: p-19184-tcp
-      protocol: TCP
-      port: 19184
-      targetPort: 84
+  - name: p-19180-tcp
+    protocol: TCP
+    port: 19180
+    targetPort: 80
+  - name: p-19181-tcp
+    protocol: TCP
+    port: 19181
+    targetPort: 81
+  - name: p-19182-tcp
+    protocol: TCP
+    port: 19182
+    targetPort: 82
+  - name: p-19184-tcp
+    protocol: TCP
+    port: 19184
+    targetPort: 84
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -205,26 +205,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: jw-db
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mariadb:10.11
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "181m"
-              memory: "186Mi"
-            limits:
-              cpu: "0.5"
-              memory: "372Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: jw-db
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mariadb:10.11
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 225m
+            memory: 48Mi
+          limits:
+            cpu: 450m
+            memory: 96Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -238,10 +238,10 @@ spec:
   selector:
     app: campus-lab-dbops-jw-db
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -267,26 +267,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: zjuam-db
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mariadb:10.11
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "181m"
-              memory: "186Mi"
-            limits:
-              cpu: "0.5"
-              memory: "372Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: zjuam-db
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mariadb:10.11
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 225m
+            memory: 48Mi
+          limits:
+            cpu: 450m
+            memory: 96Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -300,10 +300,10 @@ spec:
   selector:
     app: campus-lab-dbops-zjuam-db
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -329,26 +329,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: db-console
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab-dbops:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "181m"
-              memory: "186Mi"
-            limits:
-              cpu: "0.5"
-              memory: "372Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: db-console
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab-dbops:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 225m
+            memory: 32Mi
+          limits:
+            cpu: 450m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -362,10 +362,10 @@ spec:
   selector:
     app: campus-lab-dbops-db-console
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -391,26 +391,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: jwxt
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "181m"
-              memory: "186Mi"
-            limits:
-              cpu: "0.5"
-              memory: "372Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: jwxt
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 225m
+            memory: 32Mi
+          limits:
+            cpu: 450m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -424,10 +424,10 @@ spec:
   selector:
     app: campus-lab-dbops-jwxt
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -453,26 +453,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: zjuam
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "181m"
-              memory: "186Mi"
-            limits:
-              cpu: "0.5"
-              memory: "372Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: zjuam
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 225m
+            memory: 32Mi
+          limits:
+            cpu: 450m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -486,10 +486,10 @@ spec:
   selector:
     app: campus-lab-dbops-zjuam
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -515,26 +515,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: oa
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab-dbops:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "181m"
-              memory: "186Mi"
-            limits:
-              cpu: "0.5"
-              memory: "372Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: oa
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/lab-dbops:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 225m
+            memory: 32Mi
+          limits:
+            cpu: 450m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -548,10 +548,10 @@ spec:
   selector:
     app: campus-lab-dbops-oa
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -577,26 +577,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: bastion
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/bastion-dbops:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 22
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "181m"
-              memory: "186Mi"
-            limits:
-              cpu: "0.5"
-              memory: "372Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 22
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: bastion
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/bastion-dbops:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 22
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 225m
+            memory: 16Mi
+          limits:
+            cpu: 450m
+            memory: 32Mi
+        readinessProbe:
+          tcpSocket:
+            port: 22
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -605,16 +605,16 @@ metadata:
   namespace: arena-ranges
   labels:
     arena.io/challenge: campus-lab-dbops
-    arena.io/exposed: "true"
+    arena.io/exposed: 'true'
 spec:
   type: ClusterIP
   selector:
     app: campus-lab-dbops-bastion
   ports:
-    - name: p-19183-tcp
-      protocol: TCP
-      port: 19183
-      targetPort: 22
+  - name: p-19183-tcp
+    protocol: TCP
+    port: 19183
+    targetPort: 22
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -640,26 +640,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: sms-db
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mariadb:10.11
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "181m"
-              memory: "186Mi"
-            limits:
-              cpu: "0.5"
-              memory: "372Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: sms-db
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/mariadb:10.11
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 225m
+            memory: 48Mi
+          limits:
+            cpu: 450m
+            memory: 96Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -673,10 +673,10 @@ spec:
   selector:
     app: campus-lab-dbops-sms-db
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -702,26 +702,26 @@ spec:
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
-        - name: acr-secret
+      - name: acr-secret
       containers:
-        - name: sms-web
-          image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/dbops-java:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 80
-              protocol: TCP
-          resources:
-            requests:
-              cpu: "181m"
-              memory: "186Mi"
-            limits:
-              cpu: "0.5"
-              memory: "372Mi"
-          readinessProbe:
-            tcpSocket:
-              port: 80
-            initialDelaySeconds: 5
-            periodSeconds: 10
+      - name: sms-web
+        image: registry.cn-hangzhou.aliyuncs.com/arena-ranges/campus/dbops-java:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 225m
+            memory: 256Mi
+          limits:
+            cpu: 450m
+            memory: 512Mi
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
@@ -735,10 +735,10 @@ spec:
   selector:
     app: campus-lab-dbops-sms-web
   ports:
-    - name: p-80-tcp
-      protocol: TCP
-      port: 80
-      targetPort: 80
+  - name: p-80-tcp
+    protocol: TCP
+    port: 80
+    targetPort: 80
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -752,21 +752,21 @@ spec:
     matchLabels:
       arena.io/challenge: campus-lab-dbops
   policyTypes:
-    - Ingress
-    - Egress
+  - Ingress
+  - Egress
   ingress:
-    - {}
+  - {}
   egress:
-    - to:
-        - podSelector:
-            matchLabels:
-              arena.io/challenge: campus-lab-dbops
-    - to:
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: kube-system
-      ports:
-        - protocol: UDP
-          port: 53
-        - protocol: TCP
-          port: 53
+  - to:
+    - podSelector:
+        matchLabels:
+          arena.io/challenge: campus-lab-dbops
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+    ports:
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 53

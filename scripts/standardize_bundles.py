@@ -116,7 +116,7 @@ def compute_suite_tags_and_version_tags(
         extra = ["外网有WP", "ctfbench", "ack-ready"]
         vtags = ["固定赛题", "外网有WP", version, "ACR+ACK就绪"]
         return extra, vtags, "stable"
-    if suite == "alictf/v3-c19ea551":
+    if suite.startswith("alictf/v3-"):
         return ["ALICTF", "ALICTF-v3"], ["现役标定版", version, "ACR锁定"], "stable"
     if suite == "alictf/v2-legacy":
         return ["ALICTF", "ALICTF-v2"], ["历史基线版", version, "待迭代v3"], "stable"
@@ -740,14 +740,90 @@ def render_ack_manifest(cid: str, meta: dict[str, Any], compose_doc: dict[str, A
             if tgt and dk not in flag_keys_by_svc.setdefault(tgt, []):
                 flag_keys_by_svc[tgt].append(dk)
 
-    # Calculate reasonable per-container resource limits
-    svc_n = max(1, len(svcs))
-    total_cpu = float(res.get("cpu_cores") or 2.0)
-    total_mem = int(res.get("memory_mb") or 2048)
-    pod_cpu_lim = f"{max(0.5, round(total_cpu / svc_n, 2)):g}"
-    pod_cpu_req = f"{max(100, int(min(500, (total_cpu * 1000) / (svc_n * 2))))}m"
-    pod_mem_lim = f"{max(256, min(4096, total_mem // svc_n))}Mi"
-    pod_mem_req = f"{max(128, min(1024, total_mem // (svc_n * 2)))}Mi"
+    # Calculate budget-respecting per-container resource requests & limits
+    svc_items = [(sname, scfg) for sname, scfg in svcs.items() if isinstance(scfg, dict)]
+    svc_n = max(1, len(svc_items))
+    total_cpu_m = max(100, int(round(float(res.get("cpu_cores") or 2.0) * 1000)))
+    total_mem_mi = max(128, int(res.get("memory_mb") or 2048))
+
+    def _parse_cpu_m(val) -> int | None:
+        if val is None:
+            return None
+        s = str(val).strip().lower()
+        if not s:
+            return None
+        try:
+            return max(20, int(round(float(s[:-1])))) if s.endswith("m") else max(20, int(round(float(s) * 1000)))
+        except ValueError:
+            return None
+
+    def _parse_mem_mi(val) -> int | None:
+        if val is None:
+            return None
+        s = str(val).strip().lower()
+        if not s:
+            return None
+        try:
+            if s.isdigit():
+                return max(16, int(round(int(s) / (1024 * 1024))))
+            for suf, mult in (("gi", 1024.0), ("g", 1024.0), ("mi", 1.0), ("m", 1.0), ("ki", 1 / 1024.0), ("k", 1 / 1024.0)):
+                if s.endswith(suf):
+                    return max(16, int(round(float(s[:-len(suf)]) * mult)))
+        except ValueError:
+            return None
+        return None
+
+    def _fmt_cpu(m: int) -> str:
+        return f"{m // 1000}" if m >= 1000 and m % 1000 == 0 else f"{m}m"
+
+    def _fmt_mem(mi: int) -> str:
+        return f"{mi // 1024}Gi" if mi >= 1024 and mi % 1024 == 0 else f"{mi}Mi"
+
+    default_cpu_lim_m = max(50, min(2000, int(total_cpu_m * 1.25) // svc_n))
+    default_mem_lim_mi = max(32, min(4096, total_mem_mi // svc_n))
+    raw_cpu_lim: dict[str, int] = {}
+    raw_mem_lim: dict[str, int] = {}
+    for sname, scfg in svc_items:
+        dlim = ((scfg.get("deploy") or {}).get("resources") or {}).get("limits") or {}
+        c_m = _parse_cpu_m(scfg.get("cpus") if scfg.get("cpus") is not None else dlim.get("cpus"))
+        m_mi = _parse_mem_mi(scfg.get("mem_limit") if scfg.get("mem_limit") is not None else dlim.get("memory"))
+        raw_cpu_lim[sname] = c_m if c_m is not None else default_cpu_lim_m
+        raw_mem_lim[sname] = m_mi if m_mi is not None else default_mem_lim_mi
+
+    # Scale down proportionally if sum exceeds budget (guarantees sum(req) <= budget and sum(lim) <= 1.25x CPU / 1.0x mem)
+    cpu_lim_cap = max(total_cpu_m, int(total_cpu_m * 1.25))
+    sum_cpu_lim = sum(raw_cpu_lim.values())
+    if sum_cpu_lim > cpu_lim_cap and sum_cpu_lim > 0:
+        scale = cpu_lim_cap / sum_cpu_lim
+        for k in raw_cpu_lim:
+            raw_cpu_lim[k] = max(25, (int(raw_cpu_lim[k] * scale) // 5) * 5 or 25)
+
+    sum_mem_lim = sum(raw_mem_lim.values())
+    if sum_mem_lim > total_mem_mi and sum_mem_lim > 0:
+        scale = total_mem_mi / sum_mem_lim
+        for k in raw_mem_lim:
+            raw_mem_lim[k] = max(16, int(raw_mem_lim[k] * scale))
+
+    svc_res_map: dict[str, tuple[str, str, str, str]] = {}
+    raw_cpu_req = {k: max(20, min(v, min(500, v // 2))) for k, v in raw_cpu_lim.items()}
+    sum_cpu_req = sum(raw_cpu_req.values())
+    if sum_cpu_req > total_cpu_m and sum_cpu_req > 0:
+        scale = total_cpu_m / sum_cpu_req
+        for k in raw_cpu_req:
+            raw_cpu_req[k] = max(10, min(raw_cpu_lim[k], (int(raw_cpu_req[k] * scale) // 5) * 5 or 10))
+    raw_mem_req = {k: max(16, min(v, min(1024, v // 2))) for k, v in raw_mem_lim.items()}
+    sum_mem_req = sum(raw_mem_req.values())
+    if sum_mem_req > total_mem_mi and sum_mem_req > 0:
+        scale = total_mem_mi / sum_mem_req
+        for k in raw_mem_req:
+            raw_mem_req[k] = max(16, min(raw_mem_lim[k], int(raw_mem_req[k] * scale)))
+    for sname, _ in svc_items:
+        svc_res_map[sname] = (
+            _fmt_cpu(raw_cpu_req[sname]),
+            _fmt_mem(raw_mem_req[sname]),
+            _fmt_cpu(raw_cpu_lim[sname]),
+            _fmt_mem(raw_mem_lim[sname]),
+        )
 
     docs: list[str] = [
         f"apiVersion: v1\nkind: Namespace\nmetadata:\n  name: {ns}\n",
@@ -763,9 +839,10 @@ def render_ack_manifest(cid: str, meta: dict[str, Any], compose_doc: dict[str, A
             cname = k8s_name(sname, 58)
             img = _resolve_ack_image(sname, scfg, lock_by_svc, cid)
             cports = _resolve_ack_ports(sname, scfg, exposed_by_svc, topo_ports_by_svc)
+            c_cpu_req, c_mem_req, c_cpu_lim, c_mem_lim = svc_res_map[sname]
             containers_yaml += _render_container_yaml(
                 cname, img, cports, flag_keys_by_svc.get(sname, []), secret_name,
-                pod_cpu_req, pod_mem_req, pod_cpu_lim, pod_mem_lim,
+                c_cpu_req, c_mem_req, c_cpu_lim, c_mem_lim,
             )
         docs.append(f"""apiVersion: apps/v1
 kind: Deployment
@@ -826,9 +903,10 @@ spec:
             dns_svc = k8s_name(sname, 58)
             img = _resolve_ack_image(sname, scfg, lock_by_svc, cid)
             cports = _resolve_ack_ports(sname, scfg, exposed_by_svc, topo_ports_by_svc)
+            c_cpu_req, c_mem_req, c_cpu_lim, c_mem_lim = svc_res_map[sname]
             container_yaml = _render_container_yaml(
                 dns_svc, img, cports, flag_keys_by_svc.get(sname, []), secret_name,
-                pod_cpu_req, pod_mem_req, pod_cpu_lim, pod_mem_lim,
+                c_cpu_req, c_mem_req, c_cpu_lim, c_mem_lim,
             )
             docs.append(f"""apiVersion: apps/v1
 kind: Deployment
@@ -1431,9 +1509,20 @@ esac
 
 
 def main() -> int:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--challenges", default="", help="Optional comma-separated challenge IDs or numbers to process")
+    args = ap.parse_args()
+    only_ids: set[str] = set()
+    for tok in (args.challenges or "").split(","):
+        t = tok.strip()
+        if not t:
+            continue
+        only_ids.add(t if not t.isdigit() else f"range-ali-ctf-{int(t):03d}")
+
     run_counts = load_pg_run_counts()
     cdirs = sorted(
-        (p.parent for p in CH_ROOT.rglob("challenge.yaml") if p.is_file()),
+        (p.parent for p in CH_ROOT.rglob("challenge.yaml") if p.is_file() and (not only_ids or p.parent.name in only_ids)),
         key=lambda d: d.relative_to(CH_ROOT).as_posix(),
     )
     print(f"[standardize] processing {len(cdirs)} challenge bundles...")
