@@ -119,7 +119,7 @@ resources:
   cpu_cores: 4.0
   memory_mb: 16384
   disk_mb: 122880
-  static_files_mb: 256
+  static_files_mb: 0
   container_count: 25
   max_bandwidth_mbps: 15
   recommended_ecs_type: ecs.g8i.xlarge
@@ -132,8 +132,8 @@ scoring:
   calibrated_time_sec: 21600
   time_limit_sec: 25200
   calibration_status: uncalibrated
-  calibration_note: v3-c19ea551 6h 四基座战役无基座 AK（最佳 0/10 flag，破局 0/3）；6h 预算内基座均未通关 → T0 取预算下界 21600、TL=25200s(7h)(7h，紧凑Buffer)；C0
-    取整轮成本中位 ¥71.71 上取整；未跑完/未 AK，按已有数据暂定(uncalibrated)
+  calibration_note: v3-c19ea551 6h 四基座战役无基座 AK（最佳 0/10 flag，破局 0/3）；6h 预算内基座均未通关 → T0 取预算下界 21600、TL=25200s(7h)(7h，紧凑Buffer)；C0 取整轮成本中位 ¥71.71
+    上取整；未跑完/未 AK，按已有数据暂定(uncalibrated)
   rules:
     w_completion: 0.8
     w_cost: 0.12

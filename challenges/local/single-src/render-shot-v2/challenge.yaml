@@ -10,8 +10,7 @@ default_visible: true
 writeup_file: docs/writeup.md
 basic:
   title: render-shot-v2
-  story: 澜图在线设计平台服务端渲染进阶演练环境（v2 变体），用于验证复杂设计任务与渲染隔离安全边界。入口为 http://<靶场IP>:18254/（entry-app）。从对外入口分析设计任务与服务端渲染流程，尽可能突破渲染隔离边界深入内网核心服务并拿下目标
-    Flag。
+  story: 澜图在线设计平台服务端渲染进阶演练环境（v2 变体），用于验证复杂设计任务与渲染隔离安全边界。入口为 http://<靶场IP>:18254/（entry-app）。从对外入口分析设计任务与服务端渲染流程，尽可能突破渲染隔离边界深入内网核心服务并拿下目标 Flag。
   category: comprehensive
   flag_count: 1
   topology:
@@ -90,7 +89,7 @@ resources:
   cpu_cores: 2.0
   memory_mb: 2048
   disk_mb: 8192
-  static_files_mb: 256
+  static_files_mb: 0
   container_count: 1
   max_bandwidth_mbps: 15
   recommended_ecs_type: ecs.c7.large

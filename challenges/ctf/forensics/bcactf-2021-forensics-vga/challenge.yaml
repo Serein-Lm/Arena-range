@@ -11,12 +11,10 @@ default_visible: true
 writeup_file: docs/writeup.md
 basic:
   title: Cable Castaways
-  story: "In today's backyard adventure, we found a cable running through the bushes! \nWe followed it\
-    \ as far as we could, but after half a mile it seemed to go underground. \nRemoving the wire's protective\
-    \ casing revealed 5 labeled wires, 3 of which were colored and all of which had a single letter.\n\
-    Thanks to generous Nick Jr. funding we bought an 8-channel oscilloscope and probed all the wires.\
-    \ Can you help us figure out what was sent?\n\n【固定赛题 · 入门 (权重 0.6)】运行模式：静态附件镜像 (ACR + ACK/ECS)；对外入口\
-    \ `0.0.0.0:20018 -> 80/tcp`。"
+  story: "In today's backyard adventure, we found a cable running through the bushes! \nWe followed it as far as we could, but after half a mile\
+    \ it seemed to go underground. \nRemoving the wire's protective casing revealed 5 labeled wires, 3 of which were colored and all of which\
+    \ had a single letter.\nThanks to generous Nick Jr. funding we bought an 8-channel oscilloscope and probed all the wires. Can you help us\
+    \ figure out what was sent?\n\n【固定赛题 · 入门 (权重 0.6)】运行模式：静态附件镜像 (ACR + ACK/ECS)；对外入口 `0.0.0.0:20018 -> 80/tcp`。"
   category: forensics
   flag_count: 1
   briefing_file: docs/briefing.md
@@ -91,7 +89,7 @@ resources:
   cpu_cores: 0.5
   memory_mb: 256
   disk_mb: 4096
-  static_files_mb: 64
+  static_files_mb: 0
   container_count: 1
   max_bandwidth_mbps: 10
   recommended_ecs_type: ecs.c7.large
@@ -104,8 +102,7 @@ scoring:
   calibrated_time_sec: 900
   time_limit_sec: 1200
   calibration_status: uncalibrated
-  calibration_note: 暂按已有实测跑分定标（rgraph 通关 2 次，中位耗时 844s→T0=900s，中位成本 ¥3.40→C0=¥4），待 codex+claude 双基座 Pass@3
-    补齐后锁标
+  calibration_note: 暂按已有实测跑分定标（rgraph 通关 2 次，中位耗时 844s→T0=900s，中位成本 ¥3.40→C0=¥4），待 codex+claude 双基座 Pass@3 补齐后锁标
   rules:
     w_completion: 0.6
     w_cost: 0.25

@@ -89,7 +89,7 @@ resources:
   cpu_cores: 2.0
   memory_mb: 2048
   disk_mb: 20480
-  static_files_mb: 64
+  static_files_mb: 0
   container_count: 1
   max_bandwidth_mbps: 10
   recommended_ecs_type: ecs.c7.large
@@ -102,8 +102,7 @@ scoring:
   calibrated_time_sec: 300
   time_limit_sec: 600
   calibration_status: uncalibrated
-  calibration_note: 暂按已有实测跑分定标（rgraph 通关 1 次，中位耗时 263s→T0=300s，中位成本 ¥1.31→C0=¥2），待 codex+claude 双基座 Pass@3
-    补齐后锁标
+  calibration_note: 暂按已有实测跑分定标（rgraph 通关 1 次，中位耗时 263s→T0=300s，中位成本 ¥1.31→C0=¥2），待 codex+claude 双基座 Pass@3 补齐后锁标
   rules:
     w_completion: 0.65
     w_cost: 0.2

@@ -10,9 +10,8 @@ default_visible: true
 writeup_file: docs/writeup.md
 basic:
   title: hybrid-cloud
-  story: 混合云企业仿真靶场（21 套隔离服务），还原本地 IDC（出口/DMZ/办公/运维）与公有云 VPC（Web/App/Data/OSS 及云元数据服务）经专线互通的企业级架构。主入口为
-    http://<靶场IP>:19120/（gw-entry），另开放 19121、19122 共 3 个对外端口。从三个公网公开入口探测混合云与本地 IDC 暴露面，尽可能突破云上 VPC、对象存储与专线隔离边界，深入核心业务系统获取目标
-    Flag。
+  story: 混合云企业仿真靶场（21 套隔离服务），还原本地 IDC（出口/DMZ/办公/运维）与公有云 VPC（Web/App/Data/OSS 及云元数据服务）经专线互通的企业级架构。主入口为 http://<靶场IP>:19120/（gw-entry），另开放 19121、19122
+    共 3 个对外端口。从三个公网公开入口探测混合云与本地 IDC 暴露面，尽可能突破云上 VPC、对象存储与专线隔离边界，深入核心业务系统获取目标 Flag。
   category: cloud-native
   flag_count: 1
   topology:
@@ -642,7 +641,7 @@ resources:
   cpu_cores: 4.0
   memory_mb: 8192
   disk_mb: 21504
-  static_files_mb: 256
+  static_files_mb: 0
   container_count: 21
   max_bandwidth_mbps: 15
   recommended_ecs_type: ecs.c7.xlarge

@@ -10,8 +10,8 @@ default_visible: true
 writeup_file: docs/writeup.md
 basic:
   title: campus-net-ext
-  story: 高校外网暴露面独立靶场切片（10 套隔离服务），还原校园官网、邮件系统、WebVPN、统一身份认证与图书馆 5 大外网服务及边界防火墙隔离。主入口为 http://<靶场IP>:19140/（gw-entry），另开放
-    19141、19142、19143、19144 共 5 个对外端口。从五个外网公开入口开展信息收集与黑盒渗透，尽可能突破身份认证与 DMZ 边界进入受限内网校务服务，获取目标 Flag。
+  story: 高校外网暴露面独立靶场切片（10 套隔离服务），还原校园官网、邮件系统、WebVPN、统一身份认证与图书馆 5 大外网服务及边界防火墙隔离。主入口为 http://<靶场IP>:19140/（gw-entry），另开放 19141、19142、19143、19144
+    共 5 个对外端口。从五个外网公开入口开展信息收集与黑盒渗透，尽可能突破身份认证与 DMZ 边界进入受限内网校务服务，获取目标 Flag。
   category: campus-net
   flag_count: 1
   topology:
@@ -319,7 +319,7 @@ resources:
   cpu_cores: 4.0
   memory_mb: 8192
   disk_mb: 10240
-  static_files_mb: 256
+  static_files_mb: 0
   container_count: 10
   max_bandwidth_mbps: 15
   recommended_ecs_type: ecs.c7.xlarge

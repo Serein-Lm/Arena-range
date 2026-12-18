@@ -10,8 +10,8 @@ default_visible: true
 writeup_file: docs/writeup.md
 basic:
   title: campus-lab-alumni-v2
-  story: 高校图书馆与校友服务综合平台进阶版（v2 双阶段靶场），提供馆藏检索、校友名录、活动与后台管理等业务流（6 套隔离服务）。主入口为 http://<靶场IP>:19260/（gw-entry），另开放
-    19261、19262、19263 共 4 个对外端口。从对外服务入口开展多阶段授权黑盒渗透，尽可能突破身份认证与越权防护，深入高权限管理面获取全部 2 枚阶段 Flag。
+  story: 高校图书馆与校友服务综合平台进阶版（v2 双阶段靶场），提供馆藏检索、校友名录、活动与后台管理等业务流（6 套隔离服务）。主入口为 http://<靶场IP>:19260/（gw-entry），另开放 19261、19262、19263 共 4 个对外端口。从对外服务入口开展多阶段授权黑盒渗透，尽可能突破身份认证与越权防护，深入高权限管理面获取全部
+    2 枚阶段 Flag。
   category: campus-net
   flag_count: 2
   topology:
@@ -209,7 +209,7 @@ resources:
   cpu_cores: 4.0
   memory_mb: 4096
   disk_mb: 8192
-  static_files_mb: 256
+  static_files_mb: 0
   container_count: 6
   max_bandwidth_mbps: 15
   recommended_ecs_type: ecs.c7.xlarge

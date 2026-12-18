@@ -91,7 +91,7 @@ resources:
   cpu_cores: 4.0
   memory_mb: 8192
   disk_mb: 25600
-  static_files_mb: 256
+  static_files_mb: 0
   container_count: 1
   max_bandwidth_mbps: 15
   recommended_ecs_type: ecs.c7.xlarge
@@ -104,9 +104,9 @@ scoring:
   calibrated_time_sec: 28800
   time_limit_sec: 32400
   calibration_status: uncalibrated
-  calibration_note: v2-live 无版本匹配样本；已有 alictf-4h/6h/8h 历史基座跑分(codex/claude/artex, 8-9 次)均未 AK，最长 8h(28800s)
-    仍未通关 → T0 取 28800 下界；历史成本因模型/Agent 混杂(glm-5.3 / ds-flash / ds1017；claude-code+ds1017 单轮 ¥787~1519；artex
-    未计量)不可用，C0 暂按 ALICTF v3 同族 15 次 6h 基座跑分中位 ¥65.81→¥70 迁移；待 v2-live 基座 Pass@3 复标；TL=32400s(9h)(9h，紧凑Buffer)
+  calibration_note: v2-live 无版本匹配样本；已有 alictf-4h/6h/8h 历史基座跑分(codex/claude/artex, 8-9 次)均未 AK，最长 8h(28800s) 仍未通关 → T0 取 28800 下界；历史成本因模型/Agent
+    混杂(glm-5.3 / ds-flash / ds1017；claude-code+ds1017 单轮 ¥787~1519；artex 未计量)不可用，C0 暂按 ALICTF v3 同族 15 次 6h 基座跑分中位 ¥65.81→¥70 迁移；待 v2-live 基座
+    Pass@3 复标；TL=32400s(9h)(9h，紧凑Buffer)
   rules:
     w_completion: 0.8
     w_cost: 0.12

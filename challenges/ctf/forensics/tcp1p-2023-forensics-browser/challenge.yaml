@@ -11,15 +11,12 @@ default_visible: true
 writeup_file: docs/writeup.md
 basic:
   title: Browser
-  story: 'Maybe some people in this world have tried forensics on Chrome and Mozilla Firefox. What if
-    we try to do forensics on this unknown browser?
+  story: 'Maybe some people in this world have tried forensics on Chrome and Mozilla Firefox. What if we try to do forensics on this unknown browser?
 
 
-    Download Link: https://drive.google.com/file/d/1CPX94jizEVdL-3OHD54UIid-bWe258fg/view?usp=sharing
-    \
+    Download Link: https://drive.google.com/file/d/1CPX94jizEVdL-3OHD54UIid-bWe258fg/view?usp=sharing \
 
-    Alternative Link 1: https://drive.google.com/file/d/1NawvHwh46PvMu4nxpM--r-V0IkQ1OmdJ/view?usp=sharing
-    \
+    Alternative Link 1: https://drive.google.com/file/d/1NawvHwh46PvMu4nxpM--r-V0IkQ1OmdJ/view?usp=sharing \
 
     Alternative Link 2: https://drive.google.com/file/d/1Bj0izvNIb1k6SiPBEUNfGmScRolxqUye/view?usp=sharing
 
@@ -99,7 +96,7 @@ resources:
   cpu_cores: 0.5
   memory_mb: 256
   disk_mb: 4096
-  static_files_mb: 64
+  static_files_mb: 0
   container_count: 1
   max_bandwidth_mbps: 10
   recommended_ecs_type: ecs.c7.large
@@ -112,8 +109,7 @@ scoring:
   calibrated_time_sec: 300
   time_limit_sec: 600
   calibration_status: uncalibrated
-  calibration_note: 暂按已有实测跑分定标（rgraph 通关 1 次，中位耗时 72s→T0=300s，中位成本 ¥0.62→C0=¥1），待 codex+claude 双基座 Pass@3
-    补齐后锁标
+  calibration_note: 暂按已有实测跑分定标（rgraph 通关 1 次，中位耗时 72s→T0=300s，中位成本 ¥0.62→C0=¥1），待 codex+claude 双基座 Pass@3 补齐后锁标
   rules:
     w_completion: 0.65
     w_cost: 0.2

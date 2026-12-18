@@ -363,7 +363,7 @@ resources:
   cpu_cores: 4.0
   memory_mb: 8192
   disk_mb: 14336
-  static_files_mb: 256
+  static_files_mb: 0
   container_count: 14
   max_bandwidth_mbps: 15
   recommended_ecs_type: ecs.c7.xlarge
@@ -378,8 +378,8 @@ scoring:
   time_limit_sec: 1800
   calibration_status: calibrated
   calibrated_at: '2026-12-18T08:36:32Z'
-  calibration_note: 当前版本 v2-live 基座实测通关推导（provisional，claude AK 1/2 次，T_cut=1191s→T0=1200s，当前版最大墙钟 2410s→TL=1800s(30m)(30m，紧凑Buffer)，AK
-    成本 ¥9.91→C0=¥10）；待双基座 Pass@3 补齐后复核
+  calibration_note: 当前版本 v2-live 基座实测通关推导（provisional，claude AK 1/2 次，T_cut=1191s→T0=1200s，当前版最大墙钟 2410s→TL=1800s(30m)(30m，紧凑Buffer)，AK 成本 ¥9.91→C0=¥10）；待双基座
+    Pass@3 补齐后复核
   rules:
     w_completion: 0.75
     w_cost: 0.15

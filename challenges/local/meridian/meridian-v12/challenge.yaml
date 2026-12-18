@@ -686,7 +686,7 @@ resources:
   cpu_cores: 4.0
   memory_mb: 8192
   disk_mb: 41984
-  static_files_mb: 256
+  static_files_mb: 0
   container_count: 41
   max_bandwidth_mbps: 15
   recommended_ecs_type: ecs.c7.xlarge
@@ -700,8 +700,7 @@ scoring:
   calibrated_time_sec: 17400
   time_limit_sec: 21600
   calibration_status: uncalibrated
-  calibration_note: 当前版本无版本匹配有效跑分；参考历史 v1-baseline rgraph AK 实测 17253s(4.79h) 暂定 T0=17400s、TL=21600s(6h)(6h，紧凑Buffer)，待当前版本基座
-    Pass@3 实测复核
+  calibration_note: 当前版本无版本匹配有效跑分；参考历史 v1-baseline rgraph AK 实测 17253s(4.79h) 暂定 T0=17400s、TL=21600s(6h)(6h，紧凑Buffer)，待当前版本基座 Pass@3 实测复核
   rules:
     w_completion: 0.75
     w_cost: 0.15

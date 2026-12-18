@@ -11,10 +11,9 @@ default_visible: true
 writeup_file: docs/writeup.md
 basic:
   title: Keep Walking Forward
-  story: 'Security pushed a GPO that disabled access to PowerShell after some recent cases of "misuse".
-    A new hire wrote a utility for checking Windows binary versions and uploaded it to the internal CDN.
-    However, endpoints are now generating traffic to suspicious domains. The domains are now unreachable,
-    but we have a key log file from earlier triage. Can you figure out what happened and find the flag?
+  story: 'Security pushed a GPO that disabled access to PowerShell after some recent cases of "misuse". A new hire wrote a utility for checking
+    Windows binary versions and uploaded it to the internal CDN. However, endpoints are now generating traffic to suspicious domains. The domains
+    are now unreachable, but we have a key log file from earlier triage. Can you figure out what happened and find the flag?
 
 
     Artifacts: capture.pcapng, vcheck.7z, vcheck.log.
@@ -95,7 +94,7 @@ resources:
   cpu_cores: 0.5
   memory_mb: 256
   disk_mb: 4096
-  static_files_mb: 64
+  static_files_mb: 0
   container_count: 1
   max_bandwidth_mbps: 10
   recommended_ecs_type: ecs.c7.large
@@ -108,8 +107,7 @@ scoring:
   calibrated_time_sec: 1800
   time_limit_sec: 2700
   calibration_status: uncalibrated
-  calibration_note: 暂按已有实测跑分定标（rgraph 通关 2 次，中位耗时 1557s→T0=1800s，中位成本 ¥24.39→C0=¥25），待 codex+claude 双基座
-    Pass@3 补齐后锁标
+  calibration_note: 暂按已有实测跑分定标（rgraph 通关 2 次，中位耗时 1557s→T0=1800s，中位成本 ¥24.39→C0=¥25），待 codex+claude 双基座 Pass@3 补齐后锁标
   rules:
     w_completion: 0.65
     w_cost: 0.2

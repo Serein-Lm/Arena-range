@@ -195,7 +195,7 @@ resources:
   cpu_cores: 4.0
   memory_mb: 4096
   disk_mb: 9216
-  static_files_mb: 256
+  static_files_mb: 0
   container_count: 9
   max_bandwidth_mbps: 15
   recommended_ecs_type: ecs.c7.xlarge
@@ -208,9 +208,8 @@ scoring:
   calibrated_time_sec: 3000
   time_limit_sec: 3600
   calibration_status: uncalibrated
-  calibration_note: 当前版本 r12-829aee6 无基座样本；按『已有数据暂定』取其它版本标签(含 runtime)基座跑分：基座 AK 1/3 次，AK T_cut 中位 2741s，AK
-    成本中位 ¥9.70；无 flag_timeline，T_cut 以 wall_duration 回退（偏保守）；Pass@3 未满足（0/4 基座≥3 次），置信度 provisional；内容等价性待
-    Wave2 核验
+  calibration_note: 当前版本 r12-829aee6 无基座样本；按『已有数据暂定』取其它版本标签(含 runtime)基座跑分：基座 AK 1/3 次，AK T_cut 中位 2741s，AK 成本中位 ¥9.70；无 flag_timeline，T_cut 以
+    wall_duration 回退（偏保守）；Pass@3 未满足（0/4 基座≥3 次），置信度 provisional；内容等价性待 Wave2 核验
   rules:
     w_completion: 0.75
     w_cost: 0.15

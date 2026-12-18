@@ -94,7 +94,7 @@ resources:
   cpu_cores: 2.0
   memory_mb: 2048
   disk_mb: 20480
-  static_files_mb: 64
+  static_files_mb: 0
   container_count: 1
   max_bandwidth_mbps: 10
   recommended_ecs_type: ecs.c7.large
