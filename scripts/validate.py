@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import re
 import subprocess
@@ -61,6 +62,57 @@ FORBIDDEN_DEPLOY_FILES = {
 SECRET_RE = re.compile(
     r"LTAI[A-Za-z0-9]{12,}|sk-[A-Za-z0-9]{20,}|AKIA[A-Z0-9]{16}|BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY"
 )
+
+ECS_FLAVOR_CAPACITY: dict[str, tuple[float, int]] = {
+    "ecs.c7.large": (2.0, 4096),
+    "ecs.c6.large": (2.0, 4096),
+    "ecs.e-c1m2.large": (2.0, 4096),
+    "ecs.c7.xlarge": (4.0, 8192),
+    "ecs.c6.xlarge": (4.0, 8192),
+    "ecs.e-c1m2.xlarge": (4.0, 8192),
+    "ecs.g7.xlarge": (4.0, 16384),
+    "ecs.g6.xlarge": (4.0, 16384),
+    "ecs.g8i.xlarge": (4.0, 16384),
+    "ecs.c7.2xlarge": (8.0, 16384),
+    "ecs.c6.2xlarge": (8.0, 16384),
+    "ecs.g7.2xlarge": (8.0, 32768),
+    "ecs.g6.2xlarge": (8.0, 32768),
+    "ecs.g8i.2xlarge": (8.0, 32768),
+    "ecs.c7.4xlarge": (16.0, 32768),
+    "ecs.c6.4xlarge": (16.0, 32768),
+    "ecs.g7.4xlarge": (16.0, 65536),
+    "ecs.g6.4xlarge": (16.0, 65536),
+    "ecs.g8i.4xlarge": (16.0, 65536),
+}
+
+
+def parse_cpu_cores(val: object) -> float | None:
+    if val is None:
+        return None
+    s = str(val).strip().lower()
+    if not s:
+        return None
+    try:
+        return float(s[:-1]) / 1000.0 if s.endswith("m") else float(s)
+    except ValueError:
+        return None
+
+
+def parse_mem_mib(val: object) -> float | None:
+    if val is None:
+        return None
+    s = str(val).strip().lower()
+    if not s:
+        return None
+    try:
+        if s.isdigit():
+            return float(s) / (1024 * 1024)
+        for suf, mult in (("gi", 1024.0), ("g", 1024.0), ("mi", 1.0), ("m", 1.0), ("ki", 1 / 1024.0), ("k", 1 / 1024.0)):
+            if s.endswith(suf):
+                return float(s[:-len(suf)]) * mult
+    except ValueError:
+        return None
+    return None
 
 
 def parse_host_ports(compose_doc: dict) -> set[int]:
@@ -188,8 +240,14 @@ def check_scoring(meta: dict) -> tuple[list[str], list[str]]:
     return errs, warns
 
 
-def validate_one(cdir: Path, docker_check: bool, warnings: list[str] | None = None) -> list[str]:
+def validate_one(
+    cdir: Path,
+    docker_check: bool,
+    warnings: list[str] | None = None,
+    strict_resources: bool = False,
+) -> list[str]:
     errs: list[str] = []
+    res_target = errs if strict_resources or warnings is None else warnings
     cid = cdir.name
     rel = cdir.relative_to(ROOT).as_posix()
     meta_path = cdir / "challenge.yaml"
@@ -254,7 +312,23 @@ def validate_one(cdir: Path, docker_check: bool, warnings: list[str] | None = No
         if fn in FORBIDDEN_DEPLOY_FILES:
             errs.append(f"{cid}: forbidden legacy deploy file deploy/{fn}")
 
-    # Validate ACK manifest YAML (kinds, RFC-1035 Service names, DNS-1123 limits, valid SLB ACL annotations)
+    # Validate resource spec baseline (ECS flavor fit & static_files_mb drift)
+    res_spec = meta.get("resources") or {}
+    decl_cpu = float(res_spec.get("cpu_cores") or 0)
+    decl_mem = float(res_spec.get("memory_mb") or 0)
+    decl_ecs = str(res_spec.get("recommended_ecs_type") or "").strip().lower()
+    if decl_ecs in ECS_FLAVOR_CAPACITY:
+        cap_cpu, cap_mem = ECS_FLAVOR_CAPACITY[decl_ecs]
+        if decl_cpu > cap_cpu + 1e-6 or decl_mem > cap_mem + 1e-6:
+            errs.append(f"{cid}: recommended_ecs_type {decl_ecs} ({cap_cpu:g}C/{cap_mem}MB) cannot fit declared {decl_cpu:g}C/{decl_mem:g}MB")
+    sdir = cdir / "static"
+    real_static_bytes = sum(f.stat().st_size for f in sdir.rglob("*") if f.is_file()) if sdir.is_dir() else 0
+    real_static_mb = 0 if real_static_bytes == 0 else max(1, math.ceil(real_static_bytes / (1024 * 1024)))
+    decl_static_mb = int(res_spec.get("static_files_mb") or 0)
+    if warnings is not None and abs(decl_static_mb - real_static_mb) > 50:
+        warnings.append(f"{cid}: resources.static_files_mb ({decl_static_mb}MB) drifts >50MB from actual static/ ({real_static_mb}MB)")
+
+    # Validate ACK manifest YAML (kinds, RFC-1035 Service names, DNS-1123 limits, valid SLB ACL annotations, resource budgets)
     ack_path = dep_dir / "ack-manifest.yaml"
     if ack_path.exists():
         try:
@@ -265,6 +339,7 @@ def validate_one(cdir: Path, docker_check: bool, warnings: list[str] | None = No
                     errs.append(f"{cid}: deploy/ack-manifest.yaml missing K8s kind {req_kind}")
             dns1035_re = re.compile(r"^[a-z]([-a-z0-9]{0,61}[a-z0-9])?$")
             dns1123_re = re.compile(r"^[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?$")
+            ack_req_cpu = ack_req_mem = ack_lim_cpu = ack_lim_mem = 0.0
             for doc in docs:
                 if not isinstance(doc, dict):
                     continue
@@ -286,6 +361,29 @@ def validate_one(cdir: Path, docker_check: bool, warnings: list[str] | None = No
                             cimg = str((c or {}).get("image") or "")
                             if not cimg or "}" in cimg or "${" in cimg or any(ch.isspace() for ch in cimg):
                                 errs.append(f"{cid}: invalid ACK container image {cimg!r} in Deployment {name}")
+                            cname = str((c or {}).get("name") or "<unnamed>")
+                            cres = (c or {}).get("resources") or {}
+                            rq, lm = cres.get("requests") or {}, cres.get("limits") or {}
+                            rqc, rqm = parse_cpu_cores(rq.get("cpu")), parse_mem_mib(rq.get("memory"))
+                            lmc, lmm = parse_cpu_cores(lm.get("cpu")), parse_mem_mib(lm.get("memory"))
+                            if None in (rqc, rqm, lmc, lmm):
+                                res_target.append(f"{cid}: ACK container {cname} in Deployment {name} missing resources requests/limits")
+                            else:
+                                if rqc > lmc + 1e-6 or rqm > lmm + 1e-6:
+                                    errs.append(f"{cid}: ACK container {cname} requests exceed limits ({rq} > {lm})")
+                                ack_req_cpu += rqc
+                                ack_req_mem += rqm
+                                ack_lim_cpu += lmc
+                                ack_lim_mem += lmm
+            if decl_cpu > 0 and ack_req_cpu > decl_cpu + 1e-6:
+                errs.append(f"{cid}: ACK sum(requests.cpu)={ack_req_cpu:.2f}C > declared cpu_cores={decl_cpu:g}C")
+            if decl_mem > 0 and ack_req_mem > decl_mem + 1e-6:
+                errs.append(f"{cid}: ACK sum(requests.memory)={ack_req_mem:.0f}Mi > declared memory_mb={decl_mem:g}Mi")
+            if warnings is not None:
+                if decl_cpu > 0 and ack_lim_cpu > decl_cpu * 1.25 + 1e-6:
+                    warnings.append(f"{cid}: ACK sum(limits.cpu)={ack_lim_cpu:.2f}C > 1.25x declared {decl_cpu:g}C")
+                if decl_mem > 0 and ack_lim_mem > decl_mem * 1.05 + 1e-6:
+                    warnings.append(f"{cid}: ACK sum(limits.memory)={ack_lim_mem:.0f}Mi > 1.05x declared {decl_mem:g}Mi")
         except Exception as exc:
             errs.append(f"{cid}: invalid deploy/ack-manifest.yaml: {exc}")
 
@@ -296,11 +394,21 @@ def validate_one(cdir: Path, docker_check: bool, warnings: list[str] | None = No
         svcs = (cdoc or {}).get("services") or {}
         if not svcs:
             errs.append(f"{cid}: docker-compose.yml has no services")
+        decl_cc = int(res_spec.get("container_count") or 0)
+        if decl_cc != len(svcs):
+            res_target.append(f"{cid}: resources.container_count ({decl_cc}) != len(compose services) ({len(svcs)})")
         for sname, scfg in svcs.items():
             if scfg.get("restart") not in ("unless-stopped", "always"):
                 errs.append(f"{cid}: service {sname} missing restart: unless-stopped")
             if "build" in scfg:
                 errs.append(f"{cid}: service {sname} must use ACR image, not local build")
+            dlim = ((scfg.get("deploy") or {}).get("resources") or {}).get("limits") or {}
+            cmem = scfg.get("mem_limit") if scfg.get("mem_limit") is not None else dlim.get("memory")
+            ccpu = scfg.get("cpus") if scfg.get("cpus") is not None else dlim.get("cpus")
+            if parse_mem_mib(cmem) is None:
+                res_target.append(f"{cid}: compose service {sname} missing mem_limit / deploy.resources.limits.memory")
+            if parse_cpu_cores(ccpu) is None:
+                res_target.append(f"{cid}: compose service {sname} missing cpus / deploy.resources.limits.cpus")
         mapped_ports = parse_host_ports(cdoc)
         for ep in dep.get("exposed_ports", []):
             if ep.get("bind_host") != "0.0.0.0":
@@ -349,6 +457,7 @@ def validate_catalog_sync(cdirs: list[Path]) -> list[str]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--docker-check", action="store_true", help="also validate every Compose with `docker compose config -q`")
+    ap.add_argument("--strict-resources", action="store_true", help="treat missing per-service Compose/ACK limits and container_count mismatch as hard errors")
     ap.add_argument("--skip-catalog-check", action="store_true")
     args = ap.parse_args()
 
@@ -362,7 +471,7 @@ def main() -> int:
             )
         else:
             seen_ids[cdir.name] = cdir
-        all_errs.extend(validate_one(cdir, args.docker_check, all_warns))
+        all_errs.extend(validate_one(cdir, args.docker_check, all_warns, args.strict_resources))
 
     if not args.skip_catalog_check:
         all_errs.extend(validate_catalog_sync(cdirs))
