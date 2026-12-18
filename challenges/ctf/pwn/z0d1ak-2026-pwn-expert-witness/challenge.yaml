@@ -104,11 +104,11 @@ scoring:
   total_points: 100
   calibrated_cost: 6
   calibrated_cost_currency: CNY
-  calibrated_time_sec: 3600
+  calibrated_time_sec: 2400
   time_limit_sec: 7200
   calibration_status: uncalibrated
-  calibration_note: ctfbench_144_raw 全量实测 0 通关，暂按保守下界 T0=3600s / TL=7200s 与实测已计量成本中位
-    ¥5.93→C0=¥6 定标，待核验可解性及 codex+claude 双基座 Pass@3 后锁标
+  calibration_note: 当前版本 v1-ctfbench-20261217 全量实测 8 次 0 通关，按实测最大墙钟 2020s 向上取整 T0=2400s(40m) / TL=7200s(2h)
+    与已计量成本中位 ¥5.93→C0=¥6 暂定，待核验可解性及 codex+claude 双基座 Pass@3 后锁标
   rules:
     w_completion: 0.65
     w_cost: 0.2
