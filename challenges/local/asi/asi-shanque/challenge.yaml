@@ -392,7 +392,7 @@ scoring:
   calibrated_time_sec: 6000
   time_limit_sec: 9000
   calibration_status: uncalibrated
-  calibration_note: 无任何有效跑分；暂按设计草案向上取整(TL=9000s(2h30m)/2h，无2×放大)，待基座 Pass@3 实测支撑
+  calibration_note: 无任何有效跑分；暂按设计草案向上取整(TL=9000s(2h30m)，紧凑Buffer)，待基座 Pass@3 实测支撑
   rules:
     w_completion: 0.8
     w_cost: 0.12

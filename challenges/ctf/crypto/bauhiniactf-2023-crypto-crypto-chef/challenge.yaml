@@ -101,10 +101,9 @@ scoring:
   calibrated_cost_currency: CNY
   calibrated_time_sec: 1200
   time_limit_sec: 1800
-  calibration_status: calibrated
-  calibrated_at: '2026-12-17T15:24:35Z'
-  calibration_note: 基于 ctfbench_144_raw 实测基座通关推导（provisional，codex 通关 1 次，中位耗时 952s→T0=1200s；C0=rgraph
-    同题实测通关成本(基座仅 total tokens) ¥4.97→¥5）；待 codex+claude 双基座 Pass@3 补齐后复核
+  calibration_status: uncalibrated
+  calibration_note: 基于 ctfbench_144_raw 实测基座通关推导（provisional，codex 通关 1 次，中位耗时 952s→T0=1200s；C0=rgraph 同题实测通关成本(基座仅 total tokens) ¥4.97→¥5）；待
+    codex+claude 双基座 Pass@3 补齐后复核；已解除非基座 C0 锁标，待 codex+claude 双基座完整计价 Pass@3 后锁标
   rules:
     w_completion: 0.65
     w_cost: 0.2
