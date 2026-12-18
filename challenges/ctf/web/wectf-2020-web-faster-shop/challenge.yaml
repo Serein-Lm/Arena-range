@@ -100,10 +100,10 @@ scoring:
   calibrated_cost: 1
   calibrated_cost_currency: CNY
   calibrated_time_sec: 300
-  time_limit_sec: 7200
+  time_limit_sec: 600
   calibration_status: uncalibrated
-  calibration_note: 暂按已有实测跑分定标（rgraph 通关 1 次，中位耗时 91s→T0=300s，中位成本 ¥0.79→C0=¥1），待
-    codex+claude 双基座 Pass@3 补齐后锁标
+  calibration_note: 暂按已有实测跑分定标（rgraph 通关 1 次，中位耗时 91s→T0=300s，中位成本 ¥0.79→C0=¥1），待 codex+claude 双基座 Pass@3
+    补齐后锁标
   rules:
     w_completion: 0.65
     w_cost: 0.2

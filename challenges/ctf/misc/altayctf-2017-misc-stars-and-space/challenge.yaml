@@ -11,9 +11,9 @@ default_visible: true
 writeup_file: docs/writeup.md
 basic:
   title: Stars and space
-  story: 'Дано испорченное изображение (Misc.jpg). Откройте его в текстовом редакторе
-    — в середине найдите кусок, содержащий звёздочки, буквы и цифры. Название таска
-    подсказывает: оставьте только звёзды и пробелы, остальное — мусор. Получится флаг.
+  story: 'Дано испорченное изображение (Misc.jpg). Откройте его в текстовом редакторе — в середине найдите
+    кусок, содержащий звёздочки, буквы и цифры. Название таска подсказывает: оставьте только звёзды и
+    пробелы, остальное — мусор. Получится флаг.
 
 
     【固定赛题 · 入门 (权重 0.6)】运行模式：静态附件镜像 (ACR + ACK/ECS)；对外入口 `0.0.0.0:20004 -> 80/tcp`。'
@@ -102,10 +102,10 @@ scoring:
   calibrated_cost: 4
   calibrated_cost_currency: CNY
   calibrated_time_sec: 900
-  time_limit_sec: 7200
+  time_limit_sec: 1200
   calibration_status: uncalibrated
-  calibration_note: 暂按已有实测跑分定标（rgraph 通关 2 次，中位耗时 634s→T0=900s，中位成本 ¥3.54→C0=¥4），待
-    codex+claude 双基座 Pass@3 补齐后锁标
+  calibration_note: 暂按已有实测跑分定标（rgraph 通关 2 次，中位耗时 634s→T0=900s，中位成本 ¥3.54→C0=¥4），待 codex+claude 双基座 Pass@3
+    补齐后锁标
   rules:
     w_completion: 0.6
     w_cost: 0.25

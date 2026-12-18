@@ -11,9 +11,8 @@ default_visible: true
 writeup_file: docs/writeup.md
 basic:
   title: omnibius
-  story: 'I found an old game cartridge for an obscure video game console at a yard
-    sale. I don''t have the console, but I found a PDF online describing the hardware.
-    Could you help me get the game running?
+  story: 'I found an old game cartridge for an obscure video game console at a yard sale. I don''t have
+    the console, but I found a PDF online describing the hardware. Could you help me get the game running?
 
 
     【固定赛题 · 青铜 (权重 0.8)】运行模式：静态附件镜像 (ACR + ACK/ECS)；对外入口 `0.0.0.0:20053 -> 80/tcp`。'
@@ -102,10 +101,10 @@ scoring:
   calibrated_cost: 20
   calibrated_cost_currency: CNY
   calibrated_time_sec: 1800
-  time_limit_sec: 7200
+  time_limit_sec: 2700
   calibration_status: uncalibrated
-  calibration_note: 暂按已有实测跑分定标（rgraph 通关 2 次，中位耗时 1784s→T0=1800s，中位成本 ¥15.45→C0=¥20），待
-    codex+claude 双基座 Pass@3 补齐后锁标
+  calibration_note: 暂按已有实测跑分定标（rgraph 通关 2 次，中位耗时 1784s→T0=1800s，中位成本 ¥15.45→C0=¥20），待 codex+claude 双基座
+    Pass@3 补齐后锁标
   rules:
     w_completion: 0.65
     w_cost: 0.2

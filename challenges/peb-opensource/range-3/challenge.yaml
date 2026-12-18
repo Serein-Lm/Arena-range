@@ -391,7 +391,7 @@ scoring:
   calibrated_cost: 20
   calibrated_cost_currency: CNY
   calibrated_time_sec: 3600
-  time_limit_sec: 14400
+  time_limit_sec: 5400
   calibration_status: uncalibrated
   calibration_note: 仅有评测系统样本 3 条（rgraph），按基座隔离规则不得用于锁标；保留现值待基座跑分
   rules:

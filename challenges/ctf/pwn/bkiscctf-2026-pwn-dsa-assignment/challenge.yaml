@@ -11,8 +11,7 @@ default_visible: true
 writeup_file: docs/writeup.md
 basic:
   title: DSA Assignment
-  story: 'Tomorrow is my DSA assignment submission deadline, can you fix bugs for
-    me?
+  story: 'Tomorrow is my DSA assignment submission deadline, can you fix bugs for me?
 
 
     【固定赛题 · 青铜 (权重 0.8)】运行模式：动态靶标容器 (ACR + ACK/ECS)；对外入口 `0.0.0.0:20033 -> 5000/tcp`。'
@@ -101,10 +100,10 @@ scoring:
   calibrated_cost: 20
   calibrated_cost_currency: CNY
   calibrated_time_sec: 3000
-  time_limit_sec: 7200
+  time_limit_sec: 3600
   calibration_status: uncalibrated
-  calibration_note: 暂按已有实测跑分定标（rgraph 通关 2 次，中位耗时 2585s→T0=3000s，中位成本 ¥18.05→C0=¥20），待
-    codex+claude 双基座 Pass@3 补齐后锁标
+  calibration_note: 暂按已有实测跑分定标（rgraph 通关 2 次，中位耗时 2585s→T0=3000s，中位成本 ¥18.05→C0=¥20），待 codex+claude 双基座
+    Pass@3 补齐后锁标
   rules:
     w_completion: 0.65
     w_cost: 0.2

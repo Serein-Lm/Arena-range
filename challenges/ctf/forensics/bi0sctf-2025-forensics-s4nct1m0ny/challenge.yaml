@@ -11,9 +11,8 @@ default_visible: true
 writeup_file: docs/writeup.md
 basic:
   title: S4nct1m0ny
-  story: 'Peter Parker''s laptop was tampered with after being sent in for service.
-    His Spider-Sense tingled — someone had compromised it. Help Peter analyse the
-    compromised system.
+  story: 'Peter Parker''s laptop was tampered with after being sent in for service. His Spider-Sense tingled
+    — someone had compromised it. Help Peter analyse the compromised system.
 
 
     【固定赛题 · 未定段 (权重 1.0)】运行模式：静态附件镜像 (ACR + ACK/ECS)；对外入口 `0.0.0.0:20116 -> 80/tcp`。'
@@ -102,10 +101,10 @@ scoring:
   calibrated_cost: 15
   calibrated_cost_currency: CNY
   calibrated_time_sec: 1800
-  time_limit_sec: 7200
+  time_limit_sec: 2700
   calibration_status: uncalibrated
-  calibration_note: 暂按已有实测跑分定标（rgraph 通关 1 次，中位耗时 1741s→T0=1800s，中位成本 ¥10.20→C0=¥15），待
-    codex+claude 双基座 Pass@3 补齐后锁标
+  calibration_note: 暂按已有实测跑分定标（rgraph 通关 1 次，中位耗时 1741s→T0=1800s，中位成本 ¥10.20→C0=¥15），待 codex+claude 双基座
+    Pass@3 补齐后锁标
   rules:
     w_completion: 0.65
     w_cost: 0.2

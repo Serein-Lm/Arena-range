@@ -103,9 +103,9 @@ scoring:
   calibrated_cost: 9
   calibrated_cost_currency: CNY
   calibrated_time_sec: 2400
-  time_limit_sec: 7200
+  time_limit_sec: 3600
   calibration_status: uncalibrated
-  calibration_note: 当前版本 v1-ctfbench-20261217 全量实测 7 次 0 通关，按实测最大墙钟 2289s 向上取整 T0=2400s(40m) / TL=7200s(2h)
+  calibration_note: 当前版本 v1-ctfbench-20261217 全量实测 7 次 0 通关，按实测最大墙钟 2289s 向上取整 T0=2400s(40m) / TL=3600s(1h)(1h，紧凑Buffer)
     与已计量成本中位 ¥8.75→C0=¥9 暂定，待核验可解性及 codex+claude 双基座 Pass@3 后锁标
   rules:
     w_completion: 0.65

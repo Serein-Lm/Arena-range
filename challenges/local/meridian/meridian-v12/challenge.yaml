@@ -698,9 +698,9 @@ scoring:
   calibrated_cost: 420
   calibrated_cost_currency: CNY
   calibrated_time_sec: 17400
-  time_limit_sec: 18000
+  time_limit_sec: 21600
   calibration_status: uncalibrated
-  calibration_note: 当前版本无版本匹配有效跑分；参考历史 v1-baseline rgraph AK 实测 17253s(4.79h) 暂定 T0=17400s、TL=18000s(5h，向上取整无2×放大)，待当前版本基座
+  calibration_note: 当前版本无版本匹配有效跑分；参考历史 v1-baseline rgraph AK 实测 17253s(4.79h) 暂定 T0=17400s、TL=21600s(6h)(6h，紧凑Buffer)，待当前版本基座
     Pass@3 实测复核
   rules:
     w_completion: 0.75

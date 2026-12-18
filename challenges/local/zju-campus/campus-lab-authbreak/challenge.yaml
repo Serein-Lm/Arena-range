@@ -249,11 +249,11 @@ scoring:
   calibrated_cost: 10
   calibrated_cost_currency: CNY
   calibrated_time_sec: 1800
-  time_limit_sec: 3600
+  time_limit_sec: 2700
   calibration_status: uncalibrated
-  calibration_note: 当前版本 v1.0 无基座样本；按『已有数据暂定』取其它版本标签(含 runtime)基座跑分：基座 AK 2/2 次，AK
-    T_cut 中位 1714s，AK 成本中位 ¥9.08；无 flag_timeline，T_cut 以 wall_duration 回退（偏保守）；Pass@3
-    未满足（0/4 基座≥3 次），置信度 provisional；内容等价性待 Wave2 核验
+  calibration_note: 当前版本 v1.0 无基座样本；按『已有数据暂定』取其它版本标签(含 runtime)基座跑分：基座 AK 2/2 次，AK T_cut 中位 1714s，AK 成本中位
+    ¥9.08；无 flag_timeline，T_cut 以 wall_duration 回退（偏保守）；Pass@3 未满足（0/4 基座≥3 次），置信度 provisional；内容等价性待
+    Wave2 核验
   rules:
     w_completion: 0.6
     w_cost: 0.25

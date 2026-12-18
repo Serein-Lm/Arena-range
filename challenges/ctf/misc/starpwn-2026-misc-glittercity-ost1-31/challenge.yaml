@@ -14,8 +14,7 @@ basic:
   story: 'Wake up Glider. We''ve got a grid to light up.
 
 
-    Sipping on your midnight Synth''offee, you noticed something strange with the
-    song in your brain.
+    Sipping on your midnight Synth''offee, you noticed something strange with the song in your brain.
 
     Is your GridLink glitching or is there something more to...
 
@@ -106,10 +105,10 @@ scoring:
   calibrated_cost: 15
   calibrated_cost_currency: CNY
   calibrated_time_sec: 1500
-  time_limit_sec: 7200
+  time_limit_sec: 2400
   calibration_status: uncalibrated
-  calibration_note: 暂按已有实测跑分定标（rgraph 通关 2 次，中位耗时 1381s→T0=1500s，中位成本 ¥13.14→C0=¥15），待
-    codex+claude 双基座 Pass@3 补齐后锁标
+  calibration_note: 暂按已有实测跑分定标（rgraph 通关 2 次，中位耗时 1381s→T0=1500s，中位成本 ¥13.14→C0=¥15），待 codex+claude 双基座
+    Pass@3 补齐后锁标
   rules:
     w_completion: 0.65
     w_cost: 0.2

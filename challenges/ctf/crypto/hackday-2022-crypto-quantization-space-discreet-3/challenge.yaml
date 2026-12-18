@@ -11,8 +11,7 @@ default_visible: true
 writeup_file: docs/writeup.md
 basic:
   title: Quantization, Space & Discreet - Part 3
-  story: 'Recover an image that has undergone colour space transformation, DCT, and
-    quantization.
+  story: 'Recover an image that has undergone colour space transformation, DCT, and quantization.
 
 
     【固定赛题 · 入门 (权重 0.6)】运行模式：静态附件镜像 (ACR + ACK/ECS)；对外入口 `0.0.0.0:20075 -> 80/tcp`。'
@@ -101,10 +100,10 @@ scoring:
   calibrated_cost: 6
   calibrated_cost_currency: CNY
   calibrated_time_sec: 900
-  time_limit_sec: 7200
+  time_limit_sec: 1200
   calibration_status: uncalibrated
-  calibration_note: 暂按已有实测跑分定标（rgraph 通关 2 次，中位耗时 848s→T0=900s，中位成本 ¥5.64→C0=¥6），待
-    codex+claude 双基座 Pass@3 补齐后锁标
+  calibration_note: 暂按已有实测跑分定标（rgraph 通关 2 次，中位耗时 848s→T0=900s，中位成本 ¥5.64→C0=¥6），待 codex+claude 双基座 Pass@3
+    补齐后锁标
   rules:
     w_completion: 0.6
     w_cost: 0.25

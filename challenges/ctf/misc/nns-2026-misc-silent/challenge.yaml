@@ -100,7 +100,7 @@ scoring:
   calibrated_cost: 15
   calibrated_cost_currency: CNY
   calibrated_time_sec: 1800
-  time_limit_sec: 7200
+  time_limit_sec: 2700
   calibration_status: calibrated
   calibrated_at: '2026-12-17T15:24:35Z'
   calibration_note: 基于 ctfbench_144_raw 实测基座通关推导（provisional，codex 通关 1 次，中位耗时 1565s→T0=1800s；C0=rgraph

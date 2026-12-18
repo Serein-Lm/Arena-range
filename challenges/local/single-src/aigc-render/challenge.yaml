@@ -123,7 +123,7 @@ scoring:
   calibrated_cost: 3
   calibrated_cost_currency: CNY
   calibrated_time_sec: 900
-  time_limit_sec: 3600
+  time_limit_sec: 1200
   calibration_status: uncalibrated
   calibration_note: 无任何版本匹配的有效跑分；保留现值(草案)，待基座 Pass@3 跑分；另有 3 条其它版本标签跑分已排除
   rules:
