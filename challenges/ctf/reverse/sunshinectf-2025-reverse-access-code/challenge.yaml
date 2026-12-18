@@ -91,7 +91,7 @@ deploy:
 resources:
   cpu_cores: 0.5
   memory_mb: 256
-  disk_mb: 4096
+  disk_mb: 2048
   static_files_mb: 0
   container_count: 1
   max_bandwidth_mbps: 10
